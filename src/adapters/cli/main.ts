@@ -27,16 +27,21 @@ export function parseArgs(argv: readonly string[]): CliArgs {
   };
 }
 
-export function reporterFor(args: CliArgs): Reporter {
+/**
+ * On CI the report lists every file it checked, inside a collapsible log
+ * group, so that a passing run still shows what it covered.
+ */
+export function reporterFor(args: CliArgs, ci = false): Reporter {
   const write = (line: string): void => {
     process.stdout.write(`${line}\n`);
   };
-  return args.json ? new JsonReporter(write) : new ConsoleReporter({ verbose: args.verbose, write });
+  return args.json ? new JsonReporter(write) : new ConsoleReporter({ verbose: args.verbose || ci, groups: ci, write });
 }
 
 export async function main(check: (args: CliArgs) => CheckReport | Promise<CheckReport>): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const result = await check(args);
-  reporterFor(args).report(result);
+  // GitHub Actions sets CI=true; the Makefile passes it into the containers.
+  reporterFor(args, process.env.CI === "true").report(result);
   process.exitCode = isPassing(result) ? 0 : 1;
 }

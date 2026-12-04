@@ -26,10 +26,18 @@ export default defineConfig({
     name: "bdd",
     environment: "node",
     include: ["features/**/*.feature"],
-    setupFiles: ["features/pasos/bloques.ts", "features/pasos/sitio.ts", "features/pasos/predecir.ts"],
+    setupFiles: [
+      "features/pasos/registro.ts",
+      "features/pasos/bloques.ts",
+      "features/pasos/sitio.ts",
+      "features/pasos/predecir.ts",
+    ],
     // One browser page per scenario, one feature file at a time: the site's
     // workers each start their own runner.wasm.
     fileParallelism: false,
+    // expect.poll gives up after 1 s by default; the assistant loads its whole
+    // index on the first question, which takes longer on CI's runners.
+    expect: { poll: { timeout: 30_000 } },
     testTimeout: 60_000,
     hookTimeout: 60_000,
   },
