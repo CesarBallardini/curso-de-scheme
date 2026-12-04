@@ -372,6 +372,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "3.9 Funciones finitas",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9",
+                items: [
+                  {
+                    text: "Práctica 3.9",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-9",
+                  },
+                  {
+                    text: "Soluciones 3.9",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-9",
+                  },
+                ],
+              },
             ],
           },
         ],

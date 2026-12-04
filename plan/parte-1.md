@@ -147,8 +147,9 @@ Plantilla del capítulo: "Recursión sobre una lista" (caso vacío, caso `cons`)
 Ejercicios tipo: los de cada sección, más operaciones de conjuntos y un diccionario con listas de
 asociación.
 
-**Presupuesto.** 3.1–3.9: 3 h 55 min de lectura, 14 ★ (3 h 20 min) y 4 h de práctica elegida: 11 h
-15 min. **3.10 es optativa y queda fuera de las 11 h** (30 min de lectura, sin ★). Va al final para no
+**Presupuesto.** 3.1–3.9: 4 h de lectura, 14 ★ (3 h 20 min) y 4 h de práctica elegida: 11 h
+20 min (3.9 pasó de 25 a 30 min, 4/12/2026). **3.10 es optativa y queda fuera de las 11 h**
+(30 min de lectura, sin ★). Va al final para no
 renumerar 3.8 y 3.9, que citan `l-99.md`, el capítulo 1, 4.7 y los proyectos, y para medir las
 operaciones que esas secciones acaban de escribir. La 3.7 se partió en dos porque traía 254 ids
 fuente: la recursión de cola (que el programa de FRSF nombra) quedó en 3.7 y el costo pasó a 3.10.

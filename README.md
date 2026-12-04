@@ -26,7 +26,7 @@ los cita y se sigue su enfoque, y no se los reproduce (ver `libros/README.md`).
 
 Está construida la infraestructura (fase A): el sitio, los bloques ejecutables, la biblioteca del curso,
 los verificadores y la integración continua. El texto está en preparación: los capítulos 1 y 2 de la
-Parte I están escritos y cerrados; del capítulo 3 están publicadas las secciones 3.1 a 3.8, que se
+Parte I están escritos y cerrados; del capítulo 3 están publicadas las secciones 3.1 a 3.9, que se
 publican a medida que se escriben, y los capítulos 4 a 6 están planificados, con su catálogo en
 borrador. El plan del curso está en `plan/`.
 

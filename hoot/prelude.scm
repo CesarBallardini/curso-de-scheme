@@ -99,12 +99,18 @@
         ((menor? (car b) (car a)) (cons (car b) (%mezclar a (cdr b) menor?)))
         (else (cons (car a) (%mezclar (cdr a) b menor?)))))
 
+;; The first n elements of lista.
+(define (%primeros lista n)
+  (if (= n 0)
+      '()
+      (cons (car lista) (%primeros (cdr lista) (- n 1)))))
+
+;; Splits lista into its first and second halves, in order: equal elements
+;; of the first half then stay ahead of those of the second, which keeps the
+;; sort stable (splitting by alternate positions would not).
 (define (%partir lista)
-  (if (or (null? lista) (null? (cdr lista)))
-      (cons lista '())
-      (let ((resto (%partir (cddr lista))))
-        (cons (cons (car lista) (car resto))
-              (cons (cadr lista) (cdr resto))))))
+  (let ((mitad (quotient (length lista) 2)))
+    (cons (%primeros lista mitad) (list-tail lista mitad))))
 
 (define (sort lista menor?)
   (if (or (null? lista) (null? (cdr lista)))

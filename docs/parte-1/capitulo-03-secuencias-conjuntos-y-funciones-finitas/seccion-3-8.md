@@ -3,8 +3,8 @@ prev:
   text: "3.7 Recursión de cola y acumuladores"
   link: /parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "3.9 Funciones finitas"
+  link: /parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9
 ---
 
 # 3.8 Conjuntos finitos

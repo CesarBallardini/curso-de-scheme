@@ -61,12 +61,12 @@ Al terminar el capítulo, quien lo estudia puede:
 ::: info Tiempo estimado
 
 - Leer las secciones 3.1 a 3.9, ejecutar y modificar sus ejemplos y hacer las actividades:
-  **3 h 55 min**.
+  **4 h**.
 - Resolver los 14 ejercicios marcados con ★, que están en el texto de cada sección:
-  **3 h 20 min**. Con la lectura, el recorrido mínimo de la semana lleva unas **7 h 15 min**.
+  **3 h 20 min**. Con la lectura, el recorrido mínimo de la semana lleva unas **7 h 20 min**.
 - Resolver ejercicios de las páginas de práctica: **4 h**. Las de dificultad (1) de las secciones
   3.2 a 3.6 son las que más rinden.
-- Total: **11 h 15 min**.
+- Total: **11 h 20 min**.
 - La sección 3.10, «Cuánto cuesta un proceso», es una ampliación optativa: **30 min** más de lectura,
   sin ejercicios ★.
 
@@ -101,8 +101,9 @@ página aparte para cada sección.
 - [3.8 Conjuntos finitos](./seccion-3-8.md): un conjunto por sus operaciones y sus leyes, dos
   representaciones con listas, inclusión, unión e intersección, quitar los repetidos, y los
   conjuntos ordenados, cuya unión es una mezcla.
-- 3.9 Funciones finitas (en preparación): listas de asociación como tablas, relaciones y funciones
-  finitas.
+- [3.9 Funciones finitas](./seccion-3-9.md): listas de asociación como tablas, buscar con un valor
+  por omisión, extender y sobrescribir sin destruir, tablas de frecuencias, relaciones, funciones
+  inyectivas y un autómata escrito como tabla de transiciones.
 - 3.10 Cuánto cuesta un proceso (ampliación optativa, en preparación): contar pasos, la recursión en
   árbol, la potencia rápida y el costo de ordenar.
 
