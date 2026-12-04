@@ -386,6 +386,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "3.10 Cuánto cuesta un proceso",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10",
+                items: [
+                  {
+                    text: "Práctica 3.10",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-10",
+                  },
+                  {
+                    text: "Soluciones 3.10",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-10",
+                  },
+                ],
+              },
             ],
           },
         ],

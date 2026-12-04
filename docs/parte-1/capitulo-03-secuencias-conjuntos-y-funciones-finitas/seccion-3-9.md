@@ -3,8 +3,8 @@ prev:
   text: "3.8 Conjuntos finitos"
   link: /parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "3.10 Cuánto cuesta un proceso"
+  link: /parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10
 ---
 
 # 3.9 Funciones finitas
