@@ -3,13 +3,16 @@
 [![Ejemplos](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/ejemplos.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/ejemplos.yml)
 [![Texto](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/texto.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/texto.yml)
 [![Sitio](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/sitio.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/sitio.yml)
+[![Mutación](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/mutacion.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/mutacion.yml)
+[![Rendimiento](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/rendimiento.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/curso-de-scheme/actions/workflows/rendimiento.yml)
+[![Curso: katra.ballardini.com.ar/curso-de-scheme](https://img.shields.io/badge/curso-katra.ballardini.com.ar%2Fcurso--de--scheme-blue)](https://katra.ballardini.com.ar/curso-de-scheme/)
 [![Guile Hoot 0.9.0](https://img.shields.io/badge/Guile%20Hoot-0.9.0-orange)](https://spritely.institute/hoot/)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
 Curso de programación funcional con Scheme, en castellano, para estudiantes de segundo año que no
 conocen el paradigma. Está pensado para la unidad funcional de Paradigmas de Programación de la
 Universidad Tecnológica Nacional (UTN). Se publica como sitio estático con VitePress en
-<https://cesarballardini.github.io/curso-de-scheme/>.
+<https://katra.ballardini.com.ar/curso-de-scheme/>.
 
 Cada ejemplo y cada ejercicio es un bloque editable que se ejecuta en el navegador: Scheme está
 compilado a WebAssembly con Guile Hoot y corre en la computadora del estudiante, sin servidor. El botón
