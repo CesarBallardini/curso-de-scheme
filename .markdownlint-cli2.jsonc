@@ -1,0 +1,21 @@
+// Which Markdown files `make lint` checks (the rules are in .markdownlint.jsonc).
+{
+  "globs": ["**/*.md"],
+  "ignores": [
+    "node_modules/**",
+    "docs/.vitepress/cache/**",
+    "docs/.vitepress/dist/**",
+    "coverage/**",
+    "reports/**",
+    ".stryker-tmp/**",
+    ".venv/**",
+    // The books are not ours and stay local; the spikes, the research notes
+    // and the mirrored pages are working material, not course text.
+    "libros/**",
+    "!libros/README.md",
+    "spikes/**",
+    "research_notes/**",
+    "theswissbay.ch/**",
+    "tests/fixtures/**",
+  ],
+}

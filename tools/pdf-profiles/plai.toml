@@ -1,0 +1,150 @@
+# Profile of Programming Languages: Application and Interpretation (PLAI), 3rd ed., v3.2.5,
+# for tools/pdf2md.py.
+#
+# The PDF comes from a word processor (Georgia text, Consolas code), so its text layer is
+# exact. The roles below were read from `uv run --group libros tools/pdf2md.py
+# tools/pdf-profiles/plai.toml --fonts` and `--dump`. Coordinates are PDF points, y measured
+# upward from the bottom. The book's "chapters" are its five parts (Evaluation, Syntactic
+# Sugar, Objects, Types, Non-Standard Models) framed by Learning SMoL and What's Next?; each
+# is one file.
+
+title = "Programming Languages: Application and Interpretation"
+authors = "Shriram Krishnamurthi"
+publisher = "3rd ed., version 3.2.5 (2025-07-14), https://plai.org/3/5/plai-v325.pdf"
+source = "scheme/PLAI 3rd ed - Krishnamurthi (v3.2.5).pdf"
+output = "krishnamurthi-plai"
+target = "libro-plai"
+# printed page = PDF page (1-based) - page_offset, from the running feet
+page_offset = 1
+licence = "CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike), stated on the title page: free of cost, derivatives must follow the licence rules. Copyright © Shriram Krishnamurthi."
+headings = true
+readme = '''
+## Conventions
+
+- One file per part of the book (`Evaluation`, `Syntactic Sugar`, `Objects`, `Types`,
+  `Non-Standard Models`), plus the front matter, the preface with the acknowledgments,
+  `Learning SMoL` and `What's Next?`. The book's sections are `##` headings and its
+  subsections `###`; the part title is the file's `#` heading.
+- Code is fenced as `scheme` (the book's `#lang plait` and `#lang racket`), `java`,
+  `javascript` or `python`, indented as printed (relative to the block's left edge).
+- Bullets (the book's round marker) become `- `; numbered items keep their number.
+- Page `P` of the book is PDF page `P + 1`; the markers give both.
+
+## Known defects
+
+- Pictures, the Mermaid-like diagrams and the coloured marks are not reproduced; inference
+  rules (`|- e : Num` over a bar of dashes) come out as a code block whose layout is only
+  approximate, and the book's tables are read as running text.
+- Bold and italic are lost: terms the book defines in italics and the run-in labels
+  (`Terminology:`, `Do Now:`, `Aside:`) read as plain text. Aside and exercise boxes are not
+  marked either.
+- Inline code is rebuilt from the code font, so a closing bracket or punctuation set next
+  to a name may land on the wrong side of the backticks (`` `num)` ``), and a line in
+  which the prose font and the code font alternate (the reduction steps `→ (+ x 1)` where
+  ...) comes out as a mix of prose and code spans.
+- A code block that straddles a page break is split in two fences, and the second fence
+  loses the indentation of its first line relative to the first part.
+- A paragraph that straddles a page break is split at the page marker.
+- Emoji set in a Type 3 font (the pointer to a later section) are kept as `[👉]`.
+- The contents in the front matter keep the dot leaders and run in one paragraph.
+- Hyphenation left in the source (`e-valu-ated`) is kept as printed.
+'''
+drop_lines = ['^•+ .*•+$', '^•+$']
+# bullets (●) and numbered items open a paragraph of their own
+item = '^(●|\d+\.) '
+
+[layout]
+footer_below = 50.0       # the page number at the foot
+line_tolerance = 2.5
+code_char_width = 6.0
+code_char_em = 0.55       # Consolas advance: 6 pt at 11 pt
+paragraph_gap = 17.0      # lines are 14.4 pt apart
+keep_spaces = true
+
+[fonts]
+code = ["Consolas", "RobotoMono-Regular"]
+heading_1 = ["Georgia@20"]
+heading_2 = ["Georgia@16"]
+
+# Code fences are Scheme unless one of their lines matches one of these (the chapters on
+# objects, types and non-standard models show some Java, JavaScript and Python).
+[[language]]
+name = "javascript"
+pattern = '^\s*(function \w*\(|var |<script|</script>)'
+
+[[language]]
+name = "python"
+pattern = '^\s*(def \w+\(|yield |from \w+ import )'
+
+[[language]]
+name = "java"
+pattern = '^\s*(abstract class|class|public|private|interface|import) |System\.out|;\s*$'
+
+[[fix]]
+pattern = '●'
+replacement = '-'
+
+# Ligatures of the text font.
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[file]]
+title = "Front matter"
+slug = "front-matter"
+pages = "1-6"
+layout = "prose"
+plain = true
+note = "title page, copyright, contents"
+
+[[file]]
+title = "Preface and Acknowledgments"
+slug = "preface-and-acknowledgments"
+pages = "7-13"
+layout = "textbook"
+
+[[file]]
+title = "Learning SMoL"
+slug = "learning-smol"
+pages = "14-15"
+layout = "textbook"
+
+[[file]]
+title = "Evaluation"
+slug = "evaluation"
+pages = "16-69"
+layout = "textbook"
+
+[[file]]
+title = "Syntactic Sugar"
+slug = "syntactic-sugar"
+pages = "70-84"
+layout = "textbook"
+
+[[file]]
+title = "Objects"
+slug = "objects"
+pages = "85-108"
+layout = "textbook"
+
+[[file]]
+title = "Types"
+slug = "types"
+pages = "109-178"
+layout = "textbook"
+
+[[file]]
+title = "Non-Standard Models"
+slug = "non-standard-models"
+pages = "179-231"
+layout = "textbook"
+
+[[file]]
+title = "What's Next?"
+slug = "whats-next"
+pages = "232"
+layout = "textbook"

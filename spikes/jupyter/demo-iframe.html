@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spike JupyterLite REPL en iframes</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  iframe { width: 100%; height: 320px; border: 1px solid #ccc; border-radius: 6px; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<h1>Dos REPL de JupyterLite embebidos (iframe)</h1>
+<p>Variante "tal cual": la aplicación REPL de JupyterLite, una por bloque, con el código
+inyectado por la URL (<code>?kernel=scheme&amp;code=…</code>).</p>
+<iframe id="r1" title="REPL 1"
+  src="repl/index.html?kernel=scheme&toolbar=1&code=(define%20(fact%20n)%20(if%20(%3D%20n%200)%201%20(*%20n%20(fact%20(-%20n%201)))))&code=(fact%2030)"></iframe>
+<iframe id="r2" title="REPL 2"
+  src="repl/index.html?kernel=scheme&toolbar=1&code=(define%20x%2042)&code=(list%20x%20(quote%20b)%201.5)"></iframe>
+</body>
+</html>

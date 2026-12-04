@@ -1,0 +1,30 @@
+// markdownlint rules for the course's Markdown, read by markdownlint-cli2
+// (make lint) and by the VS Code extension davidanson.vscode-markdownlint.
+// Which files are linted is in .markdownlint-cli2.jsonc. Markdown is linted,
+// never reformatted: Prettier skips it (.prettierignore).
+{
+  "default": true,
+
+  // Prose is wrapped by hand at about 100 columns, but code lines, tables and
+  // long links may run longer.
+  "MD013": false,
+
+  // Inline HTML is part of the sources: VitePress renders Vue components and
+  // HTML in Markdown.
+  "MD033": false,
+
+  // Chapters repeat sub-headings such as «Solución» under different parents.
+  "MD024": { "siblings_only": true },
+
+  // Tables are written compact (`|---|---|`).
+  "MD060": false,
+
+  // VitePress slugs headings its own way (accented letters stay), and its
+  // build already fails on a dead link.
+  "MD051": false,
+
+  // A pipe inside a code span in a table cell splits the cell for this rule,
+  // which then counts one column too many, and MD038 sees the split span.
+  "MD056": false,
+  "MD038": false,
+}

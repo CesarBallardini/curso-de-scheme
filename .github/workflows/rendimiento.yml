@@ -1,0 +1,34 @@
+# Benchmarks (bench/*.bench.ts): what Hoot costs a student (cold start, a
+# run, an example, an exercise, deep recursion, a long loop) and what the
+# checkers and the Markdown plugin cost the build. Timings on a shared runner
+# vary from run to run, so nothing fails on them: the results are uploaded as
+# JSON, one file per benchmark, to compare by hand or to keep as a baseline.
+name: Rendimiento
+
+on:
+  workflow_dispatch:
+  # Sunday, 06:00 UTC, after the mutation run.
+  schedule:
+    - cron: "0 6 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  rendimiento:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install node_modules
+        run: make node-modules
+
+      - name: Benchmarks
+        run: make bench-baseline
+
+      - name: Upload the results
+        uses: actions/upload-artifact@v7
+        with:
+          name: rendimiento
+          path: reports/bench/

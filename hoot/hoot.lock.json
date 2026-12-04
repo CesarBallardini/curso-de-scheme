@@ -1,0 +1,18 @@
+{
+  "hoot": "0.9.0",
+  "repository": "https://github.com/CesarBallardini/hoot",
+  "tag": "course-0.9.0-1",
+  "commit": "15649b4abf9c8976240a1052ae9e38a9230c9527",
+  "tarball": "https://github.com/CesarBallardini/hoot/archive/15649b4abf9c8976240a1052ae9e38a9230c9527.tar.gz",
+  "tarballSha256": "9e87bf7f8028f95588c6fc22fa9017449666b2d0e839ebf09ad03a9ca36fc330",
+  "baseImage": "debian:sid@sha256:06889db0e48042b40d026b4505858812e4cb29f5cf7822189bb5be6522b4bee0",
+  "compile": "hoot compile -fruntime-modules --bundle -g0 -o docs/public/hoot/runner.wasm hoot/runner.scm",
+  "files": {
+    "hoot/Dockerfile": { "sha256": "a623b6e647b893a4eb2599c422e70c882c4e00c095a330ef4abec0aed2410b6a", "bytes": 3923 },
+    "hoot/runner.scm": { "sha256": "2c312149439e22ab50e3a7da3a7bc6fc11fb54ad1d72978a7f533fd7e6d75c89", "bytes": 17008 },
+    "docs/public/hoot/runner.wasm": { "sha256": "a2f04e4d7a6ef01e098bdeeb8e3207cabb90a05fbe64b5ecbc39fba2900ffac6", "bytes": 5606570 },
+    "docs/public/hoot/reflect.js": { "sha256": "ba1cdcfc57e73c2fea1d2910d64668b22b1998b7645a66828d689a63a3d424bc", "bytes": 54762 },
+    "docs/public/hoot/reflect.wasm": { "sha256": "9f89d65fc87cc037fb7c74591eb9c0e8b0237328c0cd98dd4fef50cd11d95701", "bytes": 5455 },
+    "docs/public/hoot/wtf8.wasm": { "sha256": "594b0493af12257e37006cd5b2df39588936033696780fdcc2d077a69ba2e7fd", "bytes": 1071 }
+  }
+}

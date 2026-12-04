@@ -1,0 +1,66 @@
+# Builds the site, runs the browser features against it (Ejecutar, Verificar,
+# Detener, Restaurar, the solutions page) in Chromium, and publishes it to
+# GitHub Pages from main. The examples and the text are checked in their own
+# workflows (ejemplos.yml, texto.yml); a pull request has to pass them before
+# it reaches main, where this one publishes.
+#
+# Requires Settings > Pages > Source = "GitHub Actions".
+name: Sitio
+
+on:
+  push:
+    branches: [main]
+  # On a pull request the site is built and tested, and nothing is published.
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time, and never cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install node_modules
+        run: make node-modules
+
+      # make bdd builds the site first (make docs), then runs the features of
+      # features/ in the Playwright image against `vitepress preview`.
+      - name: Build the site and run the browser features
+        run: make bdd
+
+      - name: Upload the screenshots of failed scenarios
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: features/capturas/
+          if-no-files-found: ignore
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

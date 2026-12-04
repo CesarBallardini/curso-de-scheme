@@ -1,0 +1,66 @@
+# The course's main promise: every example evaluates to the value its ; ⇒
+# comment states, and every exercise's solution passes its tests (at least
+# three each), run with the same runner.wasm the site serves; and Racket 9.0
+# with R5RS gives the same, but for the deviations plan/desvios-r5rs.md
+# registers. Also the unit tests of the tooling with their coverage, the lint
+# and the types.
+#
+# Every step is a make target: Node, Vitest and Hoot run in the Docker images
+# the Makefile pins, exactly as on a developer's machine.
+name: Ejemplos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ejemplos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install node_modules
+        run: make node-modules
+
+      - name: Lint (markdownlint, ESLint, Prettier)
+        run: make lint
+
+      - name: Types (tsc, vue-tsc)
+        run: make typecheck
+
+      # Unit tests (with their coverage thresholds), the runner.wasm tests,
+      # the examples and the exercises: make test with make coverage in place
+      # of make unit, so the unit tests run once.
+      - name: Unit tests and coverage
+        run: make coverage
+
+      - name: Tests under runner.wasm
+        run: make unit-hoot
+
+      - name: Examples
+        run: make ejemplos
+
+      - name: Exercises
+        run: make ejercicios
+
+      # The same programs in Racket 9.0 with R5RS, compared with Hoot: every
+      # difference must be a deviation registered in plan/desvios-r5rs.md.
+      - name: Tests under Racket
+        run: make unit-racket
+
+      - name: Hoot and Racket against the R5RS registry
+        run: make racket
+
+      - name: Upload the coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura
+          path: coverage/
+          if-no-files-found: ignore

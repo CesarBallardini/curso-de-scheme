@@ -1,0 +1,21 @@
+webify-regexp-linklet: regexp demod failed with status 1
+exec failed (No such file or directory; errno=2)
+
+  context...:
+   /work/webracket/pkgs/webracket-lib/compiler/driver.rkt:4037:6
+   /usr/share/racket/collects/racket/file.rkt:763:8
+   /usr/share/racket/collects/racket/file.rkt:752:0: call-with-file-lock
+   /work/webracket/pkgs/webracket-lib/compiler/driver.rkt:4108:0: add-io-format-provider
+   /work/webracket/pkgs/webracket-lib/compiler/driver.rkt:5240:9
+   /work/webracket/pkgs/webracket-lib/compiler/driver.rkt:5171:0: drive-compilation
+   /work/webracket/pkgs/webracket-lib/compiler/cli-lib.rkt:912:0: run-webracket-compile
+   /work/webracket/pkgs/webracket-lib/compiler/cli-lib.rkt:1001:0: run-webracket-cli-command
+   /work/webracket/pkgs/webracket-lib/compiler/cli.rkt:20:0: main
+   body of "/work/webracket/pkgs/webracket-lib/compiler/cli.rkt"
+   body of "/work/webracket/webracket.rkt"
+
+real	1m16.301s
+user	1m13.734s
+sys	0m2.558s
+ls: cannot access 'generated': No such file or directory
+DONE

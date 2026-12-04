@@ -1,0 +1,303 @@
+// VitePress configuration of the course site, published on GitHub Pages at
+// https://cesarballardini.github.io/curso-de-scheme/ (hence the base). The
+// build fails on a dead link (VitePress's default) and on an unknown
+// `::: ejercicio`/`::: solucion`/`::: ejemplo` id (src/adapters/markdown-it),
+// on a formula KaTeX cannot read and on a ```dot diagram Graphviz cannot draw.
+// The search box and the assistant («Preguntar al curso») are tuned for the
+// course in src/adapters/vitepress/.
+
+import { fileURLToPath } from "node:url";
+import type MarkdownIt from "markdown-it";
+import { defineConfig } from "vitepress";
+import { createDotRenderer } from "../../src/adapters/graphviz/dot.ts";
+import { courseMarkdown } from "../../src/adapters/markdown-it/course-plugin.ts";
+import { assistantIndexPlugin, writeAssistantIndex } from "../../src/adapters/vitepress/assistant-index.ts";
+import { courseSearchOptions, searchOrderPlugin } from "../../src/adapters/vitepress/search.ts";
+import { earlyColumnsScript } from "../../src/core/site/columns.ts";
+
+const root = fileURLToPath(new URL("../..", import.meta.url));
+// Graphviz (WebAssembly) loads asynchronously; the Markdown plugin is synchronous.
+const renderDot = await createDotRenderer();
+
+export default defineConfig({
+  lang: "es-AR",
+  title: "Curso de Scheme",
+  description:
+    "Programación funcional con Scheme, para Paradigmas de Programación (UTN). Cada ejemplo se ejecuta en el navegador.",
+  base: "/curso-de-scheme/",
+  lastUpdated: false,
+  // The «« »» buttons' classes, on <html> before the first paint.
+  head: [["script", {}, earlyColumnsScript()]],
+  markdown: {
+    // VitePress types its renderer with its own copy of the markdown-it types.
+    config: (md) => {
+      courseMarkdown(root, renderDot)(md as unknown as MarkdownIt);
+    },
+  },
+  vite: {
+    // No live reload: `make docs-serve` picks up every change, and the page shows it on F5.
+    // Course files change often while sections are written, and a reload loses the editors.
+    // DOCS_HMR=1 turns live reload back on.
+    server: { hmr: process.env.DOCS_HMR === "1" },
+    worker: { format: "es" },
+    plugins: [searchOrderPlugin(), assistantIndexPlugin(root)],
+  },
+  buildEnd: (site) => writeAssistantIndex(site, root),
+  themeConfig: {
+    nav: [
+      { text: "Presentación", link: "/" },
+      { text: "Parte I", link: "/parte-1/" },
+    ],
+    sidebar: [
+      { text: "Presentación", link: "/" },
+      {
+        text: "Parte I — Programación funcional pura",
+        link: "/parte-1/",
+        items: [
+          {
+            text: "Capítulo 1 — Arranque rápido",
+            link: "/parte-1/capitulo-01-arranque-rapido/",
+            // One entry per section, linking to its page (seccion-1-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "1.1 El intérprete",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-1",
+                items: [
+                  { text: "Práctica 1.1", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-1" },
+                  { text: "Soluciones 1.1", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-1" },
+                ],
+              },
+              {
+                text: "1.2 Datos simples",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-2",
+                items: [
+                  { text: "Práctica 1.2", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-2" },
+                  { text: "Soluciones 1.2", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-2" },
+                ],
+              },
+              {
+                text: "1.3 Datos compuestos",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-3",
+                items: [
+                  { text: "Práctica 1.3", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-3" },
+                  { text: "Soluciones 1.3", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-3" },
+                ],
+              },
+              {
+                text: "1.4 Formas",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-4",
+                items: [
+                  { text: "Práctica 1.4", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-4" },
+                  { text: "Soluciones 1.4", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-4" },
+                ],
+              },
+              {
+                text: "1.5 Procedimientos",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-5",
+                items: [
+                  { text: "Práctica 1.5", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-5" },
+                  { text: "Soluciones 1.5", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-5" },
+                ],
+              },
+              {
+                text: "1.6 Condicionales",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-6",
+                items: [
+                  { text: "Práctica 1.6", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-6" },
+                  { text: "Soluciones 1.6", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-6" },
+                ],
+              },
+              {
+                text: "1.7 Variables léxicas",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-7",
+                items: [
+                  { text: "Práctica 1.7", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-7" },
+                  { text: "Soluciones 1.7", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-7" },
+                ],
+              },
+              {
+                text: "1.8 Primera recursión",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-8",
+                items: [
+                  { text: "Práctica 1.8", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-8" },
+                  { text: "Soluciones 1.8", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-8" },
+                ],
+              },
+              {
+                text: "1.9 Otras formas",
+                link: "/parte-1/capitulo-01-arranque-rapido/seccion-1-9",
+                items: [
+                  { text: "Práctica 1.9", link: "/parte-1/capitulo-01-arranque-rapido/practica-1-9" },
+                  { text: "Soluciones 1.9", link: "/parte-1/capitulo-01-arranque-rapido/soluciones-1-9" },
+                ],
+              },
+            ],
+          },
+          {
+            text: "Capítulo 2 — Funciones y transparencia referencial",
+            link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/",
+            // One entry per section, linking to its page (seccion-2-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "2.1 Expresiones y sentencias",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1",
+                items: [
+                  {
+                    text: "Práctica 2.1",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-1",
+                  },
+                  {
+                    text: "Soluciones 2.1",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-1",
+                  },
+                ],
+              },
+              {
+                text: "2.2 El orden de evaluación no importa",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-2",
+                items: [
+                  {
+                    text: "Práctica 2.2",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-2",
+                  },
+                  {
+                    text: "Soluciones 2.2",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-2",
+                  },
+                ],
+              },
+              {
+                text: "2.3 Transparencia referencial",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3",
+                items: [
+                  {
+                    text: "Práctica 2.3",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-3",
+                  },
+                  {
+                    text: "Soluciones 2.3",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-3",
+                  },
+                ],
+              },
+              {
+                text: "2.4 Interfaces manifiestas",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4",
+                items: [
+                  {
+                    text: "Práctica 2.4",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-4",
+                  },
+                  {
+                    text: "Soluciones 2.4",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-4",
+                  },
+                ],
+              },
+              {
+                text: "2.5 Definir funciones",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5",
+                items: [
+                  {
+                    text: "Práctica 2.5",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-5",
+                  },
+                  {
+                    text: "Soluciones 2.5",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-5",
+                  },
+                ],
+              },
+              {
+                text: "2.6 El modelo de sustitución",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6",
+                items: [
+                  {
+                    text: "Práctica 2.6",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-6",
+                  },
+                  {
+                    text: "Soluciones 2.6",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-6",
+                  },
+                ],
+              },
+              {
+                text: "2.7 Razonamiento ecuacional",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7",
+                items: [
+                  {
+                    text: "Práctica 2.7",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-7",
+                  },
+                  {
+                    text: "Soluciones 2.7",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-7",
+                  },
+                ],
+              },
+              {
+                text: "2.8 Contratos",
+                link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8",
+                items: [
+                  {
+                    text: "Práctica 2.8",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-8",
+                  },
+                  {
+                    text: "Soluciones 2.8",
+                    link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-8",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      { text: "Notación del curso", link: "/notacion" },
+      { text: "Preguntar al curso", link: "/asistente" },
+    ],
+    search: {
+      provider: "local",
+      options: {
+        translations: {
+          button: { buttonText: "Buscar", buttonAriaLabel: "Buscar" },
+          modal: {
+            displayDetails: "Mostrar detalles",
+            resetButtonTitle: "Borrar la búsqueda",
+            backButtonTitle: "Cerrar la búsqueda",
+            noResultsText: "No hay resultados para",
+            footer: {
+              selectText: "elegir",
+              selectKeyAriaLabel: "Intro",
+              navigateText: "moverse",
+              navigateUpKeyAriaLabel: "flecha arriba",
+              navigateDownKeyAriaLabel: "flecha abajo",
+              closeText: "cerrar",
+              closeKeyAriaLabel: "Escape",
+            },
+          },
+        },
+        // Spanish without accents, no solutions pages, results in the order of the course.
+        ...courseSearchOptions(),
+      },
+    },
+    outline: { label: "En esta página", level: [2, 3] },
+    docFooter: { prev: "Anterior", next: "Siguiente" },
+    darkModeSwitchLabel: "Apariencia",
+    lightModeSwitchTitle: "Cambiar a modo claro",
+    darkModeSwitchTitle: "Cambiar a modo oscuro",
+    sidebarMenuLabel: "Menú",
+    returnToTopLabel: "Volver arriba",
+    langMenuLabel: "Idioma",
+    notFound: {
+      title: "PÁGINA NO ENCONTRADA",
+      quote: "La página que se buscó no existe.",
+      linkLabel: "Ir a la presentación",
+      linkText: "Ir a la presentación",
+    },
+    socialLinks: [{ icon: "github", link: "https://github.com/CesarBallardini/curso-de-scheme" }],
+  },
+});

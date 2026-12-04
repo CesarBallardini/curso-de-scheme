@@ -1,0 +1,343 @@
+# Profile of Concrete Abstractions for tools/pdf2md.py.
+#
+# The PDF was typeset with TeX (dvips) and distilled by Acrobat 3, so its text layer is
+# exact: real font names, one text run per line or font change. The roles below were read
+# from `uv run --group libros tools/pdf2md.py tools/pdf-profiles/concrete-abstractions.toml
+# --fonts` and `--dump`. Coordinates are PDF points, y measured upward from the bottom.
+
+title = "Concrete Abstractions: An Introduction to Computer Science Using Scheme"
+authors = "Max Hailperin, Barbara Kaiser and Karl Knight"
+publisher = "Brooks/Cole Publishing Company, 1999 (ISBN 0-534-95211-9)"
+source = "scheme/Concrete Abstractions An Introduction to Computer Science Using Scheme - Max Hailperin, Barbara Kaiser, and Karl Knight.pdf"
+output = "hailperin-kaiser-knight-concrete-abstractions"
+target = "libro-concrete-abstractions"
+# printed page = PDF page (1-based) - page_offset: the 16 roman pages come first
+page_offset = 16
+# The stamp at the foot of the first pages; no licence is given.
+licence = "none stated. The front pages carry the stamp \"Out of print; available for free at http://www.gustavus.edu/~max/concrete-abstractions.html — Copyright © 1999 by Max Hailperin, Barbara Kaiser, and Karl Knight\", and the copyright page keeps the publisher's \"All rights reserved\". The book is free to read but not licensed for redistribution, so it is treated as copyrighted."
+headings = true
+# Written into the output README after its header: conventions and known defects.
+readme = '''
+## Conventions
+
+- One file per chapter, with the sections (`## 1.2 …`, `## Review Problems`, `## Chapter
+  Inventory`, `## Notes`) and their subheads (`### Vocabulary`, …) as headings.
+- Exercises keep the book's numbers, as a line of their own: `**Exercise 2.3**`, then the
+  statement; its parts start with `**a.**`, `**b.**`. Each chapter's exercises run from N.1
+  without gaps (the converter checks it), and the count per file is in the table below.
+- Code is fenced as `scheme`, `java` (chapter 15) or `asm` (SLIM assembly, chapter 11),
+  indented as printed. The book sets the computer's response in slanted type under the
+  expression typed: here that line starts with `; ⇒ ` inside the same fence.
+- Sidebars are block quotes headed `**Sidebar: Title**`; captions are `*Figure N.M* text`.
+- The two-column lists of each Chapter Inventory are read down the left column, then the right.
+
+## Known defects
+
+- Pictures are not reproduced. The labels inside figures (set in Optima) are dropped; a few
+  figures label images in the code font, and those labels remain as a stray code line
+  (Figure 1.4).
+- Mathematics comes out as plain text in reading order: displayed formulas lose their layout
+  (`√ −b ±b2 − 4ac 2a`), and exponents and subscripts run into their base (2³¹ reads `231`,
+  `sourcereg₂` reads `sourcereg2`). Symbols set in Mathematical Pi and Universal Greek are
+  mapped from their contexts (`× − ≤ ≥ ≠ ⟨ ⟩ ≡ λ π φ Θ`); `{` and `}` for Mathematical Pi 3
+  `h` and `j` are inferred, and one Mathematical Pi 1 glyph (chapter 3, near pdf 72) is
+  unknown and left as `?`.
+- A word broken at a line end is rejoined, which also drops the hyphen of a compound broken
+  at its own hyphen (`read-evalprint`); a hyphen before a capital keeps a space
+  (`McGraw- Hill`).
+- A paragraph, list item or sidebar that runs across a page break is split at the page marker.
+- Inline code with an italic placeholder becomes several code spans: `` `(choose` n k `)` ``;
+  a dagger after a name lands inside its code span (`` `stack†` ``).
+- Tables (as in chapter 12) come out as one paragraph per row.
+- The contents in the front matter run each chapter's sections into one paragraph; use the
+  table below instead.
+- Pages 175–182 of the PDF are US Letter while the rest are the book's size; the converter
+  lines up their tops (`page_height`), so nothing is lost, but their page markers are where
+  to look if a line seems out of place.
+'''
+# A level-2 heading that names an exercise; its last group is the number in the chapter.
+exercise = '^Exercise (\d+)\.(\d+)$'
+# The book sets the computer's responses in slanted type, under the expression typed.
+output_prefix = "; ⇒ "
+aside_label = "Sidebar"
+# The chapter's number spelled out above its title (the file title already says it),
+# letter-spaced: "C H A P T E R O N E".
+drop_lines = ['^C ?H ?A ?P ?T ?E ?R( ?[A-Z])+$', '^A ?P ?P ?E ?N ?D ?I ?X$']
+
+# Code fences are Scheme unless one of their lines matches one of these (chapters 11 and
+# 15 hold SLIM assembly and Java).
+[[language]]
+name = "java"
+pattern = '^(?!\s*;).*[{};]\s*$|^\s*(//|/\*|public |private |import )'
+
+[[language]]
+name = "asm"
+pattern = '^\s*(allocate-registers|li|ld|st|add|sub|mul|div|quo|rem|seq|sne|slt|sgt|sle|sge|jeqz|j|read|write)\s+[\w-]+(,\s*[\w-]+)*\s*$|^\s*halt\s*$|^[\w-]+:\s*$'
+
+[layout]
+footer_below = 55.0       # the page number at the foot of a chapter's first page
+page_height = 666.0       # pdf 175–182 are US Letter (792 pt), their text set from the top
+header_above = 615.0      # the running head: page number and chapter or section title
+column_split = 300.0      # the index's two columns
+line_tolerance = 2.5
+code_char_width = 5.5
+code_char_em = 0.525      # CMTT10 advance: 5.5 pt at 10.5 pt, 4.7 pt at 9 pt (sidebars)
+paragraph_gap = 18.0      # lines are 13 pt apart; displays and lists leave more
+margins = [117.0, 125.0]  # left margin of even and odd PDF pages
+paragraph_indent = 12.0
+aside_indent = 6.0        # sidebar text, at the margin + 6 (its paragraphs at + 18)
+aside_title = 20.0        # sidebar titles are centred; section and inventory heads are not
+script_size = 7.5         # sub- and superscripts are set at 7 pt
+table_column = 120.0      # the chapter inventories: two columns 186 pt apart
+code_space = true
+text_width = 360.0
+
+[fonts]
+code = ["CMTT10"]
+# The computer's responses: a bitmap font (Type 3) whose glyph names are the characters.
+output = ["Type3"]
+# "1." and "a." that open the items of a list or the parts of an exercise.
+label = ["ElectraLH-Bold"]
+# Sections, Review Problems, Chapter Inventory, Notes.
+heading_1 = ["Optima-Bold@12"]
+# Exercises, sidebar titles and the inventory's subheads.
+heading_2 = ["Optima-Bold@10.5"]
+caption = ["Optima@9"]
+# The capital that opens each part's introduction.
+dropcap = ["Optima@48"]
+# Chapter and part titles (the file title says them), and the labels inside figures, which
+# are set in Optima at many sizes; Courier and Helvetica appear only inside figures.
+ignore = ["Optima", "Optima-Bold", "Courier", "Helvetica", "Helvetica-Bold", "Bodoni"]
+
+# Symbol fonts whose glyphs sit on ordinary letters, read from their contexts.
+[charmap.MathematicalPi-One]
+"1" = "+"
+"2" = "−"
+"3" = "×"
+"5" = "="
+"6" = "±"
+"#" = "≤"
+"$" = "≥"
+"," = "<"
+"." = ">"
+"Þ" = "≠"
+"???" = "⋯"
+"/H11001" = "+"
+"/H11003" = "×"
+"/H11005" = "="
+
+[charmap.MathematicalPi-Three]
+"k" = "⟨"
+"l" = "⟩"
+"h" = "{"
+"j" = "}"
+"<" = "≈"
+
+[charmap.MathematicalPi-Six]
+"p" = "≡"
+
+[charmap.Universal-GreekwithMathPi]
+"l" = "λ"
+"p" = "π"
+"f" = "φ"
+"Q" = "Θ"
+
+# Ligatures of the text font.
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[fix]]
+pattern = "ﬃ"
+replacement = "ffi"
+
+[[fix]]
+pattern = "ﬄ"
+replacement = "ffl"
+
+# The code font's quotes are typographic in the text layer; Scheme's are ASCII.
+[[fix]]
+pattern = "’"
+replacement = "'"
+code = true
+
+[[fix]]
+pattern = "‘"
+replacement = "`"
+code = true
+
+# The first stamp reads a tilde as "+" (the only URL in the front matter).
+[[fix]]
+pattern = 'gustavus\.edu/\+max'
+replacement = "gustavus.edu/~max"
+
+# One entry per output file, in reading order. Pages are 1-based PDF pages; blank pages
+# are skipped. `textbook` is one column of prose, code, exercises and sidebars.
+[[file]]
+title = "Front matter"
+slug = "front-matter"
+pages = "1-8"
+layout = "prose"
+plain = true
+note = "cover, title page, copyright, contents"
+
+[[file]]
+title = "Preface"
+slug = "preface"
+pages = "9-14"
+layout = "textbook"
+
+[[file]]
+title = "Acknowledgments"
+slug = "acknowledgments"
+pages = "15-16"
+layout = "textbook"
+
+[[file]]
+title = "Part I. Procedural Abstraction"
+slug = "part-i-procedural-abstraction"
+pages = "17-18"
+layout = "textbook"
+
+[[file]]
+title = "1. Computer Science and Programming"
+slug = "chapter-1-computer-science-and-programming"
+chapter = 1
+pages = "19-37"
+layout = "textbook"
+
+[[file]]
+title = "2. Recursion and Induction"
+slug = "chapter-2-recursion-and-induction"
+chapter = 2
+pages = "38-63"
+layout = "textbook"
+
+[[file]]
+title = "3. Iteration and Invariants"
+slug = "chapter-3-iteration-and-invariants"
+chapter = 3
+pages = "64-90"
+layout = "textbook"
+
+[[file]]
+title = "4. Orders of Growth and Tree Recursion"
+slug = "chapter-4-orders-of-growth-and-tree-recursion"
+chapter = 4
+pages = "91-124"
+layout = "textbook"
+
+[[file]]
+title = "5. Higher-Order Procedures"
+slug = "chapter-5-higher-order-procedures"
+chapter = 5
+pages = "125-146"
+layout = "textbook"
+
+[[file]]
+title = "Part II. Data Abstraction"
+slug = "part-ii-data-abstraction"
+pages = "147-148"
+layout = "textbook"
+
+[[file]]
+title = "6. Compound Data and Data Abstraction"
+slug = "chapter-6-compound-data-and-data-abstraction"
+chapter = 6
+pages = "149-182"
+layout = "textbook"
+
+[[file]]
+title = "7. Lists"
+slug = "chapter-7-lists"
+chapter = 7
+pages = "183-227"
+layout = "textbook"
+
+[[file]]
+title = "8. Trees"
+slug = "chapter-8-trees"
+chapter = 8
+pages = "228-258"
+layout = "textbook"
+
+[[file]]
+title = "9. Generic Operations"
+slug = "chapter-9-generic-operations"
+chapter = 9
+pages = "259-293"
+layout = "textbook"
+
+[[file]]
+title = "10. Implementing Programming Languages"
+slug = "chapter-10-implementing-programming-languages"
+chapter = 10
+pages = "294-346"
+layout = "textbook"
+
+[[file]]
+title = "Part III. Abstractions of State"
+slug = "part-iii-abstractions-of-state"
+pages = "347-348"
+layout = "textbook"
+
+[[file]]
+title = "11. Computers with Memory"
+slug = "chapter-11-computers-with-memory"
+chapter = 11
+pages = "349-394"
+layout = "textbook"
+
+[[file]]
+title = "12. Dynamic Programming"
+slug = "chapter-12-dynamic-programming"
+chapter = 12
+pages = "395-435"
+layout = "textbook"
+
+[[file]]
+title = "13. Object-based Abstractions"
+slug = "chapter-13-object-based-abstractions"
+chapter = 13
+pages = "436-501"
+layout = "textbook"
+
+[[file]]
+title = "14. Object-oriented Programming"
+slug = "chapter-14-object-oriented-programming"
+chapter = 14
+pages = "502-592"
+layout = "textbook"
+
+[[file]]
+title = "15. Java, Applets, and Concurrency"
+slug = "chapter-15-java-applets-and-concurrency"
+chapter = 15
+pages = "593-660"
+layout = "textbook"
+
+[[file]]
+title = "Appendix. Nonstandard Extensions to Scheme"
+slug = "appendix-nonstandard-extensions-to-scheme"
+pages = "661-664"
+layout = "textbook"
+
+[[file]]
+title = "Bibliography"
+slug = "bibliography"
+pages = "665-668"
+layout = "entries"
+
+[[file]]
+title = "Index"
+slug = "index"
+pages = "669-686"
+layout = "index"

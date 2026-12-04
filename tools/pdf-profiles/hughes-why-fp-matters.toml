@@ -1,0 +1,61 @@
+# Profile of John Hughes, "Why Functional Programming Matters", for tools/pdf2md.py.
+#
+# A pdfTeX paper (Computer Modern), one column. Its programs are set as mathematics
+# (CMMI10 italics, CMTI10 for constructors and library names), not in a code font, so
+# they come out as text lines, one per displayed line. Roles and thresholds were read
+# from `--fonts` and `--dump`.
+
+title = "Why Functional Programming Matters"
+authors = "John Hughes"
+publisher = "Research Topics in Functional Programming, ed. D. Turner, Addison-Wesley, 1990, pp. 17–42 (the author's 2006 revision of the version in The Computer Journal 32(2), 1989)"
+source = "Functional Programming/Why FP Matters.pdf"
+output = "hughes-why-fp-matters"
+target = "libro-articulos"
+licence = "a footnote on page 1: \"Copyright belongs to The British Computer Society, who grant permission to copy for educational purposes only without fee provided the copies are not made for direct commercial advantage and this BCS copyright notice appears.\" Treated as copyrighted: a private reference copy."
+headings = true
+readme = '''
+## Conventions
+
+- One file for the whole paper; its numbered sections are `##` headings.
+- Programs are set as mathematics in the PDF, so they are plain text lines here, each
+  displayed line a paragraph of its own; italics, subscripts and primes are lost
+  (`h0` is h₀, `a′` may read `a ′`).
+- Footnotes stay at the foot of their page as ordinary paragraphs; the call is a digit
+  glued to the word before it (`exponential2`).
+
+## Known defects
+
+- Section 5's game tree and its diagrams are text only; the minimax trees are described,
+  not drawn.
+'''
+
+[layout]
+footer_below = 95.0
+header_above = 668.0
+line_tolerance = 2.5
+paragraph_gap = 16.0
+margins = [134.0, 134.0]
+paragraph_indent = 15.0
+text_width = 345.0
+script_size = 7.5
+
+[fonts]
+heading_1 = ["CMBX12"]
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[file]]
+title = "Why Functional Programming Matters"
+slug = "why-fp-matters"
+pages = "1-23"
+layout = "textbook"

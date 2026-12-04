@@ -1,0 +1,16 @@
+[project]
+name = "spike-jupyter-scheme"
+version = "0.0.0"
+description = "Spike: Scheme in JupyterLite for the course site"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Static JupyterLite site generator (0.4.x: the Chez kernel pins <0.5)
+    "jupyterlite-core==0.4.5",
+    # Chez Scheme 10.2 compiled to WebAssembly, as a JupyterLite kernel
+    "jupyterlite-scheme-kernel-canary==0.4.1",
+    # Calysto Scheme (pure Python): checklist runs + wheel for Pyodide
+    "calysto_scheme==2.1.9",
+]
+
+[tool.uv]
+package = false

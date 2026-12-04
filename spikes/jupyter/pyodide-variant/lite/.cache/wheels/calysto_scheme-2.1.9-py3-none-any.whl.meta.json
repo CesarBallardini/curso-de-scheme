@@ -1,0 +1,24 @@
+{
+  "name": "calysto_scheme",
+  "release": {
+    "comment_text": "",
+    "digests": {
+      "md5": "bc8b37e885853d0c636388df02633707",
+      "sha256": "50efb66157d44b9ec17b00f21e9bdd0aae7e2af2e1591b976ec4fd6e1e96e198"
+    },
+    "downloads": -1,
+    "filename": "calysto_scheme-2.1.9-py3-none-any.whl",
+    "has_sig": false,
+    "md5_digest": "bc8b37e885853d0c636388df02633707",
+    "packagetype": "bdist_wheel",
+    "python_version": "py3",
+    "requires_python": null,
+    "size": 355515,
+    "upload_time": "2026-11-30T22:37:04.824069Z",
+    "upload_time_iso_8601": "2026-11-30T22:37:04.824069Z",
+    "url": "./calysto_scheme-2.1.9-py3-none-any.whl",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "version": "2.1.9"
+}

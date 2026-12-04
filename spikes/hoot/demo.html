@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoot Scheme demo</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1d1d1f; --muted: #666; --panel: #f4f4f6; --err: #b3261e; --out: #555; --ok: #1b6e3a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18181a; --fg: #e8e8ea; --muted: #999; --panel: #242428; --err: #ff8a80; --out: #bbb; --ok: #7bd88f; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 16px; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 8rem; font: 14px/1.4 ui-monospace, monospace; background: var(--panel); color: var(--fg); border: 1px solid #8884; border-radius: 6px; padding: .5rem; }
+  .editor { margin: 1.5rem 0; }
+  .bar { display: flex; gap: .5rem; margin: .4rem 0; }
+  button { font: inherit; padding: .25rem .9rem; border-radius: 6px; border: 1px solid #8886; background: var(--panel); color: var(--fg); cursor: pointer; }
+  pre.results { background: var(--panel); border-radius: 6px; padding: .5rem; min-height: 1.5rem; margin: 0; white-space: pre-wrap; font: 14px/1.4 ui-monospace, monospace; }
+  .value { color: var(--ok); } .error { color: var(--err); } .output { color: var(--out); }
+  #status { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Hoot Scheme: dos editores</h1>
+<p id="status">Scheme no cargado todavía (se carga al primer «Ejecutar»).</p>
+
+<div class="editor" data-editor="1">
+  <textarea spellcheck="false">(define (fact n)
+  (if (= n 0) 1 (* n (fact (- n 1)))))
+(fact 30)
+(display "hola")
+(/ 1 3)</textarea>
+  <div class="bar"><button data-run>Ejecutar</button><button data-stop>Detener</button></div>
+  <pre class="results" aria-live="polite"></pre>
+</div>
+
+<div class="editor" data-editor="2">
+  <textarea spellcheck="false">fact   ; no está definido aquí: cada editor es independiente
+(let loop () (loop))</textarea>
+  <div class="bar"><button data-run>Ejecutar</button><button data-stop>Detener</button></div>
+  <pre class="results" aria-live="polite"></pre>
+</div>
+
+<script type="module">
+import { createSchemeRunner } from './hoot-runner.js';
+
+const status = document.getElementById('status');
+const scheme = createSchemeRunner({
+  workerUrl: new URL('./hoot-worker.js', import.meta.url),
+  preludeUrl: new URL('./prelude.scm', import.meta.url).href,
+  timeoutMs: 5000,
+  onStatus(s) {
+    if (s.state === 'loading') status.textContent = 'Cargando Scheme…';
+    if (s.state === 'ready') status.textContent =
+      `Scheme listo: ${s.spawnMs.toFixed(0)} ms (wasm ${s.loadMs.toFixed(0)} ms, biblioteca ${s.preludeMs.toFixed(0)} ms).`;
+    if (s.state === 'stopped') status.textContent = 'Ejecución detenida; Scheme se recargará en el próximo «Ejecutar».';
+  },
+});
+
+function render(pre, items) {
+  pre.replaceChildren(...items.map(({ kind, text }) => {
+    const span = document.createElement('span');
+    span.className = kind;
+    span.textContent = (kind === 'value' ? '⇒ ' : kind === 'error' ? '✗ ' : '') + text
+      + (text.endsWith('\n') ? '' : '\n');
+    return span;
+  }));
+}
+
+for (const box of document.querySelectorAll('.editor')) {
+  const [textarea, pre] = [box.querySelector('textarea'), box.querySelector('pre')];
+  box.querySelector('[data-run]').addEventListener('click', async () => {
+    pre.textContent = '…';
+    const t0 = performance.now();
+    try {
+      const r = await scheme.run(textarea.value);
+      render(pre, r.items);
+    } catch (e) {
+      render(pre, [{ kind: 'error', text: 'No se pudo cargar Scheme: ' + e.message }]);
+      status.textContent = 'Error al cargar Scheme (¿navegador sin WebAssembly GC/exnref?).';
+    }
+    box.dataset.lastMs = (performance.now() - t0).toFixed(0);
+    box.dataset.done = String(Number(box.dataset.done || 0) + 1);
+  });
+  box.querySelector('[data-stop]').addEventListener('click', () => scheme.stop());
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* The panel of the course assistant (PreguntarAlCurso.vue). Colours are
+   VitePress's own variables, so light and dark mode apply without more rules. */
+
+.asistente-lanzador {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: var(--vp-z-index-backdrop);
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--vp-c-brand-3);
+  color: var(--vp-c-white);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--vp-shadow-3);
+  cursor: pointer;
+}
+
+.asistente-lanzador:hover {
+  background: var(--vp-c-brand-2);
+}
+
+.asistente-dialogo {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  box-sizing: border-box;
+  width: min(34rem, calc(100vw - 32px));
+  height: min(40rem, calc(100vh - 32px));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  box-shadow: var(--vp-shadow-4);
+}
+
+.asistente-dialogo[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.asistente-dialogo::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.asistente-dialogo header,
+.asistente-dialogo form {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.asistente-dialogo header {
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.asistente-dialogo h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+}
+
+.asistente-dialogo form {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.asistente-dialogo button,
+.asistente-dialogo input {
+  padding: 4px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+
+.asistente-dialogo button {
+  cursor: pointer;
+}
+
+.asistente-dialogo button:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.asistente-dialogo form button {
+  border-color: var(--vp-c-brand-1);
+}
+
+.asistente-dialogo input {
+  flex: 1;
+  min-width: 0;
+}
+
+.asistente-dialogo :focus-visible,
+.asistente-lanzador:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.asistente-estado {
+  flex: none;
+  margin: 0;
+  padding: 6px 12px;
+  color: var(--vp-c-text-2);
+}
+
+.asistente-conversacion {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px;
+}
+
+.asistente-conversacion article {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.asistente-conversacion a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.asistente-pregunta {
+  margin: 0;
+  font-weight: 600;
+}
+
+.asistente-quitar {
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.asistente-espera {
+  color: var(--vp-c-text-2);
+}
+
+.asistente-conversacion blockquote {
+  margin: 10px 0;
+  padding: 2px 12px;
+  border-left: 3px solid var(--vp-c-brand-1);
+  font-size: 0.9em;
+}
+
+.asistente-conversacion blockquote pre {
+  margin: 6px 0;
+  padding: 8px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--vp-code-block-bg);
+  font-family: var(--vp-font-family-mono);
+}
+
+.asistente-conversacion blockquote footer {
+  font-size: 0.85em;
+}
+
+.asistente-conversacion mark {
+  background: var(--vp-c-yellow-soft);
+  color: inherit;
+  text-decoration: underline;
+}
+
+.asistente-escrita {
+  margin: 10px 0;
+  padding: 2px 12px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 6px;
+}
+
+.asistente-nota {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 640px) {
+  .asistente-dialogo {
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+}

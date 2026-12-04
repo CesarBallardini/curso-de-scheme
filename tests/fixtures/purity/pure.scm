@@ -1,0 +1,17 @@
+; Pure code the purity rules accept.
+(define (hipotenusa a b)
+  (define (cuadrado x) (* x x))
+  (define suma (+ (cuadrado a) (cuadrado b)))
+  (sqrt suma))
+(define datos '(set! begin display))
+(define (contar n)
+  (let loop ((i 0) (acc '()))
+    (if (= i n) (reverse acc) (loop (+ i 1) (cons i acc)))))
+(define (buscar k tabla)
+  (cond ((assv k tabla) => cdr)
+        (else #f)))
+(define (clase d)
+  (case d
+    ((0 2 4 6 8) 'par)
+    (else 'impar)))
+(define plantilla `(a ,(+ 1 2) (set! b)))

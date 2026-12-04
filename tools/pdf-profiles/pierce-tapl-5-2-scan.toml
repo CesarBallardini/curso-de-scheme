@@ -1,0 +1,53 @@
+# Profile of a scan of Pierce, Types and Programming Languages, section 5.2, for
+# tools/pdf2md.py.
+#
+# `programming in lambda calcuius.pdf` holds pages 58–68 of the printed book (section 5.2,
+# "Programming in the Lambda-Calculus", from the last paragraph of 5.1 to the first of 5.3),
+# scanned and run through OCR (iTextSharp, 2018). The OCR layer is poor: its fonts are
+# guesses, λ reads as "A", and words run together. The whole book, converted from a cleaner
+# source, is in `libros/pierce-tapl/`; this copy is kept for its printed page numbers.
+
+title = "Types and Programming Languages, section 5.2 (scan)"
+authors = "Benjamin C. Pierce"
+publisher = "The MIT Press, 2002 (ISBN 0-262-16209-1); pages 58–68 of the printed book"
+source = "Functional Programming/programming in lambda calcuius.pdf"
+output = "pierce-tapl-5-2-scan"
+target = "libro-tapl-5-2-scan"
+# printed page = PDF page + 57
+page_offset = -57
+licence = "© 2002 Massachusetts Institute of Technology, all rights reserved (the book's copyright page). Treated as copyrighted."
+readme = '''
+## Conventions
+
+- One file: section 5.2 with its eleven exercises (5.2.1–5.2.11), as printed.
+- Use it for the printed page of an item; for the text, prefer `libros/pierce-tapl/`, whose
+  chapter 5 comes from a cleaner source.
+
+## Known defects
+
+- The OCR layer is poor: words run together (`Thechoice`), letters are misread (`fl s`,
+  `t ru`, `5` for `s`, `C` or `«` for `(`), and λ reads as `A`; the profile turns an `A`
+  before a one-letter variable and a dot back into `λ`, which catches most of them.
+- Running heads stay in the text; the two-column reductions (term on the left, reason on
+  the right) are read as one column per page.
+'''
+
+[layout]
+line_tolerance = 3.0
+paragraph_gap = 16.0
+
+# λ, read as a capital A before a variable and its dot: "At. Af. t" is λt. λf. t.
+[[fix]]
+pattern = '(?<![A-Za-z])A ?(?=[a-z][ .,_]?[.,_])'
+replacement = "λ"
+
+[[fix]]
+pattern = '(?<![A-Za-z])A(?=[a-z]\.)'
+replacement = "λ"
+
+[[file]]
+title = "5.2 Programming in the Lambda-Calculus (scan)"
+slug = "section-5-2-programming-in-the-lambda-calculus"
+chapter = 5
+pages = "1-11"
+layout = "prose"

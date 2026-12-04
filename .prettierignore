@@ -1,0 +1,28 @@
+# Prettier formats .ts, .mts, .vue, .json, .yml/.yaml and .css. Markdown is
+# markdownlint's (Prettier would reflow the Spanish prose, the tables and the
+# ::: containers) and Scheme has no Prettier formatter.
+*.md
+*.scm
+
+# Vendored and generated files.
+docs/public/hoot/
+hoot/hoot.lock.json
+package-lock.json
+uv.lock
+
+# Build output, reports and dependencies.
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+coverage/
+reports/
+.stryker-tmp/
+.venv/
+
+# Not ours, or not code: spikes, books, research and planning material.
+spikes/
+libros/
+plan/
+research_notes/
+theswissbay.ch/
+tests/fixtures/

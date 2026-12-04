@@ -1,0 +1,176 @@
+# Profile of Tom Addis and Jan Addis, Drawing Programs: The Theory and Practice of
+# Schematic Functional Programming, for tools/pdf2md.py.
+#
+# A Springer book (2010) typeset in Times, one column. Its programs are diagrams (the
+# Clarity schematic language), drawn as pictures whose labels are set in small type
+# inside the figures; the text layer keeps those labels, which are dropped here by size.
+# The few listings of the textual language Faith and the Clarity query prompt are set in
+# Times at 9 pt, not in a code font, so they stay text. Roles and thresholds were read
+# from `--fonts` and `--dump`.
+
+title = "Drawing Programs: The Theory and Practice of Schematic Functional Programming"
+authors = "Tom Addis and Jan Addis"
+publisher = "Springer-Verlag London, 2010 (ISBN 978-1-84882-617-5, DOI 10.1007/978-1-84882-618-2)"
+source = "Functional Programming/Drawing Programs The Theory and Practice of Schematic Functional Programming.pdf"
+output = "addis-addis-drawing-programs"
+target = "libro-drawing-programs"
+# printed page = PDF page - 14 in chapters 1 to 3 only: the PDF lacks the blank pages
+# that end some chapters, so the offset drops (13 in chapter 4, 12 in 5, 11 in 6, 10 in
+# 7 to 9, 9 in 10, 6 in the appendices, 5 in the index).
+page_offset = 14
+licence = "the foot of each chapter's first page: \"© Springer-Verlag London Limited 2010\". Treated as copyrighted: a private reference copy."
+headings = true
+readme = '''
+## Conventions
+
+- One file per chapter, with the sections (`## Introduction`, `## Loops and Recursion`) as
+  headings; the book marks a hands-on section with an asterisk (`## ∗ Hello World`).
+- Exercises keep the book's numbers as a bold line: `**Exercise 1.1**`,
+  `**Exercises 1.3**` (one heading over several numbered tasks). The «Questions N.M»
+  sets that follow them stay headings, `## Questions 1.1`.
+- Captions are `*Fig. N.M* text` and `*Diagram N.M* text`.
+
+## Known defects
+
+- The page markers give printed page = PDF page − 14, which is right in chapters 1 to 3
+  only: the PDF lacks the blank pages that end some chapters, so from chapter 4 on the
+  printed page is the PDF page minus 13 (chapter 4), 12 (5), 11 (6), 10 (7 to 9), 9 (10),
+  6 (appendices) or 5 (index). The book's own page numbers are in the contents.
+- The programs are pictures and are not reproduced. Their labels (8 pt and other sizes)
+  are dropped; a few set at the text size remain as stray short lines.
+- Query transcripts (`QUERY> factorial #5`) and Faith code are text paragraphs, not
+  fences.
+'''
+exercise = '^(Exercises?|Excercises) (\d+)\.(\d+)$'
+drop_lines = ['^Chapter \d+$']
+
+[layout]
+header_above = 612.0
+footer_below = 60.0
+line_tolerance = 2.5
+paragraph_gap = 16.0
+margins = [54.0, 54.0]
+paragraph_indent = 12.0
+text_width = 342.0
+script_size = 7.5
+
+[fonts]
+code = ["Courier", "Courier-Bold", "Courier-BoldOblique"]
+heading_1 = ["Times-Bold@12.0", "Times-Bold@15.9", "MTSYB@12.0"]
+heading_2 = ["Times-BoldItalic@10.0", "Times-BoldItalic@12.0"]
+caption = ["Times-Bold@8.5"]
+ignore = ["Times-Roman@8.0", "Times-Bold@8.0", "Times-Bold@9.0", "Times-Roman@11.0", "Times-Roman@14.0", "Times-Bold@13.9", "Helvetica", "Helvetica-Bold", "Helvetica-Oblique", "TimesRoman", "TimesBold", "SFRM0600"]
+
+# A figure label at the text size runs into the heading above it.
+[[fix]]
+pattern = '^Exercises65\.2$'
+replacement = "Exercises 5.2"
+
+# A query's answer (`#120`) opens a line: escaped so that it is not a heading.
+[[fix]]
+pattern = '^#'
+replacement = '\#'
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[file]]
+title = "Front matter"
+slug = "front-matter"
+pages = "1-14"
+layout = "textbook"
+plain = true
+note = "title, preface, contents"
+
+[[file]]
+title = "1. Why Schematic Functional Programming?"
+slug = "chapter-1-why-schematic-functional-programming"
+chapter = 1
+pages = "15-48"
+layout = "textbook"
+
+[[file]]
+title = "2. Making Changes"
+slug = "chapter-2-making-changes"
+chapter = 2
+pages = "49-86"
+layout = "textbook"
+
+[[file]]
+title = "3. In Pursuit of Elegance"
+slug = "chapter-3-in-pursuit-of-elegance"
+chapter = 3
+pages = "87-123"
+layout = "textbook"
+
+[[file]]
+title = "4. Mind Maps and Mechanisms"
+slug = "chapter-4-mind-maps-and-mechanisms"
+chapter = 4
+pages = "124-160"
+layout = "textbook"
+
+[[file]]
+title = "5. Functional Thinking"
+slug = "chapter-5-functional-thinking"
+chapter = 5
+pages = "161-195"
+layout = "textbook"
+
+[[file]]
+title = "6. Thinking Practically"
+slug = "chapter-6-thinking-practically"
+chapter = 6
+pages = "196-232"
+layout = "textbook"
+
+[[file]]
+title = "7. Side Effect Programming and Schematic Design"
+slug = "chapter-7-side-effect-programming-and-schematic-design"
+chapter = 7
+pages = "233-276"
+layout = "textbook"
+
+[[file]]
+title = "8. Adult Things"
+slug = "chapter-8-adult-things"
+chapter = 8
+pages = "277-310"
+layout = "textbook"
+
+[[file]]
+title = "9. Higher-Order Programming and Lower Level Activity"
+slug = "chapter-9-higher-order-programming-and-lower-level-activity"
+chapter = 9
+pages = "311-351"
+layout = "textbook"
+
+[[file]]
+title = "10. Programming with Uncertainty: Theories, Models and Programs"
+slug = "chapter-10-programming-with-uncertainty"
+chapter = 10
+pages = "352-388"
+layout = "textbook"
+
+[[file]]
+title = "Appendices A to C"
+slug = "appendices"
+pages = "389-397"
+layout = "textbook"
+note = "BNF of Faith, its extension to Clarity, the .seg file format"
+
+[[file]]
+title = "Index"
+slug = "index"
+pages = "398-400"
+layout = "entries"
+plain = true

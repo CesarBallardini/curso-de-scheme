@@ -1,0 +1,71 @@
+# `pre-commit install` (make install) has to wire up the commit-msg and
+# pre-push stages too, not just pre-commit, or the last two hooks never run.
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+  - pre-push
+
+# The runtime and the fonts the site serves stay byte for byte as built or
+# released: make hoot-check verifies the runtime against hoot/hoot.lock.json,
+# and the fonts are the author's unmodified files (docs/public/fuentes/).
+exclude: ^docs/public/(hoot|fuentes)/
+
+# ESLint, Prettier and markdownlint are not hooks: there is no Node on the
+# host, and starting a container on every commit would cost tens of seconds.
+# `make lint` runs them, and CI requires them.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # The books under libros/ are in .gitignore; this is the second barrier,
+      # in case one gets in with `git add -f`. runner.wasm (5.6 MB) is excluded
+      # above, with the rest of docs/public/hoot/.
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-case-conflict
+      - id: check-json
+        # The TypeScript and markdownlint configurations are JSONC on purpose.
+        exclude: ^(tsconfig\.json|\.markdownlint(-cli2)?\.jsonc)$
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        # A Gherkin table or doc string may end a line with spaces on purpose.
+        exclude: \.feature$
+      - id: mixed-line-ending
+        # LF everywhere, as .gitattributes and .editorconfig say: a file written
+        # entirely with CRLF on Windows is converted too, not only a mixed one.
+        args: [--fix=lf]
+
+      # Work leaves on a branch and comes in through a pull request.
+      - id: no-commit-to-branch
+        args: [--branch=main]
+
+  - repo: local
+    hooks:
+      - id: uv-lock-check
+        name: uv lock --check
+        description: fail if uv.lock has drifted from pyproject.toml
+        entry: uv lock --check
+        language: system
+        pass_filenames: false
+
+      # Conventional Commits.
+      - id: commitizen
+        name: commitizen (conventional commit message)
+        entry: uv run --frozen cz check --commit-msg-file
+        language: system
+        stages: [commit-msg]
+
+      # Runs at push time: what it validates is the branch name, which is what
+      # GitHub derives the default pull request title from.
+      - id: check-branch-name
+        name: branch naming convention
+        entry: .pre-commit-hooks/check-branch-name.sh
+        language: script
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true
+        verbose: true

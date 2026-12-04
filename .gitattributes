@@ -1,0 +1,18 @@
+# The course is written on Windows and built on Ubuntu: storing LF in the
+# repository and letting everyone see what they please keeps a whole chapter
+# from showing up as modified over a line ending.
+* text=auto eol=lf
+
+# The Scheme runtime the site serves (docs/public/hoot/) is checked byte for
+# byte against hoot/hoot.lock.json: never let a conversion touch it.
+*.wasm binary
+
+# Should a book or a scan get in with `git add -f`, let it get in as a binary.
+*.pdf binary
+*.djvu binary
+*.png binary
+
+# The fonts the site serves are the author's files, byte for byte
+# (docs/public/fuentes/), LICENSE included: no line-ending conversion.
+*.woff2 binary
+docs/public/fuentes/** -text

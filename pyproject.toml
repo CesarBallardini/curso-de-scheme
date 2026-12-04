@@ -1,0 +1,27 @@
+[project]
+name = "curso-de-scheme"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "commitizen>=4.20.1",
+    "pre-commit>=4.7.0",
+]
+fuentes = [
+    "brotli>=1.2.1",
+    "fonttools>=4.69.1",
+]
+libros = [
+    "beautifulsoup4>=4.15.0",
+    "html5lib>=1.1",
+    "httpx>=0.29.0",
+    "markdownify>=1.2.4",
+    "pypdf>=7.2.0",
+]
+
+# Conventional Commits, checked by the commit-msg hook (.pre-commit-config.yaml).
+# The types are the ones .pre-commit-hooks/check-branch-name.sh accepts.
+[tool.commitizen]
+name = "cz_conventional_commits"

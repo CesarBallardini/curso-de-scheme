@@ -1,0 +1,481 @@
+/* Styles of the course: runnable blocks, exercises and the course boxes.
+   Colours come from VitePress's variables, so light and dark modes follow. */
+
+.ejecutor-scheme {
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--vp-code-block-bg);
+}
+
+.ejecutor-respaldo {
+  margin: 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--vp-code-font-size);
+}
+
+.ejecutor-editor .cm-editor {
+  font-size: var(--vp-code-font-size);
+  background: transparent;
+}
+
+.ejecutor-editor .cm-editor.cm-focused {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -2px;
+}
+
+.ejecutor-editor .cm-scroller {
+  font-family: var(--vp-font-family-mono);
+}
+
+.ejecutor-editor .cm-gutters {
+  background: transparent;
+  border-right: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-3);
+}
+
+.ejecutor-editor .cm-content {
+  caret-color: var(--vp-c-text-1);
+  color: var(--vp-c-text-1);
+}
+
+.ejecutor-editor .cm-matchingBracket {
+  background: var(--vp-c-brand-soft);
+  outline: 1px solid var(--vp-c-brand-1);
+}
+
+.ejecutor-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.ejecutor-botones button {
+  padding: 2px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ejecutor-botones button:hover:not(:disabled) {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.ejecutor-botones button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ejecutor-botones .ejecutor-ejecutar,
+.ejecutor-botones .ejecutor-verificar {
+  border-color: var(--vp-c-brand-1);
+}
+
+.ejecutor-estado {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+.ejecutor-resultados {
+  display: block;
+  padding: 8px 16px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--vp-code-font-size);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.linea-value,
+.linea-pass {
+  color: var(--vp-c-green-1);
+}
+
+.linea-error,
+.linea-fail {
+  color: var(--vp-c-red-1);
+}
+
+.linea-output {
+  color: var(--vp-c-text-2);
+}
+
+.linea-summary {
+  margin-top: 4px;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+/* Exercises, solutions and examples taken from files. */
+
+.ejercicio,
+.solucion,
+.ejemplo {
+  margin: 24px 0;
+}
+
+.ejercicio-titulo,
+.solucion-titulo,
+.ejemplo-titulo {
+  font-weight: 600;
+}
+
+/* The course boxes (::: actividad, plantilla, haskell, contraejemplo). */
+
+.custom-block.curso-actividad {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.custom-block.curso-plantilla {
+  border-color: var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.custom-block.curso-haskell {
+  border-color: var(--vp-c-purple-1);
+  background: var(--vp-c-purple-soft);
+}
+
+.custom-block.curso-contraejemplo {
+  border-color: var(--vp-c-red-1);
+  background: var(--vp-c-red-soft);
+}
+
+/* The «« »» buttons (BotonesColumnas.vue) and the width a hidden column gives
+   to the text. The left column exists from 960px on (below, VitePress turns it
+   into a menu) and the right one from 1280px on; each button only shows while
+   its column could. The classes on <html> are set by the buttons and, before
+   the first paint, by the head script of config.mts. */
+
+.boton-columna {
+  display: none;
+  position: fixed;
+  top: calc(var(--vp-nav-height) + 8px);
+  z-index: calc(var(--vp-z-index-sidebar) + 1);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.boton-columna:hover,
+.boton-columna:focus-visible {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.boton-columna--izquierda {
+  left: 8px;
+}
+
+.boton-columna--derecha {
+  right: 8px;
+}
+
+:root {
+  --curso-ancho-izquierda: 0px;
+  --curso-ancho-derecha: 0px;
+}
+
+@media (min-width: 960px) {
+  .boton-columna--izquierda {
+    display: block;
+  }
+
+  html.columna-izquierda-oculta {
+    --vp-sidebar-width: 0px;
+    --curso-ancho-izquierda: 272px;
+  }
+
+  html.columna-izquierda-oculta .VPSidebar {
+    display: none;
+  }
+
+  /* VitePress places the site's title over the sidebar: without it, the title
+     takes its natural width at the left of the bar. */
+  html.columna-izquierda-oculta .VPNavBar.has-sidebar .title {
+    position: static;
+    width: auto;
+  }
+
+  html.columna-izquierda-oculta .VPNavBar.has-sidebar .content {
+    padding-left: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .boton-columna--derecha {
+    display: block;
+  }
+
+  html.columna-derecha-oculta {
+    --curso-ancho-derecha: 256px;
+  }
+
+  html.columna-derecha-oculta .VPDoc .aside {
+    display: none;
+  }
+}
+
+/* Doubled class: VitePress's scoped rule has an attribute selector more. */
+html .VPDoc.has-aside .content-container.content-container {
+  max-width: calc(688px + var(--curso-ancho-izquierda) + var(--curso-ancho-derecha));
+}
+
+/* Diagrams: Graphviz's SVG drawn at build time (```dot) and Mermaid's drawn in
+   the browser (```mermaid), both in the course's code font and in the colour
+   of the text, so they follow light and dark mode. */
+
+.diagrama-dot,
+.diagrama-mermaid {
+  margin: 16px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.diagrama-dot svg {
+  max-width: 100%;
+  height: auto;
+  color: var(--vp-c-text-1);
+}
+
+.diagrama-dot svg text {
+  fill: currentColor;
+}
+
+/* Mermaid sizes each label in a detached element, where a label's <p> has its
+   own line height; inside the page, `.vp-doc p` would make it taller than the
+   box Mermaid drew around it, and the last line would be cut. */
+.diagrama-mermaid .diagrama-svg p {
+  margin: 0;
+  line-height: inherit;
+}
+
+.diagrama-mermaid .diagrama-fuente {
+  text-align: left;
+}
+
+.diagrama-error {
+  color: var(--vp-c-red-1);
+}
+
+/* Formulas typeset at build time (KaTeX): a display formula scrolls instead of
+   overflowing a narrow screen. */
+
+.katex-block {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* «Predecir el valor» (PredecirValor.vue) and its solutions: one row per
+   question. Under 640px each row becomes a block, so a phone needs no
+   sideways scrolling. */
+
+.vp-doc .predecir-tabla {
+  display: table;
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+}
+
+.vp-doc .predecir-tabla th,
+.vp-doc .predecir-tabla td {
+  padding: 6px 8px;
+  border: 1px solid var(--vp-c-divider);
+  vertical-align: middle;
+}
+
+.vp-doc .predecir-tabla td.predecir-numero {
+  width: 3em;
+  text-align: right;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .predecir-tabla pre {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--vp-code-font-size);
+}
+
+.vp-doc .predecir-tabla pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.predecir-contexto {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+}
+
+.predecir-contexto pre {
+  margin: 0;
+  background: transparent;
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--vp-code-font-size);
+}
+
+.vp-doc .predecir-contexto-titulo {
+  margin: 0 0 4px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+.predecir-paso td {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+.predecir-entrada {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.predecir-entrada input,
+.predecir-respuesta select {
+  min-width: 0;
+  flex: 1;
+  padding: 2px 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--vp-code-font-size);
+}
+
+.predecir-comprobar,
+.predecir-ver {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.predecir-comprobar:disabled {
+  border-color: var(--vp-c-divider);
+  color: var(--vp-c-text-3);
+  cursor: default;
+}
+
+.predecir-entrada input:focus-visible,
+.predecir-respuesta select:focus-visible,
+.predecir-comprobar:focus-visible,
+.predecir-ver:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.predecir-veredicto {
+  font-size: 14px;
+}
+
+.predecir-veredicto > * + * {
+  margin-left: 8px;
+}
+
+.predecir-bien .predecir-veredicto {
+  color: var(--vp-c-green-1);
+}
+
+.predecir-mal .predecir-veredicto,
+.predecir-aviso .predecir-veredicto {
+  color: var(--vp-c-red-1);
+}
+
+.predecir-fila[data-visto="true"] {
+  background: var(--vp-c-default-soft);
+}
+
+.predecir-visto {
+  color: var(--vp-c-text-2);
+  font-style: italic;
+}
+
+.predecir-nota {
+  margin: 4px 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+/* An «escribir» row: the prompt is prose, and the answer an expression. */
+.vp-doc .predecir-pedido p {
+  margin: 0;
+}
+
+.vp-doc .predecir-pedido p + p {
+  margin-top: 6px;
+}
+
+.predecir-entrada input.predecir-expresion {
+  min-width: 16ch;
+}
+
+.predecir-contador {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .predecir-tabla,
+  .vp-doc .predecir-tabla tbody,
+  .vp-doc .predecir-tabla tr,
+  .vp-doc .predecir-tabla td {
+    display: block;
+    width: auto;
+  }
+
+  .vp-doc .predecir-tabla thead {
+    display: none;
+  }
+
+  .vp-doc .predecir-tabla tr {
+    margin-bottom: 8px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 6px;
+  }
+
+  .vp-doc .predecir-tabla td {
+    border: none;
+  }
+
+  .vp-doc .predecir-tabla td.predecir-numero {
+    width: auto;
+    text-align: left;
+  }
+
+  .vp-doc .predecir-tabla td.predecir-numero::before {
+    content: "Pregunta ";
+  }
+}

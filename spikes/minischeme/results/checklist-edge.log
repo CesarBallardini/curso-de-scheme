@@ -1,0 +1,215 @@
+browser up: ws://127.0.0.1:9333/devtools/page/EDE59123BC57058FD3C69DC194B78465
+navigated; running checklist
+--- a factorial bignum (6 ms)
+   [done] => fact
+   [done] => 265252859812191058636308480000000
+--- b rationals / floats (4 ms)
+   [done] => 1/3
+   [done] => 1.4142135623730951
+   [done] => 0.3333333333333333
+   [done] => 5/6
+   [done] => 0+2i
+--- c named-let tail loop 1e6 (58815 ms)
+   [done] => listo
+--- d1 deep recursion 1e5 (7979 ms)
+   [done] => suma
+   [done] => 5000050000
+--- d2 deep recursion 1e6 (94682 ms)
+   [done] => suma
+   [done] => 500000500000
+--- e1 unbound variable (3 ms)
+   [error] => eval error: unbound identifier x
+--- e2 car of '() (1 ms)
+   [error] => eval error: car expects a non-empty pair
+--- e3 vector-ref out of range (2 ms)
+   [error] => eval error: vector-ref: index is out of range |   index: 5 |   valid range: [0, 1] |   vector: '#(1 2)
+--- e4 wrong arity (1 ms)
+   [done] => f
+   [error] => eval error: arity mismatch: expected 1 arguments, got 2
+--- e5 unbalanced paren (1 ms)
+   [error] => read error: read: expected a `)` to close `(`
+--- e6 recovers after error (1 ms)
+   [done] => 3
+--- h1 define-syntax/syntax-rules (1 ms)
+   [error] => eval error: unbound identifier define-syntax
+--- h2 named let / letrec / case / do (16 ms)
+   [done] => (0 1 2)
+   [done] => #t
+   [done] => medio
+   [done] => 10
+--- h3 quasiquote (2 ms)
+   [done] => x
+   [done] => (a 5 1 2 b)
+--- i1 set! (1 ms)
+   [done] => x
+   [done] => 2
+   [done] => 2
+--- i2 set-car!/set-cdr! (1 ms)
+   [done] => p
+   [error] => eval error: unbound identifier set-car!
+--- i3 vector-set! (1 ms)
+   [done] => v
+   [done] => #<void>
+   [done] => #(x 2 3)
+--- i4 string-set! (make-string) (2 ms)
+   [done] => s
+   [done] => #<void>
+   [done] => "aba"
+--- i5 string-set! (literal copy) (2 ms)
+   [done] => s
+   [done] => #<void>
+   [done] => "Hola"
+--- j1 call/cc escape (5 ms)
+   [done] => 42
+   [done] => find-first
+   [done] => #f
+--- j2 call/cc re-entry (2 ms)
+   [done] => k
+   [done] => n
+   [done] => r
+   [done] => 1
+   [done] => r
+--- j2b re-entry in one expression (2 ms)
+   [done] => (20 3)
+--- j3 amb via call/cc (48 ms)
+   [done] => fail-stack
+   [done] => fail
+   [done] => amb
+   [done] => range
+   [done] => retry
+--- j3b amb without error primitive (41 ms)
+   [done] => fail-stack
+   [done] => fail
+   [done] => amb
+   [done] => range
+   [done] => retry
+--- j3c amb via call/cc, explicit recursion (no for-each) (15 ms)
+   [done] => fail-stack
+   [done] => fail
+   [done] => amb
+   [done] => range
+   [done] => (3 7)
+--- j4 re-entry into a for-each callback (2 ms)
+   [done] => k
+   [done] => n
+   [done] => 8
+--- k1 dynamic-wind (2 ms)
+   [done] => log
+   [done] => note
+   [done] => escaped
+   [done] => (in out)
+--- k2 values / call-with-values (1 ms)
+   [done] => (1 2 3)
+   [done] => 1 | => 2
+--- k3 delay / force (1 ms)
+   [done] => p
+   [done] calculando  | => 42
+   [done] => 42
+--- l written forms (2 ms)
+   [done] => (1 "a" #\b c 1.5 #t ())
+   [done] => (quote a)
+   [done] => (1 . 2)
+   [done] => #(1 "x" #\y)
+   [done] => #<primitive car>
+   [done] => #<closure>
+   [done] => f
+   [done] => #<closure>
+   [done] hola | => #<void>
+   [done] => #<void>
+--- m1 trampoline / CPS 1e5 (1e6 = OOM in Node) (21508 ms)
+   [done] => count-cps
+   [done] => trampoline
+   [done] => 100000
+--- m2 trampoline, constant space, 1e6 (120004 ms)
+   [done] => count
+   [done] => trampoline
+   [stopped] => execution stopped. (timeout)
+--- n preload library + user code (12 ms)
+   [done] => hola
+   [done] => ola
+   [done] => (a b c)
+   [done] => ok
+--- x1 error primitive (1 ms)
+   [error] => eval error: unbound identifier error
+--- x2 string ops (accents) (1 ms)
+   [done] => "año canción"
+   [done] => 5
+   [error] => eval error: unbound identifier string-upcase
+--- x3 assoc / apply / map multi-list (2 ms)
+   [done] => (2 . dos)
+   [done] => 10
+   [done] => (11 22)
+--- g {"ed1":"⇒ 42","ed2":"Error: unbound identifier secreto","ed1Rerun":"Error: unbound identifier secreto"}
+--- f {"maxTimerLatencyMs":87.39999997615814,"stopEnabled":true,"stopToIdleMs":10.399999976158142,"output":"antes ⇒ execution stopped.","timeoutRun":{"ms":1044.1000000238419,"out":["stopped: => execution stopped. (timeout)"]},"afterStop":"=> 3"}
+--- worker {"firstSpawnMs":68.5,"firstLoadMs":58.19999998807907,"result":["=> f","=> 42"],"respawnMs":55.69999998807907,"secondLoadMs":46.5,"afterRespawn":["=> eval error: unbound identifier f"]}
+{
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+ "crossOriginIsolated": false,
+ "pageLoadMs": 76.39999997615814,
+ "firstRunOutput": "⇒ 265252859812191058636308480000000⇒ 1/3",
+ "firstRunMs": 247.5999999642372,
+ "wasmLoadMs": 192.89999997615814,
+ "transfer": [
+  {
+   "file": "minischeme-host.mjs",
+   "transferSize": 435246,
+   "decodedBodySize": 434946,
+   "ms": 17
+  },
+  {
+   "file": "runner.wasm",
+   "transferSize": 732975,
+   "decodedBodySize": 732675,
+   "ms": 23
+  },
+  {
+   "file": "webracket-runtime-f6afe88d098e00780e64dba1110d9c93f543726f.wasm",
+   "transferSize": 1248781,
+   "decodedBodySize": 1248481,
+   "ms": 20
+  },
+  {
+   "file": "webracket-ffi-cf3b996abff215d53662ea93f54ddd1a0aa8168e.wasm",
+   "transferSize": 9350,
+   "decodedBodySize": 9050,
+   "ms": 5
+  }
+ ],
+ "secondRunMs": 14.299999952316284,
+ "resetMs": 0.5949999988079071,
+ "preloadRunMs": 18.600000023841858,
+ "g": {
+  "ed1": "⇒ 42",
+  "ed2": "Error: unbound identifier secreto",
+  "ed1Rerun": "Error: unbound identifier secreto"
+ },
+ "f": {
+  "maxTimerLatencyMs": 87.39999997615814,
+  "stopEnabled": true,
+  "stopToIdleMs": 10.399999976158142,
+  "output": "antes ⇒ execution stopped.",
+  "timeoutRun": {
+   "ms": 1044.1000000238419,
+   "out": [
+    "stopped: => execution stopped. (timeout)"
+   ]
+  },
+  "afterStop": "=> 3"
+ },
+ "worker": {
+  "firstSpawnMs": 68.5,
+  "firstLoadMs": 58.19999998807907,
+  "result": [
+   "=> f",
+   "=> 42"
+  ],
+  "respawnMs": 55.69999998807907,
+  "secondLoadMs": 46.5,
+  "afterRespawn": [
+   "=> eval error: unbound identifier f"
+  ]
+ },
+ "browserVersion": "Edg/158.0.4370.45",
+ "wasmContentType": "application/wasm"
+}
+EXIT 0

@@ -1,0 +1,24 @@
+# Parte I — Programación funcional pura
+
+La Parte I presenta el núcleo del paradigma funcional: funciones puras, transparencia referencial,
+recursión, funciones de orden superior, datos representados con listas, evaluación diferida,
+cálculo lambda y demostraciones por inducción. Ocupa seis semanas, con un capítulo por semana.
+
+| Capítulo | Tema | Estado |
+|---|---|---|
+| [1](./capitulo-01-arranque-rapido/) | Arranque rápido | En preparación |
+| [2](./capitulo-02-funciones-y-transparencia-referencial/) | Funciones y transparencia referencial | En preparación |
+| 3 | Secuencias, conjuntos y funciones finitas | Pendiente |
+| 4 | Árboles y grafos | Pendiente |
+| 5 | Funciones de orden superior | Pendiente |
+| 6 | Evaluación, cálculo lambda, inducción y proyecto integrador | Pendiente |
+
+## Reglas de la Parte I
+
+- Se usa solo Scheme R5RS, más la biblioteca del curso: `probar`, `probar-aprox`, `probar-error`,
+  `sort` y `aleatorio`.
+- No hay efectos laterales: ni `begin`, ni `display`, ni entrada y salida, ni procedimientos cuyo
+  nombre termina en `!`.
+- El cuerpo de un `lambda`, de un `define`, de un `let` o de una cláusula de `cond` o `case` tiene
+  una sola expresión, después de sus definiciones internas.
+- `when` y `unless` no son R5RS: en su lugar se usan `if` y `cond`.

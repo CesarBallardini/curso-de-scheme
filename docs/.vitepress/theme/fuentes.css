@@ -1,0 +1,66 @@
+/* JuliaMono 0.63.2 (SIL Open Font License 1.1, docs/public/fuentes/juliamono/LICENSE),
+   the font of all the code of the site and of the diagrams: it has ⏚, ⊥, λ, → and ⇒.
+   The files are the author's, unmodified (the licence's Reserved Font Name forbids
+   serving a subset of our own under that name).
+
+   Two faces per weight, same family: the author's Latin file (27 KB), declared with a
+   unicode-range equal to its cmap, and the whole font (1 MB) for the rest. A browser
+   tries the faces of a family from the last declared to the first, and downloads a
+   face only when the page shows one of its characters: a page without λ, ⊥ or ⏚
+   downloads only the Latin file. After a JuliaMono upgrade, recompute the range:
+     uv run --frozen --group fuentes python -I tools/font-unicode-range.py        docs/public/fuentes/juliamono/JuliaMono-RegularLatin.woff2 */
+
+@font-face {
+  font-family: "JuliaMono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fuentes/juliamono/JuliaMono-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JuliaMono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fuentes/juliamono/JuliaMono-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JuliaMono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fuentes/juliamono/JuliaMono-RegularLatin.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-A3, U+A5-AC, U+AE-B4, U+B6-FF, U+101, U+103, U+105, U+107, U+10B, U+10D, U+10F, U+111, U+113, U+117,
+    U+119, U+11B, U+11F, U+121, U+123, U+127, U+12B, U+12F, U+131, U+137, U+13A, U+13C, U+13E, U+141-142, U+144, U+146,
+    U+148, U+14B, U+14D, U+151-153, U+155, U+157, U+159, U+15B, U+15F-161, U+163, U+165, U+167, U+16B, U+16F, U+171,
+    U+173, U+175, U+177-178, U+17A, U+17C-17E, U+192, U+219, U+21B, U+2C6-2C7, U+2D8-2DD, U+300-304, U+306-308,
+    U+30A-30C, U+312, U+326-328, U+394, U+3A9, U+3BC, U+3C0, U+1E81, U+1E83, U+1E85, U+1EF3, U+2013-2014, U+2018-201A,
+    U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+21D2, U+2202, U+220F,
+    U+2211-2212, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518,
+    U+251C, U+2524, U+253C, U+2550, U+2560-2561, U+25CA, U+26B2, U+E800, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: "JuliaMono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fuentes/juliamono/JuliaMono-BoldLatin.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-A3, U+A5-AC, U+AE-B4, U+B6-FF, U+101, U+103, U+105, U+107, U+10B, U+10D, U+10F, U+111, U+113, U+117,
+    U+119, U+11B, U+11F, U+121, U+123, U+127, U+12B, U+12F, U+131, U+137, U+13A, U+13C, U+13E, U+141-142, U+144, U+146,
+    U+148, U+14B, U+14D, U+151-153, U+155, U+157, U+159, U+15B, U+15F-161, U+163, U+165, U+167, U+16B, U+16F, U+171,
+    U+173, U+175, U+177-178, U+17A, U+17C-17E, U+192, U+219, U+21B, U+2C6-2C7, U+2D8-2DD, U+300-304, U+306-308,
+    U+30A-30C, U+312, U+326-328, U+394, U+3A9, U+3BC, U+3C0, U+1E81, U+1E83, U+1E85, U+1EF3, U+2013-2014, U+2018-201A,
+    U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+21D2, U+2202, U+220F,
+    U+2211-2212, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518,
+    U+251C, U+2524, U+253C, U+2550, U+2560-2561, U+25CA, U+26B2, U+E800, U+FB01-FB02;
+}
+
+:root {
+  --vp-font-family-mono:
+    "JuliaMono", ui-monospace, "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+}

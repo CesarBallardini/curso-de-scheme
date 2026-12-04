@@ -1,0 +1,69 @@
+# Profile of D. A. Turner, "Total Functional Programming", for tools/pdf2md.py.
+#
+# A pdfTeX paper (Computer Modern), one column. Its programs are Miranda-style literate
+# code in CMTT10 (lines start with `>`), fenced here as `haskell`. Roles and thresholds
+# were read from `--fonts` and `--dump`.
+
+title = "Total Functional Programming"
+authors = "D. A. Turner"
+publisher = "Journal of Universal Computer Science 10(7), 2004, pp. 751–768"
+source = "Functional Programming/Total Functional Programming.pdf"
+output = "turner-total-functional-programming"
+target = "libro-articulos"
+licence = "none stated in the PDF (an author's preprint). Treated as copyrighted: a private reference copy."
+headings = true
+readme = '''
+## Conventions
+
+- One file for the whole paper; its numbered sections (`1 Introduction`, `2.3 …`) and the
+  bold run-in heads (`Theorem`, `Proof`, `(A)`) are headings where they fill a line.
+- Program lines (CMTT10) are fenced as `haskell`, although the notation is Miranda.
+- Footnotes stay at the foot of their page as ordinary paragraphs; the call is a digit
+  glued to the word before it (`exponential2`).
+
+## Known defects
+
+- Formulas set as mathematics lose italics, sub- and superscripts (`nϵ Nat`).
+'''
+
+[layout]
+footer_below = 150.0
+header_above = 740.0
+line_tolerance = 2.5
+paragraph_gap = 18.0
+margins = [135.0, 135.0]
+paragraph_indent = 15.0
+text_width = 345.0
+script_size = 7.5
+code_char_em = 0.525
+code_space = true
+
+[fonts]
+code = ["CMTT10"]
+heading_1 = ["CMBX10@10.9", "CMBX12"]
+
+[[language]]
+name = "haskell"
+pattern = '.'
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬃ"
+replacement = "ffi"
+
+[[file]]
+title = "Total Functional Programming"
+slug = "total-functional-programming"
+pages = "1-18"
+layout = "textbook"

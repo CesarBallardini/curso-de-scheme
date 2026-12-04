@@ -1,0 +1,22 @@
+--- d2 deep recursion 1e6 (82646 ms)
+   => suma
+   => 500000500000
+
+<--- Last few GCs --->
+
+[1:0xd258000]   339952 ms: Scavenge 2042.3 (2047.5) -> 2038.4 (2047.5) MB, pooled: 0 MB, 2.09 / 0.00 ms  (average mu = 0.305, current mu = 0.280) allocation failure;
+[1:0xd258000]   341478 ms: Mark-Compact (reduce) 2038.5 (2047.5) -> 2038.3 (2040.5) MB, pooled: 0 MB, 1517.60 / 0.00 ms  (+ 4.5 ms in 1 steps since start of marking, biggest step 4.5 ms, walltime since start of marking 1526 ms) (average mu = 0.273, curren
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x9434f0  [node]
+ 2: 0x75f7fa node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xc9ba10  [node]
+ 4: 0xc9baff  [node]
+ 5: 0xf3fdd5  [node]
+ 6: 0xf3fe02  [node]
+ 7: 0xf400fa  [node]
+ 8: 0xf50dfa  [node]
+ 9: 0xf551a0  [node]
+10: 0x19f36b1  [node]
+EXIT 0

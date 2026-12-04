@@ -1,0 +1,6 @@
+[
+  {"id": "m1", "label": "trampolín 10^6", "code": "(define (trampolin r) (if (procedure? r) (trampolin (r)) r))\n(define (cuenta n acc) (if (= n 0) acc (lambda () (cuenta (- n 1) (+ acc 1)))))\n(trampolin (cuenta 1000000 0))"},
+  {"id": "m2", "label": "CPS 10^5", "code": "(define (suma-cps n k) (if (= n 0) (k 0) (suma-cps (- n 1) (lambda (v) (k (+ v n))))))\n(suma-cps 100000 (lambda (v) v))"},
+  {"id": "m3", "label": "CPS 10^6", "code": "(suma-cps 1000000 (lambda (v) v))"},
+  {"id": "b2", "label": "exact->inexact alternativas", "code": "(exact->inexact 1/3)\n(exact 2.0)\n(inexact 1/3)\n(float 1/3)"}
+]

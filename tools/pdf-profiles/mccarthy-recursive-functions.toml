@@ -1,0 +1,69 @@
+# Profile of John McCarthy, "Recursive Functions of Symbolic Expressions and Their
+# Computation by Machine, Part I", for tools/pdf2md.py.
+#
+# The 1995 retyping in LaTeX (dvips, Ghostscript), one column, with McCarthy's 1995
+# remarks as footnotes. Its M-expressions are set as mathematics: they come out as
+# text. Font names are Ghostscript's (`Fy` text, `Fq` math italics, `Fw` section heads,
+# `Ft` footnotes), read from `--fonts` and `--dump`.
+
+title = "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I"
+authors = "John McCarthy"
+publisher = "Communications of the ACM 3(4), April 1960, pp. 184–195; this is the author's 1995 LaTeX retyping, with footnotes added in 1995"
+source = "Recursive Functions of Symbolic Expressionsand Their Computation by Machine Part I.pdf"
+output = "mccarthy-recursive-functions"
+target = "libro-articulos"
+licence = "none stated in the PDF (the author's own retyping, distributed from his Stanford page). The CACM article is copyrighted by the ACM. Treated as copyrighted: a private reference copy."
+headings = true
+readme = '''
+## Conventions
+
+- One file for the whole paper; its numbered sections are `##` headings. The lettered
+  subsections (`a. Partial Functions`) stay run in, at the start of their paragraph.
+- M-expressions (`ff[x] = [atom[x] → x; T → ff[car[x]]]`) and displayed formulas are
+  plain text lines, each displayed line a paragraph of its own; subscripts run into
+  their base (`p1` is p₁).
+- The 1995 remarks are footnotes: they stay at the foot of their page as ordinary
+  paragraphs, and the call is a digit glued to the word before it.
+
+## Known defects
+
+- The figures of the list structures (section 4) and of the flowcharts are not
+  reproduced; their labels remain as stray short lines.
+- A few symbols of a Ghostscript font with no Unicode map (page 32–33) come out as
+  control characters.
+'''
+
+[layout]
+footer_below = 170.0
+header_above = 740.0
+line_tolerance = 2.5
+paragraph_gap = 19.0
+margins = [72.0, 72.0]
+paragraph_indent = 18.0
+text_width = 396.0
+script_size = 8.5
+
+[fonts]
+heading_1 = ["Fw", "Fz"]
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬃ"
+replacement = "ffi"
+
+[[file]]
+title = "Recursive Functions of Symbolic Expressions"
+slug = "recursive-functions"
+pages = "1-34"
+layout = "textbook"

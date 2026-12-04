@@ -1,0 +1,4600 @@
+{
+  "sections": {
+    "": {
+      "hash": "17deff67fa13aa",
+      "words": [
+        "programación funcional",
+        "paradigma funcional",
+        "paradigmas de programación",
+        "utn",
+        "frsf",
+        "facultad regional santa fe",
+        "functional programming",
+        "lisp",
+        "aprender scheme desde cero",
+        "de qué trata el curso"
+      ],
+      "questions": ["¿de qué trata este curso?", "¿este curso sirve para paradigmas de programación de la utn?"]
+    },
+    "#a-quien-se-dirige": {
+      "hash": "0d5053add0109f",
+      "words": [
+        "requisitos previos",
+        "conocimientos previos",
+        "qué tengo que saber antes",
+        "vengo de un lenguaje imperativo",
+        "nunca usé scheme",
+        "haskell",
+        "ml",
+        "miranda",
+        "otras facultades regionales",
+        "lenguaje funcional"
+      ],
+      "questions": [
+        "¿qué necesito saber antes de empezar?",
+        "¿sirve el curso si en mi facultad usan haskell?",
+        "¿hace falta saber algo de scheme?"
+      ]
+    },
+    "#como-se-usan-los-bloques-de-codigo": {
+      "hash": "06e92878fd977f",
+      "words": [
+        "botón ejecutar",
+        "botón verificar",
+        "botón detener",
+        "botón restaurar",
+        "correr código en el navegador",
+        "sin instalar nada",
+        "ctrl+intro",
+        "atajo de teclado",
+        "pruebas ocultas",
+        "programa que no termina",
+        "se colgó",
+        "cinco segundos",
+        "bloque independiente",
+        "string-length",
+        "define"
+      ],
+      "questions": [
+        "¿cómo ejecuto el código de un ejemplo?",
+        "¿cómo freno un programa que no termina?",
+        "¿por qué no existe en un bloque lo que definí en otro?"
+      ]
+    },
+    "#organizacion": {
+      "hash": "1071b64bfd2507",
+      "words": [
+        "partes del curso",
+        "temario",
+        "programa del curso",
+        "cuántas semanas dura",
+        "horas por semana",
+        "carga horaria",
+        "r5rs",
+        "sin efectos laterales",
+        "simply scheme",
+        "sicp",
+        "continuaciones",
+        "notación e ⇒ v",
+        "qué significa la flecha ⇒"
+      ],
+      "questions": [
+        "¿cómo está organizado el curso?",
+        "¿cuánto tiempo lleva la parte i?",
+        "¿qué significa ⇒ en los ejemplos?"
+      ]
+    },
+    "#requisitos-del-navegador": {
+      "hash": "13dd67e1c730c5",
+      "words": [
+        "navegador compatible",
+        "webassembly",
+        "webassembly gc",
+        "chrome",
+        "edge",
+        "firefox",
+        "safari",
+        "versión del navegador",
+        "no funciona el botón ejecutar",
+        "los bloques no andan"
+      ],
+      "questions": [
+        "¿qué navegador necesito para ejecutar los bloques?",
+        "¿por qué no se ejecuta el código en mi navegador?"
+      ]
+    },
+    "asistente.html": {
+      "hash": "1d28f33f6bf90a",
+      "words": [
+        "botón preguntar al curso",
+        "hacer una pregunta",
+        "buscador de secciones",
+        "ayuda para encontrar un tema",
+        "borrar la conversación",
+        "quitar una pregunta",
+        "panel de preguntas"
+      ],
+      "questions": ["¿cómo uso el botón preguntar al curso?", "¿cómo borro las preguntas que hice?"]
+    },
+    "asistente.html#como-busca": {
+      "hash": "0878e5b9f7e6e5",
+      "words": [
+        "cómo funciona la búsqueda",
+        "palabras de la pregunta",
+        "ignora tildes y mayúsculas",
+        "buscar nombres con signos",
+        "por qué no encuentra mi pregunta",
+        "soluciones no aparecen"
+      ],
+      "questions": [
+        "¿cómo busca el panel la respuesta a mi pregunta?",
+        "¿por qué la búsqueda no muestra las soluciones?"
+      ]
+    },
+    "asistente.html#la-busqueda-del-sitio": {
+      "hash": "1ed2f2807a964d",
+      "words": [
+        "cuadro buscar",
+        "buscar palabras en el sitio",
+        "barra superior",
+        "search",
+        "orden de los resultados",
+        "buscar sin tildes"
+      ],
+      "questions": ["¿cómo busco una palabra en todas las páginas?", "¿en qué orden aparecen los resultados de buscar?"]
+    },
+    "asistente.html#limites": {
+      "hash": "0f421aed029876",
+      "words": [
+        "la respuesta puede equivocarse",
+        "no encuentra la sección",
+        "reformular la pregunta",
+        "no resuelve ejercicios",
+        "respuesta incorrecta del panel",
+        "la fuente es la sección enlazada"
+      ],
+      "questions": ["¿el asistente me resuelve los ejercicios?", "¿qué hago si no encuentra lo que busco?"]
+    },
+    "asistente.html#privacidad": {
+      "hash": "1065410bc98465",
+      "words": [
+        "privacidad",
+        "se envía mi pregunta",
+        "funciona sin servidor",
+        "todo en el navegador",
+        "datos personales",
+        "descarga el texto del curso"
+      ],
+      "questions": ["¿mi pregunta se manda a algún servidor?", "¿dónde se procesa la búsqueda del asistente?"]
+    },
+    "asistente.html#respuesta-escrita": {
+      "hash": "11b7a757dc0570",
+      "words": [
+        "respuesta escrita",
+        "modelo de lenguaje de chrome",
+        "inteligencia artificial",
+        "respuesta generada",
+        "fragmentos numerados entre corchetes",
+        "otros navegadores"
+      ],
+      "questions": ["¿por qué no aparece una respuesta escrita?", "¿en qué navegador funciona la respuesta escrita?"]
+    },
+    "notacion.html": {
+      "hash": "02ab4e330f0df0",
+      "words": [
+        "notación",
+        "símbolos del curso",
+        "convenciones de escritura",
+        "glosario de notación",
+        "cómo leer los símbolos",
+        "notación de valores, datos y cálculo lambda"
+      ],
+      "questions": ["¿dónde están juntas las notaciones del curso?", "¿qué significan los símbolos que usa el curso?"]
+    },
+    "notacion.html#cajas-y-punteros": {
+      "hash": "0478dac744824e",
+      "words": [
+        "diagrama de cajas y punteros",
+        "box and pointer",
+        "dibujar un par",
+        "dibujar una lista",
+        "mitad car y mitad cdr",
+        "flecha a otro par",
+        "lista vacía como tierra",
+        "⏚",
+        "símbolo de tierra",
+        "lista anidada dibujada",
+        "cons cell"
+      ],
+      "questions": [
+        "¿cómo se dibuja una lista con cajas y flechas?",
+        "¿qué significa el símbolo ⏚ en los diagramas?",
+        "¿cómo se dibuja una lista dentro de otra?"
+      ]
+    },
+    "notacion.html#calculo-lambda": {
+      "hash": "074887ef27e64d",
+      "words": [
+        "notación del cálculo lambda",
+        "abstracción λx.m",
+        "aplicación entre paréntesis",
+        "sustitución [n/x]m",
+        "reducción beta",
+        "beta reduction",
+        "grafo de reducción",
+        "forma normal",
+        "términos como listas",
+        "(λ x m)",
+        "lambda calculus"
+      ],
+      "questions": [
+        "¿cómo se escriben los términos del cálculo lambda en el curso?",
+        "¿qué significa [n/x]m?",
+        "¿cómo se representan los términos lambda en scheme?"
+      ]
+    },
+    "notacion.html#computos-que-no-terminan": {
+      "hash": "096039b788e09e",
+      "words": [
+        "no termina",
+        "bucle infinito",
+        "loop infinito",
+        "⊥",
+        "fondo",
+        "bottom",
+        "cómputo sin valor",
+        "diferencia entre ⊥ y ⏚"
+      ],
+      "questions": ["¿qué significa el símbolo ⊥?", "¿cómo se escribe un cómputo que no termina?"]
+    },
+    "notacion.html#valores": {
+      "hash": "14378e2a1720b7",
+      "words": [
+        "flecha doble",
+        "⇒",
+        "qué significa la flecha",
+        "la expresión vale",
+        "resultado de una expresión",
+        "lo que muestra ejecutar",
+        "; ⇒"
+      ],
+      "questions": ["¿qué significa e ⇒ v?", "¿cómo se escribe el valor de una expresión en el curso?"]
+    },
+    "parte-1/": {
+      "hash": "16ce25060dded9",
+      "words": [
+        "programación funcional pura",
+        "funciones puras",
+        "transparencia referencial",
+        "recursión",
+        "funciones de orden superior",
+        "listas como datos",
+        "evaluación diferida",
+        "cálculo lambda",
+        "inducción",
+        "capítulos de la parte i",
+        "árboles y grafos"
+      ],
+      "questions": ["¿qué capítulos tiene la parte i?", "¿qué temas cubre la programación funcional pura?"]
+    },
+    "parte-1/#reglas-de-la-parte-i": {
+      "hash": "0ca0c1675a5ed4",
+      "words": [
+        "qué está prohibido",
+        "sin efectos laterales",
+        "no usar display ni begin",
+        "sin set!",
+        "procedimientos terminados en !",
+        "cuerpo con una expresión",
+        "r5rs",
+        "biblioteca del curso",
+        "probar",
+        "probar-aprox",
+        "probar-error",
+        "sort",
+        "aleatorio",
+        "when",
+        "unless"
+      ],
+      "questions": [
+        "¿por qué no puedo usar display ni set!?",
+        "¿puedo usar when o unless?",
+        "¿qué procedimientos agrega la biblioteca del curso?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/": {
+      "hash": "0803858684d1ad",
+      "words": [
+        "introducción a scheme",
+        "primeros pasos",
+        "empezar a programar en scheme",
+        "fixnum days",
+        "un programa es una expresión",
+        "calcular un valor",
+        "sin imprimir",
+        "lenguaje básico",
+        "arranque rápido"
+      ],
+      "questions": ["¿por dónde empiezo a aprender scheme?", "¿por qué los programas no imprimen nada?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/#antes-de-empezar": {
+      "hash": "19f87a06fc8150",
+      "words": [
+        "probar un bloque",
+        "botón ejecutar",
+        "botón verificar",
+        "botón restaurar",
+        "mensaje de error",
+        "cruz ✗",
+        "car de la lista vacía",
+        "página de práctica",
+        "ejercicios con estrella ★",
+        "dónde están las soluciones",
+        "pruebas ocultas"
+      ],
+      "questions": [
+        "¿cómo pruebo los bloques de código?",
+        "¿qué pasa cuando una forma da error?",
+        "¿dónde están los ejercicios y las soluciones del capítulo 1?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/#ejercicios": {
+      "hash": "15cabc8e792b3b",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-01-arranque-rapido/#objetivos-del-capitulo": {
+      "hash": "0cfc739992103d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-01-arranque-rapido/#resumen": {
+      "hash": "1aa9d5dafae301",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-01-arranque-rapido/#secciones": {
+      "hash": "10ec8f006eab54",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-01-arranque-rapido/#temas-que-se-retoman": {
+      "hash": "0ce6a23f340a6d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-1.html": {
+      "hash": "0a3e32310f752b",
+      "words": [
+        "ejercicios del intérprete",
+        "práctica 1.1",
+        "ejercicios para practicar",
+        "ejercicios de dificultad 1",
+        "ejercicios con estrella",
+        "recorrido mínimo",
+        "soluciones paso a paso"
+      ],
+      "questions": ["¿dónde están los ejercicios de la sección 1.1?", "¿qué ejercicios no tengo que saltear?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-1.html#como-se-responde": {
+      "hash": "1cd465878ba982",
+      "words": [
+        "predecir el valor",
+        "tabla de predicciones",
+        "cómo escribir la respuesta",
+        "respuesta error",
+        "no-termina",
+        "nada",
+        "procedimiento",
+        "ver el valor",
+        "cadena con comillas",
+        "símbolo sin comilla",
+        "contador de respuestas correctas",
+        "clasificar una forma",
+        "escribir una expresión"
+      ],
+      "questions": [
+        "¿cómo respondo un ejercicio de predecir el valor?",
+        "¿qué escribo si la expresión da error o no termina?",
+        "¿qué contesto para un define?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-1.html#como-se-resuelve": {
+      "hash": "14c29c31734f1b",
+      "words": [
+        "cómo resolver un ejercicio",
+        "completar los puntos suspensivos",
+        "huecos ...",
+        "botón verificar",
+        "botón ejecutar",
+        "pruebas ocultas",
+        "✔ o ✘",
+        "quedan ... sin completar"
+      ],
+      "questions": [
+        "¿cómo se resuelve un ejercicio del curso?",
+        "¿qué hace el botón verificar?",
+        "¿por qué verificar dice que quedan ... sin completar?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-1.html#dificultad-1": {
+      "hash": "1df58dc0734adc",
+      "words": [
+        "autoevaluados y nombres",
+        "lista citada",
+        "formas especiales",
+        "sesión del intérprete",
+        "sesión encadenada",
+        "área de un triángulo",
+        "paréntesis que cambian el valor",
+        "suma de cuadrados",
+        "calculadora con fracciones",
+        "error de sintaxis",
+        "error de ejecución",
+        "error lógico",
+        "raíz cuadrada"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre un error de sintaxis, de ejecución y lógico?",
+        "¿cómo cambia el valor si muevo un paréntesis?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-1.html#★-imprescindibles": {
+      "hash": "0321da1ff8deef",
+      "words": [
+        "predecir expresiones",
+        "veinte expresiones",
+        "sangría de operandos",
+        "clasificar expresiones",
+        "tipo y valor de expresiones",
+        "definir nombres que faltan",
+        "abs",
+        "expt",
+        "gcd",
+        "number->string",
+        "string-append",
+        "informe r5rs"
+      ],
+      "questions": [
+        "¿cómo predigo el valor de una expresión antes de ejecutarla?",
+        "¿qué hacen abs, expt, gcd y number->string?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-2.html": {
+      "hash": "1f9616e9edcbd2",
+      "words": [
+        "ejercicios de datos simples",
+        "práctica números caracteres símbolos",
+        "predecir el valor",
+        "cómo escribir la respuesta",
+        "exactitud es parte del valor",
+        "3 y 3.0 son distintos"
+      ],
+      "questions": [
+        "¿cómo se escribe la respuesta de un ejercicio de predecir el valor?",
+        "¿qué ejercicios practican los datos simples?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-2.html#dificultad-1": {
+      "hash": "1f1af1c91a1e83",
+      "words": [
+        "funciones matemáticas predefinidas",
+        "redondear hacia arriba y hacia abajo",
+        "resto de una división",
+        "máximo común divisor",
+        "literales con y sin comilla",
+        "orden de una suma inexacta",
+        "costo por clase",
+        "constantes con nombre",
+        "error de tipo en una suma",
+        "floor ceiling truncate round",
+        "modulo remainder gcd",
+        "abs sqrt exp log expt sin atan min"
+      ],
+      "questions": [
+        "¿cómo escribo una fórmula matemática en scheme?",
+        "¿por qué el orden de una suma de decimales puede cambiar el resultado?",
+        "¿cómo provoco un error de tipo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-2.html#★-imprescindibles": {
+      "hash": "111445e467770b",
+      "words": [
+        "aritmética exacta e inexacta",
+        "distancia de un punto al origen",
+        "teorema de pitágoras",
+        "predicados de tipo",
+        "number? symbol? string?",
+        "regla de la exactitud del resultado",
+        "predecir expresiones aritméticas",
+        "definir una constante con una fórmula",
+        "sqrt",
+        "define"
+      ],
+      "questions": [
+        "¿de qué depende que un resultado sea exacto o inexacto?",
+        "¿cómo calculo la distancia de un punto al origen?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-3.html": {
+      "hash": "16c73a0bd674b9",
+      "words": [
+        "ejercicios de datos compuestos",
+        "práctica de pares y listas",
+        "predecir el valor de un par",
+        "armar un valor con cons",
+        "restricción del ejercicio",
+        "diferencia de dificultad"
+      ],
+      "questions": ["¿cómo se escribe la respuesta de un par o una lista?", "¿qué ejercicios practican pares y listas?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-3.html#dificultad-1": {
+      "hash": "110d7e0d0a602f",
+      "words": [
+        "cadena de selectores",
+        "llegar a un elemento con car y cdr",
+        "list? null? pair? eq?",
+        "pares con punto",
+        "listas impropias",
+        "cons list y append",
+        "diagrama de cajas y punteros",
+        "reescribir cons con list",
+        "notación con punto",
+        "escribir una lista con todos los puntos",
+        "car cdr caddr",
+        "append"
+      ],
+      "questions": [
+        "¿cómo llego a un elemento anidado con car y cdr?",
+        "¿cómo escribo una lista con la notación de pares con punto?",
+        "¿cómo se reescribe una expresión con cons usando list?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-3.html#dificultad-2": {
+      "hash": "08c8701aa448f4",
+      "words": [
+        "lista de meses",
+        "diferencia entre list cons y append",
+        "agregar paréntesis y comillas",
+        "qué escribe el intérprete",
+        "decidir si un valor es una lista",
+        "agregar elementos al final de una lista",
+        "composiciones de car y cdr",
+        "append frente a cons",
+        "treinta composiciones c r",
+        "cadadr",
+        "con-dos-al-final"
+      ],
+      "questions": [
+        "¿en qué se diferencian cons, list y append?",
+        "¿cuáles composiciones de car y cdr no dan error?",
+        "¿cómo agrego elementos al final de una lista?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-3.html#★-imprescindibles": {
+      "hash": "1c9d147acbc997",
+      "words": [
+        "listas anidadas con cons",
+        "armar una lista solo con cons",
+        "car y cdr de un cons",
+        "primero resto segundo",
+        "de cadena a lista y vuelta",
+        "construir una lista con list",
+        "lista como dato citado",
+        "elemento que la lista no tiene",
+        "cons car cdr",
+        "cadr caddr cadddr cddddr",
+        "string->list list->string",
+        "list"
+      ],
+      "questions": [
+        "¿cómo armo una lista anidada usando solo cons?",
+        "¿qué valen car y cdr de un cons?",
+        "¿cómo paso una palabra a lista de letras y la reconstruyo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-4.html": {
+      "hash": "1757bcdc38155c",
+      "words": [
+        "ejercicios de formas",
+        "práctica de citas y evaluación",
+        "predecir el valor con comilla",
+        "armar un valor con list y cuasicita",
+        "quote escrito en forma larga",
+        "(a (quote b))"
+      ],
+      "questions": [
+        "¿cómo se escribe la respuesta si el valor tiene una cita adentro?",
+        "¿qué ejercicios practican la comilla y las formas especiales?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-4.html#dificultad-1": {
+      "hash": "1b551d4825f898",
+      "words": [
+        "expresión definición o error",
+        "clasificar frases",
+        "falta una comilla",
+        "formas especiales o procedimientos",
+        "palabra clave",
+        "predecir cuasicitas",
+        "if armado como dato",
+        "átomo lista o s-expresión",
+        "if con una rama de más",
+        "lambda sin parámetros",
+        "autoevaluada cita nombre combinación",
+        "unquote y unquote-splicing",
+        "not"
+      ],
+      "questions": [
+        "¿cómo distingo una forma especial de un procedimiento?",
+        "¿cómo armo un if como dato usando cuasicita?",
+        "¿qué es un átomo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-4.html#dificultad-2": {
+      "hash": "0d88d02cb3eb49",
+      "words": [
+        "cómo se evalúa una aplicación",
+        "traza de evaluación",
+        "operador que sale de una lista de procedimientos",
+        "orden de evaluación del operador y los operandos",
+        "explicar la evaluación con palabras propias",
+        "car de una cita doble",
+        "''yacare",
+        "símbolo citado varias veces",
+        "reescribir cuasicita con list",
+        "cuasicita sin cuasicita",
+        "cons append list",
+        "quote anidado"
+      ],
+      "questions": [
+        "¿por qué el car de ''a es el símbolo quote?",
+        "¿cómo reescribo una cuasicita usando list, cons y append?",
+        "¿cómo escribo la traza de una aplicación?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-4.html#★-imprescindibles": {
+      "hash": "15c23c24fc1d4f",
+      "words": [
+        "notación prefija",
+        "pasar de infija a prefija",
+        "fórmula cuadrática",
+        "raíces de una ecuación de segundo grado",
+        "reescribir un dato citado con list",
+        "reescribir con cons",
+        "predecir expresiones con comillas",
+        "operador que sale de una lista",
+        "+ frente al símbolo +",
+        "quote cons list car cdr",
+        "sqrt"
+      ],
+      "questions": [
+        "¿cómo escribo una fórmula matemática en notación prefija?",
+        "¿cómo escribo las raíces de una ecuación cuadrática en scheme?",
+        "¿cómo reescribo una lista citada con list o con cons?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-5.html": {
+      "hash": "17e6e8ee4cab81",
+      "words": [
+        "ejercicios de procedimientos",
+        "práctica de lambda y define",
+        "escribir el cuerpo de un procedimiento",
+        "probar con llamadas propias",
+        "predecir el valor de un procedimiento",
+        "respuesta procedimiento error no-termina",
+        "restricción de escritura del ejercicio"
+      ],
+      "questions": [
+        "¿cómo pruebo mi procedimiento antes de verificarlo?",
+        "¿cómo se escribe la respuesta si el valor es un procedimiento?",
+        "¿qué ejercicios practican lambda, define y apply?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-5.html#dificultad-1": {
+      "hash": "1e068d3ff13b4f",
+      "words": [
+        "evaluar lambdas",
+        "aplicaciones de lambda",
+        "reescribir define corto como lambda",
+        "área del trapecio",
+        "aplicaciones con parámetros variables",
+        "(lambda x x)",
+        "primero y resto",
+        "tipo del valor de una expresión",
+        "cubo",
+        "promedio de dos números",
+        "precio con iva",
+        "define corto frente a lambda explícito",
+        "lambda sin argumentos",
+        "list"
+      ],
+      "questions": [
+        "¿cómo reescribo un define corto con lambda explícito?",
+        "¿cómo escribo una función con lista de parámetros con punto?",
+        "¿cómo predigo el valor de una aplicación de lambda?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-5.html#dificultad-2": {
+      "hash": "15548d062b0a23",
+      "words": [
+        "predecir el valor",
+        "parámetro con nombre de primitiva",
+        "lambda con parámetros + y *",
+        "redefinir un nombre",
+        "dos nombres para un procedimiento",
+        "procedimiento aplicado a sí mismo",
+        "no termina",
+        "no-termina",
+        "sucesión por fórmula",
+        "interés compuesto",
+        "fibonacci con fórmula de binet",
+        "número áureo",
+        "fracción de puntos",
+        "sombreado de nombres"
+      ],
+      "questions": [
+        "¿qué pasa si un parámetro se llama como una primitiva?",
+        "¿qué pasa si un procedimiento se recibe a sí mismo como argumento?",
+        "¿cómo calculo el capital con interés compuesto?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-5.html#★-imprescindibles": {
+      "hash": "08f6305c7ec45d",
+      "words": [
+        "área del círculo",
+        "conversión de temperatura",
+        "celsius a fahrenheit",
+        "millas y kilómetros",
+        "convertir moneda",
+        "distancia entre dos puntos",
+        "punto como par",
+        "selectores de un punto",
+        "abstracción de datos",
+        "redondear con round",
+        "almíbar según la altura",
+        "define",
+        "sqrt",
+        "round"
+      ],
+      "questions": [
+        "¿cómo escribo una función que convierta unidades?",
+        "¿cómo calculo la distancia entre dos puntos representados como pares?",
+        "¿cómo uso selectores para no depender de cómo se guarda un punto?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-6.html": {
+      "hash": "024b2c2e64664c",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-6.html#dificultad-1": {
+      "hash": "077d2b9a5d9e14",
+      "words": [
+        "predecir el valor",
+        "predecir condicionales",
+        "expresiones con if cond and or",
+        "make-string",
+        "operador elegido por un if",
+        "valor absoluto sin calcularlo",
+        "or de símbolos",
+        "solo #f es falso",
+        "completar and y or",
+        "huecos en expresiones",
+        "no dividir por cero",
+        "cadenas y caracteres",
+        "fruta?"
+      ],
+      "questions": [
+        "¿qué valor da un or con símbolos citados?",
+        "¿cómo completo una condición para no dividir por cero?",
+        "¿cómo repito un carácter para armar una cadena?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-6.html#dificultad-2": {
+      "hash": "1bc23b98a8809d",
+      "words": [
+        "predecir con equal? y min",
+        "átomo",
+        "tiro vertical",
+        "raíces de la cuadrática",
+        "tiempo hasta tocar el suelo",
+        "piedra lanzada hacia arriba",
+        "semáforo",
+        "estado siguiente",
+        "modulo",
+        "constantes con nombre",
+        "cambiar la codificación",
+        "medidor de felicidad",
+        "acotar un valor entre 0 y 100",
+        "máquina de estados"
+      ],
+      "questions": [
+        "¿cómo represento los estados de un semáforo con números y modulo?",
+        "¿cómo elijo la raíz que tiene sentido en un problema físico?",
+        "¿cómo mantengo un nivel entre 0 y 100?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-6.html#★-imprescindibles": {
+      "hash": "11ba133c2d2b82",
+      "words": [
+        "múltiplo de un número",
+        "divisibilidad",
+        "suma de cuadrados de los dos mayores",
+        "tres números",
+        "signo de un número",
+        "o exclusivo",
+        "xor",
+        "palabra censurada",
+        "cadena de asteriscos",
+        "predicado",
+        "make-string",
+        "ejercicios de condicionales"
+      ],
+      "questions": [
+        "¿cómo sé si un número es múltiplo de otro?",
+        "¿cómo devuelvo -1, 0 o 1 según el signo de un número?",
+        "¿cómo escribo un o exclusivo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-7.html": {
+      "hash": "1602f7c7755c2f",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-7.html#dificultad-1": {
+      "hash": "16dad5f4542da3",
+      "words": [
+        "let frente a let*",
+        "predecir con variable global",
+        "qué x ve cada expresión",
+        "a qué ligadura se refiere",
+        "ligaduras y apariciones",
+        "trazas con nombres locales",
+        "completar una traza",
+        "traza de let",
+        "traza de define interno",
+        "traza de let*",
+        "sombra de x",
+        "error por variable no vista"
+      ],
+      "questions": [
+        "¿cómo averiguo a qué ligadura se refiere cada aparición de un nombre?",
+        "¿cómo se traza la evaluación de un let paso a paso?",
+        "¿qué x ve un let cuando hay una x global?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-7.html#dificultad-2": {
+      "hash": "1094f15e3965a7",
+      "words": [
+        "nombre en su propia definición",
+        "usar una variable en su propia expresión",
+        "renombrar para no sombrear",
+        "evitar la sombra",
+        "cambiar nombres de variables",
+        "variable libre en un auxiliar",
+        "predicado auxiliar con parámetro ajeno",
+        "pasar el parámetro al auxiliar",
+        "variable no definida",
+        "área de un rombo",
+        "diagonales",
+        "distancia de un punto a una recta",
+        "punto como par (x . y)"
+      ],
+      "questions": [
+        "¿qué pasa si un nombre aparece dentro de la expresión que le da valor?",
+        "¿cómo reescribo un procedimiento para que ninguna variable quede sombreada?",
+        "¿por qué un auxiliar global no ve el parámetro del procedimiento que lo llama?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-7.html#★-imprescindibles": {
+      "hash": "0f7b8aaf3c8d00",
+      "words": [
+        "quitar el azúcar de let",
+        "reescribir let con lambda",
+        "let anidado",
+        "let que intercambia + y -",
+        "ligar + a la resta",
+        "nombrar subexpresiones repetidas",
+        "evitar repetir un cálculo",
+        "reescribir con let",
+        "no simplificar el álgebra",
+        "append y length repetidos",
+        "ejercicios de let"
+      ],
+      "questions": [
+        "¿cómo escribo un let sin let?",
+        "¿cómo elimino una subexpresión repetida con un let?",
+        "¿qué valor da un let que liga + al procedimiento de restar?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-8.html": {
+      "hash": "17b7d817db8732",
+      "words": [
+        "ejercicios de recursión",
+        "práctica de recursión",
+        "practicar recursión sobre listas",
+        "ejemplo, caso base y combinar",
+        "caso base",
+        "recursión que no termina",
+        "detener evaluación",
+        "sin length",
+        "casos borde",
+        "lista vacía y lista de un elemento"
+      ],
+      "questions": ["¿cómo practico recursión?", "¿cómo pruebo mi procedimiento con casos borde?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-8.html#dificultad-1": {
+      "hash": "1502d64db4d5e5",
+      "words": [
+        "cantidad de cifras de un número",
+        "quotient",
+        "cifra en una posición",
+        "potencia sin expt",
+        "potencia por sumas",
+        "suma de series",
+        "cuadrados cubos y cosenos",
+        "let con nombre y contador"
+      ],
+      "questions": ["¿cómo cuento las cifras de un entero?", "¿cómo escribo la potencia con recursión?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-8.html#dificultad-2": {
+      "hash": "0e85beb69198fd",
+      "words": [
+        "cuadrado perfecto",
+        "sumar impares sucesivos",
+        "cociente y resto por restas",
+        "quotient y remainder",
+        "par (cociente . resto)",
+        "división por restas sucesivas"
+      ],
+      "questions": ["¿cómo sé si un número es cuadrado perfecto sin sqrt?", "¿cómo divido restando?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-8.html#★-imprescindibles": {
+      "hash": "026560d41b807c",
+      "words": [
+        "últimos dos elementos de una lista",
+        "largo de una lista sin length",
+        "fibonacci recursivo",
+        "sendero de baldosas",
+        "traza de factorial",
+        "factorial-seguro",
+        "factorial de negativo",
+        "evaluación por sustitución",
+        "contar elementos",
+        "recursión con dos llamadas"
+      ],
+      "questions": [
+        "¿cómo escribo length a mano?",
+        "¿cómo hago la traza de un factorial?",
+        "¿cómo escribo fibonacci recursivo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-9.html": {
+      "hash": "1cd4b6565d1f28",
+      "words": [
+        "ejercicios de promesas, sort y aleatorio",
+        "práctica de otras formas",
+        "predecir el valor",
+        "respuesta error"
+      ],
+      "questions": ["¿cómo practico delay, sort y aleatorio?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-9.html#dificultad-1": {
+      "hash": "12fd6d506b2995",
+      "words": [
+        "clasificar un dato",
+        "símbolo, carácter, cadena, lista o número",
+        "cómo lee el intérprete un texto",
+        "tipo de dato de un texto",
+        "leer sin evaluar"
+      ],
+      "questions": ["¿cómo distingo si un texto es símbolo, carácter, cadena o lista?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-9.html#dificultad-2": {
+      "hash": "14c3201e8f7851",
+      "words": [
+        "reconocer una abstracción lambda",
+        "parámetro de una abstracción",
+        "lista de tres elementos que empieza con λ",
+        "primeros dos elementos de un flujo",
+        "flujo con promesa en el cdr",
+        "force",
+        "abstraccion?",
+        "caddr",
+        "cdr de un flujo"
+      ],
+      "questions": [
+        "¿cómo reconozco un término λ guardado como lista?",
+        "¿cómo obtengo los primeros elementos de un flujo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/practica-1-9.html#★-imprescindibles": {
+      "hash": "0f10044cd4832d",
+      "words": [
+        "predecir el valor de expresiones",
+        "promesas y sort",
+        "ordenar de mayor a menor",
+        "ordenar por largo estable",
+        "tirar dos dados",
+        "semilla que deja el primer dado",
+        "devolver semilla final",
+        "sort",
+        "aleatorio",
+        "delay",
+        "force"
+      ],
+      "questions": ["¿cómo ordeno cadenas por largo conservando el orden?", "¿cómo tiro dos dados pasando la semilla?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-1.html": {
+      "hash": "147ea83715ab9c",
+      "words": [
+        "intérprete",
+        "repl",
+        "read-eval-print loop",
+        "ciclo leer evaluar escribir",
+        "evaluar una expresión",
+        "consola interactiva",
+        "drracket",
+        "ventana de interacciones",
+        "forma"
+      ],
+      "questions": ["¿qué es el repl?", "¿qué hace el intérprete con lo que escribo?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-1.html#cuatro-clases-de-expresiones": {
+      "hash": "07e8247d1cbcd4",
+      "words": [
+        "tipos de expresiones",
+        "valor autoevaluado",
+        "nombre ligado",
+        "combinación",
+        "operador y operandos",
+        "forma especial",
+        "notación prefija",
+        "precedencia de operadores",
+        "lista citada con comilla",
+        "define",
+        "lambda",
+        "if",
+        "quote",
+        "#<procedure>",
+        "aplicar un número da error"
+      ],
+      "questions": [
+        "¿por qué el operador va antes de los números?",
+        "¿qué diferencia hay entre una combinación y una forma especial?",
+        "¿por qué '(1 2 3) lleva comilla?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-1.html#el-saludo-como-valor": {
+      "hash": "08ba5f2f32fa77",
+      "words": [
+        "hola mundo",
+        "hello world",
+        "cadena de texto",
+        "string",
+        "unir cadenas",
+        "concatenar textos",
+        "largo de una cadena",
+        "comentario con punto y coma",
+        "efecto lateral",
+        "imprimir en pantalla",
+        "string-append",
+        "string-length",
+        "display",
+        "newline",
+        "begin"
+      ],
+      "questions": ["¿cómo hago un hola mundo sin display?", "¿cómo junto dos cadenas?", "¿cómo escribo un comentario?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-1.html#un-recorrido-de-la-catedra": {
+      "hash": "0858f53e38238d",
+      "words": [
+        "repaso de scheme",
+        "dar nombre a un valor",
+        "crear una función",
+        "función anónima",
+        "armar una lista",
+        "primer elemento y resto",
+        "lista vacía",
+        "modelo de sustitución",
+        "nombres con guiones",
+        "define",
+        "lambda",
+        "cons",
+        "car",
+        "cdr",
+        "null?"
+      ],
+      "questions": [
+        "¿cómo defino una función en scheme?",
+        "¿cómo saco el primer elemento de una lista?",
+        "¿cómo se evalúa la llamada a un procedimiento?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html": {
+      "hash": "0758bc810bad23",
+      "words": [
+        "tipos de datos",
+        "tipos simples",
+        "tipos compuestos",
+        "datos primitivos",
+        "booleanos",
+        "números",
+        "caracteres",
+        "símbolos",
+        "data types"
+      ],
+      "questions": ["¿qué tipos de datos simples tiene scheme?", "¿qué es un tipo de datos?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#booleanos": {
+      "hash": "1502c2b1c3a1e6",
+      "words": [
+        "verdadero y falso",
+        "true false",
+        "bool",
+        "negación",
+        "valor de verdad",
+        "el 0 es verdadero",
+        "lista vacía es verdadera",
+        "único valor falso",
+        "#t",
+        "#f",
+        "not",
+        "boolean?"
+      ],
+      "questions": [
+        "¿cómo se escriben verdadero y falso?",
+        "¿el 0 cuenta como falso en scheme?",
+        "¿qué valores son falsos?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#cada-valor-lleva-su-tipo": {
+      "hash": "06cba428be94a3",
+      "words": [
+        "tipado dinámico",
+        "tipado fuerte",
+        "dynamic typing",
+        "no se declaran los tipos",
+        "predicado de tipo",
+        "débilmente tipado",
+        "argumento de tipo incorrecto",
+        "number?",
+        "char?",
+        "boolean?",
+        "symbol?",
+        "eq?",
+        "char-upcase",
+        "char=?",
+        "not"
+      ],
+      "questions": [
+        "¿scheme tiene tipos si no los declaro?",
+        "¿por qué da error sumar un carácter?",
+        "¿scheme es fuerte o débilmente tipado?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#caracteres": {
+      "hash": "0c4980fd871b1b",
+      "words": [
+        "letra suelta",
+        "tipo char",
+        "escribir un carácter",
+        "espacio y salto de línea",
+        "comparar letras",
+        "mayúsculas antes que minúsculas",
+        "pasar a mayúscula",
+        "pasar a minúscula",
+        "comparar sin distinguir mayúsculas",
+        "carácter ñ",
+        "#\\space",
+        "#\\newline",
+        "char?",
+        "char=? char<?",
+        "char-ci=?"
+      ],
+      "questions": [
+        "¿cómo escribo un carácter en scheme?",
+        "¿cómo comparo letras sin distinguir mayúsculas?",
+        "¿cuál es la diferencia entre un carácter y una cadena de un carácter?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#enteros-en-otras-bases": {
+      "hash": "039702ad45a0f6",
+      "words": [
+        "binario",
+        "octal",
+        "hexadecimal",
+        "cambio de base",
+        "pasar a binario",
+        "sumar binarios",
+        "potencias de 2",
+        "prefijo #b",
+        "#x",
+        "#o",
+        "#d",
+        "number->string",
+        "expt"
+      ],
+      "questions": [
+        "¿cómo escribo un número en binario o hexadecimal?",
+        "¿cómo convierto un número a base 2?",
+        "¿cómo se suman dos binarios?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#exactos-frente-a-inexactos": {
+      "hash": "086126032aa236",
+      "words": [
+        "números exactos e inexactos",
+        "decimales y fracciones",
+        "error de redondeo",
+        "0.1 más 0.1 no da lo esperado",
+        "punto flotante",
+        "float",
+        "comparar decimales",
+        "convertir fracción a decimal",
+        "raíz cuadrada",
+        "contagio de inexactitud",
+        "exact? inexact?",
+        "exact->inexact",
+        "inexact->exact",
+        "eqv? frente a =",
+        "sqrt"
+      ],
+      "questions": [
+        "¿por qué sumar diez veces 0.1 no da 1?",
+        "¿cuál es la diferencia entre eqv? y =?",
+        "¿cómo paso un número exacto a decimal y al revés?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#numeros": {
+      "hash": "0563b3b8894b39",
+      "words": [
+        "torre numérica",
+        "enteros sin tope",
+        "números grandes",
+        "fracciones",
+        "números racionales",
+        "números complejos",
+        "exacto e inexacto",
+        "decimales con punto",
+        "simplificar fracciones",
+        "number?",
+        "integer?",
+        "rational?",
+        "real?",
+        "complex?",
+        "exact?"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre un número exacto y uno inexacto?",
+        "¿por qué 6/4 da 3/2?",
+        "¿cómo escribo un número complejo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#scheme-como-calculadora": {
+      "hash": "1f17029b7a4cbd",
+      "words": [
+        "usar scheme como calculadora",
+        "sumar restar multiplicar dividir",
+        "división exacta fracciones",
+        "operaciones con varios argumentos",
+        "opuesto y recíproco",
+        "comparar números",
+        "máximo y mínimo",
+        "potencia",
+        "valor absoluto",
+        "números pares e impares",
+        "expresión anidada",
+        "+ - * /",
+        "max min abs expt",
+        "zero? even? odd?",
+        "= < >="
+      ],
+      "questions": [
+        "¿por qué (/ 22 7) da una fracción y no un decimal?",
+        "¿cómo se evalúan las expresiones anidadas?",
+        "¿cómo calculo una potencia o un valor absoluto?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-2.html#simbolos-y-variables": {
+      "hash": "194ee87fdeed38",
+      "words": [
+        "símbolo",
+        "comilla simple",
+        "citar un dato",
+        "evitar que se evalúe",
+        "diferencia entre símbolo y variable",
+        "nombre de variable",
+        "definir una variable",
+        "mayúsculas y minúsculas en símbolos",
+        "convenciones de nombres",
+        "datos que se evalúan a sí mismos",
+        "quote",
+        "'xyz",
+        "symbol?",
+        "eq?",
+        "equal?"
+      ],
+      "questions": [
+        "¿para qué sirve la comilla en scheme?",
+        "¿cuál es la diferencia entre xyz y 'xyz?",
+        "¿qué nombres puede tener un símbolo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html": {
+      "hash": "116e465179bb44",
+      "words": [
+        "datos compuestos",
+        "estructuras de datos",
+        "cadenas vectores pares y listas",
+        "agrupar valores",
+        "conversión entre tipos",
+        "datos inmutables",
+        "no modificar datos",
+        "string-set! vector-set!",
+        "arreglo",
+        "array"
+      ],
+      "questions": ["¿qué datos compuestos tiene scheme?", "¿por qué en la parte i no se modifican los datos?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html#cadenas": {
+      "hash": "18609d17fcfe5e",
+      "words": [
+        "texto",
+        "string",
+        "cadena de caracteres",
+        "largo de una cadena",
+        "unir cadenas",
+        "concatenar",
+        "sacar un pedazo de una cadena",
+        "carácter en una posición",
+        "comparar cadenas",
+        "cadena vs símbolo",
+        "string-length",
+        "string-ref",
+        "string-append",
+        "substring",
+        "make-string"
+      ],
+      "questions": [
+        "¿cómo junto dos cadenas?",
+        "¿cómo obtengo una parte de una cadena?",
+        "¿por qué string-ref da error de rango?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html#conversiones-entre-tipos": {
+      "hash": "104413a05a195a",
+      "words": [
+        "convertir un tipo en otro",
+        "pasar de cadena a lista",
+        "pasar de lista a cadena",
+        "convertir texto en número",
+        "convertir número en texto",
+        "código de un carácter",
+        "ascii",
+        "cambiar de base",
+        "cadena a símbolo",
+        "símbolo a cadena",
+        "saber si un texto es un número",
+        "char->integer integer->char",
+        "string->list list->string",
+        "vector->list list->vector",
+        "number->string string->number"
+      ],
+      "questions": [
+        "¿cómo convierto una cadena en una lista de caracteres?",
+        "¿cómo sé si una cadena es un número sin que dé error?",
+        "¿cómo armo un símbolo nuevo a partir de cadenas?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html#listas": {
+      "hash": "1023d5b61c5a80",
+      "words": [
+        "lista",
+        "armar una lista",
+        "lista vacía",
+        "primer elemento y resto",
+        "agregar un elemento al frente",
+        "juntar dos listas",
+        "largo de una lista",
+        "elemento n de una lista",
+        "lista de listas",
+        "recorrer una lista",
+        "list",
+        "null?",
+        "'()",
+        "length",
+        "append"
+      ],
+      "questions": [
+        "¿cómo agrego un elemento al principio de una lista?",
+        "¿cómo junto dos listas?",
+        "¿por qué (car '()) da error?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html#listas-impropias": {
+      "hash": "1d311775d65be0",
+      "words": [
+        "lista impropia",
+        "improper list",
+        "punto antes del último elemento",
+        "lista que no termina en vacía",
+        "diferencia entre par y lista",
+        "cuándo es una lista",
+        "regla de escritura de pares",
+        "error al hacer cons con un no lista",
+        "pair?",
+        "list?",
+        "null?",
+        "cons con segundo argumento no lista"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre pair?, list? y null??",
+        "¿por qué el intérprete escribe un punto en mi lista?",
+        "¿cuándo un cons no arma una lista propia?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html#pares": {
+      "hash": "00b632762e8077",
+      "words": [
+        "par",
+        "pareja de valores",
+        "par con punto",
+        "dotted pair",
+        "constructor y selectores",
+        "primer y segundo elemento",
+        "estructuras compartidas",
+        "cons car cdr",
+        "pair?",
+        "cúder",
+        "contrato de cons",
+        "par dentro de otro par",
+        "(1 . #t)",
+        "compartir un par"
+      ],
+      "questions": [
+        "¿qué hacen cons, car y cdr?",
+        "¿qué significa el punto en (1 . 2)?",
+        "¿por qué (1 . #t) sin comilla da error?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html#pares-de-pares-y-los-c-r": {
+      "hash": "0c88b05323b5e5",
+      "words": [
+        "acceder a un elemento anidado",
+        "car de car",
+        "segundo elemento de una lista",
+        "tercer elemento de una lista",
+        "sublista",
+        "abreviaturas de car y cdr",
+        "encadenar car y cdr",
+        "caar cdar cadr",
+        "caddr cdddr",
+        "cadadr",
+        "cadddr cddddr",
+        "leer abreviatura de derecha a izquierda",
+        "lista con sublista"
+      ],
+      "questions": [
+        "¿cómo obtengo el segundo o tercer elemento de una lista?",
+        "¿cómo se lee cadr o caddr?",
+        "¿cómo llego a un elemento dentro de una sublista?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-3.html#vectores": {
+      "hash": "1badeb65c52b63",
+      "words": [
+        "vector",
+        "arreglo",
+        "array",
+        "acceso por posición",
+        "índice desde cero",
+        "tabla de filas y columnas",
+        "vector de vectores",
+        "matriz",
+        "crear un vector",
+        "largo de un vector",
+        "make-vector",
+        "vector-ref",
+        "vector-length",
+        "vector?",
+        "valor fuera de rango"
+      ],
+      "questions": [
+        "¿cómo accedo al elemento de una posición de un vector?",
+        "¿cómo represento una tabla con vectores?",
+        "¿cuál es la diferencia entre un vector y una lista?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-4.html": {
+      "hash": "063be63de0c224",
+      "words": [
+        "programas como datos",
+        "formas",
+        "texto de un programa",
+        "evaluar una combinación",
+        "formas especiales",
+        "por qué hace falta citar",
+        "armar un programa como dato",
+        "s-expresión",
+        "homoiconicidad",
+        "código es dato",
+        "quote"
+      ],
+      "questions": [
+        "¿por qué un programa de scheme se parece a una lista?",
+        "¿qué es una forma especial?",
+        "¿qué cambian las comillas en una expresión?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-4.html#como-se-evalua-una-combinacion": {
+      "hash": "183c2e901d8572",
+      "words": [
+        "regla de evaluación",
+        "evaluar una expresión paso a paso",
+        "operador y operandos",
+        "combinaciones anidadas",
+        "evaluación de adentro hacia afuera",
+        "traza de evaluación",
+        "orden de evaluación de los argumentos",
+        "el operador también se evalúa",
+        "error en un operando",
+        "regla recursiva",
+        "árbol de la combinación",
+        "procedimiento aplicado a valores"
+      ],
+      "questions": [
+        "¿cómo evalúa scheme una expresión anidada?",
+        "¿en qué orden se evalúan los argumentos?",
+        "¿puede el operador ser una expresión y no un nombre?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-4.html#cuasicita": {
+      "hash": "0f7b3a4e8aa069",
+      "words": [
+        "cuasicita",
+        "quasiquote",
+        "plantilla con huecos",
+        "armar una lista con valores calculados",
+        "insertar el valor de una variable en una lista",
+        "insertar los elementos de una lista",
+        "acento grave",
+        "coma y coma arroba",
+        "unquote",
+        "unquote-splicing",
+        "alternativa a list y append",
+        "armar un programa como dato",
+        "`(a ,b ,@c)"
+      ],
+      "questions": [
+        "¿cómo armo una lista fija con algunas partes calculadas?",
+        "¿qué hace la coma dentro de una cuasicita?",
+        "¿qué diferencia hay entre , y ,@?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-4.html#el-nombre-y-la-cosa-nombrada": {
+      "hash": "18a283f0c932f5",
+      "words": [
+        "diferencia entre nombre y valor",
+        "con comilla y sin comilla",
+        "variable que guarda un símbolo",
+        "lista de nombres frente a lista de valores",
+        "símbolo único",
+        "comparar símbolos",
+        "comparar listas",
+        "citar un número",
+        "eq? frente a equal?",
+        "'rio",
+        "symbol?",
+        "list 'a 'b",
+        "= con números",
+        "dos listas iguales pero distintas"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre rio y 'rio?",
+        "¿por qué (eq? (list 'a) (list 'a)) da #f?",
+        "¿cuándo uso list con comilla y cuándo sin comilla?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-4.html#formas-especiales": {
+      "hash": "14ff24662dfa24",
+      "words": [
+        "forma especial",
+        "special form",
+        "diferencia con un procedimiento",
+        "if evalúa una sola rama",
+        "and y or cortocircuito",
+        "valor falso solo #f",
+        "cero es verdadero",
+        "lista vacía es verdadera",
+        "no evalúa todos sus argumentos",
+        "tabla de formas especiales",
+        "if",
+        "and or",
+        "cond",
+        "lambda",
+        "define"
+      ],
+      "questions": [
+        "¿en qué se diferencia una forma especial de un procedimiento?",
+        "¿qué valores son falsos en scheme?",
+        "¿por qué (and #f (car '())) no da error?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-4.html#los-programas-son-datos": {
+      "hash": "00acf2190d8a0c",
+      "words": [
+        "s-expresión",
+        "s-expression",
+        "expresión simbólica",
+        "un programa es una lista",
+        "código como datos",
+        "desarmar una llamada con car y cdr",
+        "diferencia entre dato y programa",
+        "forma",
+        "expresión válida como dato pero no como programa",
+        "source expression failed to match any pattern",
+        "(1 . 2) como programa",
+        "list-ref",
+        "quote"
+      ],
+      "questions": [
+        "¿qué es una s-expresión?",
+        "¿qué diferencia hay entre un dato y un programa?",
+        "¿por qué (1 . 2) da error de sintaxis al evaluarlo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-4.html#quote-y-su-abreviatura": {
+      "hash": "0338b8633b2ee4",
+      "words": [
+        "comilla simple",
+        "quote",
+        "no evaluar una lista",
+        "lista como dato y como llamada",
+        "convertir un programa en dato",
+        "citar una sublista",
+        "qué arma el lector",
+        "abreviatura de quote",
+        "por qué quote no es un procedimiento",
+        "'(a 'b)",
+        "(quote mate)",
+        "(1 2 3) da error",
+        "no evalúa a ninguna profundidad"
+      ],
+      "questions": [
+        "¿para qué sirve la comilla antes de un paréntesis?",
+        "¿por qué quote no puede ser un procedimiento?",
+        "¿por qué (1 2 3) da error?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html": {
+      "hash": "18e51cbec3c1fc",
+      "words": [
+        "procedimientos",
+        "funciones",
+        "crear una función",
+        "dar nombre a un cálculo",
+        "abstracción",
+        "reutilizar un cálculo",
+        "área de un rectángulo",
+        "procedimientos que reciben procedimientos",
+        "función con cualquier cantidad de argumentos",
+        "lambda",
+        "define",
+        "apply",
+        "parámetro"
+      ],
+      "questions": [
+        "¿cómo escribo mi propia función en scheme?",
+        "¿qué parte de un cálculo se vuelve parámetro?",
+        "¿qué formas especiales sirven para definir procedimientos?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#apply": {
+      "hash": "1caaf7c9c550a8",
+      "words": [
+        "aplicar una función a una lista",
+        "pasar una lista como argumentos sueltos",
+        "sumar los elementos de una lista",
+        "máximo de una lista",
+        "promedio de una lista",
+        "apply",
+        "(apply + lista)",
+        "(apply max notas)",
+        "argumentos sueltos antes de la lista",
+        "pegar cadenas de una lista",
+        "armar un símbolo con string->symbol",
+        "string-append",
+        "el último argumento tiene que ser una lista",
+        "max recibe una lista y da error de tipo"
+      ],
+      "questions": [
+        "¿cómo sumo todos los elementos de una lista?",
+        "¿cómo le paso una lista de valores a una función que espera argumentos sueltos?",
+        "¿por qué (max notas) da error?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#area-y-perimetro-de-un-rectangulo": {
+      "hash": "1c2985ba5a9d57",
+      "words": [
+        "función con dos parámetros",
+        "argumentos en orden",
+        "perímetro",
+        "área",
+        "nombre nuevo para un procedimiento existente",
+        "alias de una función",
+        "ligar un nombre a una primitiva",
+        "diferencia en cantidad de argumentos",
+        "error de aridad",
+        "define area-rectangulo *",
+        "eq? entre procedimientos",
+        "define",
+        "* +"
+      ],
+      "questions": [
+        "¿cómo le doy otro nombre a una función que ya existe?",
+        "¿cómo se ligan los argumentos a los parámetros?",
+        "¿por qué mi función da error con tres argumentos y * no?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#cantidad-variable-de-argumentos": {
+      "hash": "018be0efeb3deb",
+      "words": [
+        "función con cantidad variable de argumentos",
+        "varargs",
+        "argumentos opcionales",
+        "parámetros con punto",
+        "recibir todos los argumentos en una lista",
+        "aridad variable",
+        "argumentos obligatorios y el resto",
+        "lista de parámetros impropia",
+        "(lambda args ...)",
+        "(define (f . args) ...)",
+        "(a b . resto)",
+        "length",
+        "list",
+        "max",
+        "cantidad incorrecta de argumentos"
+      ],
+      "questions": [
+        "¿cómo escribo una función que acepte cualquier cantidad de argumentos?",
+        "¿qué significa el punto en la lista de parámetros?",
+        "¿cómo recibo algunos argumentos fijos y el resto en una lista?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#dar-nombre-a-un-procedimiento": {
+      "hash": "10e0d0ff4f9337",
+      "words": [
+        "definir una función",
+        "ponerle nombre a una función",
+        "forma corta de define",
+        "(define (f x) ...)",
+        "define con lambda",
+        "guardar un valor con nombre",
+        "usar mis propias funciones",
+        "porcentaje",
+        "mostrar el código de un procedimiento",
+        "#<procedure>",
+        "define",
+        "lambda",
+        "variable",
+        "constante"
+      ],
+      "questions": [
+        "¿cómo defino una función con nombre?",
+        "¿qué diferencia hay entre (define (f x) ...) y (define f (lambda (x) ...))?",
+        "¿por qué el intérprete muestra #<procedure> y no el código?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#de-tres-productos-a-cuadrado": {
+      "hash": "165642427ed654",
+      "words": [
+        "cómo se arma un procedimiento",
+        "generalizar casos concretos",
+        "pasar de ejemplos a función",
+        "elevar al cuadrado",
+        "función de un parámetro",
+        "función de dos parámetros",
+        "argumento que es otra llamada",
+        "traza de una aplicación",
+        "siguiente y anterior",
+        "potencia",
+        "cuadrado",
+        "expt",
+        "define",
+        "cubo"
+      ],
+      "questions": [
+        "¿cómo paso de varios cálculos concretos a un procedimiento?",
+        "¿cómo se evalúa (cuadrado (cuadrado 3))?",
+        "¿cómo sé qué convertir en parámetro?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#la-hipotenusa-en-tres-pasos": {
+      "hash": "04a12596632834",
+      "words": [
+        "dividir un problema en partes",
+        "descomponer en funciones",
+        "teorema de pitágoras",
+        "raíz cuadrada",
+        "suma de cuadrados",
+        "parámetros locales",
+        "alcance de un parámetro",
+        "variable no definida",
+        "traza por sustitución",
+        "resultado 5.0 inexacto",
+        "define",
+        "sqrt"
+      ],
+      "questions": [
+        "¿cómo divido un cálculo en varios procedimientos?",
+        "¿por qué el parámetro x no cambia el x global?",
+        "¿por qué da variable no definida un parámetro fuera de su función?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#lambda": {
+      "hash": "0f0e019a49a553",
+      "words": [
+        "función anónima",
+        "crear un procedimiento",
+        "parámetros y cuerpo",
+        "aplicar una función en el acto",
+        "función sin parámetros",
+        "función sin nombre",
+        "lambda",
+        "expresión lambda",
+        "(lambda (x) ...)",
+        "procedure?",
+        "#<procedure>",
+        "cantidad incorrecta de argumentos",
+        "error de aridad",
+        "cuenta repetida con distinto dato",
+        "parámetro"
+      ],
+      "questions": [
+        "¿qué es lambda y para qué sirve?",
+        "¿cómo aplico una función sin darle nombre?",
+        "¿qué pasa si paso más argumentos de los que tiene el procedimiento?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#nombres-que-todavia-no-existen": {
+      "hash": "1b3b46a95a1e50",
+      "words": [
+        "usar una función antes de definirla",
+        "orden de las definiciones",
+        "referencia hacia adelante",
+        "variable no definida",
+        "cuándo se evalúa el cuerpo",
+        "el cuerpo de lambda no se evalúa al definir",
+        "definir no da error pero aplicar sí",
+        "volumen del cilindro",
+        "define evalúa su segunda parte",
+        "constante evaluada en el acto",
+        "define",
+        "lambda",
+        "procedure?"
+      ],
+      "questions": [
+        "¿puedo usar en una función otra que todavía no definí?",
+        "¿por qué me da variable no definida al aplicar y no al definir?",
+        "¿importa el orden de las definiciones?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-5.html#un-procedimiento-como-argumento": {
+      "hash": "01b7579ebe0e4a",
+      "words": [
+        "pasar una función como argumento",
+        "función como parámetro",
+        "funciones de orden superior",
+        "higher-order function",
+        "procedimiento como valor",
+        "guardar funciones en una lista",
+        "tabla de operaciones",
+        "operador como parámetro",
+        "aplicar un operador que viene de una lista",
+        "(f x x)",
+        "lambda como argumento",
+        "list + - *",
+        "cons"
+      ],
+      "questions": [
+        "¿puedo pasar una función como argumento de otra?",
+        "¿cómo guardo procedimientos en una lista y los uso?",
+        "¿por qué ((car '(+ -)) 6 3) da error?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html": {
+      "hash": "0c64135a20b988",
+      "words": [
+        "condicionales",
+        "decisiones en un programa",
+        "elegir entre varios casos",
+        "if",
+        "cond",
+        "case",
+        "and",
+        "or",
+        "memq",
+        "memv",
+        "member",
+        "assq",
+        "assv",
+        "assoc",
+        "predicados de caracteres"
+      ],
+      "questions": [
+        "¿cómo hago que el programa elija según los datos?",
+        "¿qué formas hay para escribir condiciones en scheme?",
+        "¿cómo busco un elemento en una lista o tabla de pares?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#and-or-y-lo-que-cuenta-como-verdadero": {
+      "hash": "1fcf59aee96e97",
+      "words": [
+        "and",
+        "or",
+        "not",
+        "conjunción y disyunción",
+        "cortocircuito",
+        "short-circuit",
+        "valor de and y or",
+        "valor por omisión con or",
+        "guarda",
+        "proteger una subforma que falla",
+        "null?",
+        "pair?",
+        "verdadero y falso",
+        "cdr de lista vacía",
+        "and devuelve la última subforma"
+      ],
+      "questions": [
+        "¿qué devuelve and cuando todas las subformas son verdaderas?",
+        "¿cómo evito que car o cdr fallen con una lista vacía?",
+        "¿por qué not es un procedimiento y and no?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#buscar-en-una-lista-memq-memv-y-member": {
+      "hash": "15f5093423979c",
+      "words": [
+        "buscar un elemento en una lista",
+        "saber si un elemento está en la lista",
+        "pertenece a la lista",
+        "memq",
+        "memv",
+        "member",
+        "eq? eqv? equal?",
+        "cola de la lista",
+        "primera aparición",
+        "devuelve la cola o #f",
+        "convertir la respuesta en booleano",
+        "buscar cadenas en una lista",
+        "buscar una lista dentro de una lista",
+        "fin de semana"
+      ],
+      "questions": [
+        "¿cómo sé si un elemento está en una lista?",
+        "¿qué diferencia hay entre memq, memv y member?",
+        "¿por qué memv no encuentra una cadena en la lista?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#case": {
+      "hash": "0de7169a626765",
+      "words": [
+        "case",
+        "comparar con una lista de datos",
+        "switch",
+        "clave",
+        "varias opciones para un mismo valor",
+        "else en case",
+        "cláusula con varios datos",
+        "case con símbolos",
+        "case con caracteres",
+        "case compara con eqv?",
+        "case con cadenas",
+        "traducir case a cond",
+        "clasificar caracteres",
+        "vocal",
+        "tecla de teléfono"
+      ],
+      "questions": [
+        "¿cuándo conviene usar case en vez de cond?",
+        "¿los datos de un case llevan comilla?",
+        "¿por qué case no encuentra una cadena?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#el-orden-de-las-clausulas": {
+      "hash": "0b9e9a2e710773",
+      "words": [
+        "orden de las cláusulas",
+        "orden de las condiciones",
+        "cláusula que nunca se elige",
+        "tramos",
+        "impuesto por tramos",
+        "intervalos",
+        "casos borde",
+        "límites del intervalo",
+        "tasa marginal",
+        "probar los bordes",
+        "< o <=",
+        "and para intervalo",
+        "cond"
+      ],
+      "questions": [
+        "¿importa el orden de las cláusulas en un cond?",
+        "¿cómo escribo una función por tramos?",
+        "¿qué valores conviene probar en un procedimiento por tramos?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#el-reciproco-preguntar-antes-de-dividir": {
+      "hash": "00177ca806b88c",
+      "words": [
+        "evitar dividir por cero",
+        "división por cero",
+        "inverso de un número",
+        "1/n",
+        "preguntar antes de dividir",
+        "validar el argumento",
+        "comprobar que es número",
+        "number?",
+        "if como procedimiento",
+        "por qué if es forma especial",
+        "devolver #f en caso de error",
+        "orden dentro del and",
+        "argumento de tipo incorrecto",
+        "caso especial primero"
+      ],
+      "questions": [
+        "¿cómo evito un error al dividir por cero?",
+        "¿por qué no puedo definir if como un procedimiento común?",
+        "¿cómo compruebo que un argumento es un número antes de operar?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#if": {
+      "hash": "1576c72155b23d",
+      "words": [
+        "si entonces sino",
+        "if then else",
+        "condición consecuencia alternativa",
+        "decidir entre dos expresiones",
+        "qué es verdadero y falso",
+        "0 es verdadero",
+        "lista vacía es verdadera",
+        "solo #f es falso",
+        "rama que no se evalúa",
+        "if es una expresión",
+        "if con valor",
+        "umbral",
+        "(if condición consecuencia alternativa)"
+      ],
+      "questions": [
+        "¿cómo escribo un si-entonces-sino?",
+        "¿qué valores cuentan como verdaderos en una condición?",
+        "¿se evalúan las dos ramas de un if?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#if-anidados-y-cond": {
+      "hash": "1fe081f9d25ea6",
+      "words": [
+        "varios casos",
+        "más de dos casos",
+        "cond",
+        "else",
+        "cláusulas",
+        "evitar if anidados",
+        "if dentro de if",
+        "elif",
+        "switch",
+        "traza de cond",
+        "cond sin else",
+        "comparar caracteres",
+        "char<?",
+        "char=?",
+        "char->integer"
+      ],
+      "questions": [
+        "¿cómo escribo una decisión con más de dos casos?",
+        "¿cómo paso de if anidados a cond?",
+        "¿qué pasa si ninguna cláusula de cond es verdadera y no hay else?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#la-nota-y-el-cuadrante": {
+      "hash": "10664d802137c7",
+      "words": [
+        "clasificar un valor",
+        "nota numérica a concepto",
+        "cuadrante de un punto",
+        "punto como par",
+        "signo de las coordenadas",
+        "cond con and",
+        "mismo resultado con if, cond y case",
+        "día hábil",
+        "cuántas preguntas hacen falta",
+        "tramos de una nota",
+        "punto sobre un eje",
+        "decisión con tres formas"
+      ],
+      "questions": [
+        "¿cómo clasifico una nota en aprobado, bueno o sobresaliente?",
+        "¿cómo averiguo en qué cuadrante está un punto?",
+        "¿cuál es el mínimo de preguntas para decidir entre varios casos?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#listas-de-asociacion-y-cond-con": {
+      "hash": "1795ad8ba0bf77",
+      "words": [
+        "tabla de dos columnas",
+        "diccionario",
+        "buscar por clave",
+        "lista de pares clave valor",
+        "assq",
+        "assv",
+        "assoc",
+        "cond con =>",
+        "flecha en cond",
+        "valor por omisión",
+        "pasar el valor de la condición",
+        "evitar repetir la búsqueda",
+        "cdr de #f",
+        "tabla de códigos de área",
+        "función finita"
+      ],
+      "questions": [
+        "¿cómo busco un valor por su clave en una lista de pares?",
+        "¿para qué sirve la flecha => en un cond?",
+        "¿qué pasa si hago cdr del resultado de assq cuando la clave no está?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#predicados-de-caracteres": {
+      "hash": "0ba28a6ecee8a8",
+      "words": [
+        "clasificar un carácter",
+        "es una letra",
+        "es un dígito",
+        "es mayúscula",
+        "es minúscula",
+        "espacio en blanco",
+        "char-alphabetic?",
+        "char-numeric?",
+        "char-whitespace?",
+        "char-upper-case?",
+        "char-lower-case?",
+        "valor de un dígito",
+        "carácter a número",
+        "ñ y tildes"
+      ],
+      "questions": [
+        "¿cómo sé si un carácter es una letra o un dígito?",
+        "¿cómo convierto el carácter #\\7 en el número 7?",
+        "¿las letras con tilde y la ñ cuentan como letras?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#rotar-una-direccion": {
+      "hash": "1b68925172d9b9",
+      "words": [
+        "girar a la izquierda",
+        "girar a la derecha",
+        "brújula",
+        "norte sur este oeste",
+        "case con símbolos",
+        "conjunto fijo de valores",
+        "componer procedimientos",
+        "dirección desconocida",
+        "definir un procedimiento con otro",
+        "aplicar un procedimiento al resultado de otro",
+        "girada-a-la-izquierda"
+      ],
+      "questions": [
+        "¿cómo roto una dirección de la brújula?",
+        "¿cómo defino un giro a la derecha usando el giro a la izquierda?",
+        "¿cuándo case es mejor que cond?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#seis-maneras-de-escribir-abs": {
+      "hash": "055c6c66a8975f",
+      "words": [
+        "valor absoluto",
+        "abs",
+        "módulo de un número",
+        "distintas formas de escribir lo mismo",
+        "if anidado",
+        "negar una condición con not",
+        "elegir el operador",
+        "elegir un procedimiento con if",
+        "(if (>= n 0) + -)",
+        "opuesto de un número",
+        "números negativos",
+        "número exacto e inexacto"
+      ],
+      "questions": [
+        "¿cómo calculo el valor absoluto de un número?",
+        "¿puede un if devolver un procedimiento?",
+        "¿hay una primitiva para el valor absoluto?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-6.html#una-puerta-como-automata": {
+      "hash": "15afbdb234b14b",
+      "words": [
+        "autómata",
+        "máquina de estados",
+        "función de transición",
+        "estado siguiente",
+        "estado y evento",
+        "representar lo que cambia sin modificar",
+        "estado como valor",
+        "secuencia de eventos",
+        "composición de transiciones",
+        "estados con símbolos",
+        "evento que no corresponde",
+        "puerta trabada cerrada abierta"
+      ],
+      "questions": [
+        "¿cómo represento un sistema que cambia de estado sin usar mutación?",
+        "¿cómo escribo una función de transición?",
+        "¿cómo aplico una secuencia de eventos a un estado?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html": {
+      "hash": "02b71fc23476d6",
+      "words": [
+        "variables locales",
+        "nombres locales",
+        "let",
+        "let*",
+        "define interno",
+        "ámbito",
+        "scope",
+        "variables léxicas",
+        "lexical scoping",
+        "closure",
+        "clausura",
+        "procedimiento que devuelve otro procedimiento",
+        "ligadura",
+        "sombra de un nombre"
+      ],
+      "questions": [
+        "¿cómo creo una variable local sin escribir otro procedimiento?",
+        "¿a qué variable se refiere un nombre repetido?",
+        "¿cómo recuerda un procedimiento los nombres que veía al nacer?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#ambito-lexico-y-sombra": {
+      "hash": "048c2cbbe1e8d6",
+      "words": [
+        "ámbito de una variable",
+        "alcance de una variable",
+        "scope",
+        "ámbito léxico",
+        "lexical scope",
+        "sombra",
+        "shadowing",
+        "variable global y parámetro con el mismo nombre",
+        "mismo nombre en let anidados",
+        "a qué variable se refiere",
+        "ligadura más cercana",
+        "let dentro de let",
+        "ligadura"
+      ],
+      "questions": [
+        "¿a qué variable se refiere un nombre que aparece dos veces?",
+        "¿qué pasa si un parámetro se llama igual que una variable global?",
+        "¿cómo sé qué ligadura encierra a una aparición de un nombre?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#definiciones-internas": {
+      "hash": "1f99fae96da876",
+      "words": [
+        "define dentro de un procedimiento",
+        "define interno",
+        "procedimiento auxiliar",
+        "función local",
+        "función dentro de otra función",
+        "nombre local en un cuerpo",
+        "define al principio del cuerpo",
+        "internal define",
+        "una sola expresión después de los define",
+        "variable no definida",
+        "ver los parámetros del procedimiento externo",
+        "promedio"
+      ],
+      "questions": [
+        "¿puedo definir un procedimiento dentro de otro?",
+        "¿dónde se ve el nombre de un define interno?",
+        "¿cuántas expresiones van después de los define internos?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#heron-con-y-sin-nombres-locales": {
+      "hash": "1f88465496a11d",
+      "words": [
+        "variables locales",
+        "nombrar una subexpresión",
+        "evitar repetir un cálculo",
+        "área de un triángulo",
+        "fórmula de herón",
+        "semiperímetro",
+        "definición interna",
+        "cláusula donde",
+        "where",
+        "let",
+        "let*",
+        "define interno",
+        "sqrt"
+      ],
+      "questions": [
+        "¿cómo evito escribir la misma cuenta varias veces?",
+        "¿cuándo uso let* en lugar de let?",
+        "¿puedo poner un define dentro de una función?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#let": {
+      "hash": "0315602411dfe0",
+      "words": [
+        "variable local",
+        "ligar nombres",
+        "binding",
+        "nombrar un valor",
+        "no repetir una subexpresión",
+        "evitar calcular dos veces",
+        "let",
+        "ligaduras",
+        "cuerpo del let",
+        "let es una expresión",
+        "let con varias variables",
+        "let con error por variable no vista",
+        "declarar variables"
+      ],
+      "questions": [
+        "¿cómo le pongo nombre a un valor intermedio?",
+        "¿cómo evito calcular dos veces la misma subexpresión?",
+        "¿por qué falla un let cuando una variable usa otra del mismo let?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#let-1": {
+      "hash": "0aa11c5e69b255",
+      "words": [
+        "variables que dependen de otras",
+        "ligar en secuencia",
+        "let*",
+        "let secuencial",
+        "let anidados",
+        "cadena de pasos con nombre",
+        "abreviatura de lets anidados",
+        "nombre repetido en let*",
+        "nombre repetido en let",
+        "subtotal descuento neto",
+        "diferencia entre let y let*",
+        "cada expresión ve las anteriores"
+      ],
+      "questions": [
+        "¿cuándo uso let* en vez de let?",
+        "¿qué diferencia hay entre let y let*?",
+        "¿qué pasa si repito un nombre en un let?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#let-es-un-lambda-aplicado": {
+      "hash": "11afe38f56f78a",
+      "words": [
+        "let equivale a lambda",
+        "reescribir let como lambda",
+        "azúcar sintáctica",
+        "syntactic sugar",
+        "lambda aplicado a argumentos",
+        "nombres del let como parámetros",
+        "let sin variables",
+        "(let () 5)",
+        "lambda sin parámetros",
+        "sustitución",
+        "por qué las variables del let no se ven entre sí"
+      ],
+      "questions": [
+        "¿cómo se escribe un let con un lambda?",
+        "¿por qué las expresiones de un let no ven sus propias variables?",
+        "¿qué es azúcar sintáctica?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#sombrear-un-primitivo": {
+      "hash": "02087dbc134ef9",
+      "words": [
+        "redefinir cons",
+        "ligar el nombre de una primitiva",
+        "sombrear una primitiva",
+        "usar + como variable",
+        "let (+ *)",
+        "variable como operador",
+        "nombre local igual a primitiva",
+        "primitivas son variables",
+        "entorno global",
+        "confunde al lector",
+        "cons que suma"
+      ],
+      "questions": [
+        "¿qué pasa si ligo + con let a otro procedimiento?",
+        "¿puede una variable local ir en el lugar del operador?",
+        "¿se cambia la primitiva fuera del let al sombrearla?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#un-procedimiento-que-devuelve-un-procedimiento": {
+      "hash": "1eef77cda62bf7",
+      "words": [
+        "función que devuelve una función",
+        "fabricar procedimientos",
+        "lambda dentro de un procedimiento",
+        "clausura",
+        "closure",
+        "currificación",
+        "sumador",
+        "recordar el valor de un parámetro",
+        "procedimiento de orden superior",
+        "higher-order function",
+        "aplicación anidada ((f 2) 3)",
+        "#<procedure>",
+        "ámbito léxico frente a dinámico",
+        "multiplicador"
+      ],
+      "questions": [
+        "¿cómo hago una función que devuelva otra función?",
+        "¿qué es una clausura?",
+        "¿cómo se escribe ((sumador 2) 3) y qué evalúa?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-7.html#variables-libres-y-ligadas": {
+      "hash": "0cc7e2ebc5d1e9",
+      "words": [
+        "variable libre",
+        "variable ligada",
+        "free variable",
+        "bound variable",
+        "ámbito dinámico",
+        "dynamic scope",
+        "ámbito léxico frente a dinámico",
+        "de dónde viene el valor de una variable libre",
+        "closure",
+        "lambda dentro de un let",
+        "recuerda el entorno donde nació",
+        "let alrededor de una llamada",
+        "tasa global"
+      ],
+      "questions": [
+        "¿qué es una variable libre?",
+        "¿qué diferencia hay entre ámbito léxico y dinámico?",
+        "¿un let alrededor de la llamada cambia lo que ve un procedimiento?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html": {
+      "hash": "1c792e47db1fc2",
+      "words": [
+        "recursión",
+        "recursividad",
+        "recursion",
+        "función que se llama a sí misma",
+        "repetir sin ciclos",
+        "no hay while ni for",
+        "do",
+        "let con nombre",
+        "letrec",
+        "map",
+        "caso base",
+        "problema más chico",
+        "raíz cuadrada de newton",
+        "factorial"
+      ],
+      "questions": [
+        "¿cómo repito algo si scheme no tiene while ni for?",
+        "¿cómo escribo un procedimiento que se llama a sí mismo?",
+        "¿cómo pienso una recursión sin perderme?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#armar-el-resultado-la-suma-y-la-copia": {
+      "hash": "0c0a7bff2f2d6a",
+      "words": [
+        "sumar los elementos de una lista",
+        "multiplicar los elementos de una lista",
+        "neutro de la operación",
+        "copiar una lista",
+        "construir una lista con cons",
+        "recursión que devuelve una lista",
+        "producto de una lista",
+        "concatenar cadenas",
+        "largo de una lista",
+        "reverse",
+        "equal? y eq?",
+        "otra lista igual pero no la misma",
+        "traza de la suma"
+      ],
+      "questions": [
+        "¿cómo sumo los elementos de una lista recursivamente?",
+        "¿qué valor devuelvo para la lista vacía?",
+        "¿cómo construyo una lista nueva mientras recorro otra?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#buscar-con-un-indice": {
+      "hash": "1decf408d9bee8",
+      "words": [
+        "posición de un elemento en una lista",
+        "índice de un elemento",
+        "buscar en una lista",
+        "contador junto al recorrido",
+        "indexof",
+        "primera aparición",
+        "devolver #f si no está",
+        "let con nombre con dos variables",
+        "equal?",
+        "cond",
+        "recorrer lista con contador"
+      ],
+      "questions": [
+        "¿cómo encuentro en qué posición está un elemento?",
+        "¿cómo llevo un contador mientras recorro una lista?",
+        "¿cómo comparo cadenas o símbolos al buscar?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#confiar-en-la-llamada-recursiva": {
+      "hash": "171bdb36fef0c0",
+      "words": [
+        "cómo escribir una recursión",
+        "pasos para diseñar una recursión",
+        "pensar una sola capa",
+        "confiar en la llamada recursiva",
+        "hipótesis de inducción",
+        "ejemplo concreto primero",
+        "elegir el caso base",
+        "suma de 1 a n",
+        "neutro de la suma",
+        "alfabeto hasta una letra",
+        "string-append",
+        "integer->char",
+        "char->integer",
+        "el argumento más chico"
+      ],
+      "questions": [
+        "¿cómo diseño un procedimiento recursivo paso a paso?",
+        "¿cómo elijo el caso base?",
+        "¿tengo que seguir la traza hasta el final para escribir una recursión?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#dos-procedimientos-que-se-llaman-entre-si": {
+      "hash": "124b8383efd271",
+      "words": [
+        "recursión mutua",
+        "mutual recursion",
+        "dos funciones que se llaman entre sí",
+        "par e impar",
+        "even? odd?",
+        "definir una función con otra",
+        "define interno con recursión mutua",
+        "orden de las definiciones",
+        "nombres que todavía no existen",
+        "predicados mutuamente recursivos",
+        "map con un predicado"
+      ],
+      "questions": [
+        "¿cómo escribo dos procedimientos que se llamen mutuamente?",
+        "¿importa el orden en que defino dos procedimientos mutuamente recursivos?",
+        "¿cómo defino par? e impar? recursivamente?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#el-let-con-nombre": {
+      "hash": "0fde4bef8966cf",
+      "words": [
+        "ciclo sin while",
+        "bucle en scheme",
+        "reemplazo de do",
+        "while",
+        "for loop",
+        "named let",
+        "repetir con valores nuevos",
+        "let con nombre",
+        "abreviatura de letrec",
+        "cuenta regresiva",
+        "revertir una lista a mano",
+        "lista acumulada",
+        "iteración sin modificar variables"
+      ],
+      "questions": [
+        "¿cómo hago un ciclo en scheme?",
+        "¿cómo se reemplaza un while o un for?",
+        "¿cómo invierto una lista con una variable acumuladora?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#factorial": {
+      "hash": "093b42f2b99a04",
+      "words": [
+        "factorial",
+        "n!",
+        "producto de 1 a n",
+        "caso base",
+        "paso recursivo",
+        "producto vacío",
+        "multiplicación pendiente",
+        "traza de una recursión",
+        "enteros grandes",
+        "sin desbordamiento",
+        "bignum",
+        "función recursiva sencilla",
+        "(factorial 5)",
+        "if con caso base"
+      ],
+      "questions": [
+        "¿cómo escribo el factorial de forma recursiva?",
+        "¿por qué hace falta un caso base?",
+        "¿cómo se evalúa paso a paso una llamada recursiva?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#factorial-con-acumulador": {
+      "hash": "186e474b22b817",
+      "words": [
+        "factorial iterativo",
+        "recursión de cola",
+        "tail recursion",
+        "proceso iterativo",
+        "proceso recursivo",
+        "acumulador",
+        "multiplicaciones pendientes",
+        "llamada de cola",
+        "fibonacci iterativo",
+        "fibonacci con dos acumuladores",
+        "programa recursivo y proceso iterativo",
+        "let con nombre",
+        "traza que no crece"
+      ],
+      "questions": [
+        "¿cómo hago un factorial sin dejar multiplicaciones pendientes?",
+        "¿qué diferencia hay entre proceso recursivo e iterativo?",
+        "¿cómo se calcula fibonacci sin dos llamadas recursivas?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#la-raiz-cuadrada-de-newton": {
+      "hash": "022dcd7fbe1a29",
+      "words": [
+        "raíz cuadrada",
+        "método de newton",
+        "aproximación sucesiva",
+        "estimación que mejora",
+        "tolerancia",
+        "sqrt a mano",
+        "promedio",
+        "auxiliares con nombre",
+        "definiciones internas",
+        "recursión que no termina con negativo",
+        "probar-aprox",
+        "números inexactos",
+        "raiz-desde"
+      ],
+      "questions": [
+        "¿cómo calculo una raíz cuadrada sin sqrt?",
+        "¿cómo escondo procedimientos auxiliares dentro de otro?",
+        "¿por qué no termina la raíz de un número negativo?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#letrec": {
+      "hash": "0fa8ad318ede05",
+      "words": [
+        "procedimiento local que se llama a sí mismo",
+        "dos funciones que se llaman entre sí",
+        "recursión mutua",
+        "función local recursiva",
+        "let no ve los otros nombres",
+        "variable no definida impar?",
+        "define interno",
+        "letrec",
+        "par? e impar?",
+        "undefined cannot use before initialization",
+        "letrec vs let",
+        "recursión local"
+      ],
+      "questions": [
+        "¿cómo hago una función recursiva local?",
+        "¿por qué let no sirve para recursión mutua?",
+        "¿qué diferencia hay entre let y letrec?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#map": {
+      "hash": "05b5e81af07497",
+      "words": [
+        "aplicar una función a cada elemento",
+        "transformar una lista",
+        "map",
+        "higher-order function",
+        "función de orden superior",
+        "procedimiento como argumento",
+        "map con dos listas",
+        "sumar listas de a pares",
+        "lambda",
+        "abs",
+        "string-length",
+        "cuadrado de cada elemento",
+        "mapear"
+      ],
+      "questions": [
+        "¿cómo aplico una función a todos los elementos de una lista?",
+        "¿cómo se escribe map a mano?",
+        "¿cómo uso map con dos listas?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#mirar-el-final-de-la-lista": {
+      "hash": "1536580fe71310",
+      "words": [
+        "último elemento de una lista",
+        "último par",
+        "k-ésimo elemento",
+        "elemento en una posición",
+        "enésimo elemento",
+        "list-ref",
+        "posición desde 0 o desde 1",
+        "índice de una lista",
+        "recursión de cola",
+        "tail call",
+        "posición de cola",
+        "lista de un elemento",
+        "cdr de lista vacía"
+      ],
+      "questions": [
+        "¿cómo obtengo el último elemento de una lista?",
+        "¿cómo obtengo el elemento que está en la posición k?",
+        "¿por qué list-ref cuenta desde 0 y k-esimo desde 1?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#nombrar-el-resultado-de-la-llamada-el-maximo": {
+      "hash": "11cef5de5071ea",
+      "words": [
+        "máximo de una lista",
+        "mayor elemento",
+        "mínimo de una lista",
+        "let con una llamada recursiva",
+        "no llamar dos veces a la recursión",
+        "recursión que se duplica",
+        "recursión exponencial",
+        "contar las llamadas",
+        "caso base con un elemento",
+        "lista no vacía",
+        "orden del let y del caso base",
+        "cdr de lista vacía",
+        "evitar cálculo repetido"
+      ],
+      "questions": [
+        "¿cómo calculo el máximo de una lista recursivamente?",
+        "¿por qué conviene nombrar con let el resultado de la llamada recursiva?",
+        "¿por qué mi procedimiento tarda tanto en listas crecientes?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#recursion-sobre-una-lista": {
+      "hash": "06a460d802bc64",
+      "words": [
+        "recorrer una lista",
+        "recursión sobre listas",
+        "recorrer sin ciclo",
+        "lista vacía como caso base",
+        "car y cdr",
+        "null?",
+        "pair?",
+        "átomo",
+        "todos los elementos son átomos",
+        "lista de átomos",
+        "cdr de un punto",
+        "recorrer elemento por elemento",
+        "else va última",
+        "lista propia"
+      ],
+      "questions": [
+        "¿cómo recorro una lista sin un ciclo?",
+        "¿qué pregunto primero al recorrer una lista?",
+        "¿qué pasa si le paso una lista impropia a un procedimiento que recorre?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-8.html#recursiones-que-no-terminan": {
+      "hash": "124437362ccbe9",
+      "words": [
+        "recursión infinita",
+        "no termina",
+        "se cuelga",
+        "bucle infinito",
+        "stack overflow",
+        "caso base que no se alcanza",
+        "llamada con el mismo argumento",
+        "argumento que se aleja del caso base",
+        "botón detener",
+        "agota la memoria de la pila",
+        "no-termina",
+        "cuenta hacia arriba",
+        "cuenta hacia abajo"
+      ],
+      "questions": [
+        "¿por qué mi recursión no termina nunca?",
+        "¿qué pasa si el caso base existe pero no se llega a él?",
+        "¿cómo detengo un programa que no termina?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html": {
+      "hash": "1972e0d1c2f29e",
+      "words": [
+        "posponer un cálculo",
+        "delay y force",
+        "biblioteca del curso",
+        "sort",
+        "probar",
+        "símbolo λ",
+        "caracteres de paréntesis",
+        "otras formas de scheme",
+        "evaluar un argumento más tarde",
+        "evaluación de operandos antes de aplicar"
+      ],
+      "questions": [
+        "¿cómo guardo un cálculo para hacerlo después?",
+        "¿qué piezas de scheme no vistas aparecen en los capítulos siguientes?",
+        "¿qué evalúa primero (car (cons 'listo (car '())))?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#aleatorio": {
+      "hash": "1fe9b29423a776",
+      "words": [
+        "número al azar",
+        "random",
+        "números aleatorios sin efectos",
+        "semilla",
+        "generador pseudoaleatorio",
+        "tirar un dado",
+        "azar puro",
+        "función pura y azar",
+        "aleatorio",
+        "mismo resultado con la misma semilla",
+        "encadenar semillas"
+      ],
+      "questions": [
+        "¿cómo genero números al azar sin efectos?",
+        "¿por qué aleatorio da siempre lo mismo?",
+        "¿cómo tiro un dado?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#el-simbolo-λ-como-dato": {
+      "hash": "0518fee6dc176b",
+      "words": [
+        "lambda como dato",
+        "símbolo λ",
+        "término del cálculo lambda en una lista",
+        "representar funciones como listas",
+        "'(λ x x)",
+        "carácter λ",
+        "#\\λ",
+        "char->integer",
+        "variable no definida: λ",
+        "λ sinónimo de lambda en racket",
+        "función identidad como lista"
+      ],
+      "questions": [
+        "¿cómo guardo un término lambda como dato?",
+        "¿por qué (λ x x) sin citar da variable no definida?",
+        "¿cómo escribo el carácter λ?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#la-biblioteca-del-curso": {
+      "hash": "1758c01c9abeac",
+      "words": [
+        "procedimientos que no son r5rs",
+        "funciones propias del curso",
+        "nombres disponibles sin cargar",
+        "sort",
+        "aleatorio",
+        "probar",
+        "probar-aprox",
+        "probar-error",
+        "biblioteca del sitio",
+        "prelude"
+      ],
+      "questions": ["¿qué funciones extra trae el sitio?", "¿qué hay disponible que no es r5rs?"]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#los-caracteres-y": {
+      "hash": "158e33cab7f1d0",
+      "words": [
+        "carácter paréntesis",
+        "carácter punto",
+        "escribir un paréntesis como carácter",
+        "#\\(",
+        "#\\)",
+        "#\\.",
+        "char->integer",
+        "char=?",
+        "string-ref",
+        "comilla dentro de una cadena",
+        "barra dentro de una cadena",
+        "carácter coma",
+        "caracteres delimitadores",
+        "lista de caracteres",
+        "árboles escritos entre paréntesis"
+      ],
+      "questions": [
+        "¿cómo escribo el carácter paréntesis?",
+        "¿cómo pongo una comilla o una barra dentro de una cadena?",
+        "¿cuál es la diferencia entre #\\( y un paréntesis de lista?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#probar-probar-aprox-y-probar-error": {
+      "hash": "0ffb214671c171",
+      "words": [
+        "escribir pruebas",
+        "tests unitarios",
+        "pruebas ocultas de verificar",
+        "unit test",
+        "probar",
+        "probar-aprox",
+        "probar-error",
+        "comparar con tolerancia",
+        "probar que da error",
+        "prueba fallida",
+        "assert",
+        "definir las pruebas en drracket"
+      ],
+      "questions": [
+        "¿cómo escribo una prueba de mi procedimiento?",
+        "¿cómo pruebo que una expresión da error?",
+        "¿cómo pruebo un resultado con números inexactos?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#promesas-delay-y-force": {
+      "hash": "0c0a1ae1a2fb35",
+      "words": [
+        "evaluación perezosa",
+        "lazy evaluation",
+        "posponer un cálculo",
+        "promesa",
+        "promise",
+        "flujo",
+        "stream",
+        "lista infinita",
+        "delay",
+        "force",
+        "memoización",
+        "calcular una sola vez",
+        "forma especial que no evalúa su argumento",
+        "#<promise>",
+        "lista de naturales infinita"
+      ],
+      "questions": [
+        "¿cómo evito que se evalúe una expresión hasta que haga falta?",
+        "¿cómo defino una lista infinita?",
+        "¿cuántas veces se calcula una promesa?"
+      ]
+    },
+    "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#sort": {
+      "hash": "183473ab978ad3",
+      "words": [
+        "ordenar una lista",
+        "ordenar de menor a mayor",
+        "ordenar de mayor a menor",
+        "sort",
+        "orden estable",
+        "criterio de ordenamiento",
+        "string<?",
+        "char<?",
+        "ordenar cadenas por largo",
+        "sort unbound identifier",
+        "no es r5rs",
+        "#lang racket",
+        "ordenar sin cambiar el original"
+      ],
+      "questions": [
+        "¿cómo ordeno una lista?",
+        "¿por qué sort da unbound identifier en drracket r5rs?",
+        "¿sort modifica la lista original?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/": {
+      "hash": "07cb1f313e8df7",
+      "words": [
+        "programar sin asignación",
+        "variables que no cambian",
+        "sin set!",
+        "ventajas de la programación funcional",
+        "transparencia referencial",
+        "evaluar a mano",
+        "razonar con ecuaciones",
+        "contrato de una función",
+        "maclennan",
+        "contraejemplo"
+      ],
+      "questions": ["¿por qué se programa sin asignación?", "¿qué se gana al no tener variables que cambian?"]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/#ejercicios": {
+      "hash": "1fb11fb1729d90",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/#objetivos-del-capitulo": {
+      "hash": "0dd6daf449df4d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/#resumen": {
+      "hash": "048289321d0281",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/#secciones": {
+      "hash": "0197ee3854bdb9",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/#temas-que-se-retoman": {
+      "hash": "15a9e80c0c3e88",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-1.html": {
+      "hash": "1ffc43e78a8d54",
+      "words": [
+        "traducir código c",
+        "sacar las asignaciones",
+        "reemplazar un for sin asignar",
+        "de sentencias a una expresión",
+        "valores intermedios con nombre",
+        "aplicar descuentos uno por uno",
+        "imperativo a funcional",
+        "precio con cupones y envío",
+        "let*",
+        "let con nombre",
+        "named let"
+      ],
+      "questions": [
+        "¿cómo traduzco una función de c con un for a scheme sin asignaciones?",
+        "¿cómo nombro valores intermedios sin variables que cambian?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-2.html": {
+      "hash": "0a72438ad38386",
+      "words": [
+        "cuando el orden sí importa",
+        "seudofunción",
+        "contador global",
+        "acumulador global",
+        "caja registradora",
+        "variable global que cambia",
+        "valor según el orden",
+        "operando izquierdo primero",
+        "efecto lateral",
+        "pascal"
+      ],
+      "questions": [
+        "¿qué valor da una expresión con seudofunciones según el orden de evaluación?",
+        "¿por qué un contador global cambia el resultado de una suma?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-3.html": {
+      "hash": "0d8513c73369e0",
+      "words": [
+        "función misteriosa",
+        "leer una recursión ajena",
+        "listas anidadas",
+        "listas dentro de listas",
+        "predecir el valor",
+        "llamada recursiva repetida",
+        "evitar llamar dos veces",
+        "función auxiliar mayor",
+        "cond",
+        "let",
+        "null?",
+        "pair?",
+        "car",
+        "cdr"
+      ],
+      "questions": [
+        "¿cómo descubro qué calcula una función recursiva?",
+        "¿cómo evito repetir una llamada recursiva costosa?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-4.html": {
+      "hash": "067f109180d25b",
+      "words": [
+        "ejercicios de interfaces",
+        "práctica de firmas",
+        "firma como dato",
+        "varios argumentos entre paréntesis",
+        "recorrido sugerido",
+        "práctica optativa",
+        "desafío",
+        "funciones misteriosas"
+      ],
+      "questions": [
+        "¿cómo escribo la firma de una función con varios argumentos?",
+        "¿qué ejercicios practican las interfaces y las firmas?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-4.html#dificultad-1": {
+      "hash": "01629427bcf9e0",
+      "words": [
+        "dominio",
+        "codominio",
+        "dominio e imagen",
+        "escribir la firma como dato",
+        "qué recibe y qué devuelve",
+        "primera letra de una cadena",
+        "número entre dos límites",
+        "caracter",
+        "cadena",
+        "booleano"
+      ],
+      "questions": [
+        "¿cuál es el dominio y el codominio de una función?",
+        "¿cómo saco la primera letra de un nombre?",
+        "¿cómo pregunto si un número está entre dos valores?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-4.html#dificultad-2": {
+      "hash": "188402f09c3bae",
+      "words": [
+        "funciones misteriosas",
+        "adivinar qué hace una función",
+        "predecir el valor",
+        "deducir la firma",
+        "elegir el nombre",
+        "componer una función consigo misma",
+        "composición",
+        "punto"
+      ],
+      "questions": [
+        "¿cómo deduzco la firma de una función que no conozco?",
+        "¿cuál es la firma de una función compuesta consigo misma?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-5.html": {
+      "hash": "121967cc58290c",
+      "words": [
+        "ejercicios de definir funciones",
+        "práctica por casos y por composición",
+        "recorrido sugerido",
+        "práctica optativa",
+        "ejercicios de geometría",
+        "clasificar cuadriláteros",
+        "sin if",
+        "verificar no mira las formas",
+        "firma de cada función"
+      ],
+      "questions": ["¿qué ejercicios hago para practicar definir funciones?", "¿verificar comprueba que no use if?"]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-5.html#dificultad-1": {
+      "hash": "13d7a331104d5d",
+      "words": [
+        "mínimo de tres números",
+        "el menor de dos",
+        "reutilizar una función",
+        "fahrenheit a celsius",
+        "año bisiesto",
+        "múltiplo de",
+        "condición sin if",
+        "dispersión de tres lecturas",
+        "máximo y mínimo de tres",
+        "and",
+        "or",
+        "not",
+        "remainder",
+        "max",
+        "min"
+      ],
+      "questions": [
+        "¿cómo calculo el menor de tres números?",
+        "¿cómo sé si un año es bisiesto?",
+        "¿cómo escribo una condición sin if ni cond?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-5.html#dificultad-2": {
+      "hash": "05f00044c853ca",
+      "words": [
+        "orden de las preguntas",
+        "encontrar el error",
+        "caso que falla",
+        "mayor sin comparaciones",
+        "comparar naturales de a uno",
+        "constante derivada",
+        "precio de mayor ganancia",
+        "pasar una función como argumento",
+        "peso de un pino",
+        "zero?",
+        "apply",
+        "max",
+        "assv",
+        "map"
+      ],
+      "questions": [
+        "¿por qué importa el orden de las cláusulas del cond?",
+        "¿cómo elijo el elemento de una lista que da el mayor valor de una función?",
+        "¿cómo comparo dos naturales sin usar > ni <?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-5.html#dificultad-3": {
+      "hash": "0255cece5daa64",
+      "words": [
+        "área de un trapecio",
+        "área de un rombo",
+        "vértices en cualquier orden",
+        "segmentos paralelos",
+        "segmentos perpendiculares",
+        "diagonales",
+        "clasificar un cuadrilátero",
+        "cuadrado rectángulo rombo romboide",
+        "trapecio rectángulo",
+        "trapezoide",
+        "geometría con puntos",
+        "distancia euclídea",
+        "distancia a una recta",
+        "sqrt",
+        "abs"
+      ],
+      "questions": [
+        "¿cómo calculo el área de un trapecio si los vértices vienen desordenados?",
+        "¿cómo clasifico un cuadrilátero a partir de sus cuatro vértices?",
+        "¿cómo sé si dos segmentos son paralelos o perpendiculares?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-6.html": {
+      "hash": "142bdad2187478",
+      "words": [
+        "cómo escribir una traza",
+        "traza como lista citada",
+        "formato de la traza",
+        "un paso por regla",
+        "operandos de izquierda a derecha",
+        "qué comprueba verificar",
+        "valor citado al final"
+      ],
+      "questions": [
+        "¿cómo escribo una traza para que la acepte verificar?",
+        "¿por qué el valor final de la traza va citado?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-6.html#dificultad-1": {
+      "hash": "18692917ff613b",
+      "words": [
+        "trazas de expresiones anidadas",
+        "doble del doble",
+        "cubo del cubo",
+        "distancia al origen",
+        "escalera apoyada en la pared",
+        "cateto desde la hipotenusa",
+        "traza de un cond",
+        "traza con cadenas",
+        "insertar en una cadena",
+        "primera letra",
+        "sqrt",
+        "substring",
+        "string-append",
+        "string-length"
+      ],
+      "questions": [
+        "¿cómo escribo la traza de una llamada dentro de otra?",
+        "¿se calcula dos veces (doble 5) en una suma?",
+        "¿cómo inserto un guion en una posición de una cadena?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-6.html#dificultad-2": {
+      "hash": "0b0de2a0ccea09",
+      "words": [
+        "trazas con cond",
+        "puntaje de un examen",
+        "premio según los puntos",
+        "definiciones en orden",
+        "usar antes de definir",
+        "cláusulas solapadas",
+        "cláusula que gana",
+        "orden aplicativo y normal",
+        "cuál tiene más pasos",
+        "cond",
+        "cons",
+        "car"
+      ],
+      "questions": [
+        "¿qué pasa si uso una función antes de definirla?",
+        "¿por qué mi cond elige la cláusula equivocada?",
+        "¿qué traza tiene más pasos, la aplicativa o la normal?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-6.html#dificultad-3": {
+      "hash": "1f01235c52c6ed",
+      "words": [
+        "reglas de and y or",
+        "regla del cond",
+        "evaluación en cortocircuito",
+        "short-circuit",
+        "parte que no se evalúa",
+        "conjetura de collatz",
+        "3n + 1",
+        "pasos hasta llegar a uno",
+        "función que devuelve funciones",
+        "combinar casos sin lambda",
+        "¿termina?",
+        "even?",
+        "odd?",
+        "quotient"
+      ],
+      "questions": [
+        "¿cuáles son las reglas de evaluación de and, or y cond?",
+        "¿cómo cuento los pasos de collatz hasta llegar a 1?",
+        "¿se puede demostrar que collatz termina?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-7.html": {
+      "hash": "09675657070dce",
+      "words": [
+        "ejercicios de demostraciones",
+        "ejercicios de razonamiento ecuacional",
+        "demostración guiada",
+        "tabla de pasos de una demostración",
+        "elegir la justificación de cada paso",
+        "paso falso",
+        "no vale",
+        "recorrido sugerido"
+      ],
+      "questions": [
+        "¿cómo se completa una demostración guiada en una tabla?",
+        "¿qué significa marcar una fila con «no vale»?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-7.html#dificultad-1": {
+      "hash": "009e7d507e5956",
+      "words": [
+        "resto de una lista con las leyes de los pares",
+        "anteponer un elemento a una lista",
+        "simplificar k-esimo",
+        "combinaciones",
+        "regla de pascal",
+        "número combinatorio",
+        "caso base que sobra",
+        "inventario como lista de pares",
+        "qué calcula esta función",
+        "k-esimo",
+        "cond"
+      ],
+      "questions": [
+        "¿cómo demuestro que el resto de '(7 4 9) es '(4 9)?",
+        "¿qué caso base sobra en combinaciones por la regla de pascal?",
+        "¿cómo simplifico una llamada a k-esimo sin ejecutarla?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-7.html#dificultad-2": {
+      "hash": "12af40297c940b",
+      "words": [
+        "demostración por casos",
+        "if anidados como cond con and",
+        "demostración por el absurdo",
+        "la lista vacía no es un cons",
+        "variantes del factorial",
+        "suma con sucesor y predecesor",
+        "recursión sobre el primer argumento",
+        "cuadrado sin multiplicar",
+        "(n+1)^2 = n^2 + 2n + 1",
+        "forma de horner",
+        "comparar dos funciones en un intervalo",
+        "and",
+        "cond",
+        "zero?"
+      ],
+      "questions": [
+        "¿cómo convierto if anidados en un cond con and?",
+        "¿cómo calculo el cuadrado de un número sin multiplicar?",
+        "¿alcanza probar muchos valores para saber que dos expresiones son iguales?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-7.html#dificultad-3": {
+      "hash": "01f1d0d999b21b",
+      "words": [
+        "las dieciséis funciones de dos booleanos",
+        "todas las tablas de verdad",
+        "todas las listas de n booleanos",
+        "una sola implicación",
+        "cada lista se escribe de una sola manera",
+        "unicidad de cons",
+        "funciones descritas por su tabla",
+        "let con nombre",
+        "tablas",
+        "cumple-las-ecuaciones?",
+        "que-cumplen"
+      ],
+      "questions": [
+        "¿cuántas funciones de dos booleanos cumplen las ecuaciones de la implicación?",
+        "¿cómo genero todas las listas de n booleanos?",
+        "¿por qué cada lista se escribe de una sola manera con cons?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-8.html": {
+      "hash": "1e43dafaa52c00",
+      "words": [
+        "ejercicios de contratos",
+        "ejercicios de tipos y firmas",
+        "firma como lista citada",
+        "variables de tipo",
+        "escribir casos de prueba",
+        "lista de casos de prueba",
+        "resultado calculado a mano",
+        "cubrir cada cláusula y cada borde"
+      ],
+      "questions": [
+        "¿cómo escribo una firma como dato en una tabla?",
+        "¿cómo se escribe una lista de casos de prueba para verificar?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-8.html#dificultad-1": {
+      "hash": "1d5185461327a6",
+      "words": [
+        "de qué tipo es un valor",
+        "expresión bien tipada",
+        "elegir buenos nombres para funciones",
+        "nombres de auxiliares",
+        "pruebas que recorren cada rama",
+        "casos de prueba por cláusula",
+        "valores borde",
+        "clasificar una temperatura",
+        "diferencia de alturas",
+        "completar el contrato de una función",
+        "traza en orden aplicativo",
+        "cond",
+        "let",
+        "probar"
+      ],
+      "questions": [
+        "¿cómo sé si una expresión está bien tipada?",
+        "¿cómo elijo casos de prueba que pasen por todas las cláusulas de un cond?",
+        "¿qué nombre le pongo a una función auxiliar?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/practica-2-8.html#dificultad-2": {
+      "hash": "052d0471013c86",
+      "words": [
+        "pruebas de caja negra",
+        "black-box testing",
+        "probar sin ver el código",
+        "casos de prueba desde el contrato",
+        "precondición",
+        "verificar el argumento",
+        "devolver #f si el dato no sirve",
+        "dato fuera del dominio",
+        "mínimo de la lista vacía",
+        "área de un disco",
+        "intervalo contenido en otro",
+        "intervalo como par",
+        "contenido?",
+        "area-de-disco-verificada"
+      ],
+      "questions": [
+        "¿cómo escribo pruebas si solo conozco el contrato de una función?",
+        "¿qué hago cuando el argumento no cumple la precondición?",
+        "¿cómo sé si un intervalo está dentro de otro?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1.html": {
+      "hash": "03e78bab702f8f",
+      "words": [
+        "expresión y sentencia",
+        "statement",
+        "instrucción",
+        "programa sin sentencias",
+        "imperativo y funcional",
+        "c java python",
+        "planilla de cálculo",
+        "fórmula de una celda",
+        "excel"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre una expresión y una sentencia?",
+        "¿un programa funcional no tiene instrucciones?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1.html#dos-mundos": {
+      "hash": "158aa9640d3d0f",
+      "words": [
+        "asignación",
+        "i = i + 1",
+        "variable como caja",
+        "estado de la máquina",
+        "el orden de las sentencias",
+        "while",
+        "for",
+        "goto",
+        "argumento nominal",
+        "argumento efectivo",
+        "nombre ligado a un valor",
+        "imperativo vs funcional"
+      ],
+      "questions": [
+        "¿por qué i = i + 1 no es una ecuación?",
+        "¿por qué importa el orden de las sentencias?",
+        "¿un nombre en scheme es una variable que cambia?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1.html#la-misma-cuenta-con-asignaciones-y-sin-ellas": {
+      "hash": "0d40fabb2716c4",
+      "words": [
+        "sacar las asignaciones",
+        "reescribir sin variables",
+        "ecuación cuadrática",
+        "raíces de una cuadrática",
+        "bhaskara",
+        "discriminante",
+        "un nombre un valor",
+        "orden de las líneas",
+        "+nan.0",
+        "set!",
+        "let*",
+        "list",
+        "sqrt"
+      ],
+      "questions": [
+        "¿cómo escribo un cálculo sin asignaciones?",
+        "¿cómo calculo las raíces de una ecuación cuadrática?",
+        "¿por qué da +nan.0?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1.html#programar-sin-asignacion-como-programar-sin-goto": {
+      "hash": "18370afcc577c2",
+      "words": [
+        "programación estructurada",
+        "goto",
+        "por qué no usar asignaciones",
+        "ventajas de no asignar",
+        "dividir en módulos",
+        "composición",
+        "variables globales",
+        "estado compartido",
+        "razonar sobre un programa"
+      ],
+      "questions": [
+        "¿qué se gana programando sin asignación?",
+        "¿qué tiene que ver la programación funcional con quitar el goto?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1.html#que-es-y-como-se-calcula": {
+      "hash": "1ae1da84e4e8d0",
+      "words": [
+        "qué es y cómo calcularlo",
+        "especificación y algoritmo",
+        "definición por una propiedad",
+        "raíz cuadrada",
+        "método de herón",
+        "aproximar la raíz de 2",
+        "comprobar una respuesta",
+        "tolerancia",
+        "error de redondeo",
+        "2.0000000000000004",
+        "sqrt",
+        "abs",
+        "and"
+      ],
+      "questions": [
+        "¿por qué (sqrt 2) al cuadrado no da 2?",
+        "¿cómo compruebo si un número es la raíz de otro?",
+        "¿qué diferencia hay entre definir qué es algo y cómo se calcula?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1.html#un-if-que-vale-algo": {
+      "hash": "1bbdee8325adb2",
+      "words": [
+        "if como expresión",
+        "if devuelve un valor",
+        "if dentro de una cuenta",
+        "sentencia contra expresión",
+        "operador ternario",
+        "?: de java",
+        "a if c else b",
+        "condicional que vale algo",
+        "elegir el procedimiento con if",
+        "rama que no se evalúa",
+        "if",
+        "string-append",
+        "number->string",
+        "let"
+      ],
+      "questions": [
+        "¿por qué el if de scheme devuelve un valor?",
+        "¿cuál es el equivalente del operador ternario en scheme?",
+        "¿puedo poner un if como argumento de una función?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-1.html#un-programa-es-una-funcion": {
+      "hash": "194fb69b4acf93",
+      "words": [
+        "programa como función",
+        "entrada y salida",
+        "dominio",
+        "componer funciones",
+        "composición de funciones",
+        "función matemática",
+        "dividir en funciones chicas",
+        "misma entrada misma salida",
+        "acotar un valor",
+        "max",
+        "min",
+        "cond",
+        "case",
+        "map"
+      ],
+      "questions": [
+        "¿por qué se dice que un programa es una función?",
+        "¿cómo armo un programa componiendo funciones?",
+        "¿cómo limito un número a un rango?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-2.html": {
+      "hash": "0680df54df213a",
+      "words": [
+        "orden de evaluación",
+        "evaluar en cualquier orden",
+        "calcular en paralelo",
+        "expresión sin asignaciones",
+        "seudofunción",
+        "pseudofunción",
+        "función que cambia una global",
+        "efecto lateral",
+        "side effect",
+        "evaluation order"
+      ],
+      "questions": ["¿importa el orden en que se evalúa una expresión?", "¿qué es una seudofunción?"]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-2.html#dos-ordenes-un-valor": {
+      "hash": "0094409c2a39a8",
+      "words": [
+        "reducir a mano",
+        "evaluar paso a paso",
+        "de izquierda a derecha",
+        "de derecha a izquierda",
+        "reducción",
+        "sustituir el operando",
+        "modelo de sustitución",
+        "valor según el contexto",
+        "traza de evaluación",
+        "let",
+        "define",
+        "car",
+        "cdr",
+        "cons",
+        "variable no definida"
+      ],
+      "questions": [
+        "¿da lo mismo evaluar de izquierda a derecha o de derecha a izquierda?",
+        "¿cómo reduzco una expresión a mano paso a paso?",
+        "¿por qué me da variable no definida fuera del let?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-2.html#por-que-no-importa": {
+      "hash": "1222514ae9ceee",
+      "words": [
+        "árbol de la expresión",
+        "red de caños",
+        "orden de operandos no especificado",
+        "evaluar partes en paralelo",
+        "propiedad de church-rosser",
+        "orden normal",
+        "orden aplicativo",
+        "un orden no termina",
+        "división por cero",
+        "reducir de derecha a izquierda",
+        "lambda",
+        "/"
+      ],
+      "questions": [
+        "¿en qué orden evalúa scheme los argumentos de una llamada?",
+        "¿por qué el orden de evaluación no cambia el resultado?",
+        "¿por qué ((lambda (x) 1) (/ 1 0)) da error si x no se usa?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-2.html#una-seudofuncion": {
+      "hash": "0d091d76da3b7f",
+      "words": [
+        "seudofunción",
+        "variable global",
+        "función que cuenta sus llamadas",
+        "efecto lateral",
+        "side effect",
+        "la suma deja de conmutar",
+        "misma llamada distinto resultado",
+        "estado escondido",
+        "pasar el estado como argumento",
+        "devolver resultado y estado",
+        "bandera",
+        "pascal",
+        "cons",
+        "not"
+      ],
+      "questions": [
+        "¿cómo hago pura una función que modifica una variable global?",
+        "¿por qué la misma llamada da dos resultados distintos?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3.html": {
+      "hash": "0102f36a7184c9",
+      "words": [
+        "transparencia referencial",
+        "referential transparency",
+        "reemplazar iguales por iguales",
+        "sustituir por su valor",
+        "razonamiento algebraico",
+        "strachey",
+        "planilla de cálculo",
+        "fórmula aleatoria",
+        "set!",
+        "función pura"
+      ],
+      "questions": [
+        "¿qué es la transparencia referencial?",
+        "¿por qué se puede reemplazar una expresión por otra que vale lo mismo?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3.html#el-arbol-que-se-vuelve-grafo": {
+      "hash": "077d4af1a119d6",
+      "words": [
+        "grafo dirigido acíclico",
+        "dag",
+        "nodo compartido",
+        "subexpresión común",
+        "eliminación de subexpresiones comunes",
+        "common subexpression elimination",
+        "calcular una vez y reusar",
+        "expresiones intercambiables",
+        "funciones equivalentes",
+        "polinomio de horner",
+        "evaluar un polinomio sin potencias",
+        "expt"
+      ],
+      "questions": [
+        "¿por qué una expresión con partes repetidas se puede dibujar como un grafo?",
+        "¿cuándo dos funciones son intercambiables?",
+        "¿cómo evalúo un polinomio con la regla de horner?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3.html#por-que-conviene": {
+      "hash": "0307813ab105fd",
+      "words": [
+        "ventajas de la transparencia referencial",
+        "razonar por partes",
+        "buscar errores evaluando subexpresiones",
+        "depurar sin depurador",
+        "reemplazar por función equivalente",
+        "refactorizar",
+        "demostrar con álgebra",
+        "haskell sin asignación",
+        "where",
+        "let in",
+        "tipo io",
+        "<<loop>>",
+        "referencias en ocaml",
+        "ref",
+        "!r"
+      ],
+      "questions": [
+        "¿para qué sirve que un lenguaje no tenga asignación?",
+        "¿cómo se hace un contador en haskell sin asignación?",
+        "¿cómo funcionan las referencias de ml u ocaml?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3.html#reemplazar-iguales-por-iguales": {
+      "hash": "0d782e9cbd37d4",
+      "words": [
+        "reemplazar iguales por iguales",
+        "reemplazar por su valor",
+        "subexpresión repetida",
+        "calcular una sola vez",
+        "nombrar una expresión repetida",
+        "reemplazar llamada por cuerpo",
+        "función como nombre",
+        "contexto fijo",
+        "let",
+        "define",
+        "append",
+        "cdr"
+      ],
+      "questions": [
+        "¿cómo evito calcular dos veces la misma subexpresión?",
+        "¿puedo reemplazar una llamada a función por su cuerpo?",
+        "¿para qué sirve un let si la expresión se repite?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3.html#un-contador-rompe-la-regla": {
+      "hash": "01d416cb67b3e2",
+      "words": [
+        "contador con set!",
+        "asignación",
+        "misma expresión, otro valor",
+        "estado oculto",
+        "variable escondida en un let",
+        "x+x no es 2x",
+        "el modelo de sustitución falla",
+        "begin implícito",
+        "efecto lateral",
+        "nombres que terminan en !",
+        "set!",
+        "set-car!",
+        "vector-set!",
+        "begin"
+      ],
+      "questions": [
+        "¿por qué set! rompe la transparencia referencial?",
+        "¿por qué (contador) devuelve un valor distinto cada vez?",
+        "¿qué significan los nombres que terminan en signo de admiración?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3.html#¿el-mismo-sumador": {
+      "hash": "127785c10b34ec",
+      "words": [
+        "comparar dos procedimientos",
+        "son la misma función",
+        "igualdad contra identidad",
+        "mismo objeto en memoria",
+        "procedimiento que devuelve un procedimiento",
+        "clausura",
+        "closure",
+        "intercambiables",
+        "eq? entre procedimientos",
+        "comportamiento no especificado",
+        "estado e identidad",
+        "eq?",
+        "lambda"
+      ],
+      "questions": [
+        "¿puedo usar eq? para saber si dos funciones son iguales?",
+        "¿qué diferencia hay entre igualdad e identidad?",
+        "¿dos procedimientos hechos con la misma llamada son el mismo?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-3.html#¿intercambiables": {
+      "hash": "13d1e5e65cc309",
+      "words": [
+        "función que lee una global",
+        "variable global",
+        "misma llamada otro valor",
+        "pasar el dato como argumento",
+        "función pura en python",
+        "precio con iva",
+        "expresiones intercambiables",
+        "global variable"
+      ],
+      "questions": [
+        "¿por qué una función que lee una variable global no es pura?",
+        "¿cuándo puedo poner una expresión en lugar de otra?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4.html": {
+      "hash": "09b28592566275",
+      "words": [
+        "interfaz manifiesta",
+        "entradas y salidas visibles",
+        "qué entra y qué sale",
+        "entrada escondida",
+        "salida escondida",
+        "caja negra",
+        "programa sin estado",
+        "números al azar con estado",
+        "firma de una función",
+        "signature",
+        "calculadora con memoria"
+      ],
+      "questions": [
+        "¿qué es una interfaz manifiesta?",
+        "¿cómo hace una función pura para usar estado?",
+        "¿qué es la firma de una función?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4.html#el-estado-que-entra-y-sale": {
+      "hash": "078316ee6047e9",
+      "words": [
+        "números al azar",
+        "random",
+        "semilla",
+        "seed",
+        "números seudoaleatorios",
+        "tirar un dado",
+        "pasar el estado como argumento",
+        "devolver valor y semilla",
+        "encadenar llamadas con la semilla",
+        "aleatorio",
+        "let*",
+        "car",
+        "cdr"
+      ],
+      "questions": [
+        "¿cómo genero números al azar sin variables que cambian?",
+        "¿por qué aleatorio con la misma semilla da siempre lo mismo?",
+        "¿cómo encadeno dos tiradas de dado?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4.html#la-firma": {
+      "hash": "02421175ab5a20",
+      "words": [
+        "firma de una función",
+        "type signature",
+        "tipo de los argumentos",
+        "tipo del resultado",
+        "variables de tipo",
+        "tipos genéricos",
+        "firma como dato",
+        "firma como lista citada",
+        "numero",
+        "booleano",
+        "cadena",
+        "lista-de",
+        "par-de",
+        "->",
+        "firma de map"
+      ],
+      "questions": [
+        "¿cómo escribo la firma de una función?",
+        "¿cómo escribo la firma como dato para verificar?",
+        "¿qué significan a y b en una firma?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4.html#la-raiz-como-caja-negra": {
+      "hash": "06a65d8d688292",
+      "words": [
+        "caja negra",
+        "black box",
+        "qué entra y qué sale",
+        "usar sin saber cómo calcula",
+        "firma como comentario",
+        "tipos de argumentos y resultado",
+        "raíz cuadrada de newton",
+        "probar cada pieza por separado",
+        "hipotenusa",
+        "sqrt",
+        "abs"
+      ],
+      "questions": [
+        "¿qué es ver una función como caja negra?",
+        "¿cómo se escribe la firma de una función en un comentario?",
+        "¿necesito saber cómo está hecha una función para usarla?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4.html#por-que-conviene": {
+      "hash": "063f6e26d1fb0d",
+      "words": [
+        "ventajas de las funciones puras",
+        "entender por partes",
+        "partes independientes",
+        "interfaces angostas",
+        "estructura a la vista",
+        "probar por separado",
+        "hoare",
+        "el estado ensancha la interfaz"
+      ],
+      "questions": [
+        "¿por qué conviene que la interfaz de una función esté a la vista?",
+        "¿qué ventajas tienen las funciones puras para organizar un programa?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4.html#todo-a-la-vista": {
+      "hash": "1a93171d4326f1",
+      "words": [
+        "flujo de los datos",
+        "data flow",
+        "de dónde viene un valor",
+        "entrada escondida",
+        "caños escondidos",
+        "usar nombres definidos afuera",
+        "constante global",
+        "variable global que no cambia",
+        "función pura",
+        "define"
+      ],
+      "questions": [
+        "¿puede una función pura usar nombres que no recibe como argumentos?",
+        "¿por qué con asignaciones no se ve de dónde vienen los datos?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-4.html#un-programa-sin-estado": {
+      "hash": "0d28f665d24805",
+      "words": [
+        "programa sin estado",
+        "actualizar un archivo sin modificarlo",
+        "devolver una copia nueva",
+        "datos inmutables",
+        "immutable",
+        "inventario de un depósito",
+        "archivo maestro y movimientos",
+        "lista de asociación",
+        "aplicar a cada registro",
+        "assv",
+        "map",
+        "lambda",
+        "cons"
+      ],
+      "questions": [
+        "¿cómo actualizo datos sin modificarlos?",
+        "¿cómo se escribe un programa entero como una función?",
+        "¿cómo aplico cambios a una lista de asociación?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5.html": {
+      "hash": "01b8a5056c31af",
+      "words": [
+        "maneras de definir una función",
+        "definir por enumeración",
+        "definir por composición",
+        "definir por casos",
+        "definir recursivamente",
+        "dominio y codominio",
+        "días de un mes",
+        "tabla o regla",
+        "maclennan"
+      ],
+      "questions": [
+        "¿de qué maneras se puede definir una función?",
+        "¿cuándo conviene una tabla y cuándo una regla con casos?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5.html#cuatro-maneras-una-funcion": {
+      "hash": "1711323a9be93f",
+      "words": [
+        "cuándo definir por casos",
+        "cuándo usar recursión",
+        "elegir cómo definir una función",
+        "enumeración composición casos recursión",
+        "combinar maneras de definir",
+        "la función es su tabla",
+        "misma función distinta definición",
+        "o-exclusivo",
+        "diferencia-absoluta",
+        "primo?",
+        "cond",
+        "case"
+      ],
+      "questions": [
+        "¿cuándo conviene definir una función por casos o recursivamente?",
+        "¿una misma función se puede definir de varias maneras?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5.html#la-plantilla": {
+      "hash": "0b00357e480abd",
+      "words": [
+        "plantilla de recursión",
+        "molde para una función recursiva",
+        "caso base",
+        "caso recursivo",
+        "llamar con n - 1",
+        "recursión sobre naturales",
+        "pensar una sola capa",
+        "elevar a una potencia",
+        "repetir una cadena n veces",
+        "zero?",
+        "cond",
+        "string-append",
+        "string-length"
+      ],
+      "questions": [
+        "¿cómo escribo una función recursiva sobre un número natural?",
+        "¿qué es el caso base y el caso recursivo?",
+        "¿cómo calculo una potencia con recursión?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5.html#por-casos": {
+      "hash": "18e592a1b5f47d",
+      "words": [
+        "función definida por partes",
+        "función a trozos",
+        "piecewise",
+        "una fórmula para cada caso",
+        "diferencia absoluta",
+        "valor absoluto",
+        "casos que se superponen",
+        "orden de las cláusulas",
+        "cond",
+        "else",
+        "if",
+        "abs"
+      ],
+      "questions": [
+        "¿cómo paso una función definida por partes a scheme?",
+        "¿qué pasa si dos condiciones del cond se cumplen a la vez?",
+        "¿cuándo uso if y cuándo cond?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5.html#por-composicion": {
+      "hash": "1f6d38a5034086",
+      "words": [
+        "armar una función con otras",
+        "componer funciones",
+        "function composition",
+        "funciones chicas",
+        "encadenar funciones",
+        "constantes con nombre",
+        "caída libre",
+        "tiempo de caída",
+        "ganancia del cine",
+        "sqrt",
+        "map",
+        "define"
+      ],
+      "questions": [
+        "¿cómo divido un cálculo grande en funciones chicas?",
+        "¿qué ventaja tiene escribir varias funciones en lugar de una sola fórmula?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5.html#por-enumeracion": {
+      "hash": "1405d101bd4bb1",
+      "words": [
+        "tabla de verdad",
+        "truth table",
+        "función definida por una tabla",
+        "conectivos lógicos",
+        "negación",
+        "disyunción",
+        "implicación",
+        "o exclusivo",
+        "xor",
+        "nand",
+        "nor",
+        "equivalencia lógica",
+        "cond",
+        "eq?",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo defino una función dando su valor para cada entrada?",
+        "¿cómo armo la tabla de verdad de una función lógica?",
+        "¿cómo defino la implicación o el xor sin and ni or?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-5.html#recursivamente-cero-o-un-sucesor": {
+      "hash": "12ab42bab74dee",
+      "words": [
+        "números naturales",
+        "sucesor",
+        "predecesor",
+        "definición inductiva",
+        "dato inductivo",
+        "cero o el siguiente",
+        "naturales como lista",
+        "peano",
+        "recursión sobre números",
+        "zero?"
+      ],
+      "questions": [
+        "¿cómo se definen los números naturales de forma recursiva?",
+        "¿por qué 0 no tiene predecesor natural?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html": {
+      "hash": "0abf59bc7a8b4a",
+      "words": [
+        "modelo de sustitución",
+        "substitution model",
+        "calcular a mano",
+        "evaluar con lápiz y papel",
+        "traza",
+        "trace",
+        "reglas de evaluación",
+        "predecir el valor"
+      ],
+      "questions": ["¿qué es el modelo de sustitución?", "¿cómo calculo a mano lo que devuelve una expresión?"]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#donde-deja-de-servir-el-modelo": {
+      "hash": "0fdc2465e2c6c4",
+      "words": [
+        "límite del modelo de sustitución",
+        "asignación rompe la sustitución",
+        "un nombre con varios valores",
+        "variable como lugar",
+        "modelo de entornos",
+        "environment model",
+        "set!",
+        "sicp"
+      ],
+      "questions": [
+        "¿por qué el modelo de sustitución no sirve con set!?",
+        "¿qué modelo se usa para programas con asignación?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#la-potencia-rapida-y-por-que-termina": {
+      "hash": "12817d2b1fb1d8",
+      "words": [
+        "potencia rápida",
+        "exponenciación rápida",
+        "fast exponentiation",
+        "elevar al cuadrado la mitad",
+        "exponente par o impar",
+        "cuántas multiplicaciones",
+        "por qué termina una recursión",
+        "terminación",
+        "el argumento siempre baja",
+        "even?",
+        "quotient",
+        "zero?"
+      ],
+      "questions": [
+        "¿cómo calculo una potencia con menos multiplicaciones?",
+        "¿cómo sé que una función recursiva termina?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#la-traza-como-cadena-de-igualdades": {
+      "hash": "0447dff5039ab3",
+      "words": [
+        "traza de una función recursiva",
+        "cadena de igualdades",
+        "recursión paso a paso",
+        "operaciones pendientes",
+        "la expresión crece",
+        "producto con sumas",
+        "suma con sucesores",
+        "sucesor",
+        "predecesor",
+        "pensar una capa",
+        "zero?",
+        "if"
+      ],
+      "questions": [
+        "¿cómo escribo la traza de una función recursiva?",
+        "¿por qué la expresión crece en una recursión?",
+        "¿cómo se multiplica usando solo sumas?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#la-traza-de-una-lista": {
+      "hash": "1d5502573654d5",
+      "words": [
+        "traza con listas",
+        "recursión sobre una lista",
+        "cuadrados de una lista",
+        "transformar cada elemento",
+        "cons pendientes",
+        "listas citadas en la traza",
+        "comilla en la traza",
+        "molde transformar",
+        "cond",
+        "null?",
+        "car",
+        "cdr",
+        "cons"
+      ],
+      "questions": [
+        "¿cómo sigo paso a paso una recursión sobre una lista?",
+        "¿por qué en la traza las listas van con comilla?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#las-otras-formas-especiales": {
+      "hash": "08ffd6e763dcba",
+      "words": [
+        "regla de las formas especiales",
+        "cómo se evalúa un cond",
+        "let como lambda aplicada",
+        "define no tiene valor",
+        "and y or se detienen",
+        "evaluación perezosa",
+        "lazy evaluation",
+        "orden normal en haskell",
+        "orden aplicativo en ml",
+        "division_by_zero",
+        "qué regla usa cada paso",
+        "cond",
+        "let",
+        "and",
+        "or"
+      ],
+      "questions": [
+        "¿cómo se evalúa un cond paso a paso?",
+        "¿por qué un let es lo mismo que una lambda aplicada?",
+        "¿en qué orden evalúan los argumentos haskell y ocaml?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#las-reglas": {
+      "hash": "1d568deaf21d4f",
+      "words": [
+        "reglas de reescritura",
+        "reemplazar nombre por valor",
+        "aplicar una primitiva",
+        "reemplazar llamada por cuerpo",
+        "orden aplicativo",
+        "orden normal",
+        "applicative order",
+        "normal order",
+        "argumento nominal",
+        "argumento efectivo",
+        "parámetro formal",
+        "parámetro real",
+        "regla beta",
+        "lambda",
+        "if"
+      ],
+      "questions": [
+        "¿cuáles son las reglas del modelo de sustitución?",
+        "¿qué diferencia hay entre orden aplicativo y orden normal?",
+        "¿qué es un parámetro formal y un parámetro real?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#las-reglas-en-una-tabla": {
+      "hash": "1e632f45cd1d40",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-6.html#recursion-generativa-el-mcd-de-euclides": {
+      "hash": "0f996c8627b582",
+      "words": [
+        "máximo común divisor",
+        "mcd",
+        "gcd",
+        "algoritmo de euclides",
+        "recursión generativa",
+        "generative recursion",
+        "llamada con un dato calculado",
+        "resto de la división",
+        "la expresión no crece",
+        "sin operaciones pendientes",
+        "remainder"
+      ],
+      "questions": [
+        "¿cómo calculo el máximo común divisor con euclides?",
+        "¿qué es la recursión generativa?",
+        "¿por qué la traza del mcd no crece?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7.html": {
+      "hash": "1c8928d4b340b9",
+      "words": [
+        "razonamiento ecuacional",
+        "equational reasoning",
+        "demostrar una propiedad",
+        "probar para todos los valores",
+        "cadena de igualdades con letras",
+        "reemplazar iguales por iguales",
+        "demostración contra pruebas con ejemplos",
+        "álgebra con programas",
+        "doble del doble"
+      ],
+      "questions": [
+        "¿cómo demuestro que una función cumple una propiedad para todo n?",
+        "¿qué diferencia hay entre demostrar y probar con ejemplos?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7.html#definir-con-ecuaciones": {
+      "hash": "1091df01a5a738",
+      "words": [
+        "definición implícita",
+        "definición explícita",
+        "despejar una función de sus ecuaciones",
+        "implicación lógica",
+        "implies",
+        "conectivos con if",
+        "and or not con if",
+        "tabla de verdad",
+        "comprobar una ecuación en todas las filas",
+        "implica",
+        "if",
+        "equal?",
+        "map"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre una definición explícita y una implícita?",
+        "¿cómo defino la implicación con if?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7.html#ecuaciones-entre-expresiones": {
+      "hash": "0604210abbf273",
+      "words": [
+        "demostrar que dos expresiones son iguales",
+        "cadena de igualdades",
+        "razonamiento ecuacional",
+        "equational reasoning",
+        "justificar cada paso",
+        "usar una definición al revés",
+        "celsius y fahrenheit",
+        "números exactos e inexactos",
+        "asociatividad con decimales",
+        "error de redondeo",
+        "36.60000000000001",
+        "probar-aprox"
+      ],
+      "questions": [
+        "¿cómo demuestro que dos expresiones valen lo mismo?",
+        "¿por qué (celsius (fahrenheit 36.6)) no da exactamente 36.6?",
+        "¿qué razones puedo dar en cada paso de una demostración?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7.html#las-justificaciones-en-una-tabla": {
+      "hash": "1fb469273619c2",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7.html#las-leyes-de-los-pares": {
+      "hash": "1f46b37d777101",
+      "words": [
+        "ley del car",
+        "ley del cdr",
+        "rearmar un par",
+        "car de un cons",
+        "lista como cadena de cons",
+        "notación de listas",
+        "igualdad e identidad",
+        "equal? contra eq?",
+        "car de la lista vacía da error",
+        "cons",
+        "car",
+        "cdr",
+        "pair?",
+        "null?",
+        "eq?"
+      ],
+      "questions": [
+        "¿por qué (car (cons a b)) vale a?",
+        "¿por qué eq? da #f si rearmo el mismo par con cons?",
+        "¿cómo se escribe '(7 4 9) solo con cons?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7.html#una-capa-con-ecuaciones": {
+      "hash": "0141380d63644e",
+      "words": [
+        "confiar en la llamada recursiva",
+        "pensar en una capa",
+        "demostrar que una función recursiva es correcta",
+        "fórmula de gauss",
+        "suma de 1 a n",
+        "n(n+1)/2",
+        "caso base y paso recursivo",
+        "suponer que la llamada recursiva funciona",
+        "inducción",
+        "proof by induction",
+        "suma-hasta"
+      ],
+      "questions": [
+        "¿cómo demuestro que una función recursiva calcula una fórmula?",
+        "¿por qué suma-hasta da n(n+1)/2?",
+        "¿qué tiene que ver la recursión con la inducción?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7.html#una-ley-del-if": {
+      "hash": "1af50ef6acf1f1",
+      "words": [
+        "sacar una función afuera de un if",
+        "meter una llamada en las ramas del if",
+        "distribuir una función sobre el if",
+        "demostración por casos",
+        "if como función de tres argumentos",
+        "todo lo que no es #f es verdadero",
+        "0 es verdadero",
+        "rama que no se evalúa",
+        "ley algebraica",
+        "if",
+        "max",
+        "car"
+      ],
+      "questions": [
+        "¿puedo meter una llamada adentro de las dos ramas de un if?",
+        "¿por qué (if 0 a b) da a?",
+        "¿cómo se demuestra una ley partiendo en casos?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html": {
+      "hash": "1cd522b79bcb62",
+      "words": [
+        "contrato de una función",
+        "firma propósito ejemplos precondición",
+        "documentar una función",
+        "especificación",
+        "contract",
+        "qué devuelve una función",
+        "la firma no alcanza",
+        "escribir el contrato antes del código",
+        "promedio de una lista vacía"
+      ],
+      "questions": [
+        "¿qué es el contrato de una función?",
+        "¿alcanza la firma para saber qué hace una función?",
+        "¿qué tengo que escribir antes de definir una función?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#el-contrato-de-un-tipo": {
+      "hash": "1c260293df0c7d",
+      "words": [
+        "tipo abstracto de datos",
+        "abstract data type",
+        "abstracción de datos",
+        "constructor y selectores",
+        "separar el uso de la representación",
+        "arquetipo de un tipo",
+        "ecuaciones de un tipo",
+        "cambiar la representación",
+        "hora del día como par",
+        "barrera de abstracción",
+        "cons",
+        "car",
+        "cdr",
+        "probar"
+      ],
+      "questions": [
+        "¿cómo escribo funciones que no dependan de cómo se guardan los datos?",
+        "¿qué es un tipo abstracto de datos?",
+        "¿cómo represento una hora con un par?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#elegir-los-ejemplos": {
+      "hash": "18b9e33bc5087d",
+      "words": [
+        "qué casos probar",
+        "casos de prueba",
+        "valores borde",
+        "edge cases",
+        "un ejemplo por cláusula",
+        "probar todo el dominio",
+        "ejemplos que distinguen dos funciones",
+        "testing",
+        "función parcial",
+        "promedio de una lista vacía",
+        "probar",
+        "memq",
+        "apply",
+        "length"
+      ],
+      "questions": [
+        "¿qué valores conviene usar para probar una función?",
+        "¿por qué hay que probar los bordes de cada cláusula?",
+        "¿qué es una función parcial?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#la-receta-de-diseno": {
+      "hash": "1521c8c9172e16",
+      "words": [
+        "design recipe",
+        "htdp",
+        "pasos para escribir una función",
+        "firma propósito ejemplos definición",
+        "ejemplos antes del código",
+        "los ejemplos son las pruebas",
+        "de una tabla de ejemplos a una fórmula",
+        "precondición",
+        "argumento fuera del dominio",
+        "plantilla de una lista",
+        "fósforos",
+        "probar",
+        "integer?"
+      ],
+      "questions": [
+        "¿en qué orden escribo una función?",
+        "¿cómo saco una fórmula de una tabla de ejemplos?",
+        "¿qué hago si me pasan un argumento que no es un natural?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#las-partes-de-un-contrato": {
+      "hash": "0b3c556f54a2d7",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#los-errores-que-se-ven-venir": {
+      "hash": "0e3094be487252",
+      "words": [
+        "leer mensajes de error",
+        "cantidad incorrecta de argumentos",
+        "arity mismatch",
+        "argumento de tipo incorrecto",
+        "se esperaba number",
+        "contract violation",
+        "car de la lista vacía",
+        "mcar: contract violation",
+        "expected: mpair?",
+        "variable no definida",
+        "undefined",
+        "caso base que devuelve la lista vacía",
+        "error de tipo",
+        "comentar la línea que falla"
+      ],
+      "questions": [
+        "¿qué significa «argumento de tipo incorrecto (se esperaba number)»?",
+        "¿por qué racket dice mcar en lugar de car?",
+        "¿qué quiere decir arity mismatch?"
+      ]
+    },
+    "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#tipos": {
+      "hash": "1e2f50bcda79e9",
+      "words": [
+        "qué es un tipo",
+        "conjunto de valores con sus operaciones",
+        "tipo de datos",
+        "data type",
+        "firma de las primitivas",
+        "predicado de tipo",
+        "tipos compuestos",
+        "lista de números",
+        "par de símbolo y número",
+        "number?",
+        "string?",
+        "char-upcase",
+        "char->integer",
+        "string-append",
+        "symbol->string"
+      ],
+      "questions": [
+        "¿qué es un tipo de datos?",
+        "¿cómo pregunto si un valor es un número o una cadena?",
+        "¿qué firma tiene car?"
+      ]
+    }
+  }
+}

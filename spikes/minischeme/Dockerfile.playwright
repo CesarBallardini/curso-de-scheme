@@ -1,0 +1,5 @@
+# Headless Chromium + Playwright for checklist.mjs (lighter alternative to the mcr image).
+FROM node:24
+WORKDIR /pw
+RUN npm init -y >/dev/null && npm i --silent playwright@1.56.1 \
+ && npx playwright install --with-deps --only-shell chromium

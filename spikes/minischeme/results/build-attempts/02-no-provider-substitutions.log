@@ -1,0 +1,18 @@
+drive-compilation: read failed: read-top-level-from-file: #lang webracket/base module bridge graph extraction failed
+  file: "minischeme-page.rkt"
+  message: "webracket/base-reports->module-graph: #lang webracket/base external provider is not in the Goal 1 trial allowlist\n  unsupported providers: '(racket/kernel racket/private/letstx-scheme racket/private/case racket/private/cond racket/private/define-et-al...
+  context...:
+   /usr/share/racket/collects/racket/private/more-scheme.rkt:163:2: select-handler/no-breaks
+   /work/webracket/pkgs/webracket-lib/compiler/driver.rkt:5240:9
+   /work/webracket/pkgs/webracket-lib/compiler/driver.rkt:5171:0: drive-compilation
+   /work/webracket/pkgs/webracket-lib/compiler/cli-lib.rkt:912:0: run-webracket-compile
+
+real	0m20.211s
+user	0m18.648s
+sys	0m1.543s
+total 16
+drwxr-xr-x 4 root root 4096 Nov 30 22:40 .
+drwxr-xr-x 3 root root 4096 Nov 30 22:40 ..
+drwxr-xr-x 5 root root 4096 Nov 30 22:50 .compiled-expander-read-provider
+drwxr-xr-x 6 root root 4096 Nov 30 22:43 .provider-cache-expander-read-provider
+DONE

@@ -1,0 +1,16 @@
+
+real	1m26.067s
+user	1m22.620s
+sys	0m3.256s
+total 12076
+drwxr-xr-x 2 root root    4096 Nov 30 23:19 .
+drwxr-xr-x 3 root root    4096 Nov 30 23:19 ..
+-rw-r--r-- 1 root root  434978 Nov 30 23:19 runner.html
+-rw-r--r-- 1 root root  818641 Nov 30 23:19 runner.wasm
+-rw-r--r-- 1 root root   85700 Nov 30 23:19 runner.wasm.map.sexp
+-rw-r--r-- 1 root root 4232631 Nov 30 23:19 runner.wat
+-rw-r--r-- 1 root root   33191 Nov 30 23:19 webracket-ffi-cf3b996abff215d53662ea93f54ddd1a0aa8168e.compact.wat
+-rw-r--r-- 1 root root    9050 Nov 30 23:19 webracket-ffi-cf3b996abff215d53662ea93f54ddd1a0aa8168e.wasm
+-rw-r--r-- 1 root root 5477456 Nov 30 23:19 webracket-runtime-f6afe88d098e00780e64dba1110d9c93f543726f.compact.wat
+-rw-r--r-- 1 root root 1248481 Nov 30 23:19 webracket-runtime-f6afe88d098e00780e64dba1110d9c93f543726f.wasm
+DONE

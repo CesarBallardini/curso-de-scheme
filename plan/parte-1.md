@@ -1,0 +1,528 @@
+# Parte I — Programación funcional pura (plan detallado)
+
+## Marco
+
+- **Público**: estudiantes de segundo año que ya programaron en algún lenguaje imperativo, pero no en
+  estilo funcional.
+- **Duración**: 6 semanas, un capítulo por semana (capítulos 1 a 6), **10 a 12 h de trabajo por
+  semana** (lectura, actividades y ejercicios). Además hay cuatro proyectos integradores, uno por
+  capítulo (capítulos 7 a 10). Se puede elegir cualquiera, y el elegido se empieza en la semana 5.
+- **Dialecto**: R5RS. Sin `when`/`unless`, `do`, `for-each` ni ningún otro procedimiento que solo
+  sirva por sus efectos.
+- **Sin efectos laterales**: sin `begin`, `display`, `newline`, entrada/salida, `load`, ni nada cuyo
+  nombre termine en `!`. Cada cuerpo (`lambda`, `define`, `let`, cláusula de `cond`/`case`) tiene una
+  sola expresión después de sus `define` internos. Los resultados se muestran como valores:
+  `E ⇒ v`.
+- **Fuentes**: la semana 1 sigue el ritmo de *Teach Yourself Scheme in Fixnum Days* (caps. 1–6, en la
+  adaptación castellana de `programacion-drracket`) sin sus efectos. Las semanas 2 a 6 siguen el
+  enfoque **inductivo** de MacLennan, *Functional Programming: Practice and Theory*: lo concreto
+  antes que lo abstracto, las funciones de primer orden sobre datos antes que las de orden superior.
+  MacLennan usa notación matemática; aquí todo se escribe en Scheme (su apéndice C da la
+  correspondencia).
+- **Objetivos de la Parte I** (lo que el estudiante puede hacer al terminar):
+  1. Leer y escribir expresiones Scheme y predecir su valor con el modelo de sustitución.
+  2. Explicar qué es la transparencia referencial y reconocer cuándo una expresión la cumple.
+  3. Definir funciones puras con contrato (firma, propósito, ejemplos) y comprobarlas con ejemplos.
+  4. Diseñar funciones recursivas sobre naturales, listas y árboles, por casos, y convertir una
+     recursión en iteración con acumuladores.
+  5. Representar conjuntos, funciones finitas, registros, variantes, árboles binarios, árboles
+     n-arios y grafos con listas, y recorrerlos sin mutación.
+  6. Abstraer patrones de recursión en funciones de orden superior y usar `map`, `filtrar`,
+     `plegar`, composición y currificación.
+  7. Distinguir evaluación aplicativa, normal y diferida; programar con flujos (listas infinitas)
+     usando `delay`/`force`.
+  8. Reducir términos del cálculo lambda (variables libres y ligadas, reducción β, formas normales),
+     codificar datos en él, y probar propiedades de funciones sobre listas por inducción.
+
+## Presupuesto de tiempo por capítulo
+
+| Actividad | Horas |
+|---|---|
+| Leer el capítulo, ejecutar y modificar sus ejemplos, hacer las actividades | 4 |
+| Ejercicios marcados con ★ | 3 |
+| Resto de los ejercicios | 4 |
+| **Total** | **11** (±1) |
+
+Cada capítulo tiene sus ejercicios propios más los **problemas L-99** que le corresponden (los 88
+problemas de L-99 están en la Parte I: ver [l-99.md](l-99.md)). Los marcados con ★ son el recorrido
+mínimo de la semana y entran en las 11 h; el resto es práctica del capítulo. Dificultad de (1) a (3).
+Cada ejercicio se resuelve en el navegador con **Ejecutar** y **Verificar**.
+
+**Todo ejercicio tiene solución, toda solución tiene pruebas unitarias y las pasa en la CI.** Las
+pruebas son las mismas que corre Verificar. Todo ejemplo se explica a fondo: qué calcula y por qué,
+cada forma nueva, una traza de la evaluación si es recursivo, y variaciones para probar.
+
+## Semana 1 — Capítulo 1: Arranque rápido
+
+Fuente: Fixnum Days caps. 1–6, sin efectos. Objetivo: escribir y entender programas pequeños el
+primer día, sin teoría previa.
+
+| Sección | Contenido | Fixnum Days |
+|---|---|---|
+| 1.1 El intérprete | Leer, evaluar, imprimir; la notación `E ⇒ v`; `"¡Hola, mundo!"` como **valor**, no como salida | 1 |
+| 1.2 Datos simples | Booleanos; números exactos, racionales e inexactos; caracteres; símbolos | 2.1 |
+| 1.3 Datos compuestos | Cadenas y vectores (solo lectura y construcción); pares y listas, con su diagrama de cajas y punteros (DOT o Mermaid, lo que mejor sirva); conversiones entre tipos | 2.2–2.3 |
+| 1.4 Formas | S-expresiones; los programas son datos; `quote`; formas especiales y aplicación | 2.4, 3 |
+| 1.5 Procedimientos | `lambda`; `define`; parámetros; cantidad variable de argumentos; `apply` | 3.1–3.2 |
+| 1.6 Condicionales | `if`, `cond`, `case`, `and`, `or` | 4 (sin `when`/`unless`) |
+| 1.7 Variables léxicas | `let`, `let*`; ámbito léxico; sombreado | 5.1 (sin `fluid-let`) |
+| 1.8 Primera recursión | `letrec`; `let` con nombre; la iteración como recursión; `map` | 6 (sin `for-each`) |
+| 1.9 Otras formas | Lo que la Parte I usa y no cabe en 1.1–1.8, como anticipo con referencia hacia adelante: `delay`/`force`; la biblioteca del curso (`sort`, `aleatorio`, `probar`); el símbolo `λ` y `#\λ`; los caracteres `#\(`, `#\)` y `#\.` | — |
+
+Agregados de la auditoría de cobertura (`.progreso/cobertura-capitulo-01.md`, 1/12/2026), para que
+ningún capítulo posterior traiga una forma nueva:
+
+- **1.2:** `even?`, `odd?`, `zero?`, `positive?` y `negative?`, en la tabla de la calculadora. Los
+  usan ya 1-1-01 y 1-2-03.
+- **1.5:** `procedure?` (lo usa 1-2-03), y procedimientos guardados en listas.
+- **1.6:**
+  - `member`, `memv` y `memq`;
+  - listas de asociación con `assq`/`assv`/`assoc`, como anticipo de la 3.9;
+  - `cond` con `=>`, junto a `assv` (decisión del autor);
+  - los predicados de caracteres (`char-alphabetic?`, `char-numeric?`, `char-whitespace?`,
+    `char-upper-case?`, `char-lower-case?`), en una tabla.
+- **1.7:** un procedimiento que devuelve un procedimiento, `((f 2) 3)`.
+- **1.8:** `reverse`, y una nota: `let` con nombre reemplaza a `do`.
+- **Fuera de la Parte I:** `do`, `for-each`, `eval` y las macros. `make parte-1` los rechaza.
+
+Se deja fuera de Fixnum Days: `begin` y la secuenciación (3.3), `display`/`newline`, `set!`,
+`fluid-let`, `when`/`unless`, mutadores de cadenas y vectores.
+
+Ejercicios tipo: predecir valores; escribir `area-circulo`, `promedio`, `signo`; clasificar
+caracteres con `cond`/`case`; manipular pares y listas con `car`/`cdr`/`cons`; primeras recursiones
+(`factorial`, `suma-hasta`).
+
+## Semana 2 — Capítulo 2: Funciones y transparencia referencial
+
+Fuente: MacLennan cap. 1 (y 2.2, 2.5). Objetivo: entender **por qué** se programa sin asignación.
+
+| Sección | Contenido | MacLennan |
+|---|---|---|
+| 2.1 Expresiones y sentencias | El mundo de las expresiones frente al de las sentencias; un programa es una función; qué es frente a cómo se calcula; programar sin asignación como programar sin `goto`. Primer contraejemplo con `set!` (la cuadrática) | 1.1–1.2 |
+| 2.2 El orden de evaluación no importa | Independencia del orden en expresiones puras; la seudofunción que la rompe (seudo-Pascal) | 1.3 |
+| 2.3 Transparencia referencial | Reemplazar iguales por iguales; el árbol que se vuelve grafo; identidad frente a igualdad; segundo contraejemplo con `set!` (el contador) | 1.4 |
+| 2.4 Interfaces manifiestas | Todo entra por los argumentos y sale como resultado; el estado que entra y sale (`aleatorio`); **la firma** como forma escrita de la interfaz | 1.5–1.6 |
+| 2.5 Definir funciones | Por enumeración, por composición, por casos; recursivamente: el natural como dato inductivo y su plantilla de dos preguntas. Aquí `primo?` (L-99 P31) | 1.7–1.8 |
+| 2.6 El modelo de sustitución | Reglas numeradas, con variante aplicativa y normal; la traza como cadena de igualdades; recursión generativa y terminación (`mcd` P32, `mcd` iterativo y `mcm`, potencia rápida, P33); dónde deja de servir el modelo | 1.8 |
+| 2.7 Razonamiento ecuacional | Definición implícita y explícita; leyes del `if` y de los pares; demostraciones guiadas | 1.8, 2.2 |
+| 2.8 Contratos | Tipos y firmas; la receta (firma, propósito, ejemplos); elegir los ejemplos; errores y precondiciones; el contrato de un tipo: firmas y ecuaciones antes que la representación | 2.2, 2.5, 4.x |
+
+Ejercicios tipo: definir `no`, `o`, `implica` por enumeración y por composición (como MacLennan);
+trazas de sustitución; decidir si dos expresiones son intercambiables (Horner); ponerle nombre y
+firma a una función dada; citar la regla de cada paso de una traza; extender una definición a los
+enteros por casos; elegir la justificación de cada paso de una demostración; diseñar con la receta;
+escribir las ecuaciones de un tipo antes de representarlo; escribir el contrato de funciones dadas.
+
+Recuadros Haskell / ML del capítulo: sin asignación por diseño (2.3); ecuaciones, patrones y guardas
+(2.5); firmas, inferencia y polimorfismo (2.8). Los contraejemplos con `set!` son los dos de arriba;
+los otros (seudofunción, bandera global, función de Python, `if` de Java) se escriben en otro
+lenguaje, también dentro de `::: contraejemplo`. `primo?` y `mcd` (`1-8-08` y `1-8-26` del capítulo 1)
+se mudaron aquí el 2/12/2026 como `2-5-02` y `2-6-18`.
+
+**Cerrado el 3/12/2026.** 29 ejemplos y 100 ejercicios: 13 ★, en el texto de cada sección, y 87 de
+práctica, de los que 14 forman el recorrido sugerido. La semana suma 11 h: 3 h 50 de lectura,
+3 h 10 de ★ y 4 h de práctica sugerida. El catálogo es `catalogo-parte-1/capitulo-02.md`, que
+`make catalogo` hace cumplir.
+
+## Semana 3 — Capítulo 3: Recursión sobre secuencias, conjuntos y funciones finitas
+
+Fuente: MacLennan caps. 3–4 (y 2.3–2.4). Objetivo: dominar la recursión sobre listas por casos y
+usarla para representar conjuntos y funciones finitas.
+
+| Sección | Contenido | MacLennan |
+|---|---|---|
+| 3.1 Listas como secuencias | Primitivas: `null?`, `car`, `cdr`, `cons`; explorar sus leyes | 2.3–2.4 |
+| 3.2 Seleccionar elementos | `n-esimo`, `ultimo`, `pertenece?` | 3.2 |
+| 3.3 Concatenar | `concatenar`, `invertir` | 3.3 |
+| 3.4 Reducir | `suma`, `producto`, `longitud`, `maximo` | 3.4 |
+| 3.5 Transformar y filtrar elemento a elemento | `duplicar-todos`, `cuadrados` (todavía sin orden superior); el molde «filtrar»: quitar todas las apariciones, quedarse con los que cumplen | 3.5 |
+| 3.6 Generar, comparar y ordenar | `rango`, `repetir`; escribir `iguales?`; `eq?`, `eqv?`, `equal?`; insertar en una lista ordenada, ordenamiento por inserción, mezcla de dos listas ordenadas | 3.6–3.7 |
+| 3.7 Recursión de cola y acumuladores | Proceso recursivo frente a iterativo; posición de cola; el acumulador y su invariante; `let` con nombre; `invertida` lineal; el estado explícito (la semilla de `aleatorio` pasada de mano en mano) | 3.9 |
+| 3.8 Conjuntos finitos | Listas sin repetidos: `pertenece?`, `agregar`, `union`, `interseccion`, `diferencia` | 4.1–4.4 |
+| 3.9 Funciones finitas | Listas de asociación; `assoc`, `assq`; buscar, extender, componer | 4.9–4.11 |
+| 3.10 Cuánto cuesta un proceso (optativa) | Contar pasos devolviéndolos como valor; orden de crecimiento (Θ solo mencionada); potencia rápida; recursión en árbol (dar cambio, combinaciones, triángulo de Pascal); costo de los ordenamientos, de las operaciones de conjuntos y de las tablas. Seis ejemplos y ningún ★; 38 ejercicios de práctica | 3.8, 4.5, 4.11 |
+
+Plantilla del capítulo: "Recursión sobre una lista" (caso vacío, caso `cons`).
+
+Ejercicios tipo: los de cada sección, más operaciones de conjuntos y un diccionario con listas de
+asociación.
+
+**Presupuesto.** 3.1–3.9: 3 h 55 min de lectura, 14 ★ (3 h 20 min) y 4 h de práctica elegida: 11 h
+15 min. **3.10 es optativa y queda fuera de las 11 h** (30 min de lectura, sin ★). Va al final para no
+renumerar 3.8 y 3.9, que citan `l-99.md`, el capítulo 1, 4.7 y los proyectos, y para medir las
+operaciones que esas secciones acaban de escribir. La 3.7 se partió en dos porque traía 254 ids
+fuente: la recursión de cola (que el programa de FRSF nombra) quedó en 3.7 y el costo pasó a 3.10.
+Recuadros Haskell / ML: patrones y firmas (3.1, 3.4), listas por comprensión y `zipWith` (3.5), el
+acumulador perezoso (3.7), tipo abstracto de conjuntos (3.8), `lookup` con `Maybe` (3.9).
+
+## Semana 4 — Capítulo 4: Árboles y grafos
+
+Fuente: MacLennan cap. 5, ampliado con árboles n-arios y grafos. Objetivo: representar estructuras
+recursivas con listas y recorrerlas sin mutación: cada operación devuelve una estructura nueva.
+
+| Sección | Contenido | MacLennan |
+|---|---|---|
+| 4.1 Registros y variantes | Productos de tipos (constructor, selectores, predicado); sumas de tipos (variantes etiquetadas, despacho con `case`); interfaz antes que representación (el estado de un juego con tres representaciones intercambiables); el tipo recursivo como puente a los árboles | 5.1–5.2 |
+| 4.2 Árboles binarios | Representación `(valor izq der)`. El primer ejemplo escribe el mismo árbol con `'()` y con `'nil` como árbol vacío: la representación es un detalle. Después, con constructores y selectores (`crea-arbol`, `arbol-raiz`, `arbol-vacio?`, …), el mismo código sirve para las dos. Desde ahí cada ejemplo usa la notación que más le conviene, en general la concreta con `'()`, que es más compacta. Contar nodos y hojas; altura; espejo; recorridos en preorden, inorden y postorden | 5.3 |
+| 4.3 Árboles binarios de búsqueda | Buscar; insertar devolviendo un árbol nuevo (el viejo sigue intacto y comparte estructura); construir desde una lista; ordenar con un recorrido inorden | 5.3 |
+| 4.4 Árboles n-arios | Nodo con lista de hijos `(valor hijo …)`; recursión mutua árbol/bosque; tamaño, altura, buscar, caminos de la raíz a cada hoja; ejemplos: árbol genealógico, árbol de directorios | — |
+| 4.5 Listas anidadas como árboles | Las S-expresiones son árboles: `contar-atomos`, `aplanar`, `profundidad`, `sustituir` (recursión sobre `car` y `cdr`) | — |
+| 4.6 Expresiones aritméticas | Árboles de expresión; valor de una expresión constante; variables por sustitución; tabla de verdad (L-99 P47); pasar a posfija, prefija e infija. El entorno (lista de asociación) es la primera etapa del capítulo 10 | 5.5–5.9 |
+| 4.7 Grafos | Listas de adyacencia como función finita (sección 3.9); dirigidos y no dirigidos; vecinos; recorrido en profundidad con la lista de visitados **pasada como argumento**; nodos alcanzables; camino entre dos nodos; recorrido en anchura con una cola representada como lista; por qué la búsqueda ingenua no termina en un grafo con ciclos; de la lista de aristas a la lista de adyacencia (P80). La búsqueda genérica con la agenda como parámetro es del capítulo 7 | — |
+
+Plantilla del capítulo: "Recursión sobre un árbol" (un caso por variante; una llamada recursiva por
+cada hijo).
+
+Ejercicios tipo: medir y transformar árboles binarios; un árbol de búsqueda como diccionario;
+`aplanar` y `profundidad` de listas anidadas; preguntas sobre un árbol genealógico n-ario
+(descendientes, generaciones); el valor de una expresión y su tabla de verdad; en un grafo de
+ciudades, ¿hay camino de A a B?, ¿cuáles son alcanzables?; ¿tiene ciclos? (`4-7-12`, de práctica,
+dificultad 3).
+
+## Semana 5 — Capítulo 5: Funciones de orden superior
+
+Fuente: MacLennan cap. 6. Objetivo: reconocer los patrones de los capítulos 3 y 4 y abstraerlos.
+
+| Sección | Contenido | MacLennan |
+|---|---|---|
+| 5.1 Funciones como valores | Pasar y devolver funciones; guardarlas en listas; `map` derivado de `cuadrados` y `duplicar-todos`; estrategias como funciones | 6.1–6.2 |
+| 5.2 Abstracción funcional | `lambda` sin nombre; extraer el patrón común (sumatorias, combinar n copias, `insert-g`); `map` sobre listas anidadas y sobre los hijos de un árbol n-ario; combinaciones | 6.3–6.4 |
+| 5.3 Secciones y currificación | Fijar un argumento; funciones de un argumento que devuelven funciones | 6.5–6.6 |
+| 5.4 Filtrar | Escribir `filtrar` (R5RS no lo trae) | 6.7 |
+| 5.5 Componer y construir | `componer`; aplicar varias funciones al mismo argumento | 6.8–6.10 |
+| 5.6 Reducir y acumular | Escribir `plegar-derecha` y `plegar-izquierda`; reescribir el cap. 3 con ellos; `plegar-arbol` para árboles binarios y n-arios | 6.11–6.12 |
+| 5.7 Funciones constantes, construcción condicional y datos hechos de funciones | `constante`, `identidad`, `condicional`; conjuntos como predicados, secuencias por mensajes | 6.13–6.14, 7.2 |
+| 5.8 Funcionales recursivos | Funcionales definidos recursivamente | 6.16 |
+| 5.9 Búsqueda | Generar y probar con `mapeo-aplanado` y `filtrar` (ocho reinas); la mejor elección (mochila); los demás acertijos de L-99 (P83, P85, P94), en la práctica | — |
+
+Recuadros Haskell / ML del capítulo: los de cada sección; las listas por comprensión se presentan en
+5.4 (un generador y un filtro) y en 5.9 (dos generadores); el recuadro del capítulo 6 conserva solo
+las comprensiones infinitas. El final del capítulo presenta los proyectos 7 a 10 (último párrafo de
+`seccion-5-9.md` y una sección `## Proyectos` en `index.md`). Desde el capítulo 5, una solución de los
+capítulos 3 y 4 que se reescribe con orden superior cita el ítem del 5 que lo hace, en lugar de
+repetir la versión. Presupuesto: 4 h 05 de lectura y 13 ★ (3 h 15) más 4 h de práctica: 11 h 20.
+
+## Semana 6 — Capítulo 6: Evaluación diferida y cálculo lambda
+
+Fuente: MacLennan caps. 7, 8 y 12 (y 1.3). Objetivo: cubrir los temas del programa de Paradigmas de
+Programación de UTN que el resto de la Parte I no trata: orden de evaluación, evaluación diferida y
+listas infinitas, cálculo lambda y prueba por inducción (ver
+[utn-paradigmas-programa.md](utn-paradigmas-programa.md)).
+
+| Sección | Contenido | MacLennan |
+|---|---|---|
+| 6.1 Orden de evaluación | El resultado de un cálculo que no termina se escribe ⊥ (en el texto; en las respuestas de Verificar es el símbolo `no-termina`). Aplicativo (por valor) y normal (por nombre); qué cambia y qué no cuando las expresiones son puras; `if` como forma especial | 1.3, 12.1–12.4 |
+| 6.2 Evaluación diferida | Promesas con `delay` y `force` (R5RS); evaluar solo cuando hace falta y una sola vez | 7.6–7.7 |
+| 6.3 Flujos y listas infinitas | Un flujo como `(cons a (delay resto))`, sin macros; naturales, Fibonacci, la criba de Eratóstenes; tomar los primeros n; `map` y `filtrar` sobre flujos; una secuencia infinita como función de los naturales (sin compartir lo calculado) | 7.5–7.7 |
+| 6.4 Cálculo lambda: sintaxis | Términos; variables libres y ligadas; sustitución sin captura. Los términos se representan como listas y se manipulan con las técnicas del cap. 4. La función del curso escribe términos en la notación de la cátedra; el lector de esa notación es la primera etapa del capítulo 9, y Verificar usa la copia oculta | 8.2–8.4 |
+| 6.5 Reducción y formas normales | Reducción β (el modelo de sustitución del cap. 2 es eso); redex; estrategias normal y aplicativa; forma normal, su existencia y su unicidad (Church-Rosser, sin demostración); términos sin forma normal; grafo de reducción (Mermaid, con los términos de los nodos y las reducciones de las aristas en KaTeX; es un ejercicio propio, `6-5-06`, que ninguna fuente trae) | 8.5, 9.3, 12.x |
+| 6.6 Codificar datos | Booleanos, pares y numerales de Church, escritos como `lambda` de Scheme y como términos; los naturales de MacLennan (cero, sucesor, predecesor) | 8.8–8.13 |
+| 6.7 Recursión sin nombres | Y en el cálculo (orden normal) y Z en Scheme (expansión η); el ★ es una suma que se recibe a sí misma, de dificultad 2 | 8.12, 12.9 |
+| 6.8 Prueba por inducción | Inducción estructural sobre listas y sobre naturales: probar propiedades de funciones de los capítulos 3 a 5 (listas, conjuntos, tablas, orden superior) y de flujos, a partir de sus definiciones | 3.x, 4.6 |
+
+Las secciones 6.4 a 6.7 se leen solas (solo suponen el cap. 1 y el modelo de sustitución del cap. 2):
+el programa de FRSF dicta el cálculo lambda (Unidad 6) antes que Scheme (Unidad 7), y una cursada que
+siga ese orden las puede leer en la segunda semana. Su texto y sus ★ se resuelven a mano o con tablas
+de filas; la práctica que escribe funciones sobre términos dice qué supone (4.5, 5.x).
+
+Recuadros "La misma idea en Haskell / ML" de este capítulo: 6.1 la evaluación estricta de ML (y el
+`si` como función en Haskell); 6.2 la evaluación perezosa por omisión de Haskell; 6.3 `take 10 [1..]`,
+`iterate`, `zipWith` y listas por comprensión infinitas; 6.4 `\x -> e`, currificación, `let` y
+`where`; 6.6 el tipo de un numeral de Church y `data`; 6.7 por qué `\x -> x x` no tipa, y `let rec`;
+6.8 razonamiento ecuacional sobre ecuaciones con patrones.
+
+Ejercicios tipo: decidir el valor de expresiones bajo cada orden de evaluación; los primeros n primos
+de un flujo infinito; reducir términos paso a paso; sumar y multiplicar numerales de Church; probar
+`(longitud (concatenar a b)) = (+ (longitud a) (longitud b))` por inducción.
+
+## Capítulos 7 a 10 — Proyectos integradores
+
+Son cuatro proyectos, cada uno en su propio capítulo, que se pueden elegir en cualquier momento del
+curso.
+
+- Cada capítulo empieza con la lista de secciones que supone, así que se puede asignar apenas se
+  cubrieron.
+- El final del capítulo 5 los presenta, para que el proyecto elegido empiece en la semana 5 y no
+  cargue entero la semana 6.
+- Cada capítulo divide su proyecto en etapas, una por sección, y cada etapa tiene sus pruebas de
+  **Verificar**.
+
+El alcance y las fuentes de cada uno están en
+[cursos-anteriores.md](cursos-anteriores.md), sección 5.
+
+| Capítulo | Contenido | Supone |
+|---|---|---|
+| 7 Rutas en un mapa | Un grafo de ciudades, con la distancia y los kilómetros de tierra de cada tramo. Vecinos; caminos sin ciclos; búsqueda en profundidad y en anchura con una misma función de orden superior (solo cambia la agenda); la ruta más corta que no supera un máximo de tierra. Opcional: un flujo de caminos ordenados por longitud | 3.9, 4.7, 5.4–5.6 (6.3 para lo opcional) |
+| 8 Una base de datos | Registros de un dominio (un torneo, una biblioteca, una planilla de notas), con el formato del ejercicio 4 de los parciales de FRSF. Consultas de primer orden; funciones que devuelven funciones; seleccionar, proyectar y unir; una pregunta final sobre una lista infinita | 3.9, 4.1, 5.3–5.6, 6.3 |
+| 9 Un reductor del cálculo lambda | Leer la notación de la cátedra. Variables libres y ligadas; lista de redex; sustitución sin captura; un paso β en orden normal y en orden aplicativo; forma normal con un tope de pasos; el grafo de reducción de un término chico; numerales de Church como datos de prueba. Etapa final optativa: un evaluador por sustitución con primitivas (las filas de `scheme-1`) | 4.5, cap. 5, 6.4–6.7 |
+| 10 Un evaluador de expresiones | Expresiones con variables y un entorno como lista de asociación (la evaluación con entorno que 4.6 dejó para aquí). Una tabla de operadores; `if`; derivación simbólica con simplificación; leer las notaciones posfija e infija (de la secuencia al árbol) y evaluar la posfija con una pila; los errores como símbolos. Etapa final optativa: `lambda` y clausuras (`TSPL-12.7-ej1`, versión pura) | 3.9, 4.1, 4.6, cap. 5 |
+
+El proyecto 8 recibe como dominios alternativos los parciales de FRBA, la carrera de chocobos
+(`MK-CH-1..11`) y las guías `FRBA08-G5-2` y `FRBA08-G5-3`. Las máquinas abstractas CC, SCC, CEK y CK
+(*Programming Languages and Lambda Calculi*, cap. 7) **no** entran en los proyectos: van a la Parte IV.
+Otras filas de los bancos que los catálogos mandan a los capítulos 7 a 10 o a las Partes II a IV están en
+la tabla «Fuera» del catálogo de cada capítulo (`catalogo-parte-1/capitulo-0N.md`, o
+`borrador-capitulo-0N.md` mientras el capítulo se escribe).
+
+El reductor del capítulo 9 también es el motor con que **Verificar** comprueba los ejercicios de
+reducción de 6.4–6.7. Las pruebas ocultas de esos ejercicios usan una copia de la solución.
+
+## Infraestructura que la Parte I necesita
+
+- Bloques editables con **Ejecutar** (resultados `⇒ v` por cada forma) y, en los ejercicios,
+  **Verificar** (pruebas ocultas, los mismos casos que verifica la CI).
+- Chequeos automáticos:
+  - Solo R5RS (`make parte-1`).
+  - Pureza (`make pureza`): una lista de formas prohibidas y un solo cuerpo.
+  - Cobertura del catálogo (`make catalogo`).
+  - Valores `; ⇒` de los ejemplos y pruebas de las soluciones (`make test`).
+- **Entorno de ejecución: Guile Hoot 0.9.0, fijado**
+  ([comparativa-runtimes.md](comparativa-runtimes.md)):
+  - Números exactos grandes y racionales.
+  - Recursión de cola en espacio constante.
+  - Recursión no final profunda.
+  - Errores en castellano.
+  - Detener: termina el Web Worker y lo vuelve a crear.
+- **Biblioteca del curso**, precargada en cada bloque:
+  - Pruebas: `probar`, `probar-aprox` y `probar-error`.
+  - Primitivas que Hoot no trae: `sort` (estable), y `(aleatorio semilla n)`, un generador
+    pseudoaleatorio puro que devuelve el par `(k . siguiente-semilla)`.
+- **Estado:** la infraestructura está construida y `make check` la verifica; el `README.md` del
+  repositorio describe las directivas de Markdown, la biblioteca y los objetivos de `make`.
+- **Todos los ejercicios y ejemplos disponibles** para la Parte I entran en el curso:
+  - **Fuentes:** los inventarios de [banco-de-ejercicios/](banco-de-ejercicios/), [L-99](l-99.md),
+    el material de la FRSF ([cursos-anteriores.md](cursos-anteriores.md)), MacLennan, TSPL4 y
+    Fixnum Days.
+  - **Catálogo:** `catalogo-parte-1/capitulo-NN.md` asigna cada uno a un ítem del curso.
+  - **Duplicados:** se funden en un ítem que acredita todas las fuentes.
+  - **Lo que no es tema de la Parte I** se lista con el motivo y la parte a la que pasa.
+- **Páginas por capítulo**:
+  - **La portada** (`index.md`) tiene la introducción, los objetivos, el tiempo estimado, la lista
+    de secciones y, al cerrar el capítulo, los ejercicios, el resumen y los temas que se retoman.
+  - **El texto**, una página por sección (`seccion-N-M.md`, encadenadas con `prev`/`next`), tiene
+    los ejemplos trabajados y un camino ★ de 20 a 30 ejercicios, pensado para 10–12 h por semana.
+  - **Una página de práctica por sección** (`practica-N-M.md`) reúne el resto de los ejercicios,
+    ordenados por dificultad.
+  - **Una página de soluciones por sección** (`soluciones-N-M.md`).
+- **Formato de los archivos** (ver `README.md`, «Un ejemplo» y «Un ejercicio»):
+  - **Ejemplos:** `ejemplos/capitulo-NN/N-M-<nombre>.scm`, con `; ⇒ v` después de cada forma.
+  - **Ejercicios:** `ejercicios/capitulo-NN/N-M-KK-<nombre>.scm`, con tres secciones (`propuesto`,
+    `solucion` y `pruebas`) y una cabecera `; fuentes:`. Las preguntas de «predecir el valor», de
+    clasificación y de «escribir» van en tablas al final del archivo (`;;; contexto`,
+    `;;; predecir`, `;;; clasificar`, `;;; escribir`), solas o después del código; la página las
+    muestra con `::: predecir <id>`. La gramática está en `src/core/predict/predict-file.ts` y en
+    el README.
+
+## Decisiones
+
+- **Tres referencias para cada ejemplo y cada ejercicio** (pedido del autor, 3/12/2026). Todo
+  el código de la Parte I se compara entre Racket 9.0 con R5RS (`#lang r5rs` o `plt-r5rs`),
+  Hoot 0.9.0 y el informe R5RS, para ver si obedece al informe.
+  - **Qué se compara:** cada forma con `; ⇒` de un ejemplo, cada fila de una tabla (`predecir`,
+    `escribir`), y la solución, las alternativas y las pruebas de cada ejercicio.
+  - **Desvío:** un valor o un error distinto entre Racket y Hoot; un comportamiento que el
+    informe deja sin especificar (como `eq?` entre procedimientos) o que depende de la
+    implementación (complejos, exactitud de `sqrt`); o algo que contradice el informe.
+  - **Todo desvío se informa:**
+    - en el registro [desvios-r5rs.md](desvios-r5rs.md), con la forma, los dos valores y lo
+      que dice el informe (sección);
+    - en el texto de la página, cuando el estudiante lo puede ver, con los dos valores;
+    - en el informe del agente que escribe la sección.
+  - **Hecho (3/12/2026): `make racket`.** Corre en Hoot y en Racket 9.0 con R5RS cada programa
+    de `make ejemplos` y `make ejercicios` y compara cada `; ⇒`, cada fila de las tablas y cada
+    prueba de cada solución. Racket corre en Docker (`tools/node-racket/Dockerfile`), igual en
+    la laptop y en la CI; entra en `make check` y en el flujo «Ejemplos».
+  - **Cómo se registra:** la columna `Clave` de [desvios-r5rs.md](desvios-r5rs.md) nombra el
+    tipo de desvío, con una regla en `src/core/deviations/rules.ts`, y «Dónde» lista los ids de
+    los archivos. Una diferencia de un tipo conocido en un archivo no listado, o una que ninguna
+    regla reconoce, hace fallar `make racket`, que imprime el id a agregar o la fila nueva. Cada
+    sección corre `make racket e=N-M` (ver `.progreso/brief-seccion.md`).
+  - **Sigue a mano:** lo que el informe deja sin especificar y en lo que los dos coinciden (`eq?`
+    entre procedimientos), que no aparece como diferencia; su fila no tiene regla.
+  - Racket 9.0 también está en esta laptop (Chocolatey), en `C:\Program Files\Racket\`
+    (`Racket.exe`, `plt-r5rs.exe`), fuera del `PATH` de Git Bash, para probar una forma suelta.
+
+- **«Predecir el valor» con interacción inmediata** (pedido del autor, 1/12/2026). El formato
+  `(define respuesta-N ...)` con Verificar era confuso y poco legible.
+  - **En la página:** cada pregunta es una fila con la expresión, una casilla y el resultado.
+  - **Momento de la comprobación:** cada fila tiene un botón con un ícono, «Comprobar»; al
+    hacer clic (o al apretar Enter en la casilla) el navegador evalúa la expresión en Hoot y la
+    compara con la respuesta. Muestra ✓ o ✗ enseguida, sin el Verificar de todo el ejercicio.
+  - **Tras un ✗:** se puede reintentar, y un botón «Ver el valor» por fila muestra el valor y deja
+    la fila marcada como vista.
+  - **Comparación:** la respuesta se escribe como la imprime el intérprete, más tres palabras:
+    `error`, `no-termina` y `procedimiento`.
+  - **Respuestas fuera de la página:** el navegador las calcula, así que no viajan en el HTML.
+  - **Clasificaciones** (¿expresión, definición o error?, ¿forma especial o procedimiento?): un
+    menú por fila que se corrige al elegir. La respuesta viaja en la página, codificada.
+  - **En el archivo:** se usa la notación de los ejemplos, `expresión ; ⇒ valor`. La integración
+    continua comprueba cada valor contra Hoot.
+  - **Una cuarta palabra, `nada`,** para una forma que no devuelve ningún valor (un `define`,
+    `(if #f #f)`): 1-5-11 pregunta si un `define` da error.
+  - **Filas «escribir»** (elección del autor, fase 2): para las preguntas que piden escribir una
+    expresión (1-3-05, 1-4-11, 1-6-19). Cada fila tiene un pedido en prosa, una casilla y el botón
+    Comprobar (o Enter). El navegador evalúa la expresión del estudiante después del contexto y
+    compara su valor con el de la expresión de la solución, que viaja codificada, como las
+    clasificaciones, porque el valor esperado se calcula en el navegador. Las restricciones de
+    forma (solo `car` y `cdr`; solo `list`, `cons` y `append`) no se comprueban: la solución lo
+    dice en un párrafo «Lo que Verificar no ve».
+  - **Reglas de la Parte I en las filas** (decisión del autor):
+    - una fila de clasificación no se ejecuta, así que se lee como un bloque `sin-ejecutar`;
+    - una fila que espera `error` saltea solo la regla de nombres no definidos; las formas
+      excluidas y la pureza se siguen aplicando;
+    - una trampa que las reglas prohíben a propósito (1-7-18, `(cond (> 2 5) (+ 2 5) (* 2 5))`,
+      un `begin` implícito) sigue siendo pregunta: una línea `; contraejemplo` antes de la fila la
+      deja fuera de `make pureza` y `make parte-1`, como un `::: contraejemplo`, y su solución
+      explica la trampa. Las filas que se ejecutan no quedan eximidas de la regla del cuerpo en
+      general.
+  - **Migración:** las preguntas en prosa pasan a menús de clasificación o a filas «escribir»;
+    los pares (tipo valor) se separan en una fila de clasificación y una de predecir; los
+    ejercicios mixtos conservan su parte de código con Verificar, con nombres descriptivos en
+    lugar de `respuesta-N`, que no queda en ningún lugar del curso.
+
+- **El capítulo 1 es una clase que se lee de una vez** (pedido del autor, 1/12/2026).
+  - **Objetivo:** que el estudiante arranque conociendo todas las clases de S-expresiones que usa la
+    Parte I, para que ningún capítulo posterior traiga sintaxis nueva.
+  - **Páginas de sección (`seccion-1-M.md`):** solo texto, muchos ejemplos ejecutables (cada uno
+    explicado), actividades y recuadros. No llevan `::: ejercicio`.
+  - **Ejercicios:** todo ejercicio que pide escribir, cambiar o agregar código va a
+    `practica-1-M.md`, también los de «predecir el valor». Primero los ★, bajo «★ Imprescindibles»,
+    y después el resto por dificultad. Así se pueden saltear en la primera lectura.
+  - **Enlaces:** cada sección del texto termina con un enlace a su página de práctica, y
+    `## Ejercicios`, en `index.md`, lista los ★ de cada sección. Las soluciones siguen en `soluciones-1-M.md`.
+  - **Alcance:** los capítulos 2 a 6 conservan los ★ en el texto.
+
+- **Una página por sección** (pedido del autor, 1/12/2026). Cada sección del texto va en su propia
+  página, `seccion-N-M.md`, e `index.md` queda como portada del capítulo. «Anterior» y «Siguiente»
+  recorren el texto en orden (`prev`/`next` en el front matter), sin pasar por las páginas de
+  práctica y de soluciones, que la barra lateral anida bajo cada sección.
+
+- **Contraejemplos**: el capítulo 2 muestra dos bloques con `set!` (la cuadrática de 2.1 y un contador
+  que cambia entre llamadas, en 2.3) para ver qué rompe la transparencia referencial. Son bloques **no ejecutables**, marcados
+  como contraejemplo, y el chequeo de pureza los excluye por esa marca explícita.
+- **Evaluación**: cuatro **proyectos integradores** (capítulos 7 a 10), publicados en el sitio con
+  pruebas de Verificar. Se elige cualquiera de ellos, y el elegido se empieza en la semana 5.
+- **Semana 6**: tiene una sobrecarga, porque solo la sección 6.8 trae 88 demostraciones de MacLennan.
+  - **Proyecto:** empieza en la semana 5.
+  - **Demostraciones de la 6.8:** a lo sumo una docena son ★ y el resto va a la página de práctica.
+- **Sexta semana**: el programa de UTN incluye evaluación diferida y listas infinitas, cálculo lambda
+  y prueba por inducción. Se agregan como capítulo 6 en lugar de comprimirlos en las cinco semanas
+  previas o dejarlos para la Parte III.
+- **Nombres**: las funciones que escriben los estudiantes van en castellano, y las primitivas de
+  R5RS conservan su nombre. Así no chocan con `filter` u otras que el entorno de ejecución traiga de
+  R7RS o SRFI-1.
+  - **Por el resultado:** cada función se nombra por lo que devuelve, con un sustantivo o un
+    participio, y no con una orden. Por ejemplo, `(- x)` se llama `negado`; también `largo`,
+    `reversa`, `sin-duplicados`, `aplanada`. Los predicados terminan en `?`: `pertenece?`,
+    `prefijo?`.
+  - **Funciones conocidas o estándar** (y formas especiales): llevan la traducción de su nombre en
+    inglés, como `filtrar` (*filter*), `plegar` (*fold*) y `componer` (*compose*).
+- **Árbol vacío**: la sección 4.2 muestra primero `'()` y `'nil`, después la abstracción con
+  constructores y selectores, y desde ahí cada ejemplo usa la notación que mejor le cuadra.
+- **Notación lambda**: el texto usa la de la cátedra:
+  - la abstracción va sin paréntesis, `λx.M`;
+  - la aplicación siempre va entre paréntesis, `(M N)`;
+  - la sustitución se escribe `[N/x]M`.
+
+  En Scheme, los términos son listas, `(λ x M)` y `(M N)`, y una función las traduce de ida y de
+  vuelta a la notación de la cátedra. La notación de MacLennan se menciona una vez. En el texto,
+  los términos y las reducciones se escriben con KaTeX: `$\lambda x.M$`, `$(M\,N)$`, `$[N/x]M$`,
+  `$\to_\beta$`.
+- **Licencia**: todos los enunciados se escriben de nuevo, con otros datos, y se acredita la fuente
+  por su identificador. Así el sitio entero queda bajo la licencia MIT.
+- **Soluciones guiadas**: las páginas de soluciones siguen el modelo de los ejercicios resueltos de
+  `programacion-drracket` ([inventario](banco-de-ejercicios/ejercicios-resueltos.md)).
+  - **Ejemplos primero:** se parte de llamadas concretas con su valor.
+  - **Casos según los datos:** los casos salen de la forma de los datos y se enuncian en prosa
+    antes del código.
+  - **Diseño recursivo en cuatro pasos:**
+    1. un ejemplo concreto y su resultado;
+    2. la estructura recursiva (cabeza y cola);
+    3. el resultado sobre la cola, calculado a mano y aceptado como dado;
+    4. cómo combinar la cabeza con ese resultado.
+  - **El código crece de a poco:** primero el caso recursivo, que se ejecuta y falla (`car` de
+    `'()`); después la guarda o el caso base. Los ejemplos se vuelven a probar en cada paso.
+  - **Ambigüedades del enunciado:** se señalan y se resuelven sus variantes (¿la lista vacía se
+    invierte, o es un error?).
+  - **Otras soluciones:** al final, alternativas más avanzadas, cada una con las mismas pruebas.
+    - Una fórmula booleana con `and`/`or`.
+    - Un acumulador con recursión de cola y un auxiliar que lo «ceba».
+    - Auxiliares ocultos con `define` interno o `letrec`, como el «donde» de la matemática.
+    - Resolver primero una variante y derivar el original de ella.
+    - Desde el capítulo 5, orden superior, comparando cuánto evalúa cada versión.
+    - La diferencia entre programa y proceso.
+    - La primitiva de R5RS que hace lo mismo.
+  - **Referencias cruzadas:** se compara con ejercicios relacionados.
+- **Macros**: se decide más adelante (no entran en la Parte I).
+- **Destino**: la unidad de programación funcional de **Paradigmas de Programación** (UTN). Esa
+  materia usa Scheme casi siempre, pero algunas facultades o años usan Haskell, Miranda o ML. La
+  Parte I sigue en Scheme y agrega **recuadros "La misma idea en Haskell / ML"** (código no
+  ejecutable), más los temas que esos lenguajes destacan: orden de evaluación y evaluación perezosa
+  con `delay`/`force`, firmas de tipos en los contratos, análisis por casos al estilo de la
+  coincidencia de patrones. Dónde va cada tema se ajusta contra el programa de la materia
+  ([utn-paradigmas-programa.md](utn-paradigmas-programa.md)).
+
+## Formatos pendientes de construir
+
+Aprobados el 2/12/2026 para el capítulo 2, **sin herramienta todavía**; mientras tanto, los ítems
+correspondientes se escriben como ejercicios de código corrientes o en prosa.
+
+- **`;;; trazar`:** una tabla de pasos de una traza de sustitución que el estudiante completa y
+  Verificar comprueba paso a paso (11 ítems de traza, 2.6).
+- **Demostración guiada (`DG`):** contexto, `clasificar` de las justificaciones con «no vale»,
+  `escribir` de los huecos sobre testigos y una fila `predecir` que prueba la propiedad en muchas
+  entradas (7 ítems en 2.7; se reutiliza en 6.8).
+- **Herramienta de mutantes** («encontrar la mutación»): no se construye; `2-8-05` y `2-8-11` son
+  ejercicios corrientes.
+
+## Decisiones pendientes de confirmar
+
+Todas son **valores por omisión** adoptados el 2/12/2026 al conciliar los catálogos de los capítulos
+2 a 6; el autor las puede vetar. Los detalles están en cada borrador; los del capítulo 2, cuyo
+catálogo ya se cerró, están solo aquí.
+
+- **Capítulo 2:**
+  - las firmas se escriben como datos, en filas `;;; escribir` con la notación fija
+    `'((numero numero) -> booleano)`, comparación literal. **Confirmado por el autor
+    (3/12/2026):** un argumento va solo y varios van entre paréntesis (`'(numero -> numero)`,
+    `'((numero numero) -> booleano)`, `'(((a b) -> c) -> ((b a) -> c))`); un tipo compuesto
+    como `(lista-de numero)` o `(par-de t u)` se lee como un solo argumento;
+  - **decisión del autor (3/12/2026):** el nombre de una función misteriosa se elige de un menú
+    `;;; clasificar`, no se escribe, para no adivinar la palabra exacta; las firmas siguen en
+    `;;; escribir`;
+  - **decisión del autor (3/12/2026):** DP-Q6.1-4 (orden de las cláusulas) pasa de 2-3-01 a
+    2-5-15;
+  - solo dos bloques con `set!` (la cuadrática de 2.1 y el contador de 2.3);
+  - `2-4-estado-explicito`, sin fuente, adelanta `aleatorio` de 3.7 a 2.4;
+  - `CHI-C1-1` queda en 2.3 (dificultad 3);
+  - el orden 2.1–2.8 se mantiene (firma en 2.4, resto del contrato en 2.8);
+  - los trece duplicados de 1.8 vuelven a 1.8 y suman fuentes allí.
+- **Capítulo 3:** 3.7 y 3.10 como arriba; `TEC-EX-15,17` se renombró `TEC-EX-15+17`; el proyecto
+  Bignum (`CS017-F07-Proy-Bignum`, `CS017-F17-Proy-Bignum`, que el capítulo 6 mandaba aquí) es el ítem
+  `3-4-32`.
+- **Capítulo 4:**
+  - la altura de un nodo solo es 0 y la del árbol vacío −1;
+  - los árboles rojinegros (`4-3-12`) quedan como práctica de dificultad 3;
+  - el árbol n-ario es siempre `(valor hijo …)`, con la hoja `(a)`;
+  - XML y JSON quedan en la práctica de 4.5;
+  - `NAV-13.2` queda en la Parte II;
+  - las variables de 4.6 se evalúan por sustitución (el entorno es del capítulo 10);
+  - los 13 ★ se mantienen, con `4-7-03` como candidato a pasar a práctica.
+- **Capítulo 5:** los nombres de las funciones tal como los traen los ítems del borrador
+  (`mapeo-aplanado`, `insert-g` y los demás); P58 y P84 pasan de ★ a práctica; P83, P85 y P94 pasan
+  de 5.8 a 5.9 (la tabla de `l-99.md` queda con 2 ★: P28 y P48).
+- **Capítulo 6:**
+  - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
+    `(primeros n f)`, nunca un flujo entero;
+  - un término se compara con el esperado hasta el renombre de variables (α-equivalencia), con una
+    marca por tabla; la casilla escribe `λ` con un botón o convirtiendo `\`;
+  - solo 2 ★ en 6.8 (30 min; la semana suma 15 ★ y 3 h 20), contra «a lo sumo una docena»; las otras
+    47 demostraciones van a la práctica;
+  - el evaluador `scheme-1` va al capítulo 9, no al 10 (evalúa por sustitución);
+  - Bignum al capítulo 3 y el quine a la Parte III;
+  - Fibonacci sin memoria se muestra en el texto, no con una fila `no-termina`;
+  - nombres de los flujos: `cabeza`, `cola`, `primeros`, `elemento`, `mapa-flujo`, `filtrar-flujo`,
+    `sumar-flujos`, `iterado` (los proyectos 7 y 8 los usan).
+- **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
+  (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
+  los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.

@@ -1,0 +1,203 @@
+# Profile of The Little Schemer for tools/pdf2md.py.
+#
+# The PDF's text layer comes from Acrobat's ClearScan, which builds a font per glyph shape
+# it saw (Fd<number>): the names say nothing about the typeface, so the roles below were
+# read from `uv run --group libros tools/pdf2md.py tools/pdf-profiles/little-schemer.toml
+# --fonts` and `--dump`. Coordinates are PDF points, y measured upward from the bottom.
+
+title = "The Little Schemer"
+authors = "Daniel P. Friedman and Matthias Felleisen"
+publisher = "4th ed., The MIT Press, 1996 (ISBN 978-0-262-56099-3)"
+source = "scheme/The Little Schemer 4th Ed.pdf"
+output = "friedman-felleisen-little-schemer"
+target = "libro-little-schemer"
+# printed page = PDF page (1-based) - page_offset, from the running feet
+page_offset = 14
+# frames are numbered `Q <chapter>.<n>`, so the README can explain the numbering
+frame_label = "Q {chapter}.{n}"
+answer_label = "A {chapter}.{n}"
+
+[layout]
+footer_below = 45.0       # running foot: chapter title and page number
+column_split = 228.0      # left column (questions) starts below this x, right column above
+frame_gap = 25.0          # a vertical gap above this, within a column, starts a new block
+pair_tolerance = 10.0     # tops of a question and its answer differ by at most this
+line_tolerance = 2.5      # fragments within this of the same baseline share a line
+code_char_width = 5.2     # average advance of the code font, for indentation
+paragraph_gap = 16.0      # in prose, a larger gap between lines starts a paragraph
+
+[fonts]
+# Sans-serif code, in its several ClearScan shapes and sizes (bold primitives included).
+code = [
+  "Fd200177", "Fd253476", "Fd217680", "Fd34909", "Fd272176", "Fd251520", "Fd30606",
+  "Fd94041", "Fd97877", "Fd278045", "Fd278046", "Fd138268",
+]
+# Footnotes ("L:" for Common Lisp, "S:" for Scheme), set small below the frames.
+footnote = ["Fd34904", "Fd97877", "Fd95256", "Fd167807"]
+# The commandment and law boxes inside the chapters: a title and its text, centred.
+box_title = ["Fd103116"]
+box_text = ["Fd28155"]
+# Headings of the endpapers (The Ten Commandments, The Five Rules) and the contents.
+heading_1 = ["Fd257195"]
+heading_2 = ["Fd253473"]
+# Rules drawn in the code for the reader to fill in, written as ___.
+blank = ["Fd276577"]
+# Decorative chapter titles that ClearScan read as noise.
+ignore = ["Fd245445", "Fd245443", "Fd194006"]
+
+# Misreadings of the text layer that are systematic in this scan; `code = true` applies
+# the fix to code only. The book's code has no braces and no bullets.
+[[fix]]
+pattern = "•"
+replacement = "*"
+code = true
+
+[[fix]]
+pattern = "}"
+replacement = ")"
+code = true
+
+[[fix]]
+pattern = "{"
+replacement = "("
+code = true
+
+# The blank rules come as dashes and underscores; the brackets around them as "<" and ">"
+# (patterns are TOML literal strings, so backslashes reach the regular expression).
+[[fix]]
+pattern = '[-_­]{2,}'
+replacement = "___"
+code = true
+
+[[fix]]
+pattern = '<(?=\s*___)'
+replacement = "("
+code = true
+
+[[fix]]
+pattern = '(?<=___)\s*>'
+replacement = ")"
+code = true
+
+# Soft hyphens.
+[[fix]]
+pattern = '­'
+replacement = ""
+
+# Pages laid out unlike the rest of their file (the definition that closes chapter 7 runs
+# across both columns).
+[page_layout]
+3 = "prose"     # The Five Rules, one centred column
+138 = "prose"
+
+# One entry per output file, in reading order. Pages are 1-based PDF pages; `layout` is
+# dialogue (question and answer columns), prose (one column), columns (two columns of
+# prose, read left then right) or index (two columns of entries). The heading fonts make
+# headings only where `headings = true`: elsewhere ClearScan reuses them for other glyphs.
+[[file]]
+title = "Front matter"
+slug = "front-matter"
+pages = "1,4-9,16"
+layout = "prose"
+note = "cover, title pages, copyright, dedication, contents"
+
+[[file]]
+title = "The Ten Commandments and The Five Rules"
+slug = "the-ten-commandments-and-the-five-rules"
+pages = "2-3"
+layout = "columns"
+headings = true
+
+[[file]]
+title = "Foreword"
+slug = "foreword"
+pages = "10-11"
+layout = "prose"
+
+[[file]]
+title = "Preface"
+slug = "preface"
+pages = "12-15"
+layout = "prose"
+
+[[file]]
+title = "1. Toys"
+slug = "chapter-1-toys"
+chapter = 1
+pages = "17-28"
+layout = "dialogue"
+
+[[file]]
+title = "2. Do It, Do It Again, and Again, and Again ..."
+slug = "chapter-2-do-it-do-it-again"
+chapter = 2
+pages = "29-46"
+layout = "dialogue"
+
+[[file]]
+title = "3. Cons the Magnificent"
+slug = "chapter-3-cons-the-magnificent"
+chapter = 3
+pages = "47-72"
+layout = "dialogue"
+
+[[file]]
+title = "4. Numbers Games"
+slug = "chapter-4-numbers-games"
+chapter = 4
+pages = "73-94"
+layout = "dialogue"
+
+[[file]]
+title = "5. *Oh My Gawd*: It's Full of Stars"
+slug = "chapter-5-oh-my-gawd-its-full-of-stars"
+chapter = 5
+pages = "95-110"
+layout = "dialogue"
+
+[[file]]
+title = "6. Shadows"
+slug = "chapter-6-shadows"
+chapter = 6
+pages = "111-124"
+layout = "dialogue"
+
+[[file]]
+title = "7. Friends and Relations"
+slug = "chapter-7-friends-and-relations"
+chapter = 7
+pages = "125-138"
+layout = "dialogue"
+
+[[file]]
+title = "8. Lambda the Ultimate"
+slug = "chapter-8-lambda-the-ultimate"
+chapter = 8
+pages = "139-162"
+layout = "dialogue"
+
+[[file]]
+title = "9. ... and Again, and Again, and Again, ..."
+slug = "chapter-9-and-again-and-again-and-again"
+chapter = 9
+pages = "163-188"
+layout = "dialogue"
+
+[[file]]
+title = "10. What Is the Value of All of This?"
+slug = "chapter-10-what-is-the-value-of-all-of-this"
+chapter = 10
+pages = "189-206"
+layout = "dialogue"
+
+[[file]]
+title = "Intermission"
+slug = "intermission"
+pages = "207-208"
+layout = "prose"
+
+[[file]]
+title = "Index"
+slug = "index"
+pages = "209-211"
+layout = "index"

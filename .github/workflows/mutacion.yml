@@ -1,0 +1,59 @@
+# Mutation testing with StrykerJS over src/ (stryker.config.json): how many
+# deliberate faults the unit tests catch. A full run takes about half an
+# hour, so it is not part of a pull request: it runs on demand and weekly.
+# reports/stryker-incremental.json is cached between runs, so a run tests
+# only the mutants that changes in the code or the tests may have changed;
+# "completa" discards it.
+name: Mutación
+
+on:
+  workflow_dispatch:
+    inputs:
+      completa:
+        description: Test every mutant again (ignore the incremental file)
+        type: boolean
+        default: false
+  # Sunday, 05:00 UTC.
+  schedule:
+    - cron: "0 5 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  mutacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install node_modules
+        run: make node-modules
+
+      # Keyed by run so that every run saves its own file; the restore key
+      # brings back the most recent one.
+      - name: Restore the incremental file
+        uses: actions/cache@v6
+        with:
+          path: reports/stryker-incremental.json
+          key: stryker-incremental-${{ github.run_id }}
+          restore-keys: stryker-incremental-
+
+      - name: Mutation testing
+        env:
+          COMPLETA: ${{ inputs.completa }}
+        run: |
+          if [ "$COMPLETA" = true ]; then
+            make mutation
+          else
+            make mutation-incremental
+          fi
+
+      - name: Upload the mutation report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutacion
+          path: reports/mutation/
+          if-no-files-found: ignore

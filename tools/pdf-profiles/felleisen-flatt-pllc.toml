@@ -1,0 +1,281 @@
+# Profile of Felleisen and Flatt, Programming Languages and Lambda Calculi, for
+# tools/pdf2md.py.
+#
+# The PDF was made by pdfTeX from LaTeX, so its text layer is exact: Computer Modern for
+# text (CMR10), mathematics (CMMI10, CMSY10) and the names of encodings and macros (sans
+# serif, CMSS10), with sub- and superscripts at 7 pt. Paragraphs open with an indented
+# first line. Each exercise is a paragraph that opens with a triangle and a bold
+# "Exercise N.M.". The roles below were read from
+# `uv run --group libros tools/pdf2md.py tools/pdf-profiles/felleisen-flatt-pllc.toml --fonts`
+# and `--dump`. Coordinates are PDF points, y measured upward from the bottom.
+
+title = "Programming Languages and Lambda Calculi"
+authors = "Matthias Felleisen and Matthew Flatt"
+publisher = "Utah CS7520 version, draft of March 8, 2006 (course notes)"
+source = "Functional Programming/Programming Languages and Lambda Calculi.pdf"
+output = "felleisen-flatt-pllc"
+target = "libro-felleisen-flatt-pllc"
+page_offset = 0
+licence = "the title page reads \"Copyright © 1989, 2003 Felleisen, Flatt\" and gives no licence. The authors post the draft for their courses; it is treated as copyrighted."
+headings = true
+readme = '''
+## Conventions
+
+- One file per chapter and one per part opening. Chapter and section titles are level-2
+  headings, subsections (`4.6.1`) level 3.
+- Exercises keep the book's numbers in bold at the start of their paragraph:
+  `**Exercise 4.12.**`. The book gives no answers. Exercises per chapter: 1: 5, 2: 6,
+  3: 2, 4: 15, 5: 6, 6: 2, 7: 8, 8: 2, 9: 6, 10: 16, 11: 3, 12: 6, 13: 3, 14: 4, 15: 2,
+  16: 2, 17: 3, 18: 1, 19: 1, 20: 5 (98 in all).
+- Theorems, lemmas and proofs open with their bold label (`**Theorem 4.1**`).
+- The book writes its encodings and macros (`true`, `mkpair`, `Y`) in sans serif and the
+  λ-calculus in italic mathematics; both come out as plain text.
+
+## Known defects
+
+- Mathematics comes out as plain text in reading order. Displayed formulas, grammars and
+  reduction sequences lose their layout: the lines of a display run into one paragraph.
+  Sub- and superscripts follow their base (`→→n` is a reduction in the `n` relation,
+  `M1` is M₁).
+- The definition sign of the macros (a dot over `=`) reads as a stray `.` near the `=`.
+- A slash over a relation negates it: `⁄=` is ≠ and `⁄∈` is ∉ where the two glyphs come in
+  separate pieces of the text layer (the profile joins them when they come in one).
+- The inference rules and the diagrams drawn with the LaTeX picture fonts (chapters 3, 4
+  and 5) lose their lines and arrows; their labels remain.
+- The contents in the front matter run each chapter's sections into one paragraph.
+'''
+
+[layout]
+header_above = 720.0      # the running head: page number and chapter or section title
+footer_below = 65.0       # the page number at the foot of a chapter's or part's first page
+column_split = 300.0      # the index's two columns
+line_tolerance = 2.5
+paragraph_gap = 16.0      # lines are 12 pt apart; displays and lists leave more
+margins = [90.0, 90.0]
+paragraph_indent = 15.0
+script_size = 7.5
+text_width = 401.0
+
+[fonts]
+code = ["CMTT10"]
+# The bold "Exercise N.M.", "Theorem", "Proof" that open a paragraph (and bold terms).
+label = ["CMBX10"]
+# Chapters and sections, with the λ and the Y set in their titles; the part titles and
+# the titles of contents, bibliography and index are larger.
+heading_1 = ["CMBX12@14.3", "CMMI12@14.3", "CMSS12@14.3", "CMBX12@24.8", "CMBX12@20.7"]
+# Subsections (4.6.1).
+heading_2 = ["CMBX12@12", "CMSS12@12"]
+
+# The triangle that marks an exercise (LASY10) and the pieces of lines and circles of the
+# picture fonts (LINE10, LCIRCLE10) read as control characters.
+[[fix]]
+pattern = '[\x00-\x08\x0b\x0c\x0e-\x1f]'
+replacement = ""
+
+# A slash set over a relation negates it.
+[[fix]]
+pattern = "⁄="
+replacement = "≠"
+
+[[fix]]
+pattern = "⁄∈"
+replacement = "∉"
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[fix]]
+pattern = "ﬃ"
+replacement = "ffi"
+
+[[fix]]
+pattern = "ﬄ"
+replacement = "ffl"
+
+# One entry per output file, in reading order. Pages are 1-based PDF pages.
+[[file]]
+title = "Front matter"
+slug = "front-matter"
+pages = "1-6"
+layout = "textbook"
+plain = true
+note = "title page, contents"
+
+[[file]]
+title = "Part I. Models of Languages"
+slug = "part-i-models-of-languages"
+pages = "7-8"
+layout = "textbook"
+
+[[file]]
+title = "1. Computing with Text"
+slug = "chapter-1-computing-with-text"
+chapter = 1
+pages = "9-14"
+layout = "textbook"
+
+[[file]]
+title = "2. Structural Induction"
+slug = "chapter-2-structural-induction"
+chapter = 2
+pages = "15-20"
+layout = "textbook"
+
+[[file]]
+title = "3. Consistency of Evaluation"
+slug = "chapter-3-consistency-of-evaluation"
+chapter = 3
+pages = "21-24"
+layout = "textbook"
+
+[[file]]
+title = "4. The λ-Calculus"
+slug = "chapter-4-the-lambda-calculus"
+chapter = 4
+pages = "25-38"
+layout = "textbook"
+
+[[file]]
+title = "Part II. Models of Realistic Languages"
+slug = "part-ii-models-of-realistic-languages"
+pages = "39-40"
+layout = "textbook"
+
+[[file]]
+title = "5. ISWIM"
+slug = "chapter-5-iswim"
+chapter = 5
+pages = "41-52"
+layout = "textbook"
+
+[[file]]
+title = "6. Standard Reduction"
+slug = "chapter-6-standard-reduction"
+chapter = 6
+pages = "53-68"
+layout = "textbook"
+
+[[file]]
+title = "7. Machines"
+slug = "chapter-7-machines"
+chapter = 7
+pages = "69-82"
+layout = "textbook"
+
+[[file]]
+title = "8. SECD, Tail Calls, and Safe for Space"
+slug = "chapter-8-secd-tail-calls-and-safe-for-space"
+chapter = 8
+pages = "83-88"
+layout = "textbook"
+
+[[file]]
+title = "9. Continuations"
+slug = "chapter-9-continuations"
+chapter = 9
+pages = "89-92"
+layout = "textbook"
+
+[[file]]
+title = "10. Errors and Exceptions"
+slug = "chapter-10-errors-and-exceptions"
+chapter = 10
+pages = "93-110"
+layout = "textbook"
+
+[[file]]
+title = "11. Imperative Assignment"
+slug = "chapter-11-imperative-assignment"
+chapter = 11
+pages = "111-118"
+layout = "textbook"
+
+[[file]]
+title = "Part III. Models of Typed Languages"
+slug = "part-iii-models-of-typed-languages"
+pages = "119-120"
+layout = "textbook"
+
+[[file]]
+title = "12. Types"
+slug = "chapter-12-types"
+chapter = 12
+pages = "121-126"
+layout = "textbook"
+
+[[file]]
+title = "13. Simply Typed ISWIM"
+slug = "chapter-13-simply-typed-iswim"
+chapter = 13
+pages = "127-134"
+layout = "textbook"
+
+[[file]]
+title = "14. Variations on Simply Typed ISWIM"
+slug = "chapter-14-variations-on-simply-typed-iswim"
+chapter = 14
+pages = "135-140"
+layout = "textbook"
+
+[[file]]
+title = "15. Polymorphism"
+slug = "chapter-15-polymorphism"
+chapter = 15
+pages = "141-144"
+layout = "textbook"
+
+[[file]]
+title = "16. Type Inference"
+slug = "chapter-16-type-inference"
+chapter = 16
+pages = "145-150"
+layout = "textbook"
+
+[[file]]
+title = "17. Recursive Types"
+slug = "chapter-17-recursive-types"
+chapter = 17
+pages = "151-156"
+layout = "textbook"
+
+[[file]]
+title = "18. Data Abstraction and Existential Types"
+slug = "chapter-18-data-abstraction-and-existential-types"
+chapter = 18
+pages = "157-162"
+layout = "textbook"
+
+[[file]]
+title = "19. Subtyping"
+slug = "chapter-19-subtyping"
+chapter = 19
+pages = "163-168"
+layout = "textbook"
+
+[[file]]
+title = "20. Objects and Classes"
+slug = "chapter-20-objects-and-classes"
+chapter = 20
+pages = "169-184"
+layout = "textbook"
+
+[[file]]
+title = "Bibliography"
+slug = "bibliography"
+pages = "185"
+layout = "entries"
+
+[[file]]
+title = "Index"
+slug = "index"
+pages = "186-187"
+layout = "index"

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniScheme spike</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  textarea { width: 100%; font: 14px/1.4 ui-monospace, monospace; box-sizing: border-box; }
+  pre.out { background: #f4f4f5; padding: .6rem; min-height: 2rem; white-space: pre-wrap; }
+  .err { color: #b91c1c; }
+  .bar { display: flex; gap: .5rem; align-items: center; margin: .4rem 0; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<h1>MiniScheme (WebRacket) — dos editores</h1>
+<p><small>El intérprete se carga recién al primer «Ejecutar». Cada ejecución arranca con un entorno limpio.</small></p>
+
+<section class="editor" id="ed1">
+  <h2>Editor 1</h2>
+  <textarea rows="7">(define (fact n) (if (= n 0) 1 (* n (fact (- n 1)))))
+(fact 30)
+(/ 1 3)</textarea>
+  <div class="bar"><button class="run">Ejecutar</button><button class="stop" disabled>Detener</button><small class="info"></small></div>
+  <pre class="out"></pre>
+</section>
+
+<section class="editor" id="ed2">
+  <h2>Editor 2</h2>
+  <textarea rows="7">fact
+(let loop () (loop))</textarea>
+  <div class="bar"><button class="run">Ejecutar</button><button class="stop" disabled>Detener</button><small class="info"></small></div>
+  <pre class="out"></pre>
+</section>
+
+<script type="module">
+import { runProgram, formatAnswer } from './minischeme-runner.js';
+
+for (const ed of document.querySelectorAll('.editor')) {
+  const [ta, run, stop, info, out] =
+    ['textarea', '.run', '.stop', '.info', '.out'].map((s) => ed.querySelector(s));
+  run.addEventListener('click', async () => {
+    const control = {};
+    run.disabled = true; stop.disabled = false;
+    stop.onclick = () => control.stop && control.stop();
+    info.textContent = 'ejecutando…'; out.textContent = '';
+    try {
+      const { results, elapsedMs } = await runProgram(ta.value, { control, timeoutMs: 10000 });
+      out.innerHTML = '';
+      for (const r of results) {
+        const text = formatAnswer(r.out, r.form);
+        if (!text) continue;
+        const line = document.createElement('div');
+        if (r.status !== 'done') line.className = 'err';
+        line.textContent = text;
+        out.appendChild(line);
+      }
+      info.textContent = `${elapsedMs.toFixed(0)} ms` +
+        (globalThis.MiniSchemeLoadMs ? ` (carga ${globalThis.MiniSchemeLoadMs.toFixed(0)} ms)` : '');
+    } catch (e) {
+      out.textContent = String(e); info.textContent = 'error';
+    } finally {
+      run.disabled = false; stop.disabled = true;
+    }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+exit=0
+## pyodide 314.0.8: boot 3973 ms, import calysto 449 ms
+recursionlimit=1500
+(preload ok)
+## a fact 30 (bignum) (7 ms)
+⇒ 265252859812191058636308480000000
+## b racionales e inexactos (12 ms)
+⇒ 1/3
+⇒ 1.4142135623730951
+✗ Traceback (most recent call last):
+  File "bloque", line 3, col 2
+RunTimeError: unbound variable 'exact->inexact'
+## c named let 10^6 (llamadas de cola) (156 ms)
+⇒ 1000000
+## d1 suma 100000 (recursión no de cola) (13 ms)
+✗ Traceback (most recent call last):
+Unhandled RecursionError: maximum recursion depth exceeded
+## d2 suma 1000000: skipped
+## e1 error: variable no ligada (2 ms)
+✗ Traceback (most recent call last):
+  File "bloque", line 1, col 6
+RunTimeError: unbound variable 'variable-inexistente'
+## e2 error: (car '()) (2 ms)
+✗ Traceback (most recent call last):
+  File "bloque", line 1, col 1
+RunTimeError: car called on non-pair ()
+## e3 error: vector-ref fuera de rango (3 ms)
+✗ Traceback (most recent call last):
+Unhandled IndexError: list index out of range
+## e4 error: aridad (6 ms)
+✗ Traceback (most recent call last):
+  File "bloque", line 2, col 1
+RunTimeError: incorrect number of arguments in application
+## e5 error: paréntesis sin cerrar (2 ms)
+✗ Traceback (most recent call last):
+  File "bloque", line 1, col 22
+ReadError: unexpected end of input
+## e6 recupera tras errores (5 ms)
+⇒ 3
+⇒ 120
+## h1 define-syntax / syntax-rules (16 ms)
+✗ Traceback (most recent call last):
+  File "bloque", line 6, col 1
+ParseError: no matching clause found for (swap! p q)
+## h2 named let, letrec, case, do, quasiquote (103 ms)
+⇒ (0 1 4 9 16)
+⇒ #t
+⇒ compuesto
+✗ Traceback (most recent call last):
+  File "bloque", line 4, col 36
+RunTimeError: unbound variable 'i'
+## i mutación (10 ms)
+⇒ 2
+⇒ (10 . 20)
+⇒ #(a 2 3)
+✗ Traceback (most recent call last):
+  File "bloque", line 11, col 12
+RunTimeError: unbound variable 'make-string'
+## j1 call/cc escape (11 ms)
+⇒ 42
+⇒ 4
+## j2 call/cc re-entrante (k llamada dos veces) (15 ms)
+⇒ 3
+⇒ (contador 2 r 1)
+## j3 amb con call/cc (backtracking) (48 ms)
+⇒ (3 7)
+## k dynamic-wind, values, delay/force (12 ms)
+✗ Traceback (most recent call last):
+  File "bloque", line 2, col 2
+RunTimeError: unbound variable 'dynamic-wind'
+## l formas escritas (6 ms)
+⇒ (1 "a" #\b c 1.5 #t ())
+⇒ (quote a)
+⇒ (1 . 2)
+⇒ #(1 2 3)
+⇒ #<procedure>
+⇒ #<procedure>
+hola
+
+## m trampolín / CPS 10^6: skipped
+## n biblioteca precargada + verificar (18 ms)
+⇒ (hola mundo cruel)
+✗ Traceback (most recent call last):
+Unhandled ValueError: invalid literal for int() with base 10: 'palabra'

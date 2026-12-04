@@ -1,0 +1,154 @@
+# Profile of Barendregt and Barendsen, Introduction to Lambda Calculus, for tools/pdf2md.py.
+#
+# The PDF comes from TeX through dvips and Ghostscript, so its text layer is exact apart
+# from mathematics, which reads in line order. Roles read from `--fonts` and `--dump`.
+# Coordinates are PDF points, y measured upward from the bottom.
+
+title = "Introduction to Lambda Calculus"
+authors = "Henk Barendregt and Erik Barendsen"
+publisher = "revised edition, December 1998, March 2000 (course notes, University of Nijmegen)"
+source = "Functional Programming/Introduction to Lambda Calculus.pdf"
+output = "barendregt-barendsen-lambda-calculus"
+target = "libro-barendregt-barendsen"
+page_offset = 0
+licence = "none stated on the copy. Course notes freely distributed by the authors; treated as copyrighted."
+headings = true
+readme = '''
+## Conventions
+
+- One file per chapter. Section heads (`## Exercises`, `## Some history`, …) are headings;
+  the run-in labels of definitions, examples, lemmas and proofs (`2.1. Definition.`) are bold.
+- Each chapter ends with `## Exercises`, numbered `N.M.` at the start of a paragraph, as in
+  the book; their parts are `(i)`, `(ii)`, …
+- The book writes substitution `M[x := N]`, conversion `λ ⊢ M = N`, and sets the
+  combinators (`I`, `K`, `S`, `B`, `Y`) and Church numerals (`c_n`, bold c) in bold sans
+  serif: here they are plain letters.
+
+## Known defects
+
+- Mathematics is plain text in reading order: subscripts and primes run into their base
+  (`M1` is M₁, `v′′` keeps its primes but may stand apart), and displays lose their layout.
+- The reduction graphs drawn with lines (chapters 4 and 7) are lost: only their nodes'
+  terms remain, scattered.
+- `≢` and `∉` come from a slash over `≡` and `∈`, rebuilt by the profile; `Γ` and `−` are
+  read from their fonts (the text layer leaves them as code 0).
+'''
+
+[layout]
+header_above = 750.0      # the running head: page number and book or chapter title
+footer_below = 85.0       # the page number at the foot of a chapter's first page
+line_tolerance = 2.5
+paragraph_gap = 16.0
+script_size = 8.5
+
+[fonts]
+heading_1 = ["CMBX12~3c@12"]
+label = ["CMCSC10"]
+# "Chapter N" and the chapter's title (the file title says them); the line pieces of the
+# reduction diagrams.
+ignore = ["CMBX12~36@17.2", "CMBX12~28@20.7", "LINE10"]
+
+# Ghostscript leaves the glyph at code 0 unmapped: in Computer Modern Roman it is Γ (the
+# basis of a type assignment), in the symbol fonts the minus sign (P⁻, FV(M) − {x}).
+[charmap."CMR10~3f"]
+"\u0000" = "Γ"
+
+[charmap.CMSY8]
+"\u0000" = "−"
+
+[charmap."CMSY10~52"]
+"\u0000" = "−"
+
+[charmap.CMSY7]
+"\u0000" = "−"
+
+[charmap.CMBSY10]
+"\u0000" = "−"
+
+# The symbol font's turnstile reads as its mirror image; a slash over a relation is its
+# negation.
+[[fix]]
+pattern = "⊣"
+replacement = "⊢"
+
+[[fix]]
+pattern = "/∈"
+replacement = "∉"
+
+[[fix]]
+pattern = "⁄≡"
+replacement = "≢"
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[file]]
+title = "Front matter"
+slug = "front-matter"
+pages = "1-3"
+layout = "textbook"
+note = "title page and contents"
+
+[[file]]
+title = "1. Introduction"
+slug = "chapter-1-introduction"
+chapter = 1
+pages = "5-8"
+layout = "textbook"
+
+[[file]]
+title = "2. Conversion"
+slug = "chapter-2-conversion"
+chapter = 2
+pages = "9-16"
+layout = "textbook"
+
+[[file]]
+title = "3. The Power of Lambda"
+slug = "chapter-3-the-power-of-lambda"
+chapter = 3
+pages = "17-22"
+layout = "textbook"
+
+[[file]]
+title = "4. Reduction"
+slug = "chapter-4-reduction"
+chapter = 4
+pages = "23-32"
+layout = "textbook"
+
+[[file]]
+title = "5. Type Assignment"
+slug = "chapter-5-type-assignment"
+chapter = 5
+pages = "33-40"
+layout = "textbook"
+
+[[file]]
+title = "6. Extensions"
+slug = "chapter-6-extensions"
+chapter = 6
+pages = "41-46"
+layout = "textbook"
+
+[[file]]
+title = "7. Reduction Systems"
+slug = "chapter-7-reduction-systems"
+chapter = 7
+pages = "47-50"
+layout = "textbook"
+
+[[file]]
+title = "Bibliography"
+slug = "bibliography"
+pages = "51-53"
+layout = "entries"

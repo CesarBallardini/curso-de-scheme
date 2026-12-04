@@ -1,0 +1,68 @@
+# Profile of Raúl Rojas, A Tutorial Introduction to the Lambda Calculus, for tools/pdf2md.py.
+#
+# The PDF was typeset with pdfTeX, so its text layer is exact. Roles read from `--fonts`
+# and `--dump`. Coordinates are PDF points, y measured upward from the bottom.
+
+title = "A Tutorial Introduction to the Lambda Calculus"
+authors = "Raúl Rojas (FU Berlin)"
+publisher = "lecture notes, FU Berlin, winter term 1997/98 (PDF of 2001)"
+source = "Functional Programming/A Tutorial Introduction to the Lambda Calculus.pdf"
+output = "rojas-lambda-calculus-tutorial"
+target = "libro-rojas-lambda"
+page_offset = 0
+licence = "none stated. The paper is freely circulated by its author; it is treated as copyrighted."
+headings = true
+readme = '''
+## Conventions
+
+- One file for the whole paper (nine pages), with its numbered sections as headings.
+- The paper ends with eleven numbered "Projects for the reader" (section 5); inside the
+  text, its other exercises are sentences ("the reader can verify …").
+- Formulas are plain text in reading order; λ, ≡ and the arrows come through as Unicode.
+
+## Known defects
+
+- Subscripts and superscripts run into their base (`E1E2` is E₁E₂).
+- `≠` reads `/=` (TeX sets it as two glyphs in two fonts).
+- The summation signs of page 8 lose their layout, and the grammar of page 1 runs into one
+  paragraph.
+'''
+
+[layout]
+footer_below = 165.0      # the page number at the foot
+line_tolerance = 2.5
+paragraph_gap = 16.0
+paragraph_indent = 10.0
+script_size = 7.5
+
+[fonts]
+heading_1 = ["CMBX12@14.3"]
+heading_2 = ["CMBX12@12"]
+
+# TeX builds "≠" from a slash (in the symbol font) over "=" (in the text font): the two
+# halves are separate fragments, so it reads "/=".
+[charmap.CMSY10]
+"⁄" = "/"
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+# TeX builds "ú" from an accent before the letter.
+[[fix]]
+pattern = "´u"
+replacement = "ú"
+
+[[file]]
+title = "A Tutorial Introduction to the Lambda Calculus"
+slug = "tutorial"
+pages = "1-9"
+layout = "textbook"

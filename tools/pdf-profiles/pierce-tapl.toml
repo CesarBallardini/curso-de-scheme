@@ -1,0 +1,396 @@
+# Profile of Pierce, Types and Programming Languages, for tools/pdf2md.py.
+#
+# This PDF was made from the publisher's CHM e-book ("CHM to PDF converter 1.3", 2006): one
+# PDF page per HTML page, of any length, so the book's printed page numbers are lost. Its
+# text layer is exact; every font is Helvetica (code included, so there are no fences),
+# with Greek letters and mathematical signs in Symbol. Text is set with a flipped matrix,
+# so sizes read negative. Roles read from `--fonts` and `--dump`.
+
+title = "Types and Programming Languages"
+authors = "Benjamin C. Pierce"
+publisher = "The MIT Press, 2002 (ISBN 0-262-16209-1); e-book edition"
+source = "types/Benjamin_C._Pierce-Types_and_Programming_Languages-The_MIT_Press(2002).pdf"
+output = "pierce-tapl"
+target = "libro-tapl"
+page_offset = 10000  # no printed pages: the page markers give the PDF page only
+licence = "© 2002 Massachusetts Institute of Technology, all rights reserved. Treated as copyrighted."
+headings = true
+readme = '''
+## Conventions
+
+- One file per chapter, part opening and appendix. Section heads (`## 5.1 Basics`) and
+  subheads (`### Variables and Metavariables`) are headings; the run-in labels of
+  definitions, theorems and exercises are bold: `**5.2.1 Exercise [★]:**`.
+- The book's printed pages are not in this source (it was made from the CHM e-book). For
+  printed pages 58–68 (section 5.2) see the scan in `libros/pierce-tapl-5-2-scan/`.
+- Solutions to the exercises marked with a solution are in Appendix A, by exercise number.
+- Footnotes are numbered `[N]` in the text and given, also as `[N]`, at the end of their
+  section's page.
+
+## Known defects
+
+- **Symbols that Helvetica lacks read `?`** (the CHM converter lost them, so the profile
+  cannot rebuild them): ★ in exercise labels (`**Exercise [** ? ? **]**` is a two-star
+  exercise), ↦ in substitutions (`[x ? s]t` is [x ↦ s]t), ▸ before the interpreter's
+  answers, ⊢ and a few more; ∈, ∪, ⇒ and ∅, which read as Latin-1 letters, are rebuilt. Symbols in the Symbol font (λ, →, ′, σ, Γ, ⇒, ≤, …) are
+  kept, but stand apart from their neighbours (`λ x. t` is λx.t).
+- Code (the OCaml of the implementation chapters and the examples typed at the
+  interpreter, with their `▸` answers) is set in the same font as the text, so it is not
+  fenced: each line of an example is a paragraph of its own, without its indentation.
+- Inference rules lose their layout: the premises and the conclusion come one after the
+  other, and the rule's name stands apart.
+- Figures that are pictures (the chapter dependency graph, some derivation trees) are lost.
+'''
+
+# The banner of the e-book at the top and foot of every page.
+drop_lines = ['^< Free Open Study >$']
+
+[layout]
+line_tolerance = 2.5
+paragraph_gap = 16.0
+
+[fonts]
+heading_1 = ["Helvetica-Bold@-12.7"]
+heading_2 = ["Helvetica-Bold@-10.7"]
+label = ["Helvetica-Bold@-10.0", "Helvetica-Bold@-12.0"]
+# Chapter titles (the file title says them).
+ignore = ["Helvetica-Bold@-14.0"]
+
+# The semantic brackets of chapter 15 come as "0", a control character and a run of NULs.
+[[fix]]
+pattern = '0?\x1a\x00*'
+replacement = "⟦"
+
+[[fix]]
+pattern = '0?\x1b\x00*'
+replacement = "⟧"
+
+[[fix]]
+pattern = '[\x00-\x08\x0b\x0c\x0e-\x1f]'
+replacement = ""
+
+# A few Symbol-font signs come through as the Latin-1 letters at their codes.
+[[fix]]
+pattern = "Î"
+replacement = "∈"
+
+[[fix]]
+pattern = "È"
+replacement = "∪"
+
+[[fix]]
+pattern = "Þ"
+replacement = "⇒"
+
+[[fix]]
+pattern = "ø"
+replacement = "∅"
+
+[[file]]
+title = "Front matter"
+slug = "front-matter"
+pages = "1-4"
+layout = "textbook"
+note = "title page, contents, copyright"
+
+[[file]]
+title = "Preface"
+slug = "preface"
+pages = "5-16"
+layout = "textbook"
+
+[[file]]
+title = "1. Introduction"
+slug = "chapter-1-introduction"
+chapter = 1
+pages = "17-25"
+layout = "textbook"
+
+[[file]]
+title = "2. Mathematical Preliminaries"
+slug = "chapter-2-mathematical-preliminaries"
+chapter = 2
+pages = "26-32"
+layout = "textbook"
+
+[[file]]
+title = "Part I. Untyped Systems"
+slug = "part-i-untyped-systems"
+pages = "33"
+layout = "textbook"
+
+[[file]]
+title = "3. Untyped Arithmetic Expressions"
+slug = "chapter-3-untyped-arithmetic-expressions"
+chapter = 3
+pages = "34-51"
+layout = "textbook"
+
+[[file]]
+title = "4. An ML Implementation of Arithmetic Expressions"
+slug = "chapter-4-ml-implementation-of-arithmetic-expressions"
+chapter = 4
+pages = "52-57"
+layout = "textbook"
+
+[[file]]
+title = "5. The Untyped Lambda-Calculus"
+slug = "chapter-5-the-untyped-lambda-calculus"
+chapter = 5
+pages = "58-76"
+layout = "textbook"
+
+[[file]]
+title = "6. Nameless Representation of Terms"
+slug = "chapter-6-nameless-representation-of-terms"
+chapter = 6
+pages = "77-82"
+layout = "textbook"
+
+[[file]]
+title = "7. An ML Implementation of the Lambda-Calculus"
+slug = "chapter-7-ml-implementation-of-the-lambda-calculus"
+chapter = 7
+pages = "83-87"
+layout = "textbook"
+
+[[file]]
+title = "Part II. Simple Types"
+slug = "part-ii-simple-types"
+pages = "88"
+layout = "textbook"
+
+[[file]]
+title = "8. Typed Arithmetic Expressions"
+slug = "chapter-8-typed-arithmetic-expressions"
+chapter = 8
+pages = "89-97"
+layout = "textbook"
+
+[[file]]
+title = "9. Simply Typed Lambda-Calculus"
+slug = "chapter-9-simply-typed-lambda-calculus"
+chapter = 9
+pages = "98-112"
+layout = "textbook"
+
+[[file]]
+title = "10. An ML Implementation of Simple Types"
+slug = "chapter-10-ml-implementation-of-simple-types"
+chapter = 10
+pages = "113-116"
+layout = "textbook"
+
+[[file]]
+title = "11. Simple Extensions"
+slug = "chapter-11-simple-extensions"
+chapter = 11
+pages = "117-143"
+layout = "textbook"
+
+[[file]]
+title = "12. Normalization"
+slug = "chapter-12-normalization"
+chapter = 12
+pages = "144-148"
+layout = "textbook"
+
+[[file]]
+title = "13. References"
+slug = "chapter-13-references"
+chapter = 13
+pages = "149-165"
+layout = "textbook"
+
+[[file]]
+title = "14. Exceptions"
+slug = "chapter-14-exceptions"
+chapter = 14
+pages = "166-173"
+layout = "textbook"
+
+[[file]]
+title = "Part III. Subtyping"
+slug = "part-iii-subtyping"
+pages = "174"
+layout = "textbook"
+
+[[file]]
+title = "15. Subtyping"
+slug = "chapter-15-subtyping"
+chapter = 15
+pages = "175-199"
+layout = "textbook"
+
+[[file]]
+title = "16. Metatheory of Subtyping"
+slug = "chapter-16-metatheory-of-subtyping"
+chapter = 16
+pages = "200-211"
+layout = "textbook"
+
+[[file]]
+title = "17. An ML Implementation of Subtyping"
+slug = "chapter-17-ml-implementation-of-subtyping"
+chapter = 17
+pages = "212-215"
+layout = "textbook"
+
+[[file]]
+title = "18. Case Study: Imperative Objects"
+slug = "chapter-18-case-study-imperative-objects"
+chapter = 18
+pages = "216-238"
+layout = "textbook"
+
+[[file]]
+title = "19. Case Study: Featherweight Java"
+slug = "chapter-19-case-study-featherweight-java"
+chapter = 19
+pages = "239-253"
+layout = "textbook"
+
+[[file]]
+title = "Part IV. Recursive Types"
+slug = "part-iv-recursive-types"
+pages = "254"
+layout = "textbook"
+
+[[file]]
+title = "20. Recursive Types"
+slug = "chapter-20-recursive-types"
+chapter = 20
+pages = "255-266"
+layout = "textbook"
+
+[[file]]
+title = "21. Metatheory of Recursive Types"
+slug = "chapter-21-metatheory-of-recursive-types"
+chapter = 21
+pages = "267-300"
+layout = "textbook"
+
+[[file]]
+title = "Part V. Polymorphism"
+slug = "part-v-polymorphism"
+pages = "301"
+layout = "textbook"
+
+[[file]]
+title = "22. Type Reconstruction"
+slug = "chapter-22-type-reconstruction"
+chapter = 22
+pages = "302-320"
+layout = "textbook"
+
+[[file]]
+title = "23. Universal Types"
+slug = "chapter-23-universal-types"
+chapter = 23
+pages = "321-343"
+layout = "textbook"
+
+[[file]]
+title = "24. Existential Types"
+slug = "chapter-24-existential-types"
+chapter = 24
+pages = "344-357"
+layout = "textbook"
+
+[[file]]
+title = "25. An ML Implementation of System F"
+slug = "chapter-25-ml-implementation-of-system-f"
+chapter = 25
+pages = "358-365"
+layout = "textbook"
+
+[[file]]
+title = "26. Bounded Quantification"
+slug = "chapter-26-bounded-quantification"
+chapter = 26
+pages = "366-383"
+layout = "textbook"
+
+[[file]]
+title = "27. Case Study: Imperative Objects, Redux"
+slug = "chapter-27-case-study-imperative-objects-redux"
+chapter = 27
+pages = "384-388"
+layout = "textbook"
+
+[[file]]
+title = "28. Metatheory of Bounded Quantification"
+slug = "chapter-28-metatheory-of-bounded-quantification"
+chapter = 28
+pages = "389-407"
+layout = "textbook"
+
+[[file]]
+title = "Part VI. Higher-Order Systems"
+slug = "part-vi-higher-order-systems"
+pages = "408"
+layout = "textbook"
+
+[[file]]
+title = "29. Type Operators and Kinding"
+slug = "chapter-29-type-operators-and-kinding"
+chapter = 29
+pages = "409-416"
+layout = "textbook"
+
+[[file]]
+title = "30. Higher-Order Polymorphism"
+slug = "chapter-30-higher-order-polymorphism"
+chapter = 30
+pages = "417-430"
+layout = "textbook"
+
+[[file]]
+title = "31. Higher-Order Subtyping"
+slug = "chapter-31-higher-order-subtyping"
+chapter = 31
+pages = "431-437"
+layout = "textbook"
+
+[[file]]
+title = "32. Case Study: Purely Functional Objects"
+slug = "chapter-32-case-study-purely-functional-objects"
+chapter = 32
+pages = "438-453"
+layout = "textbook"
+
+[[file]]
+title = "Part VII. Appendices"
+slug = "part-vii-appendices"
+pages = "454"
+layout = "textbook"
+
+[[file]]
+title = "Appendix A. Solutions to Selected Exercises"
+slug = "appendix-a-solutions-to-selected-exercises"
+pages = "455-524"
+layout = "textbook"
+
+[[file]]
+title = "Appendix B. Notational Conventions"
+slug = "appendix-b-notational-conventions"
+pages = "525-526"
+layout = "textbook"
+
+[[file]]
+title = "References"
+slug = "references"
+pages = "527-569"
+layout = "textbook"
+
+[[file]]
+title = "Index"
+slug = "index"
+pages = "570-621"
+layout = "textbook"
+
+[[file]]
+title = "List of Figures"
+slug = "list-of-figures"
+pages = "622-625"
+layout = "textbook"

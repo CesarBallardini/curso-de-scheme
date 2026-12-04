@@ -1,0 +1,127 @@
+C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\.venv\Lib\site-packages\jupyterlite_core\addons\__init__.py:21: UserWarning: [lite] [jupyterlite_scheme_kernel] failed to load: module 'jupyterlite_scheme_kernel' has no attribute 'SchemeAddon'
+  for name, impl in get_addon_implementations(force).items():
+C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\.venv\Lib\site-packages\jupyterlite_core\manager.py:89: UserWarning: [lite] [jupyterlite_scheme_kernel] failed to load: module 'jupyterlite_scheme_kernel' has no attribute 'SchemeAddon'
+  return get_addon_implementations()
+[LiteBuildApp] No archive (yet): lite-jupyterlite.tgz
+[LiteBuildApp]     jupyter-lite.(json|ipynb): 1 files
+C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\.venv\Lib\site-packages\jupyterlite_core\addons\base.py:294: UserWarning: install libarchive-c for better performance when working with archives: No module named 'libarchive'
+  return has_optional_dependency(
+C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\.venv\Lib\site-packages\jupyterlite_core\addons\contents.py:148: UserWarning: [lite] [contents] install `jupyter_server` to index contents: No module named 'jupyter_server'
+  if not has_optional_dependency(
+static:jupyter-lite.json
+.  pre_status:static:jupyter-lite.json
+    tarball:         jupyterlite-app-0.4.5.tgz 13MB
+    output:          C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist
+    lite dir:        C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\lite
+    apps:            repl, lab, notebooks, tree
+    sourcemaps:      False
+    unused packages: False
+archive:archive
+contents:contents
+icons:icons
+lite:jupyter-lite.json
+mimetypes:jupyter-lite.json
+serve:contents
+settings:overrides
+translation:translation
+.  status:archive:archive
+.  status:contents:contents
+    contents: 1 files
+.  status:icons:icons
+    favicon files: 0 files
+.  status:lite:jupyter-lite.json
+.  status:mimetypes:jupyter-lite.json
+    filetypes:         26
+.  status:serve:contents
+    url: http://127.0.0.1:8000/
+    server: tornado
+    headers:
+.  status:settings:overrides
+    overrides.json: 0
+.  status:translation:translation
+    translation files: 0 files
+static:output_dir
+.  pre_init:static:output_dir
+static:unpack
+.  init:static:unpack
+static:prune:shared-packages
+static:prune:C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\edit
+static:prune:C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\consoles
+.  post_init:static:prune:shared-packages
+.  post_init:static:prune:C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\edit
+.  post_init:static:prune:C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\consoles
+federated_extensions:copy:ext:jupyterlite-scheme-kernel
+.  pre_build:federated_extensions:copy:ext:jupyterlite-scheme-kernel
+contents:copy:capitulo-01.ipynb
+lite:patch:jupyter-lite.json
+translation:copy
+.  build:contents:copy:capitulo-01.ipynb
+.  build:lite:patch:jupyter-lite.json
+MERGED C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\jupyter-lite.json from [WindowsPath('C:/Users/cesar/cesar/github/CesarBallardini/curso-de-scheme/spikes/jupyter/dist/jupyter-lite.json'), WindowsPath('C:/Users/cesar/cesar/github/CesarBallardini/curso-de-scheme/spikes/jupyter/lite/jupyter-lite.json')]
+.  build:translation:copy
+contents:contents:.
+federated_extensions:patch
+federated_extensions:settings
+mimetypes:patch
+.  post_build:contents:contents:.
+.  post_build:federated_extensions:patch
+.  post_build:federated_extensions:settings
+.  post_build:mimetypes:patch
+[LiteBuildApp] No archive (yet): lite-jupyterlite.tgz
+[LiteBuildApp]     jupyter-lite.(json|ipynb): 1 files
+C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\pyodide-variant\.venv\Lib\site-packages\jupyterlite_core\addons\base.py:300: UserWarning: install libarchive-c for better performance when working with archives: No module named 'libarchive'
+  return has_optional_dependency(
+.  pre_status:static:jupyter-lite.json
+    tarball:         jupyterlite-app-0.8.6.tgz 15MB
+    output:          C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\calysto
+    lite dir:        C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\pyodide-variant\lite
+    apps:            notebooks, tree, repl
+    sourcemaps:      False
+    unused packages: False
+.  status:archive:archive
+.  status:contents:contents
+    contents: 4 files
+.  status:icons:icons
+    favicon files: 0 files
+.  status:jupyterlite-pyodide-kernel-pyodide:pyodide
+     URL: None
+ archive: []
+   cache: 0 files
+   local: 0 files
+.  status:lite:jupyter-lite.json
+.  status:mimetypes:jupyter-lite.json
+    filetypes:         36
+.  status:serve:contents
+    url: http://127.0.0.1:8000/
+    server: tornado
+    headers:
+.  status:settings:overrides
+    overrides.json: 0
+.  status:translation:translation
+    translation files: 0 files
+.  status:workspaces:workspaces:files
+    workspaces:
+.  pre_init:static:output_dir
+.  init:static:unpack
+.  post_init:static:prune:shared-packages
+.  post_init:static:prune:C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\calysto\lab
+.  post_init:static:prune:C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\calysto\consoles
+.  post_init:static:prune:C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\calysto\edit
+.  pre_build:federated_extensions:copy:ext:@jupyterlite/pyodide-kernel-extension
+.  build:contents:copy:calysto_repl.py
+.  build:contents:copy:capitulo-01-calysto.ipynb
+.  build:contents:copy:scheme_magic.py
+.  build:contents:copy:simply.scm
+.  build:jupyterlite-pyodide-kernel-piplite:copy:whl:calysto_scheme-2.1.9-py3-none-any.whl
+.  build:lite:patch:jupyter-lite.json
+MERGED C:\Users\cesar\cesar\github\CesarBallardini\curso-de-scheme\spikes\jupyter\dist\calysto\jupyter-lite.json from [WindowsPath('C:/Users/cesar/cesar/github/CesarBallardini/curso-de-scheme/spikes/jupyter/dist/calysto/jupyter-lite.json'), WindowsPath('C:/Users/cesar/cesar/github/CesarBallardini/curso-de-scheme/spikes/jupyter/pyodide-variant/lite/jupyter-lite.json')]
+.  build:translation:copy
+.  post_build:contents:contents:.
+.  post_build:contents:patch:contentsAllJsonFile
+.  post_build:federated_extensions:patch
+.  post_build:federated_extensions:settings
+.  post_build:jupyterlite-pyodide-kernel-piplite:meta:calysto_scheme-2.1.9-py3-none-any.whl.meta.json
+.  post_build:jupyterlite-pyodide-kernel-piplite:patch
+.  post_build:mimetypes:patch
+20M	../../dist/calysto
+40M	dist

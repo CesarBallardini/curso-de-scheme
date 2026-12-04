@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spike JupyterLite + Chez Scheme</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  .bloque { border: 1px solid #ccc; border-radius: 6px; margin: 1.5rem 0; }
+  .bloque textarea { width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #ddd;
+                     font: 14px/1.4 ui-monospace, Consolas, monospace; padding: .6rem; resize: vertical; }
+  .bloque .barra { display: flex; gap: .5rem; padding: .4rem .6rem; align-items: center; }
+  .bloque .estado { margin-left: auto; font-size: 12px; color: #777; }
+  .bloque pre.salida { margin: 0; padding: .6rem; background: #f7f7f7; min-height: 1.2em;
+                       font: 14px/1.4 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+  .bloque pre.salida .error { color: #b00020; }
+  #motor { position: absolute; width: 1px; height: 1px; border: 0; left: -10px; top: -10px; }
+</style>
+</head>
+<body>
+<h1>Dos bloques Scheme sobre JupyterLite</h1>
+<p>Cada bloque tiene su propio kernel Chez Scheme (WebAssembly) que corre dentro de una
+aplicación JupyterLite oculta. Ningún servidor: todo es estático.</p>
+
+<div class="bloque" id="b1" data-verificar="(verificar 'fact-5 120 (lambda () (fact 5)))
+(verificar 'fact-0 1 (lambda () (fact 0)))
+(resumen-verificar)">
+  <textarea rows="5" spellcheck="false">(define (fact n)
+  (if (= n 0) 1 (* n (fact (- n 1)))))
+(fact 30)
+(/ 1 3)</textarea>
+  <div class="barra">
+    <button class="ejecutar" disabled>Ejecutar</button>
+    <button class="verificar" disabled>Verificar</button>
+    <button class="reiniciar" disabled>Reiniciar</button>
+    <span class="estado">cargando…</span>
+  </div>
+  <pre class="salida"></pre>
+</div>
+
+<div class="bloque" id="b2" data-verificar="(verificar 'cuadrado-3 9 (lambda () (cuadrado 3)))
+(resumen-verificar)">
+  <textarea rows="4" spellcheck="false">(define (cuadrado x) (* x x))
+(sentence 'hola '(mundo))
+(cuadrado 12)</textarea>
+  <div class="barra">
+    <button class="ejecutar" disabled>Ejecutar</button>
+    <button class="verificar" disabled>Verificar</button>
+    <button class="reiniciar" disabled>Reiniciar</button>
+    <span class="estado">cargando…</span>
+  </div>
+  <pre class="salida"></pre>
+</div>
+
+<!-- The hidden JupyterLite app: it hosts the in-browser "server" and the kernels. -->
+<iframe id="motor" src="repl/index.html?kernel=scheme" title="motor JupyterLite"></iframe>
+
+<script src="formas.js"></script>
+<script>
+const motor = document.getElementById('motor');
+let simply = null;
+
+async function appLista() {
+  for (;;) {
+    const app = motor.contentWindow && motor.contentWindow.jupyterapp;
+    if (app && app.serviceManager) { await app.serviceManager.ready; return app; }
+    await new Promise(r => setTimeout(r, 50));
+  }
+}
+
+// Run one execute_request; collect stream / result / error messages.
+function ejecutarCodigo(kernel, code) {
+  const salida = [];
+  const fut = kernel.requestExecute({ code, store_history: false });
+  fut.onIOPub = msg => {
+    const t = msg.header.msg_type, c = msg.content;
+    if (t === 'stream') salida.push({ tipo: 'out', texto: c.text });
+    else if (t === 'execute_result') salida.push({ tipo: 'valor', texto: c.data['text/plain'] });
+    else if (t === 'error') salida.push({ tipo: 'error', texto: `${c.ename}: ${c.evalue}` });
+  };
+  return fut.done.then(() => salida, () => salida);
+}
+
+class Bloque {
+  constructor(el, app) {
+    this.el = el;
+    this.app = app;
+    this.ta = el.querySelector('textarea');
+    this.out = el.querySelector('pre.salida');
+    this.estado = el.querySelector('.estado');
+    this.botones = el.querySelectorAll('button');
+    el.querySelector('.ejecutar').onclick = () => this.correr(this.ta.value);
+    el.querySelector('.verificar').onclick = () => this.correr(this.ta.value + '\n' + el.dataset.verificar, true);
+    el.querySelector('.reiniciar').onclick = () => this.reiniciar();
+  }
+  ocupado(b, txt) { this.botones.forEach(x => x.disabled = b); this.estado.textContent = txt; }
+  async iniciar() {
+    this.ocupado(true, 'iniciando kernel…');
+    const t0 = performance.now();
+    this.kernel = await this.app.serviceManager.kernels.startNew({ name: 'scheme' });
+    // Chez's pb/Wasm build aborts ("illegal pb instruction") whenever the collector runs, so the
+    // collector is switched off: memory only grows until "Reiniciar" starts a fresh kernel.
+    await ejecutarCodigo(this.kernel, '(collect-request-handler void)');
+    await ejecutarCodigo(this.kernel, simply);          // preload library, output discarded
+    this.ocupado(false, `listo (${Math.round(performance.now() - t0)} ms)`);
+    this.el.dataset.listo = '1';
+  }
+  async reiniciar() {
+    this.ocupado(true, 'reiniciando…');
+    await this.kernel.shutdown();
+    this.out.textContent = '';
+    await this.iniciar();
+  }
+  async correr(code, ocultarChequeos) {
+    this.ocupado(true, 'ejecutando…');
+    this.el.dataset.listo = '0';
+    const t0 = performance.now();
+    this.out.textContent = '';
+    for (const forma of formasTopLevel(code)) {
+      const res = await ejecutarCodigo(this.kernel, forma);
+      let hayError = false;
+      for (const r of res) {
+        if (r.tipo === 'valor' && r.texto === '#<void>') continue;  // define, set!, display...
+        const span = document.createElement('span');
+        if (r.tipo === 'valor') span.textContent = '⇒ ' + r.texto + '\n';
+        else if (r.tipo === 'out') span.textContent = r.texto;
+        else { span.textContent = '✗ ' + r.texto + '\n'; span.className = 'error'; hayError = true; }
+        this.out.appendChild(span);
+      }
+      if (hayError) break;
+    }
+    this.ocupado(false, `${Math.round(performance.now() - t0)} ms`);
+    this.el.dataset.listo = '1';
+  }
+}
+
+(async () => {
+  const t0 = performance.now();
+  const [app, lib] = await Promise.all([appLista(), fetch('simply.scm').then(r => r.text())]);
+  simply = lib;
+  window.bloques = [...document.querySelectorAll('.bloque')].map(el => new Bloque(el, app));
+  await Promise.all(window.bloques.map(b => b.iniciar()));
+  window.tiempoListo = performance.now() - t0;
+  document.body.dataset.listo = '1';
+})();
+</script>
+</body>
+</html>

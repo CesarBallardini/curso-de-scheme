@@ -1,0 +1,982 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "crossOriginIsolated": false,
+  "cases": [
+    {
+      "id": "a",
+      "title": "factorial bignum",
+      "src": "(define (fact n) (if (= n 0) 1 (* n (fact (- n 1)))))\n(fact 30)",
+      "ms": 6,
+      "results": [
+        {
+          "form": "(define (fact n) (if (= n 0) 1 (* n (fact (- n 1)))))",
+          "status": "done",
+          "out": "=> fact",
+          "shown": ""
+        },
+        {
+          "form": "(fact 30)",
+          "status": "done",
+          "out": "=> 265252859812191058636308480000000",
+          "shown": "⇒ 265252859812191058636308480000000"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "title": "rationals / floats",
+      "src": "(/ 1 3)\n(sqrt 2)\n(exact->inexact 1/3)\n(+ 1/2 1/3)\n(sqrt -4)",
+      "ms": 4,
+      "results": [
+        {
+          "form": "(/ 1 3)",
+          "status": "done",
+          "out": "=> 1/3",
+          "shown": "⇒ 1/3"
+        },
+        {
+          "form": "(sqrt 2)",
+          "status": "done",
+          "out": "=> 1.4142135623730951",
+          "shown": "⇒ 1.4142135623730951"
+        },
+        {
+          "form": "(exact->inexact 1/3)",
+          "status": "done",
+          "out": "=> 0.3333333333333333",
+          "shown": "⇒ 0.3333333333333333"
+        },
+        {
+          "form": "(+ 1/2 1/3)",
+          "status": "done",
+          "out": "=> 5/6",
+          "shown": "⇒ 5/6"
+        },
+        {
+          "form": "(sqrt -4)",
+          "status": "done",
+          "out": "=> 0+2i",
+          "shown": "⇒ 0+2i"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "title": "named-let tail loop 1e6",
+      "src": "(let loop ((i 0)) (if (= i 1000000) 'listo (loop (+ i 1))))",
+      "ms": 58815,
+      "results": [
+        {
+          "form": "(let loop ((i 0)) (if (= i 1000000) (quote listo) (loop (+ i 1))))",
+          "status": "done",
+          "out": "=> listo",
+          "shown": "⇒ listo"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "title": "deep recursion 1e5",
+      "src": "(define (suma n) (if (= n 0) 0 (+ n (suma (- n 1)))))\n(suma 100000)",
+      "ms": 7979,
+      "results": [
+        {
+          "form": "(define (suma n) (if (= n 0) 0 (+ n (suma (- n 1)))))",
+          "status": "done",
+          "out": "=> suma",
+          "shown": ""
+        },
+        {
+          "form": "(suma 100000)",
+          "status": "done",
+          "out": "=> 5000050000",
+          "shown": "⇒ 5000050000"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "deep recursion 1e6",
+      "src": "(define (suma n) (if (= n 0) 0 (+ n (suma (- n 1)))))\n(suma 1000000)",
+      "ms": 94682,
+      "results": [
+        {
+          "form": "(define (suma n) (if (= n 0) 0 (+ n (suma (- n 1)))))",
+          "status": "done",
+          "out": "=> suma",
+          "shown": ""
+        },
+        {
+          "form": "(suma 1000000)",
+          "status": "done",
+          "out": "=> 500000500000",
+          "shown": "⇒ 500000500000"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "title": "unbound variable",
+      "src": "(+ 1 x)",
+      "ms": 3,
+      "results": [
+        {
+          "form": "(+ 1 x)",
+          "status": "error",
+          "out": "=> eval error: unbound identifier x",
+          "shown": "Error: unbound identifier x"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "title": "car of '()",
+      "src": "(car '())",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(car (quote ()))",
+          "status": "error",
+          "out": "=> eval error: car expects a non-empty pair",
+          "shown": "Error: car expects a non-empty pair"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "title": "vector-ref out of range",
+      "src": "(vector-ref (vector 1 2) 5)",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(vector-ref (vector 1 2) 5)",
+          "status": "error",
+          "out": "=> eval error: vector-ref: index is out of range\n  index: 5\n  valid range: [0, 1]\n  vector: '#(1 2)",
+          "shown": "Error: vector-ref: index is out of range\n  index: 5\n  valid range: [0, 1]\n  vector: '#(1 2)"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "title": "wrong arity",
+      "src": "(define (f x) x)\n(f 1 2)",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(define (f x) x)",
+          "status": "done",
+          "out": "=> f",
+          "shown": ""
+        },
+        {
+          "form": "(f 1 2)",
+          "status": "error",
+          "out": "=> eval error: arity mismatch: expected 1 arguments, got 2",
+          "shown": "Error: arity mismatch: expected 1 arguments, got 2"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "title": "unbalanced paren",
+      "src": "(define (f x) (+ x 1)\n(f 2)",
+      "ms": 1,
+      "results": [
+        {
+          "form": "",
+          "status": "error",
+          "out": "=> read error: read: expected a `)` to close `(`",
+          "shown": "Error: read: expected a `)` to close `(`"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "title": "recovers after error",
+      "src": "(+ 1 2)",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(+ 1 2)",
+          "status": "done",
+          "out": "=> 3",
+          "shown": "⇒ 3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "title": "define-syntax/syntax-rules",
+      "src": "(define-syntax swap! (syntax-rules () ((_ a b) (let ((tmp a)) (set! a b) (set! b tmp)))))\n(define p 1)\n(define q 2)\n(swap! p q)\n(list p q)",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(define-syntax swap! (syntax-rules () ((_ a b) (let ((tmp a)) (set! a b) (set! b tmp)))))",
+          "status": "error",
+          "out": "=> eval error: unbound identifier define-syntax",
+          "shown": ""
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "title": "named let / letrec / case / do",
+      "src": "(let loop ((i 0) (acc '())) (if (= i 3) (reverse acc) (loop (+ i 1) (cons i acc))))\n(letrec ((ev? (lambda (n) (if (= n 0) #t (od? (- n 1))))) (od? (lambda (n) (if (= n 0) #f (ev? (- n 1)))))) (ev? 100))\n(case 3 ((1 2) 'chico) ((3 4) 'medio) (else 'grande))\n(do ((i 0 (+ i 1)) (s 0 (+ s i))) ((= i 5) s))",
+      "ms": 16,
+      "results": [
+        {
+          "form": "(let loop ((i 0) (acc (quote ()))) (if (= i 3) (reverse acc) (loop (+ i 1) (cons i acc))))",
+          "status": "done",
+          "out": "=> (0 1 2)",
+          "shown": "⇒ (0 1 2)"
+        },
+        {
+          "form": "(letrec ((ev? (lambda (n) (if (= n 0) #t (od? (- n 1))))) (od? (lambda (n) (if (= n 0) #f (ev? (- n 1)))))) (ev? 100))",
+          "status": "done",
+          "out": "=> #t",
+          "shown": "⇒ #t"
+        },
+        {
+          "form": "(case 3 ((1 2) (quote chico)) ((3 4) (quote medio)) (else (quote grande)))",
+          "status": "done",
+          "out": "=> medio",
+          "shown": "⇒ medio"
+        },
+        {
+          "form": "(do ((i 0 (+ i 1)) (s 0 (+ s i))) ((= i 5) s))",
+          "status": "done",
+          "out": "=> 10",
+          "shown": "⇒ 10"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "title": "quasiquote",
+      "src": "(define x 5)\n`(a ,x ,@(list 1 2) b)",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(define x 5)",
+          "status": "done",
+          "out": "=> x",
+          "shown": ""
+        },
+        {
+          "form": "(quasiquote (a (unquote x) (unquote-splicing (list 1 2)) b))",
+          "status": "done",
+          "out": "=> (a 5 1 2 b)",
+          "shown": "⇒ (a 5 1 2 b)"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "title": "set!",
+      "src": "(define x 1)\n(set! x 2)\nx",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(define x 1)",
+          "status": "done",
+          "out": "=> x",
+          "shown": ""
+        },
+        {
+          "form": "(set! x 2)",
+          "status": "done",
+          "out": "=> 2",
+          "shown": "⇒ 2"
+        },
+        {
+          "form": "x",
+          "status": "done",
+          "out": "=> 2",
+          "shown": "⇒ 2"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "title": "set-car!/set-cdr!",
+      "src": "(define p (list 1 2))\n(set-car! p 10)\n(set-cdr! p '(20))\np",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(define p (list 1 2))",
+          "status": "done",
+          "out": "=> p",
+          "shown": ""
+        },
+        {
+          "form": "(set-car! p 10)",
+          "status": "error",
+          "out": "=> eval error: unbound identifier set-car!",
+          "shown": "Error: unbound identifier set-car!"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "title": "vector-set!",
+      "src": "(define v (vector 1 2 3))\n(vector-set! v 0 'x)\nv",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(define v (vector 1 2 3))",
+          "status": "done",
+          "out": "=> v",
+          "shown": ""
+        },
+        {
+          "form": "(vector-set! v 0 (quote x))",
+          "status": "done",
+          "out": "=> #<void>",
+          "shown": ""
+        },
+        {
+          "form": "v",
+          "status": "done",
+          "out": "=> #(x 2 3)",
+          "shown": "⇒ #(x 2 3)"
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "title": "string-set! (make-string)",
+      "src": "(define s (make-string 3 #\\a))\n(string-set! s 1 #\\b)\ns",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(define s (make-string 3 #\\a))",
+          "status": "done",
+          "out": "=> s",
+          "shown": ""
+        },
+        {
+          "form": "(string-set! s 1 #\\b)",
+          "status": "done",
+          "out": "=> #<void>",
+          "shown": ""
+        },
+        {
+          "form": "s",
+          "status": "done",
+          "out": "=> \"aba\"",
+          "shown": "⇒ \"aba\""
+        }
+      ]
+    },
+    {
+      "id": "i5",
+      "title": "string-set! (literal copy)",
+      "src": "(define s (string-copy \"hola\"))\n(string-set! s 0 #\\H)\ns",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(define s (string-copy \"hola\"))",
+          "status": "done",
+          "out": "=> s",
+          "shown": ""
+        },
+        {
+          "form": "(string-set! s 0 #\\H)",
+          "status": "done",
+          "out": "=> #<void>",
+          "shown": ""
+        },
+        {
+          "form": "s",
+          "status": "done",
+          "out": "=> \"Hola\"",
+          "shown": "⇒ \"Hola\""
+        }
+      ]
+    },
+    {
+      "id": "j1",
+      "title": "call/cc escape",
+      "src": "(call/cc (lambda (k) (+ 1 (k 42))))\n(define (find-first p l) (call/cc (lambda (ret) (for-each (lambda (x) (if (p x) (ret x))) l) #f)))\n(find-first even? '(1 3 4 5))",
+      "ms": 5,
+      "results": [
+        {
+          "form": "(call/cc (lambda (k) (+ 1 (k 42))))",
+          "status": "done",
+          "out": "=> 42",
+          "shown": "⇒ 42"
+        },
+        {
+          "form": "(define (find-first p l) (call/cc (lambda (ret) (for-each (lambda (x) (if (p x) (ret x))) l) #f)))",
+          "status": "done",
+          "out": "=> find-first",
+          "shown": ""
+        },
+        {
+          "form": "(find-first even? (quote (1 3 4 5)))",
+          "status": "done",
+          "out": "=> #f",
+          "shown": "⇒ #f"
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "title": "call/cc re-entry",
+      "src": "(define k #f)\n(define n 0)\n(define r (+ 100 (call/cc (lambda (c) (set! k c) 1))))\n(set! n (+ n 1))\n(if (< n 3) (k n) (list r n))",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(define k #f)",
+          "status": "done",
+          "out": "=> k",
+          "shown": ""
+        },
+        {
+          "form": "(define n 0)",
+          "status": "done",
+          "out": "=> n",
+          "shown": ""
+        },
+        {
+          "form": "(define r (+ 100 (call/cc (lambda (c) (set! k c) 1))))",
+          "status": "done",
+          "out": "=> r",
+          "shown": ""
+        },
+        {
+          "form": "(set! n (+ n 1))",
+          "status": "done",
+          "out": "=> 1",
+          "shown": "⇒ 1"
+        },
+        {
+          "form": "(if (< n 3) (k n) (list r n))",
+          "status": "done",
+          "out": "=> r",
+          "shown": "⇒ r"
+        }
+      ]
+    },
+    {
+      "id": "j2b",
+      "title": "re-entry in one expression",
+      "src": "(let ((k #f) (n 0)) (let ((v (call/cc (lambda (c) (set! k c) 0)))) (set! n (+ n 1)) (if (< n 3) (k (+ v 10)) (list v n))))",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(let ((k #f) (n 0)) (let ((v (call/cc (lambda (c) (set! k c) 0)))) (set! n (+ n 1)) (if (< n 3) (k (+ v 10)) (list v n))))",
+          "status": "done",
+          "out": "=> (20 3)",
+          "shown": "⇒ (20 3)"
+        }
+      ]
+    },
+    {
+      "id": "j3",
+      "title": "amb via call/cc",
+      "src": "(define fail-stack '())\n(define (fail) (if (null? fail-stack) (error \"no more choices\") (let ((k (car fail-stack))) (set! fail-stack (cdr fail-stack)) (k 'retry))))\n(define (amb choices) (call/cc (lambda (k) (for-each (lambda (c) (call/cc (lambda (fk) (set! fail-stack (cons fk fail-stack)) (k c)))) choices) (fail))))\n(define (range a b) (if (> a b) '() (cons a (range (+ a 1) b))))\n(let* ((x (amb (range 1 10))) (y (amb (range 1 10)))) (if (and (= (+ x y) 10) (= (* x y) 21)) (list x y) (fail)))",
+      "ms": 48,
+      "results": [
+        {
+          "form": "(define fail-stack (quote ()))",
+          "status": "done",
+          "out": "=> fail-stack",
+          "shown": ""
+        },
+        {
+          "form": "(define (fail) (if (null? fail-stack) (error \"no more choices\") (let ((k (car fail-stack))) (set! fail-stack (cdr fail-stack)) (k (quote retry)))))",
+          "status": "done",
+          "out": "=> fail",
+          "shown": ""
+        },
+        {
+          "form": "(define (amb choices) (call/cc (lambda (k) (for-each (lambda (c) (call/cc (lambda (fk) (set! fail-stack (cons fk fail-stack)) (k c)))) choices) (fail))))",
+          "status": "done",
+          "out": "=> amb",
+          "shown": ""
+        },
+        {
+          "form": "(define (range a b) (if (> a b) (quote ()) (cons a (range (+ a 1) b))))",
+          "status": "done",
+          "out": "=> range",
+          "shown": ""
+        },
+        {
+          "form": "(let* ((x (amb (range 1 10))) (y (amb (range 1 10)))) (if (and (= (+ x y) 10) (= (* x y) 21)) (list x y) (fail)))",
+          "status": "done",
+          "out": "=> retry",
+          "shown": "⇒ retry"
+        }
+      ]
+    },
+    {
+      "id": "j3b",
+      "title": "amb without error primitive",
+      "src": "(define fail-stack '())\n(define (fail) (let ((k (car fail-stack))) (set! fail-stack (cdr fail-stack)) (k 'retry)))\n(define (amb choices) (call/cc (lambda (k) (for-each (lambda (c) (call/cc (lambda (fk) (set! fail-stack (cons fk fail-stack)) (k c)))) choices) (fail))))\n(define (range a b) (if (> a b) '() (cons a (range (+ a 1) b))))\n(let* ((x (amb (range 1 10))) (y (amb (range 1 10)))) (if (and (= (+ x y) 10) (= (* x y) 21)) (list x y) (fail)))",
+      "ms": 41,
+      "results": [
+        {
+          "form": "(define fail-stack (quote ()))",
+          "status": "done",
+          "out": "=> fail-stack",
+          "shown": ""
+        },
+        {
+          "form": "(define (fail) (let ((k (car fail-stack))) (set! fail-stack (cdr fail-stack)) (k (quote retry))))",
+          "status": "done",
+          "out": "=> fail",
+          "shown": ""
+        },
+        {
+          "form": "(define (amb choices) (call/cc (lambda (k) (for-each (lambda (c) (call/cc (lambda (fk) (set! fail-stack (cons fk fail-stack)) (k c)))) choices) (fail))))",
+          "status": "done",
+          "out": "=> amb",
+          "shown": ""
+        },
+        {
+          "form": "(define (range a b) (if (> a b) (quote ()) (cons a (range (+ a 1) b))))",
+          "status": "done",
+          "out": "=> range",
+          "shown": ""
+        },
+        {
+          "form": "(let* ((x (amb (range 1 10))) (y (amb (range 1 10)))) (if (and (= (+ x y) 10) (= (* x y) 21)) (list x y) (fail)))",
+          "status": "done",
+          "out": "=> retry",
+          "shown": "⇒ retry"
+        }
+      ]
+    },
+    {
+      "id": "j3c",
+      "title": "amb via call/cc, explicit recursion (no for-each)",
+      "src": "(define fail-stack '())\n(define (fail) (let ((k (car fail-stack))) (set! fail-stack (cdr fail-stack)) (k 'retry)))\n(define (amb choices) (call/cc (lambda (k) (let loop ((cs choices)) (if (null? cs) (fail) (begin (call/cc (lambda (fk) (set! fail-stack (cons fk fail-stack)) (k (car cs)))) (loop (cdr cs))))))))\n(define (range a b) (if (> a b) '() (cons a (range (+ a 1) b))))\n(let* ((x (amb (range 1 10))) (y (amb (range 1 10)))) (if (and (= (+ x y) 10) (= (* x y) 21)) (list x y) (fail)))",
+      "ms": 15,
+      "results": [
+        {
+          "form": "(define fail-stack (quote ()))",
+          "status": "done",
+          "out": "=> fail-stack",
+          "shown": ""
+        },
+        {
+          "form": "(define (fail) (let ((k (car fail-stack))) (set! fail-stack (cdr fail-stack)) (k (quote retry))))",
+          "status": "done",
+          "out": "=> fail",
+          "shown": ""
+        },
+        {
+          "form": "(define (amb choices) (call/cc (lambda (k) (let loop ((cs choices)) (if (null? cs) (fail) (begin (call/cc (lambda (fk) (set! fail-stack (cons fk fail-stack)) (k (car cs)))) (loop (cdr cs))))))))",
+          "status": "done",
+          "out": "=> amb",
+          "shown": ""
+        },
+        {
+          "form": "(define (range a b) (if (> a b) (quote ()) (cons a (range (+ a 1) b))))",
+          "status": "done",
+          "out": "=> range",
+          "shown": ""
+        },
+        {
+          "form": "(let* ((x (amb (range 1 10))) (y (amb (range 1 10)))) (if (and (= (+ x y) 10) (= (* x y) 21)) (list x y) (fail)))",
+          "status": "done",
+          "out": "=> (3 7)",
+          "shown": "⇒ (3 7)"
+        }
+      ]
+    },
+    {
+      "id": "j4",
+      "title": "re-entry into a for-each callback",
+      "src": "(define k #f)\n(define n 0)\n(let ((r (call/cc (lambda (ret) (for-each (lambda (x) (call/cc (lambda (c) (if (= x 2) (set! k c)))) (set! n (+ n x))) '(1 2 3)) (ret n))))) (if (< n 10) (k #f) (list r n)))",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(define k #f)",
+          "status": "done",
+          "out": "=> k",
+          "shown": ""
+        },
+        {
+          "form": "(define n 0)",
+          "status": "done",
+          "out": "=> n",
+          "shown": ""
+        },
+        {
+          "form": "(let ((r (call/cc (lambda (ret) (for-each (lambda (x) (call/cc (lambda (c) (if (= x 2) (set! k c)))) (set! n (+ n x))) (quote (1 2 3))) (ret n))))) (if (< n 10) (k #f) (list r n)))",
+          "status": "done",
+          "out": "=> 8",
+          "shown": "⇒ 8"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "title": "dynamic-wind",
+      "src": "(define log '())\n(define (note x) (set! log (cons x log)))\n(call/cc (lambda (k) (dynamic-wind (lambda () (note 'in)) (lambda () (k 'escaped)) (lambda () (note 'out)))))\n(reverse log)",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(define log (quote ()))",
+          "status": "done",
+          "out": "=> log",
+          "shown": ""
+        },
+        {
+          "form": "(define (note x) (set! log (cons x log)))",
+          "status": "done",
+          "out": "=> note",
+          "shown": ""
+        },
+        {
+          "form": "(call/cc (lambda (k) (dynamic-wind (lambda () (note (quote in))) (lambda () (k (quote escaped))) (lambda () (note (quote out))))))",
+          "status": "done",
+          "out": "=> escaped",
+          "shown": "⇒ escaped"
+        },
+        {
+          "form": "(reverse log)",
+          "status": "done",
+          "out": "=> (in out)",
+          "shown": "⇒ (in out)"
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "title": "values / call-with-values",
+      "src": "(call-with-values (lambda () (values 1 2 3)) list)\n(values 1 2)",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(call-with-values (lambda () (values 1 2 3)) list)",
+          "status": "done",
+          "out": "=> (1 2 3)",
+          "shown": "⇒ (1 2 3)"
+        },
+        {
+          "form": "(values 1 2)",
+          "status": "done",
+          "out": "=> 1\n=> 2",
+          "shown": "⇒ 1\n⇒ 2"
+        }
+      ]
+    },
+    {
+      "id": "k3",
+      "title": "delay / force",
+      "src": "(define p (delay (begin (display \"calculando \") 42)))\n(force p)\n(force p)",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(define p (delay (begin (display \"calculando \") 42)))",
+          "status": "done",
+          "out": "=> p",
+          "shown": ""
+        },
+        {
+          "form": "(force p)",
+          "status": "done",
+          "out": "calculando \n=> 42",
+          "shown": "calculando \n⇒ 42"
+        },
+        {
+          "form": "(force p)",
+          "status": "done",
+          "out": "=> 42",
+          "shown": "⇒ 42"
+        }
+      ]
+    },
+    {
+      "id": "l",
+      "title": "written forms",
+      "src": "(list 1 \"a\" #\\b 'c 1.5 #t '())\n''a\n(cons 1 2)\n(vector 1 \"x\" #\\y)\ncar\n(lambda (x) x)\n(define (f) 1)\nf\n(display \"hola\")\n(if #f #f)",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(list 1 \"a\" #\\b (quote c) 1.5 #t (quote ()))",
+          "status": "done",
+          "out": "=> (1 \"a\" #\\b c 1.5 #t ())",
+          "shown": "⇒ (1 \"a\" #\\b c 1.5 #t ())"
+        },
+        {
+          "form": "(quote (quote a))",
+          "status": "done",
+          "out": "=> (quote a)",
+          "shown": "⇒ (quote a)"
+        },
+        {
+          "form": "(cons 1 2)",
+          "status": "done",
+          "out": "=> (1 . 2)",
+          "shown": "⇒ (1 . 2)"
+        },
+        {
+          "form": "(vector 1 \"x\" #\\y)",
+          "status": "done",
+          "out": "=> #(1 \"x\" #\\y)",
+          "shown": "⇒ #(1 \"x\" #\\y)"
+        },
+        {
+          "form": "car",
+          "status": "done",
+          "out": "=> #<primitive car>",
+          "shown": "⇒ #<primitive car>"
+        },
+        {
+          "form": "(lambda (x) x)",
+          "status": "done",
+          "out": "=> #<closure>",
+          "shown": "⇒ #<closure>"
+        },
+        {
+          "form": "(define (f) 1)",
+          "status": "done",
+          "out": "=> f",
+          "shown": ""
+        },
+        {
+          "form": "f",
+          "status": "done",
+          "out": "=> #<closure>",
+          "shown": "⇒ #<closure>"
+        },
+        {
+          "form": "(display \"hola\")",
+          "status": "done",
+          "out": "hola\n=> #<void>",
+          "shown": "hola"
+        },
+        {
+          "form": "(if #f #f)",
+          "status": "done",
+          "out": "=> #<void>",
+          "shown": ""
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "title": "trampoline / CPS 1e5 (1e6 = OOM in Node)",
+      "src": "(define (count-cps n k) (if (= n 0) (k 0) (lambda () (count-cps (- n 1) (lambda (v) (lambda () (k (+ v 1))))))))\n(define (trampoline r) (if (procedure? r) (trampoline (r)) r))\n(trampoline (count-cps 100000 (lambda (v) v)))",
+      "ms": 21508,
+      "results": [
+        {
+          "form": "(define (count-cps n k) (if (= n 0) (k 0) (lambda () (count-cps (- n 1) (lambda (v) (lambda () (k (+ v 1))))))))",
+          "status": "done",
+          "out": "=> count-cps",
+          "shown": ""
+        },
+        {
+          "form": "(define (trampoline r) (if (procedure? r) (trampoline (r)) r))",
+          "status": "done",
+          "out": "=> trampoline",
+          "shown": ""
+        },
+        {
+          "form": "(trampoline (count-cps 100000 (lambda (v) v)))",
+          "status": "done",
+          "out": "=> 100000",
+          "shown": "⇒ 100000"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "trampoline, constant space, 1e6",
+      "src": "(define (count n acc) (if (= n 0) acc (lambda () (count (- n 1) (+ acc 1)))))\n(define (trampoline r) (if (procedure? r) (trampoline (r)) r))\n(trampoline (count 1000000 0))",
+      "ms": 120004,
+      "results": [
+        {
+          "form": "(define (count n acc) (if (= n 0) acc (lambda () (count (- n 1) (+ acc 1)))))",
+          "status": "done",
+          "out": "=> count",
+          "shown": ""
+        },
+        {
+          "form": "(define (trampoline r) (if (procedure? r) (trampoline (r)) r))",
+          "status": "done",
+          "out": "=> trampoline",
+          "shown": ""
+        },
+        {
+          "form": "(trampoline (count 1000000 0))",
+          "status": "stopped",
+          "out": "=> execution stopped. (timeout)",
+          "shown": "⇒ execution stopped. (timeout)"
+        }
+      ]
+    },
+    {
+      "id": "n",
+      "title": "preload library + user code",
+      "src": "(first '(hola mundo))\n(butfirst 'hola)\n(sentence 'a '(b c))\n(verificar (+ 1 2) 3)",
+      "ms": 12,
+      "results": [
+        {
+          "form": "(first (quote (hola mundo)))",
+          "status": "done",
+          "out": "=> hola",
+          "shown": "⇒ hola"
+        },
+        {
+          "form": "(butfirst (quote hola))",
+          "status": "done",
+          "out": "=> ola",
+          "shown": "⇒ ola"
+        },
+        {
+          "form": "(sentence (quote a) (quote (b c)))",
+          "status": "done",
+          "out": "=> (a b c)",
+          "shown": "⇒ (a b c)"
+        },
+        {
+          "form": "(verificar (+ 1 2) 3)",
+          "status": "done",
+          "out": "=> ok",
+          "shown": "⇒ ok"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "title": "error primitive",
+      "src": "(error \"algo salio mal\" 42)",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(error \"algo salio mal\" 42)",
+          "status": "error",
+          "out": "=> eval error: unbound identifier error",
+          "shown": "Error: unbound identifier error"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "title": "string ops (accents)",
+      "src": "(string-append \"año\" \" \" \"canción\")\n(string-length \"ñandú\")\n(string-upcase \"hola\")",
+      "ms": 1,
+      "results": [
+        {
+          "form": "(string-append \"año\" \" \" \"canción\")",
+          "status": "done",
+          "out": "=> \"año canción\"",
+          "shown": "⇒ \"año canción\""
+        },
+        {
+          "form": "(string-length \"ñandú\")",
+          "status": "done",
+          "out": "=> 5",
+          "shown": "⇒ 5"
+        },
+        {
+          "form": "(string-upcase \"hola\")",
+          "status": "error",
+          "out": "=> eval error: unbound identifier string-upcase",
+          "shown": "Error: unbound identifier string-upcase"
+        }
+      ]
+    },
+    {
+      "id": "x3",
+      "title": "assoc / apply / map multi-list",
+      "src": "(assoc 2 '((1 . uno) (2 . dos)))\n(apply + 1 2 '(3 4))\n(map + '(1 2) '(10 20))",
+      "ms": 2,
+      "results": [
+        {
+          "form": "(assoc 2 (quote ((1 . uno) (2 . dos))))",
+          "status": "done",
+          "out": "=> (2 . dos)",
+          "shown": "⇒ (2 . dos)"
+        },
+        {
+          "form": "(apply + 1 2 (quote (3 4)))",
+          "status": "done",
+          "out": "=> 10",
+          "shown": "⇒ 10"
+        },
+        {
+          "form": "(map + (quote (1 2)) (quote (10 20)))",
+          "status": "done",
+          "out": "=> (11 22)",
+          "shown": "⇒ (11 22)"
+        }
+      ]
+    }
+  ],
+  "pageLoadMs": 76.39999997615814,
+  "firstRunOutput": "⇒ 265252859812191058636308480000000⇒ 1/3",
+  "firstRunMs": 247.5999999642372,
+  "wasmLoadMs": 192.89999997615814,
+  "transfer": [
+    {
+      "file": "minischeme-host.mjs",
+      "transferSize": 435246,
+      "decodedBodySize": 434946,
+      "ms": 17
+    },
+    {
+      "file": "runner.wasm",
+      "transferSize": 732975,
+      "decodedBodySize": 732675,
+      "ms": 23
+    },
+    {
+      "file": "webracket-runtime-f6afe88d098e00780e64dba1110d9c93f543726f.wasm",
+      "transferSize": 1248781,
+      "decodedBodySize": 1248481,
+      "ms": 20
+    },
+    {
+      "file": "webracket-ffi-cf3b996abff215d53662ea93f54ddd1a0aa8168e.wasm",
+      "transferSize": 9350,
+      "decodedBodySize": 9050,
+      "ms": 5
+    }
+  ],
+  "secondRunMs": 14.299999952316284,
+  "resetMs": 0.5949999988079071,
+  "preloadRunMs": 18.600000023841858,
+  "g": {
+    "ed1": "⇒ 42",
+    "ed2": "Error: unbound identifier secreto",
+    "ed1Rerun": "Error: unbound identifier secreto"
+  },
+  "f": {
+    "maxTimerLatencyMs": 87.39999997615814,
+    "stopEnabled": true,
+    "stopToIdleMs": 10.399999976158142,
+    "output": "antes ⇒ execution stopped.",
+    "timeoutRun": {
+      "ms": 1044.1000000238419,
+      "out": [
+        "stopped: => execution stopped. (timeout)"
+      ]
+    },
+    "afterStop": "=> 3"
+  },
+  "worker": {
+    "firstSpawnMs": 68.5,
+    "firstLoadMs": 58.19999998807907,
+    "result": [
+      "=> f",
+      "=> 42"
+    ],
+    "respawnMs": 55.69999998807907,
+    "secondLoadMs": 46.5,
+    "afterRespawn": [
+      "=> eval error: unbound identifier f"
+    ]
+  },
+  "browserVersion": "Edg/158.0.4370.45",
+  "console": [
+    "log: WebRacket browser runtime starting",
+    "log: #<void>"
+  ],
+  "wasmContentType": "application/wasm"
+}

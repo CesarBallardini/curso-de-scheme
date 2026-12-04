@@ -1,0 +1,103 @@
+# Profile of Maraist, Odersky and Wadler, The Call-by-Need Lambda Calculus, for
+# tools/pdf2md.py.
+#
+# The PDF was made by Ghostscript from a dvips file: the prose is in Times (an exact text
+# layer), but the mathematics is in Type 3 bitmap fonts (TeX's cmr, cmmi and cmsy at several
+# sizes) that pypdf reads all under one name, "Type3", with their glyph names: letters come
+# through, and every other glyph as a slash and its character code (`/(`, `/\x15`). The
+# charmap below rebuilds the ones whose meaning is the same in the three fonts or clear
+# from context; the rest are marked □. Roles read from `--fonts` and `--dump`.
+
+title = "The Call-by-Need Lambda Calculus"
+authors = "John Maraist, Martin Odersky and Philip Wadler"
+publisher = "Journal of Functional Programming 8(3), May 1998 (authors' version)"
+source = "Functional Programming/The Call-by-Need Lambda Calculus.pdf"
+output = "maraist-odersky-wadler-call-by-need"
+target = "libro-call-by-need"
+page_offset = 0
+licence = "none stated on the copy (an authors' preprint); the published article is © Cambridge University Press. Treated as copyrighted."
+headings = true
+readme = '''
+## Conventions
+
+- One file for the whole article (42 pages), with its numbered sections as headings.
+- The article has no exercises; its examples are terms with `let` (section 1) and the
+  reduction rules of its figures.
+
+## Known defects
+
+- **Mathematics is approximate.** It is set in Type 3 bitmap fonts that the text layer
+  reads by character code: `λ`, `β`, `≡`, brackets, `=`, `:=`, `::=`, `.`, `,`, `→`, `−`
+  and digits are rebuilt; `|` is read from a lone `j`; other Greek letters, accents (the bars and
+  hats of marked terms), subscripts and the other symbols come out as `□` or as a stray
+  letter. For any formula, check the PDF.
+- Figures (syntax and reduction rules) are read line by line, their columns run together.
+- Subscripts and primes run into their base or stand on a line of their own.
+'''
+
+[layout]
+footer_below = 115.0      # the page number at the foot
+line_tolerance = 2.5
+paragraph_gap = 15.0
+paragraph_indent = 8.0
+
+[fonts]
+heading_1 = ["Times-Bold@10"]
+
+[charmap.Type3]
+"/\u0015" = "λ"
+"/:/:/=" = "::="
+"/:/=" = ":="
+# β (cmmi) and ≡ (cmsy); their codes mean other things in the other fonts, but not in
+# this article's formulas.
+"/\u000c" = "β"
+"/\u0011" = "≡"
+"/(" = "("
+"/)" = ")"
+"/[" = "["
+"/]" = "]"
+"/=" = "="
+"/+" = "+"
+"/;" = ","
+"/," = ","
+"/:" = "."
+"/!" = "→"
+"/?" = "−"
+"/0" = "0"
+"/1" = "1"
+"/2" = "2"
+"/3" = "3"
+"/4" = "4"
+"/5" = "5"
+"/6" = "6"
+"/7" = "7"
+"/9" = "9"
+"j" = "|"
+
+# Whatever the charmap left: a slash and a control character is an unknown symbol, a slash
+# before a letter is that letter.
+[[fix]]
+pattern = '/?[\x00-\x08\x0b\x0c\x0e-\x1f]'
+replacement = "□"
+
+[[fix]]
+pattern = '(?<![\w:/])/(?=[A-Za-z`~@#>])'
+replacement = ""
+
+[[fix]]
+pattern = "ﬁ"
+replacement = "fi"
+
+[[fix]]
+pattern = "ﬂ"
+replacement = "fl"
+
+[[fix]]
+pattern = "ﬀ"
+replacement = "ff"
+
+[[file]]
+title = "The Call-by-Need Lambda Calculus"
+slug = "call-by-need"
+pages = "1-42"
+layout = "textbook"

@@ -1,0 +1,40 @@
+# The text keeps the rules of Part I: no side effects (make pureza), only R5RS
+# and the course library (make parte-1), every exercise in the catalogue and
+# every source item accounted for (make catalogo). The runtime the site
+# serves matches hoot/hoot.lock.json, and the site builds: VitePress fails on
+# a dead link, and the course plugin on an unknown exercise or example id.
+name: Texto
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  texto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install node_modules
+        run: make node-modules
+
+      - name: Part I has no side effects
+        run: make pureza
+
+      - name: Part I uses only R5RS
+        run: make parte-1
+
+      - name: Exercise catalogue
+        run: make catalogo
+
+      - name: Scheme runtime matches its lock file
+        run: make hoot-check
+
+      - name: Site builds
+        run: make docs

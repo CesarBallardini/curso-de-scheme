@@ -1,0 +1,44 @@
+# The books in libros/ are copyrighted: the sources and their Markdown conversions stay local.
+# libros/README.md (versioned) says where each one comes from and how to regenerate it.
+libros/*
+!libros/README.md
+
+# Raw text dumped by the book converters.
+.crudo/
+
+# Environment and build artefacts
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Throwaway spike builds (the READMEs and sources are versioned).
+spikes/*/dist/
+spikes/*/build/
+spikes/*/.venv/
+spikes/*/node_modules/
+spikes/*/build.log
+# Upstream WebRacket checkout cloned by spikes/minischeme/build.sh (2.4 GB).
+spikes/minischeme/webracket/
+
+# Test, coverage, mutation and benchmark output (make clean). The Stryker
+# incremental file and the benchmark baselines under reports/ are kept between
+# runs but not versioned: CI caches and uploads them.
+coverage/
+reports/
+.stryker-tmp/
+features/capturas/
+# A decoy the repository adapter's tests need: it proves node_modules is skipped.
+!tests/fixtures/repo/docs/node_modules/
+
+# Local research material: notes behind plan/bibliografia.md, and a web crawl.
+research_notes/
+theswissbay.ch/
+
+# Progress notes of long-running work, so an interrupted task can resume.
+.progreso/
+
+# Work files of the assistant's keywords (tools/assistant/README.md): agents' inputs, answers, blind sets.
+.assistant-work/
