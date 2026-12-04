@@ -104,7 +104,8 @@ página aparte para cada sección.
 - [3.9 Funciones finitas](./seccion-3-9.md): listas de asociación como tablas, buscar con un valor
   por omisión, extender y sobrescribir sin destruir, tablas de frecuencias, relaciones, funciones
   inyectivas y un autómata escrito como tabla de transiciones.
-- 3.10 Cuánto cuesta un proceso (ampliación optativa, en preparación): contar pasos, la recursión en
-  árbol, la potencia rápida y el costo de ordenar.
+- [3.10 Cuánto cuesta un proceso](./seccion-3-10.md) (ampliación optativa): contar pasos con una
+  función que los devuelve, la recursión en árbol, la potencia rápida, los órdenes de crecimiento, el
+  costo de ordenar y el de los conjuntos y las tablas.
 
 <!-- Al cerrar el capítulo van aquí ## Ejercicios, ## Resumen y ## Temas que se retoman. -->
