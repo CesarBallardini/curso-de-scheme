@@ -30,6 +30,26 @@ describe("ConsoleReporter", () => {
     new ConsoleReporter({ verbose: true, write: (l) => lines.push(l) }).report(passing);
     expect(lines).toEqual(["✓ b.scm", "✓ pureza: 1 file, 0 problems"]);
   });
+
+  it("puts the passing sections in a log group, and the failures after it", () => {
+    const lines: string[] = [];
+    new ConsoleReporter({ verbose: true, groups: true, write: (l) => lines.push(l) }).report(failing);
+    expect(lines).toEqual([
+      "::group::pureza: 1 without problems",
+      "✓ b.scm (1 test)",
+      "::endgroup::",
+      "✗ a.scm (nota)",
+      "    line 1: mal",
+      "✗ pureza: 2 files, 1 problem",
+    ]);
+  });
+
+  it("opens no group when nothing passed", () => {
+    const lines: string[] = [];
+    const none = report("pureza", [section("a.scm", ["mal"])], "1 file");
+    new ConsoleReporter({ verbose: true, groups: true, write: (l) => lines.push(l) }).report(none);
+    expect(lines).toEqual(["✗ a.scm", "    mal", "✗ pureza: 1 file, 1 problem"]);
+  });
 });
 
 describe("JsonReporter", () => {
@@ -51,5 +71,6 @@ describe("parseArgs", () => {
   it("picks the reporter", () => {
     expect(reporterFor(parseArgs(["--json"]))).toBeInstanceOf(JsonReporter);
     expect(reporterFor(parseArgs([]))).toBeInstanceOf(ConsoleReporter);
+    expect(reporterFor(parseArgs(["--json"]), true)).toBeInstanceOf(JsonReporter);
   });
 });
