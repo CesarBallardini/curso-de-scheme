@@ -1,5 +1,5 @@
 // VitePress configuration of the course site, published on GitHub Pages at
-// https://cesarballardini.github.io/curso-de-scheme/ (hence the base). The
+// https://katra.ballardini.com.ar/curso-de-scheme/ (hence the base). The
 // build fails on a dead link (VitePress's default) and on an unknown
 // `::: ejercicio`/`::: solucion`/`::: ejemplo` id (src/adapters/markdown-it),
 // on a formula KaTeX cannot read and on a ```dot diagram Graphviz cannot draw.
@@ -249,6 +249,126 @@ export default defineConfig({
                   {
                     text: "Soluciones 2.8",
                     link: "/parte-1/capitulo-02-funciones-y-transparencia-referencial/soluciones-2-8",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            text: "Capítulo 3 — Recursión sobre secuencias, conjuntos y funciones finitas",
+            link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/",
+            // One entry per section, linking to its page (seccion-3-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "3.1 Listas como secuencias",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-1",
+                items: [
+                  {
+                    text: "Práctica 3.1",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-1",
+                  },
+                  {
+                    text: "Soluciones 3.1",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-1",
+                  },
+                ],
+              },
+              {
+                text: "3.2 Seleccionar elementos",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-2",
+                items: [
+                  {
+                    text: "Práctica 3.2",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-2",
+                  },
+                  {
+                    text: "Soluciones 3.2",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-2",
+                  },
+                ],
+              },
+              {
+                text: "3.3 Concatenar",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-3",
+                items: [
+                  {
+                    text: "Práctica 3.3",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-3",
+                  },
+                  {
+                    text: "Soluciones 3.3",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-3",
+                  },
+                ],
+              },
+              {
+                text: "3.4 Reducir",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-4",
+                items: [
+                  {
+                    text: "Práctica 3.4",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-4",
+                  },
+                  {
+                    text: "Soluciones 3.4",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-4",
+                  },
+                ],
+              },
+              {
+                text: "3.5 Transformar y filtrar elemento a elemento",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5",
+                items: [
+                  {
+                    text: "Práctica 3.5",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-5",
+                  },
+                  {
+                    text: "Soluciones 3.5",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-5",
+                  },
+                ],
+              },
+              {
+                text: "3.6 Generar, comparar y ordenar",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6",
+                items: [
+                  {
+                    text: "Práctica 3.6",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-6",
+                  },
+                  {
+                    text: "Soluciones 3.6",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-6",
+                  },
+                ],
+              },
+              {
+                text: "3.7 Recursión de cola y acumuladores",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7",
+                items: [
+                  {
+                    text: "Práctica 3.7",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-7",
+                  },
+                  {
+                    text: "Soluciones 3.7",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-7",
+                  },
+                ],
+              },
+              {
+                text: "3.8 Conjuntos finitos",
+                link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8",
+                items: [
+                  {
+                    text: "Práctica 3.8",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-8",
+                  },
+                  {
+                    text: "Soluciones 3.8",
+                    link: "/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/soluciones-3-8",
                   },
                 ],
               },

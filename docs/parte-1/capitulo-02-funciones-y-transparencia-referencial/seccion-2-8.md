@@ -3,8 +3,8 @@ prev:
   text: "2.7 Razonamiento ecuacional"
   link: /parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-7
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "Capítulo 3 — Recursión sobre secuencias, conjuntos y funciones finitas"
+  link: /parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/
 ---
 
 # 2.8 Contratos
