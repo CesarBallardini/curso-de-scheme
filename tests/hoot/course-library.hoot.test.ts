@@ -55,10 +55,10 @@ describe("sort", () => {
     expect(
       values(
         await scheme.evaluate(
-          "(sort '(3 1 2) <) (sort '() <) (sort '(\"b\" \"a\") string<?) (sort '((1 . a) (0 . b) (1 . c)) (lambda (x y) (< (car x) (car y))))",
+          "(sort '(3 1 2) <) (sort '() <) (sort '(\"b\" \"a\") string<?) (sort '((1 . a) (0 . b) (1 . c)) (lambda (x y) (< (car x) (car y)))) (sort '((1 . a) (1 . b) (1 . c) (0 . d) (1 . e)) (lambda (x y) (< (car x) (car y))))",
         ),
       ),
-    ).toEqual(["(1 2 3)", "()", '("a" "b")', "((0 . b) (1 . a) (1 . c))"]);
+    ).toEqual(["(1 2 3)", "()", '("a" "b")', "((0 . b) (1 . a) (1 . c))", "((0 . d) (1 . a) (1 . b) (1 . c) (1 . e))"]);
   });
 });
 

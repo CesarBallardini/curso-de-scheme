@@ -147,8 +147,9 @@ Plantilla del capítulo: "Recursión sobre una lista" (caso vacío, caso `cons`)
 Ejercicios tipo: los de cada sección, más operaciones de conjuntos y un diccionario con listas de
 asociación.
 
-**Presupuesto.** 3.1–3.9: 3 h 55 min de lectura, 14 ★ (3 h 20 min) y 4 h de práctica elegida: 11 h
-15 min. **3.10 es optativa y queda fuera de las 11 h** (30 min de lectura, sin ★). Va al final para no
+**Presupuesto.** 3.1–3.9: 4 h de lectura, 14 ★ (3 h 20 min) y 4 h de práctica elegida: 11 h
+20 min (3.9 pasó de 25 a 30 min, 4/12/2026). **3.10 es optativa y queda fuera de las 11 h**
+(30 min de lectura, sin ★). Va al final para no
 renumerar 3.8 y 3.9, que citan `l-99.md`, el capítulo 1, 4.7 y los proyectos, y para medir las
 operaciones que esas secciones acaban de escribir. La 3.7 se partió en dos porque traía 254 ids
 fuente: la recursión de cola (que el programa de FRSF nombra) quedó en 3.7 y el costo pasó a 3.10.
@@ -474,6 +475,11 @@ correspondientes se escriben como ejercicios de código corrientes o en prosa.
   entradas (7 ítems en 2.7; se reutiliza en 6.8).
 - **Herramienta de mutantes** («encontrar la mutación»): no se construye; `2-8-05` y `2-8-11` son
   ejercicios corrientes.
+- **Formato 17, la posición de cola** (sección 3.7, 4/12/2026): Verificar comprueba los valores,
+  pero no si la llamada recursiva está en posición de cola. Una prueba con una lista grande no la
+  distingue, porque el intérprete del sitio y Racket corren sin error una recursión que no es de cola
+  de un millón de niveles. Mientras no haya una regla `;;; forma` (la propuesta del formato 16), las
+  soluciones lo dicen en «Lo que Verificar no ve».
 
 ## Decisiones pendientes de confirmar
 
@@ -499,7 +505,14 @@ catálogo ya se cerró, están solo aquí.
   - los trece duplicados de 1.8 vuelven a 1.8 y suman fuentes allí.
 - **Capítulo 3:** 3.7 y 3.10 como arriba; `TEC-EX-15,17` se renombró `TEC-EX-15+17`; el proyecto
   Bignum (`CS017-F07-Proy-Bignum`, `CS017-F17-Proy-Bignum`, que el capítulo 6 mandaba aquí) es el ítem
-  `3-4-32`.
+  `3-4-32`. Al escribir la 3.7 (4/12/2026):
+  - `3-7-23` se titula «Multiplicar sumando» en la página (un `*` en el título de una directiva se
+    lee como Markdown); el catálogo conserva «Multiplicar sin `*`»;
+  - `3-7-42` a `3-7-46` (banco DP) tienen una versión pura propia: las preguntas de una búsqueda
+    binaria, un racional escrito con d decimales, un entero con signo leído de una lista de
+    caracteres, los prefijos `#b #o #d #x #e #i`, y una línea con una tecla de borrar;
+  - `3-7-28` prueba la serie de Leibniz con cota 1e-5 (1e-6 tarda demasiado en el sitio);
+  - DP-5.1-3 y DP-5.1-4 quedan en `3-7-29` (traza de `sucesores`); también cabrían en `3-7-10`.
 - **Capítulo 4:**
   - la altura de un nodo solo es 0 y la del árbol vacío −1;
   - los árboles rojinegros (`4-3-12`) quedan como práctica de dificultad 3;
