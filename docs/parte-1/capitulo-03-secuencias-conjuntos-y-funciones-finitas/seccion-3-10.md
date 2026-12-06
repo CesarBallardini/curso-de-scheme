@@ -19,7 +19,7 @@ se comparan las dos reversas, la recursión en árbol de Fibonacci y del triáng
 potencia rápida, los ordenamientos y las operaciones de conjuntos y de tablas.
 
 ::: info Ampliación optativa
-Esta sección es optativa: unos **30 minutos** de lectura, fuera de las horas de la semana, y sin
+Esta sección es optativa: unos **40 minutos** de lectura, fuera de las horas de la semana, y sin
 ejercicios ★. Su práctica también es optativa.
 :::
 

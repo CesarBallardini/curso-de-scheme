@@ -180,16 +180,19 @@
       "questions": ["¿por qué no aparece una respuesta escrita?", "¿en qué navegador funciona la respuesta escrita?"]
     },
     "notacion.html": {
-      "hash": "02ab4e330f0df0",
+      "hash": "1e5558348bd2ae",
       "words": [
-        "notación",
-        "símbolos del curso",
-        "convenciones de escritura",
+        "notación del curso",
+        "convenciones",
         "glosario de notación",
-        "cómo leer los símbolos",
-        "notación de valores, datos y cálculo lambda"
+        "cómo se leen las firmas",
+        "símbolos del curso",
+        "referencia rápida"
       ],
-      "questions": ["¿dónde están juntas las notaciones del curso?", "¿qué significan los símbolos que usa el curso?"]
+      "questions": [
+        "¿dónde están juntas las notaciones que usa el curso?",
+        "¿qué significa la notación que aparece en los ejemplos?"
+      ]
     },
     "notacion.html#cajas-y-punteros": {
       "hash": "0478dac744824e",
@@ -247,6 +250,43 @@
       ],
       "questions": ["¿qué significa el símbolo ⊥?", "¿cómo se escribe un cómputo que no termina?"]
     },
+    "notacion.html#costo-de-un-proceso": {
+      "hash": "0f31dbec98a949",
+      "words": [
+        "notación theta",
+        "big o",
+        "orden de crecimiento",
+        "complejidad",
+        "constante logarítmico lineal cuadrático exponencial",
+        "n log n",
+        "qué pasa si n se duplica",
+        "contar pasos",
+        "cota superior e inferior"
+      ],
+      "questions": ["¿qué significa theta de n?", "¿qué pasa con los pasos de cada orden cuando el dato se duplica?"]
+    },
+    "notacion.html#firmas": {
+      "hash": "18f521962bb25d",
+      "words": [
+        "firma de una función",
+        "tipo de dato que recibe y devuelve",
+        "signatura",
+        "type signature",
+        "contrato",
+        "lista-de",
+        "par-de",
+        "tabla-de",
+        "conjunto-de",
+        "relacion-de",
+        "tipo genérico con letra",
+        "natural entero booleano"
+      ],
+      "questions": [
+        "¿qué es una firma y cómo se escribe?",
+        "¿qué significa (lista-de a) en una firma?",
+        "¿qué tipos se usan en las firmas del curso?"
+      ]
+    },
     "notacion.html#valores": {
       "hash": "14378e2a1720b7",
       "words": [
@@ -261,21 +301,25 @@
       "questions": ["¿qué significa e ⇒ v?", "¿cómo se escribe el valor de una expresión en el curso?"]
     },
     "parte-1/": {
-      "hash": "16ce25060dded9",
+      "hash": "061dd1e107de2c",
       "words": [
         "programación funcional pura",
+        "paradigma funcional",
         "funciones puras",
         "transparencia referencial",
         "recursión",
         "funciones de orden superior",
-        "listas como datos",
         "evaluación diferida",
         "cálculo lambda",
-        "inducción",
-        "capítulos de la parte i",
-        "árboles y grafos"
+        "demostración por inducción",
+        "functional programming",
+        "programa de la parte i",
+        "temario del curso"
       ],
-      "questions": ["¿qué capítulos tiene la parte i?", "¿qué temas cubre la programación funcional pura?"]
+      "questions": [
+        "¿qué temas tiene la primera parte del curso?",
+        "¿en qué orden se ven los capítulos de programación funcional?"
+      ]
     },
     "parte-1/#reglas-de-la-parte-i": {
       "hash": "0ca0c1675a5ed4",
@@ -4472,27 +4516,28 @@
       ]
     },
     "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#el-contrato-de-un-tipo": {
-      "hash": "1c260293df0c7d",
+      "hash": "1a7e09b33defbb",
       "words": [
         "tipo abstracto de datos",
-        "abstract data type",
         "abstracción de datos",
+        "contrato de un tipo",
+        "arquetipo",
+        "operaciones y ecuaciones de un tipo",
+        "separar uso de representación",
+        "abstract data type",
         "constructor y selectores",
-        "separar el uso de la representación",
-        "arquetipo de un tipo",
-        "ecuaciones de un tipo",
-        "cambiar la representación",
-        "hora del día como par",
-        "barrera de abstracción",
+        "representar una hora con un par",
+        "firma",
         "cons",
         "car",
         "cdr",
-        "probar"
+        "probar",
+        "pair?"
       ],
       "questions": [
-        "¿cómo escribo funciones que no dependan de cómo se guardan los datos?",
-        "¿qué es un tipo abstracto de datos?",
-        "¿cómo represento una hora con un par?"
+        "¿cómo escribo funciones que usan un tipo sin saber cómo está guardado?",
+        "¿qué es un tipo abstracto de datos y para qué sirven sus ecuaciones?",
+        "¿por qué no conviene usar car directamente sobre mis datos?"
       ]
     },
     "parte-1/capitulo-02-funciones-y-transparencia-referencial/seccion-2-8.html#elegir-los-ejemplos": {
@@ -4594,6 +4639,2284 @@
         "¿qué es un tipo de datos?",
         "¿cómo pregunto si un valor es un número o una cadena?",
         "¿qué firma tiene car?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/": {
+      "hash": "15ad304271fb25",
+      "words": [
+        "recursión sobre listas",
+        "recorrer una lista",
+        "lista como dato inductivo",
+        "moldes de recursión",
+        "patrones de recursión",
+        "plantilla de recursión",
+        "acumulador",
+        "conjuntos con listas",
+        "tablas clave valor",
+        "list recursion",
+        "proceso recursivo e iterativo"
+      ],
+      "questions": ["¿qué se aprende en el capítulo de listas?", "¿cómo se escriben funciones recursivas sobre listas?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/#ejercicios": {
+      "hash": "1276db6045061b",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/#objetivos-del-capitulo": {
+      "hash": "1e2d3eb1995349",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/#resumen": {
+      "hash": "1365d7917f0c66",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/#secciones": {
+      "hash": "161cfc516ce729",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/#temas-que-se-retoman": {
+      "hash": "1855d7592cbc49",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-1.html": {
+      "hash": "0a79843ecfcbc1",
+      "words": [
+        "ejercicios de listas",
+        "practicar car y cdr",
+        "expresión solo con car y cdr",
+        "expresión solo con cons",
+        "cadr cddr caddr",
+        "lo que verificar no ve",
+        "diagrama de cajas",
+        "ejercicios para practicar"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios para practicar listas, car y cdr?",
+        "¿verificar comprueba que use solo car y cdr?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-1.html#dificultad-1": {
+      "hash": "0c94ad5b49da06",
+      "words": [
+        "cadr cddr caddr",
+        "segundo y tercer elemento",
+        "solo con car y cdr",
+        "sacar un elemento de una lista anidada",
+        "qué escribe el intérprete",
+        "diagrama de cajas y punteros",
+        "es una lista de números",
+        "ejemplos de definición de datos",
+        "lista de booleanos",
+        "box and pointer",
+        "car",
+        "cdr",
+        "list"
+      ],
+      "questions": [
+        "¿cómo saco el tercer elemento de una lista sin caddr?",
+        "¿cómo dibujo el diagrama de cajas de una lista?",
+        "¿cómo escribo un predicado que diga si algo es una lista de booleanos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-1.html#dificultad-2": {
+      "hash": "0adcde56d16f04",
+      "words": [
+        "listas y naturales",
+        "agregar al final",
+        "lista propia",
+        "lista impropia",
+        "par con punto",
+        "predicado desde una gramática",
+        "especificación inductiva",
+        "lista de listas de símbolos",
+        "proper list",
+        "list?",
+        "cons",
+        "car"
+      ],
+      "questions": [
+        "¿cómo sé si un valor es una lista propia sin usar list?",
+        "¿por qué cons agrega adelante y no al final?",
+        "¿cómo paso de una gramática a un predicado?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-10.html": {
+      "hash": "0bddab9410271f",
+      "words": [
+        "ejercicios de costo",
+        "ejercicios de complejidad",
+        "contar pasos",
+        "práctica de órdenes de crecimiento",
+        "constante logarítmico lineal cuadrático exponencial",
+        "recorrido sugerido",
+        "ejercicios optativos"
+      ],
+      "questions": [
+        "¿qué ejercicios hay para practicar el costo de un proceso?",
+        "¿por dónde empiezo la práctica de órdenes de crecimiento?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-10.html#dificultad-1": {
+      "hash": "03b3c31115ec66",
+      "words": [
+        "cuánto tarda un proceso exponencial",
+        "clasificar el orden",
+        "suma de gauss",
+        "suma de 1 a n sin recorrer",
+        "fórmula n(n+1)/2",
+        "búsqueda con índices",
+        "costo de la selección",
+        "ordenamiento por selección",
+        "selection sort",
+        "`quotient`",
+        "`min`"
+      ],
+      "questions": [
+        "¿cómo sumo de 1 a n sin recorrer todos los números?",
+        "¿cuánto tarda un proceso exponencial con datos grandes?",
+        "¿cuántas comparaciones hace el ordenamiento por selección?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-10.html#dificultad-2": {
+      "hash": "09db7994039af9",
+      "words": [
+        "contar cdr",
+        "preguntar el largo en cada paso",
+        "llamada repetida",
+        "nombrar con let",
+        "mínimo de una lista",
+        "función que se llama dos veces",
+        "cuadrático sin querer",
+        "último elemento",
+        "`let`",
+        "`cdr`",
+        "length"
+      ],
+      "questions": [
+        "¿por qué preguntar el largo en cada paso hace lenta una función?",
+        "¿por qué conviene nombrar con let una llamada recursiva que uso dos veces?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-10.html#dificultad-3": {
+      "hash": "0c222b8e37c888",
+      "words": [
+        "particiones de un entero",
+        "de cuántas maneras se suma n",
+        "maneras de factorizar",
+        "producto de factores",
+        "contar combinaciones",
+        "recursión en árbol",
+        "lista de tareas pendientes",
+        "llamadas de cola",
+        "integer partitions"
+      ],
+      "questions": [
+        "¿de cuántas maneras se escribe un número como suma de enteros positivos?",
+        "¿de cuántas maneras se escribe un número como producto de factores?",
+        "¿cómo convierto una recursión en árbol en llamadas de cola?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-2.html": {
+      "hash": "03ab027a2e4cb1",
+      "words": [
+        "ejercicios de buscar en listas",
+        "ejercicios de seleccionar elementos",
+        "orden de los argumentos",
+        "n-esimo",
+        "primeros",
+        "pertenece?",
+        "list-ref",
+        "member"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios para practicar búsquedas en listas?",
+        "¿en qué orden van los argumentos de primeros y n-esimo?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-2.html#dificultad-1": {
+      "hash": "0fee4174afa2e6",
+      "words": [
+        "buscar con or o con cond",
+        "list-ref a mano",
+        "traza de la selección",
+        "carácter en una cadena",
+        "alguno cumple",
+        "todos cumplen",
+        "el primero que cumple",
+        "any",
+        "every",
+        "member",
+        "memq",
+        "memv",
+        "string->list",
+        "list-tail"
+      ],
+      "questions": [
+        "¿cómo escribo list-ref sin usar list-ref?",
+        "¿qué diferencia hay entre member, memq y memv?",
+        "¿cómo pregunto si un carácter aparece en una cadena?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-2.html#dificultad-2": {
+      "hash": "15fc9402611e68",
+      "words": [
+        "tramo desde una aparición",
+        "posiciones pares e impares",
+        "repartir una lista en dos",
+        "recursión mutua",
+        "cuántas palabras entran en una línea",
+        "volumen de una página",
+        "member",
+        "primeros",
+        "string-length"
+      ],
+      "questions": [
+        "¿cómo separo los elementos de posiciones pares e impares?",
+        "¿cómo reparto una lista como cartas a dos personas?",
+        "¿cómo cuento cuántas palabras entran en un ancho dado?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-3.html": {
+      "hash": "08f220379d440f",
+      "words": [
+        "ejercicios de concatenar",
+        "ejercicios de append y reverse",
+        "partir en dos",
+        "intercalar",
+        "concatenada",
+        "primeros",
+        "sin-los-primeros",
+        "ultimo",
+        "partida-en-dos"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios para practicar concatenar e invertir listas?",
+        "¿en qué orden van los argumentos de partida-en-dos y primeros?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-3.html#dificultad-1": {
+      "hash": "1903416f91bfd6",
+      "words": [
+        "elegir entre cons, list y append",
+        "agregar al final de una lista",
+        "agregar dos elementos al final",
+        "partir una lista en dos",
+        "split at",
+        "intercalar dos listas",
+        "interleave",
+        "traza de concatenada",
+        "concatenada",
+        "con-dos-al-final",
+        "partida-en-dos",
+        "intercalada",
+        "reverse",
+        "append"
+      ],
+      "questions": ["¿cuándo uso cons, list o append?", "¿cómo agrego un elemento al final de una lista sin append?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-3.html#dificultad-2": {
+      "hash": "14cde60184f52d",
+      "words": [
+        "elementos de la posición i a la k",
+        "tramo de una lista",
+        "slice",
+        "sublista entre dos posiciones",
+        "rotar una lista",
+        "rotar a la izquierda",
+        "rotar a la derecha",
+        "rotate",
+        "tramo",
+        "rotada",
+        "primeros",
+        "sin-los-primeros",
+        "partida-en-dos",
+        "sin-ultimo"
+      ],
+      "questions": [
+        "¿cómo saco los elementos de una lista entre dos posiciones?",
+        "¿cómo roto una lista n lugares?",
+        "¿cómo paso el primer elemento al final de la lista?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-3.html#dificultad-3": {
+      "hash": "03afb137e20ddb",
+      "words": [
+        "partir una lista por un separador",
+        "separar en palabras",
+        "split",
+        "join",
+        "volver a juntar las partes",
+        "una lista dentro de otra",
+        "sublista contigua",
+        "buscar a cualquier profundidad",
+        "palabras",
+        "unidas",
+        "sublista?",
+        "prefijo?",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo parto una lista en tramos separados por ceros?",
+        "¿cómo sé si una lista aparece seguida dentro de otra, incluso en sublistas?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-4.html": {
+      "hash": "0436a0f7682659",
+      "words": [
+        "ejercicios de reducir",
+        "ejercicios de sumar y contar",
+        "ejercicios de reducciones",
+        "listas no vacías",
+        "orden de los argumentos",
+        "suma",
+        "largo",
+        "apariciones",
+        "pertenece?",
+        "ultimo"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios para practicar reducciones de listas?",
+        "¿en qué orden van los argumentos de apariciones?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-4.html#dificultad-1": {
+      "hash": "10937776136bf2",
+      "words": [
+        "traza de una reducción",
+        "sumar los montos",
+        "lista a cadena separada por comas",
+        "todos cumplen",
+        "alguno cumple",
+        "every",
+        "any",
+        "all",
+        "el más caro",
+        "posición del máximo",
+        "todos-verdaderos?",
+        "alguno-verdadero?",
+        "de-mayor-precio",
+        "posicion-del-maximo",
+        "mostrada"
+      ],
+      "questions": [
+        "¿cómo pregunto si todos los elementos de una lista cumplen algo?",
+        "¿cómo convierto una lista de números en una cadena separada por comas?",
+        "¿cómo encuentro el artículo de mayor precio?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-4.html#dificultad-2": {
+      "hash": "0cdd18184d89fb",
+      "words": [
+        "restar a izquierda",
+        "restar desde la derecha",
+        "fold left",
+        "fold right",
+        "asociatividad de la resta",
+        "precios de una acción",
+        "tendencia",
+        "mayor rango",
+        "cadena más larga",
+        "empates en el máximo",
+        "resta-sucesiva",
+        "resta-desde-la-derecha",
+        "la-de-mayor-largo",
+        "las-de-mayor-largo"
+      ],
+      "questions": [
+        "¿por qué restar desde la izquierda y desde la derecha da distinto?",
+        "¿cómo encuentro todas las cadenas más largas de una lista?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-4.html#dificultad-3": {
+      "hash": "1db2be2ad9bff9",
+      "words": [
+        "números grandes como listas de cifras",
+        "bignum",
+        "enteros de precisión arbitraria",
+        "sumar cifra por cifra",
+        "acarreo",
+        "carry",
+        "multiplicar números grandes",
+        "suma-grande",
+        "por-cifra",
+        "producto-grande",
+        "remainder",
+        "quotient"
+      ],
+      "questions": [
+        "¿cómo sumo dos números representados como listas de cifras?",
+        "¿cómo manejo el acarreo al sumar cifra por cifra?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-5.html": {
+      "hash": "0e22615a3dd8d5",
+      "words": [
+        "ejercicios de transformar listas",
+        "ejercicios de filtrar listas",
+        "ejercicios sin map",
+        "orden de los argumentos nuevo y viejo",
+        "duplicar cada elemento",
+        "sin repetidos consecutivos",
+        "decodificar",
+        "cremallera",
+        "suma-de-tuplas",
+        "empaquetada",
+        "insertado-a-la-derecha"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios para practicar transformar y filtrar listas?",
+        "¿en qué orden van los argumentos de las funciones que insertan o reemplazan?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-5.html#dificultad-1": {
+      "hash": "19f449c034f7b9",
+      "words": [
+        "emparejar dos listas",
+        "zip",
+        "juntar elementos de la misma posición",
+        "reemplazar todas las apariciones",
+        "multisubst",
+        "insertar a la izquierda",
+        "insertar junto a cada aparición",
+        "insertl",
+        "multiinsertr",
+        "cremallera",
+        "reemplazados",
+        "insertado-a-la-izquierda",
+        "insertado-a-los-costados",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo armo pares con los elementos de dos listas en la misma posición?",
+        "¿cómo reemplazo todas las apariciones de un elemento en una lista?",
+        "¿cómo inserto un elemento antes de cada aparición de otro?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-5.html#dificultad-2": {
+      "hash": "1ac6988d4038e6",
+      "words": [
+        "matrices como listas de filas",
+        "trasponer una matriz",
+        "transpose",
+        "producto de matrices",
+        "multiplicar matriz por vector",
+        "sumar matrices",
+        "producto interno",
+        "repetir cada elemento n veces",
+        "replicate",
+        "traspuesta",
+        "matriz-por-matriz",
+        "copias",
+        "repetidos-n-veces",
+        "concatenar dos vectores"
+      ],
+      "questions": [
+        "¿cómo represento una matriz con listas?",
+        "¿cómo calculo la traspuesta de una matriz?",
+        "¿cómo repito cada elemento de una lista n veces?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-5.html#dificultad-3": {
+      "hash": "16696495b04c3e",
+      "words": [
+        "truco de las 21 cartas",
+        "repartir en tres montones",
+        "repartir cartas por turno",
+        "mazo de cartas",
+        "carta en el medio",
+        "montones",
+        "monton-con",
+        "recompuesto",
+        "ronda",
+        "posicion-final"
+      ],
+      "questions": [
+        "¿cómo reparto una lista en tres montones de a uno por turno?",
+        "¿cómo simulo el truco de las 21 cartas?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-6.html": {
+      "hash": "127239289bb84d",
+      "words": [
+        "ejercicios de ordenar listas",
+        "ejercicios de comparar listas",
+        "práctica generar listas",
+        "recorrido sugerido",
+        "ejercicios con solución",
+        "sin map ni sort",
+        "firma de una función",
+        "par con punto",
+        "equal?"
+      ],
+      "questions": [
+        "¿qué ejercicios hago para practicar ordenar y comparar listas?",
+        "¿puedo usar sort en los ejercicios de ordenamiento?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-6.html#dificultad-1": {
+      "hash": "11f384e7db5545",
+      "words": [
+        "comparar dos listas sin equal?",
+        "saber si una lista está ordenada",
+        "lista creciente o decreciente",
+        "números primos en un rango",
+        "siguiente número primo",
+        "iguales?",
+        "ordenada?",
+        "decreciente?",
+        "primos-entre",
+        "primos-hasta",
+        "siguiente-primo",
+        "eqv?",
+        "remainder",
+        "let con nombre"
+      ],
+      "questions": [
+        "¿cómo compruebo si una lista está ordenada?",
+        "¿cómo comparo dos listas elemento por elemento sin equal?",
+        "¿cómo obtengo los primos entre dos números?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-6.html#dificultad-2": {
+      "hash": "0468e004d071e3",
+      "words": [
+        "producto cartesiano",
+        "todas las combinaciones de dos listas",
+        "pares de elementos de dos listas",
+        "cartesian product",
+        "barajado perfecto",
+        "mezclar un mazo de cartas",
+        "cuántos barajados vuelven al orden",
+        "comparar dos listas",
+        "producto-cartesiano",
+        "producto-de-listas",
+        "barajados-hasta-volver",
+        "quotient"
+      ],
+      "questions": [
+        "¿cómo armo todas las parejas posibles entre dos listas?",
+        "¿cuántos barajados perfectos devuelven un mazo a su orden?",
+        "¿cómo calculo el producto de varias listas?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-6.html#dificultad-3": {
+      "hash": "17ed9d689d01a0",
+      "words": [
+        "permutaciones de una lista",
+        "todos los reordenamientos",
+        "anagramas de una palabra",
+        "insertar en todas las posiciones",
+        "buscar palabras en un diccionario",
+        "permutations",
+        "curva de koch",
+        "fractal",
+        "segmentos entre dos puntos",
+        "permutaciones",
+        "anagramas-en",
+        "insertado-en-todas-las-posiciones",
+        "curva-de-koch"
+      ],
+      "questions": [
+        "¿cómo genero todas las permutaciones de una lista?",
+        "¿cómo encuentro los anagramas de una palabra?",
+        "¿cómo dibujo la curva de koch como lista de segmentos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-7.html": {
+      "hash": "1cbc476cecafa2",
+      "words": [
+        "ejercicios de recursión de cola",
+        "ejercicios con acumulador",
+        "clasificar un proceso",
+        "recorrido sugerido",
+        "sin map ni do",
+        "auxiliar con acumulador",
+        "let con nombre",
+        "invariante como comentario",
+        "ejercicios con solución"
+      ],
+      "questions": [
+        "¿qué ejercicios hago para practicar acumuladores?",
+        "¿cómo clasifico si un proceso es iterativo o recursivo?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-7.html#dificultad-1": {
+      "hash": "0925647923499a",
+      "words": [
+        "decidir si es de cola",
+        "iterativo o recursivo",
+        "and frente a if",
+        "contar pares con acumulador",
+        "copias con recursión de cola",
+        "suma de cuadrados con acumulador",
+        "producto de una lista",
+        "cantidad-de-pares",
+        "copias-sobre",
+        "suma-de-cuadrados",
+        "producto-de-cola",
+        "even?",
+        "append"
+      ],
+      "questions": [
+        "¿este procedimiento genera un proceso iterativo o recursivo?",
+        "¿cómo cuento los pares de una lista con un acumulador?",
+        "¿por qué con copias el acumulador no da la lista al revés?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-7.html#dificultad-2": {
+      "hash": "0671d573ebc072",
+      "words": [
+        "máximo de una lista con acumulador",
+        "el mayor visto hasta ahora",
+        "ganador de una elección",
+        "sumar votos",
+        "multiplicar sumando",
+        "suma por sucesor de cola",
+        "versión de cola",
+        "maximo-de-cola",
+        "maximo-desde",
+        "ganador",
+        "total-de-votos",
+        "producto-por-sumas-de-cola"
+      ],
+      "questions": [
+        "¿cómo calculo el máximo de una lista con recursión de cola?",
+        "¿cómo multiplico naturales solo sumando, sin dejar operaciones pendientes?",
+        "¿cómo recorro una lista llevando el mejor hasta ahora?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-7.html#dificultad-3": {
+      "hash": "092ef6c9112096",
+      "words": [
+        "acomodar palabras en líneas",
+        "partir un texto en líneas de ancho máximo",
+        "fmt",
+        "word wrap",
+        "dos acumuladores",
+        "invertir una cadena anidada",
+        "escribir un número con decimales",
+        "cortar decimales",
+        "cifras de un número",
+        "lineas",
+        "cadena-invertida",
+        "escritura-con-decimales",
+        "number->string",
+        "invertida"
+      ],
+      "questions": [
+        "¿cómo reparto una lista de palabras en líneas de ancho fijo?",
+        "¿cómo escribo un racional con d decimales sin number->string?",
+        "¿cómo invierto una cadena anidada con un acumulador?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-8.html": {
+      "hash": "1dc2e766339973",
+      "words": [
+        "ejercicios de conjuntos",
+        "práctica de conjuntos",
+        "recorrido sugerido",
+        "ejercicios con solución",
+        "conjunto-de",
+        "conjunto-no-vacio-de",
+        "el orden del resultado no importa"
+      ],
+      "questions": [
+        "¿qué ejercicios hago para practicar conjuntos?",
+        "¿cómo se prueba un resultado cuyo orden no importa?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-8.html#dificultad-1": {
+      "hash": "158a542dc7d444",
+      "words": [
+        "pertenencia a un conjunto fijo",
+        "monedas válidas",
+        "todos los elementos distintos",
+        "cifras distintas de un número",
+        "cardinal con repetidos",
+        "contar elementos sin repetir",
+        "moneda-valida?",
+        "todas-validas?",
+        "todos-distintos?",
+        "cifras-distintas?",
+        "cardinal-con-repetidos",
+        "remainder",
+        "quotient"
+      ],
+      "questions": [
+        "¿cómo sé si un número pertenece a un conjunto dado?",
+        "¿cómo compruebo que las cifras de un número son todas distintas?",
+        "¿cómo cuento los elementos distintos de una lista con repetidos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-8.html#dificultad-2": {
+      "hash": "14927c417b829e",
+      "words": [
+        "diferencia simétrica",
+        "diferencia de conjuntos",
+        "elementos que están en uno solo",
+        "exactamente un repetido",
+        "elementos que aparecen una sola vez",
+        "symmetric difference",
+        "diferencia-simetrica",
+        "union",
+        "interseccion",
+        "diferencia",
+        "un-solo-repetido?",
+        "unicas",
+        "sin-primero"
+      ],
+      "questions": [
+        "¿cómo calculo la diferencia simétrica de dos conjuntos?",
+        "¿cómo obtengo los elementos que aparecen una sola vez en una lista?",
+        "¿cómo sé si una lista tiene exactamente un elemento repetido?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-9.html": {
+      "hash": "15a5fe207c0a12",
+      "words": [
+        "ejercicios de tablas",
+        "ejercicios de funciones finitas",
+        "práctica de listas de asociación",
+        "ejercicios de diccionarios",
+        "recorrido sugerido",
+        "tabla-de c v",
+        "practicar tablas de pares"
+      ],
+      "questions": [
+        "¿qué ejercicios hay para practicar tablas y listas de asociación?",
+        "¿qué ejercicios de tablas conviene hacer primero?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-9.html#dificultad-1": {
+      "hash": "0e500040a85c24",
+      "words": [
+        "tipo abstracto de datos",
+        "asociación clave valor",
+        "constructor y selectores",
+        "cambiar la representación",
+        "armar una tabla con dos listas",
+        "zip de claves y valores",
+        "atributos y valores",
+        "abstracción de datos",
+        "`cons`",
+        "`car`",
+        "`cdr`"
+      ],
+      "questions": [
+        "¿cómo uso una tabla sin depender de si está hecha con pares o con listas?",
+        "¿cómo armo una tabla a partir de una lista de claves y otra de valores?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-9.html#dificultad-2": {
+      "hash": "0c7cb0bdf59297",
+      "words": [
+        "reglas de las tablas",
+        "propiedades de extender y quitar",
+        "leyes de un tipo abstracto",
+        "probar una implementación equivocada",
+        "invariantes de una tabla",
+        "cajón de medias",
+        "operaciones de un tipo abstracto",
+        "predicado que verifica una regla"
+      ],
+      "questions": [
+        "¿qué reglas cumplen las operaciones de una tabla?",
+        "¿quitar una clave deshace extenderla?",
+        "¿cómo detecto una implementación de tabla equivocada?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/practica-3-9.html#dificultad-3": {
+      "hash": "12f1e4bed0b551",
+      "words": [
+        "ventas de computadoras",
+        "precio de componentes",
+        "total por mes",
+        "total por vendedor",
+        "vendedor del mes",
+        "el que más vendió",
+        "empate en orden alfabético",
+        "sumar precios con una tabla",
+        "agrupar por vendedor",
+        "`string<?`",
+        "`symbol->string`"
+      ],
+      "questions": [
+        "¿cómo calculo cuánto vendió cada vendedor en un mes?",
+        "¿cómo encuentro al que más vendió y desempato alfabéticamente?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-1.html": {
+      "hash": "0063bc5d0fbd4f",
+      "words": [
+        "qué es una lista",
+        "secuencia de valores",
+        "lista como dato que se construye",
+        "predecir car y cdr",
+        "sequence",
+        "linked list",
+        "car",
+        "cdr",
+        "cons",
+        "null?"
+      ],
+      "questions": ["¿qué devuelve car de una lista de listas?", "¿qué pasa si hago cons de dos símbolos?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-1.html#cinco-operaciones-y-sus-leyes": {
+      "hash": "0a1f058c04a78d",
+      "words": [
+        "operaciones de una secuencia",
+        "leyes de car cdr y cons",
+        "primero y resto",
+        "anteponer un elemento",
+        "head y tail",
+        "precondición lista no vacía",
+        "par con punto",
+        "interfaz de listas",
+        "cons",
+        "car",
+        "cdr",
+        "null?",
+        "list?",
+        "segundo elemento"
+      ],
+      "questions": [
+        "¿qué leyes cumplen car, cdr y cons?",
+        "¿qué pasa si a cons le doy algo que no es una lista?",
+        "¿cómo saco el segundo elemento de una lista?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-1.html#la-plantilla-y-los-moldes": {
+      "hash": "1235be5f59c105",
+      "words": [
+        "recorrer una lista sin ciclo",
+        "función que se llama a sí misma",
+        "plantilla de recursión",
+        "caso base y caso recursivo",
+        "esqueleto de una función recursiva",
+        "recursion template",
+        "largo de una lista",
+        "contar elementos",
+        "si un elemento está en la lista",
+        "confiar en la llamada recursiva",
+        "null?",
+        "car",
+        "cdr",
+        "cond",
+        "pair?"
+      ],
+      "questions": [
+        "¿cómo recorro una lista sin un ciclo?",
+        "¿cómo empiezo a escribir una función recursiva sobre listas?",
+        "¿cuál es el caso base de una recursión sobre una lista?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-1.html#listas-de-listas": {
+      "hash": "183b09e23cadf0",
+      "words": [
+        "listas de listas",
+        "lista de registros",
+        "elementos que son listas",
+        "constructor y selectores",
+        "no usar cadr directamente",
+        "dos definiciones de datos",
+        "una función por cada definición",
+        "list",
+        "car",
+        "cdr",
+        "<= con tres argumentos",
+        "nested list",
+        "lista de pelotas"
+      ],
+      "questions": [
+        "¿cómo recorro una lista cuyos elementos son listas?",
+        "¿por qué conviene escribir selectores en lugar de usar cadr?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-1.html#los-moldes-de-recursion": {
+      "hash": "03895c8de6dfee",
+      "words": [
+        "patrones de recursión",
+        "acumular buscar transformar filtrar",
+        "máximo de una lista",
+        "qué tipo de recursión usar",
+        "pattern matching",
+        "haskell listas",
+        "length sum last elem",
+        "take drop reverse",
+        "funciones de listas del prelude",
+        "x:xs",
+        "map",
+        "filter",
+        "fold"
+      ],
+      "questions": [
+        "¿cómo sé qué molde de recursión le corresponde a un problema?",
+        "¿cómo se escribe la recursión sobre listas en haskell?",
+        "¿qué equivale en scheme a length, take o reverse de haskell?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-1.html#una-lista-es-vacia-o-un-par": {
+      "hash": "143155b49d6eb3",
+      "words": [
+        "lista vacía",
+        "primer elemento y resto",
+        "definición recursiva de lista",
+        "definición de datos",
+        "gramática de una lista",
+        "par contra lista",
+        "lista impropia",
+        "linked list",
+        "empty list",
+        "'()",
+        "cons",
+        "car",
+        "cdr",
+        "list?",
+        "length"
+      ],
+      "questions": [
+        "¿por qué una lista es un par?",
+        "¿qué diferencia hay entre un par con punto y una lista?",
+        "¿cómo armo una lista solo con cons?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html": {
+      "hash": "1a77b81edd7892",
+      "words": [
+        "costo de un procedimiento",
+        "eficiencia",
+        "complejidad",
+        "cuál es más rápido",
+        "contar pasos",
+        "mismo resultado distinto trabajo",
+        "análisis de algoritmos",
+        "time complexity",
+        "sección optativa"
+      ],
+      "questions": [
+        "¿por qué dos funciones que dan el mismo resultado pueden tardar distinto?",
+        "¿cómo comparo cuánto trabajo hacen dos procedimientos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#conjuntos-y-tablas": {
+      "hash": "1071448df80e62",
+      "words": [
+        "costo de las operaciones de conjuntos",
+        "costo de buscar en una tabla",
+        "búsqueda lineal",
+        "intersección cuadrática",
+        "conjuntos ordenados más rápidos",
+        "comparaciones en el peor caso",
+        "lineal",
+        "cuadrático",
+        "constante",
+        "complejidad de unión e intersección",
+        "`equal?`"
+      ],
+      "questions": [
+        "¿cuánto cuesta la intersección de dos conjuntos?",
+        "¿conviene guardar un conjunto ordenado?",
+        "¿cuántas comparaciones hace buscar una clave en una tabla?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#contar-en-lugar-de-cronometrar": {
+      "hash": "013c3e471ff38d",
+      "words": [
+        "contar los cons",
+        "cuántos pasos hace",
+        "medir sin cronómetro",
+        "operación de costo constante",
+        "costo de append",
+        "costo de reverse",
+        "reversa cuadrática",
+        "reversa con acumulador",
+        "función que cuenta pasos",
+        "concatenada",
+        "`cons`",
+        "`car`",
+        "`cdr`",
+        "`null?`"
+      ],
+      "questions": [
+        "¿cómo mido cuánto trabaja una función sin medir el tiempo?",
+        "¿cuántos cons hace concatenar dos listas?",
+        "¿por qué la reversa con con-ultimo hace más trabajo que la de cola?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#el-ordenamiento-rapido": {
+      "hash": "1493ede7a978a1",
+      "words": [
+        "ordenamiento rápido",
+        "quicksort",
+        "pivote",
+        "partir en menores y mayores",
+        "partición",
+        "recursión generativa",
+        "divide y vencerás",
+        "comparaciones de quicksort",
+        "ordenar una lista",
+        "`append`",
+        "`let`",
+        "`<`"
+      ],
+      "questions": [
+        "¿cómo funciona el ordenamiento rápido con un pivote?",
+        "¿cómo ordeno una lista partiéndola en menores y mayores?",
+        "¿cuántas comparaciones hace el quicksort?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#el-triangulo-de-pascal": {
+      "hash": "0ee1f7fbabcfb9",
+      "words": [
+        "triángulo de pascal",
+        "coeficiente binomial",
+        "combinatorio",
+        "n sobre k",
+        "recursión doble",
+        "fila del triángulo",
+        "factorial",
+        "contar sumas",
+        "subproblemas repetidos",
+        "`lambda`",
+        "`map`"
+      ],
+      "questions": [
+        "¿cómo calculo un número del triángulo de pascal?",
+        "¿qué relación hay entre el triángulo de pascal y el coeficiente binomial?",
+        "¿por qué calcular por filas es más rápido que la recursión doble?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#la-potencia-rapida": {
+      "hash": "06940219087dd2",
+      "words": [
+        "elevar a una potencia rápido",
+        "exponenciación rápida",
+        "elevar al cuadrado",
+        "exponente par",
+        "partir el exponente a la mitad",
+        "fast exponentiation",
+        "exponentiation by squaring",
+        "contar multiplicaciones",
+        "logaritmo en base 2",
+        "versión iterativa con invariante",
+        "`even?`",
+        "`quotient`",
+        "`expt`"
+      ],
+      "questions": [
+        "¿cómo calculo una potencia con menos multiplicaciones?",
+        "¿cuántas multiplicaciones hace la potencia rápida?",
+        "¿cómo escribo la potencia rápida con un proceso iterativo?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#lo-que-viene": {
+      "hash": "19fb63df311069",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#ordenes-de-crecimiento": {
+      "hash": "09a6aedf88ef78",
+      "words": [
+        "orden de crecimiento",
+        "complejidad",
+        "notación o grande",
+        "big o",
+        "theta",
+        "n al cuadrado",
+        "n log n",
+        "costo del ordenamiento",
+        "ordenamiento por inserción",
+        "ordenamiento por mezcla",
+        "merge sort",
+        "insertion sort",
+        "ordenar cartas a mano",
+        "peor caso",
+        "contar comparaciones"
+      ],
+      "questions": [
+        "¿qué es el orden de crecimiento de un proceso?",
+        "¿por qué ordenar por mezcla es más rápido que por inserción?",
+        "¿cuántas comparaciones hace un ordenamiento en el peor caso?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-10.html#recursion-en-arbol": {
+      "hash": "1f9049cc4f2008",
+      "words": [
+        "recursión doble",
+        "árbol de llamadas",
+        "fibonacci lento",
+        "subproblemas repetidos",
+        "contar llamadas",
+        "tree recursion",
+        "crecimiento exponencial",
+        "fibonacci de cola",
+        "baldosas de un sendero",
+        "de cuántas maneras",
+        "`map`"
+      ],
+      "questions": [
+        "¿por qué fibonacci recursivo es tan lento?",
+        "¿cuántas llamadas hace fibonacci para calcular un número?",
+        "¿de cuántas maneras se cubre un sendero con baldosas de 1 y 2 metros?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-2.html": {
+      "hash": "1494b9691433a8",
+      "words": [
+        "seleccionar elementos de una lista",
+        "buscar un elemento",
+        "elemento por posición",
+        "quitar un elemento",
+        "elegir una parte de una lista",
+        "search",
+        "selection",
+        "pertenece?"
+      ],
+      "questions": ["¿cómo busco un elemento en una lista?", "¿cómo saco un elemento de una lista?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-2.html#el-molde-«buscar»": {
+      "hash": "1be4243849fd1e",
+      "words": [
+        "si un elemento está en la lista",
+        "buscar en una lista",
+        "pertenencia",
+        "molde buscar",
+        "member",
+        "elem",
+        "contains",
+        "primer elemento mayor que",
+        "car de la lista vacía",
+        "error car de lista vacía",
+        "equal?",
+        "or",
+        "null?",
+        "cond",
+        "pertenece?"
+      ],
+      "questions": [
+        "¿cómo pregunto si un valor está en una lista?",
+        "¿por qué me da error car cuando la lista se termina?",
+        "¿cómo devuelvo #f si no encuentro el elemento?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-2.html#lo-que-viene": {
+      "hash": "123c13da1eb74c",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-2.html#quitar-sin-perder-los-anteriores": {
+      "hash": "0c135c75824467",
+      "words": [
+        "borrar un elemento de una lista",
+        "quitar la primera aparición",
+        "eliminar un elemento",
+        "se pierden los elementos anteriores",
+        "reconstruir con cons",
+        "rember",
+        "remove",
+        "delete",
+        "cond anidado",
+        "sexto mandamiento",
+        "simplificar cuando la función anda",
+        "cons",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo elimino un elemento de una lista?",
+        "¿por qué al quitar un elemento se me pierden los anteriores?",
+        "¿cómo quito solo la primera aparición?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-2.html#un-numero-y-una-lista-que-bajan-juntos": {
+      "hash": "0775b7460bd2d4",
+      "words": [
+        "elemento en la posición n",
+        "acceder por índice",
+        "k-ésimo elemento",
+        "contar desde cero",
+        "índice de una lista",
+        "nth",
+        "list-ref",
+        "indexing",
+        "número y lista a la vez",
+        "lista demasiado corta",
+        "precondición",
+        "devolver #f si no existe",
+        "cdr",
+        "car"
+      ],
+      "questions": [
+        "¿cómo obtengo el elemento de una posición de una lista?",
+        "¿list-ref cuenta desde 0 o desde 1?",
+        "¿qué pasa si pido una posición que la lista no tiene?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-2.html#un-registro-por-su-clave": {
+      "hash": "19d86cb42cc1c0",
+      "words": [
+        "buscar un registro por su clave",
+        "base de alumnos",
+        "buscar por legajo",
+        "lista de registros",
+        "tabla",
+        "clave",
+        "lookup",
+        "record",
+        "selectores",
+        "usar el resultado de una búsqueda",
+        "let",
+        "if",
+        "= para números",
+        "string=?"
+      ],
+      "questions": [
+        "¿cómo busco un alumno por su legajo en una lista?",
+        "¿cómo uso el resultado de una búsqueda que puede dar #f?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-3.html": {
+      "hash": "0916d3ba9beaa0",
+      "words": [
+        "juntar dos listas",
+        "concatenar listas",
+        "dar vuelta una lista",
+        "mezclar dos mitades",
+        "append",
+        "concatenation",
+        "armar listas nuevas"
+      ],
+      "questions": ["¿cómo junto dos listas en una?", "¿cómo invierto el orden de una lista?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-3.html#cons-list-y-concatenada": {
+      "hash": "0689b1b7ae1451",
+      "words": [
+        "diferencia entre cons list y append",
+        "cuál uso para armar una lista",
+        "lista dentro de una lista",
+        "cuántos elementos tiene el resultado",
+        "cons",
+        "list",
+        "append",
+        "concatenada",
+        "cajas y punteros"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre cons, list y append?",
+        "¿por qué cons de dos listas me da una lista dentro de otra?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-3.html#dar-vuelta-una-lista": {
+      "hash": "11a317fb186fd8",
+      "words": [
+        "dar vuelta una lista",
+        "invertir una lista",
+        "lista al revés",
+        "agregar al final",
+        "reverse a mano",
+        "reversa de la lista vacía",
+        "reverse",
+        "append",
+        "list",
+        "con-ultimo",
+        "traza de la reversa"
+      ],
+      "questions": [
+        "¿cómo invierto una lista sin usar reverse?",
+        "¿cómo agrego un elemento al final de una lista?",
+        "¿cuál es la reversa de la lista vacía?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-3.html#dos-listas-a-la-vez-el-barajado-perfecto": {
+      "hash": "1f7b504f6673ed",
+      "words": [
+        "recorrer dos listas a la vez",
+        "intercalar dos listas",
+        "barajar un mazo",
+        "barajado perfecto",
+        "partir una lista en dos mitades",
+        "primeros n elementos",
+        "sacar los primeros n",
+        "interleave",
+        "riffle shuffle",
+        "take drop",
+        "quotient",
+        "length",
+        "let"
+      ],
+      "questions": [
+        "¿cómo recorro dos listas al mismo tiempo?",
+        "¿cómo intercalo los elementos de dos listas?",
+        "¿cómo parto una lista en dos mitades?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-3.html#juntar-dos-listas": {
+      "hash": "158004deceb86f",
+      "words": [
+        "juntar dos listas",
+        "unir dos listas",
+        "concatenar",
+        "append a mano",
+        "recursión sobre la primera lista",
+        "cuatro casos de dos listas",
+        "lista vacía como neutro",
+        "concatenar no es conmutativo",
+        "concatenation",
+        "append",
+        "cons",
+        "concatenada"
+      ],
+      "questions": [
+        "¿cómo junto dos listas sin usar append?",
+        "¿sobre cuál de las dos listas hago la recursión?",
+        "¿cómo se escribe append a mano?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-3.html#lo-que-viene": {
+      "hash": "0b388c1abad6ba",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-4.html": {
+      "hash": "0d14ed5419c396",
+      "words": [
+        "resumir una lista en un valor",
+        "reducción",
+        "reduce",
+        "fold",
+        "acumular",
+        "qué devolver con la lista vacía",
+        "molde acumular",
+        "molde máximo",
+        "suma de una lista",
+        "valor para la vacía"
+      ],
+      "questions": [
+        "¿cómo resumo una lista en un solo valor?",
+        "¿qué tiene que devolver una función cuando la lista es vacía?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-4.html#contar-los-que-cumplen": {
+      "hash": "145703a3bd503e",
+      "words": [
+        "contar los que cumplen una condición",
+        "cuántas veces aparece un elemento",
+        "ocurrencias",
+        "count",
+        "count if",
+        "suma condicional",
+        "contar los pares",
+        "apariciones",
+        "cantidad-de-pares",
+        "cantidad-en-la-mesa",
+        "equal?",
+        "even?",
+        "cond"
+      ],
+      "questions": [
+        "¿cómo cuento cuántas veces aparece un elemento en una lista?",
+        "¿cómo cuento los elementos que cumplen una condición?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-4.html#listas-no-vacias": {
+      "hash": "01e5273a88aea9",
+      "words": [
+        "promedio de una lista",
+        "average",
+        "media",
+        "promedio de la lista vacía",
+        "división por cero",
+        "lista no vacía",
+        "devolver #f si no hay respuesta",
+        "caso base con un elemento",
+        "promedio",
+        "promedio-o-falso",
+        "cantidad",
+        "suma-de-no-vacia",
+        "lista-no-vacia-de",
+        "error al dividir 0 por 0"
+      ],
+      "questions": [
+        "¿qué hago con la lista vacía cuando calculo el promedio?",
+        "¿cómo escribo una recursión para listas que nunca son vacías?",
+        "¿por qué mi promedio da error de división por cero?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-4.html#lo-que-viene": {
+      "hash": "12e553dfe43828",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-4.html#reducir-a-un-par": {
+      "hash": "073c8b6a326744",
+      "words": [
+        "dos resultados en un solo recorrido",
+        "devolver dos valores",
+        "devolver un par",
+        "suma de pares e impares",
+        "contar pares e impares",
+        "una sola pasada",
+        "tupla",
+        "sumas-pares-e-impares",
+        "cantidades-pares-e-impares",
+        "let",
+        "cons",
+        "car",
+        "cdr",
+        "even?"
+      ],
+      "questions": [
+        "¿cómo calculo dos cosas recorriendo la lista una sola vez?",
+        "¿cómo devuelvo dos resultados desde una función recursiva?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-4.html#tres-reducciones-con-la-misma-forma": {
+      "hash": "0817a3075e98a2",
+      "words": [
+        "sumar todos los elementos",
+        "multiplicar todos los elementos",
+        "contar elementos de una lista",
+        "elemento neutro",
+        "caso base de la suma",
+        "por qué el producto da cero",
+        "lista de un solo elemento",
+        "suma",
+        "largo",
+        "producto",
+        "un-solo-elemento?",
+        "null?",
+        "append"
+      ],
+      "questions": [
+        "¿por qué el producto de la lista vacía es 1?",
+        "¿por qué mi producto de una lista siempre da 0?",
+        "¿cómo sé si una lista tiene un solo elemento sin calcular su largo?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html": {
+      "hash": "186c2d70b0838c",
+      "words": [
+        "devolver otra lista",
+        "transformar una lista",
+        "filtrar una lista",
+        "map",
+        "filter",
+        "molde transformar",
+        "molde filtrar",
+        "construir la respuesta con cons",
+        "lista vacía como neutro de cons"
+      ],
+      "questions": [
+        "¿cómo devuelvo una lista nueva a partir de otra?",
+        "¿qué diferencia hay entre transformar y filtrar una lista?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#codificacion-por-corridas": {
+      "hash": "065a3d0b889fa4",
+      "words": [
+        "agrupar repetidos consecutivos",
+        "empaquetar elementos iguales seguidos",
+        "run-length encoding",
+        "codificación por corridas",
+        "rle",
+        "comprimir una lista",
+        "pack",
+        "mirar dentro del resultado del resto",
+        "empaquetada",
+        "let",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo agrupo en sublistas los elementos iguales que están seguidos?",
+        "¿cómo comprimo una lista con elementos repetidos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#construir-una-lista-con-cons": {
+      "hash": "0a9c2558500681",
+      "words": [
+        "primer elemento de cada sublista",
+        "lista de listas",
+        "tercer mandamiento",
+        "recursión natural",
+        "primer elemento típico",
+        "olvidé el caso base",
+        "reglas de la recursión",
+        "primeros-de-cada-una",
+        "car",
+        "cons",
+        "null?",
+        "error car de lista vacía"
+      ],
+      "questions": [
+        "¿cómo saco el primer elemento de cada sublista?",
+        "¿por qué falla mi recursión con car de la lista vacía?",
+        "¿cómo se construye una lista con cons en una recursión?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#dos-listas-en-paralelo": {
+      "hash": "0ff21ec4f6cf64",
+      "words": [
+        "recorrer dos listas a la vez",
+        "sumar dos listas elemento a elemento",
+        "suma posición a posición",
+        "listas de distinto largo",
+        "tuplas",
+        "vector sum",
+        "zip with",
+        "suma-de-tuplas",
+        "suma-de-tuplas-iguales",
+        "null?",
+        "error car de lista vacía"
+      ],
+      "questions": [
+        "¿cómo sumo dos listas posición a posición?",
+        "¿qué hago si las dos listas tienen distinto largo?",
+        "¿cómo recorro dos listas al mismo tiempo?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#filtrar-quedarse-con-algunos": {
+      "hash": "18d30f6e3f2191",
+      "words": [
+        "quedarse con los que cumplen",
+        "filtrar una lista",
+        "filter",
+        "sacar los números de una lista",
+        "quedarse con los pares",
+        "quitar los que cumplen",
+        "molde filtrar",
+        "solo-numeros",
+        "sin-numeros",
+        "pares",
+        "impares",
+        "number?",
+        "odd?",
+        "even?",
+        "cond"
+      ],
+      "questions": [
+        "¿cómo me quedo solo con los elementos que cumplen una condición?",
+        "¿cómo saco todos los números de una lista?",
+        "¿cómo obtengo los números pares de una lista?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#insertar-y-sustituir": {
+      "hash": "1aa051c0e0e091",
+      "words": [
+        "insertar un elemento después de otro",
+        "agregar en el medio de una lista",
+        "insertr",
+        "reemplazar un elemento",
+        "sustituir la primera aparición",
+        "subst",
+        "replace",
+        "se pierde un elemento al insertar",
+        "insertado-a-la-derecha",
+        "sustituido-el-primero",
+        "equal?",
+        "cons"
+      ],
+      "questions": [
+        "¿cómo inserto un elemento justo después de otro en una lista?",
+        "¿cómo reemplazo la primera aparición de un elemento por otro?",
+        "¿por qué al insertar desaparece el elemento que buscaba?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#lo-que-viene": {
+      "hash": "010656480b56ce",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#quitar-todas-las-apariciones": {
+      "hash": "1d1617df40c87e",
+      "words": [
+        "borrar un elemento todas las veces",
+        "eliminar todas las apariciones",
+        "quitar todas las ocurrencias",
+        "remove",
+        "multirember",
+        "borrar solo la primera aparición",
+        "traza de una recursión",
+        "cons pendientes",
+        "sin-todos",
+        "sin-primero",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo elimino todas las veces que aparece un elemento en una lista?",
+        "¿qué diferencia hay entre quitar la primera aparición y quitarlas todas?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-5.html#transformar-cada-elemento": {
+      "hash": "131de6ff478938",
+      "words": [
+        "aplicar una cuenta a cada elemento",
+        "elevar al cuadrado cada elemento",
+        "transformar cada elemento",
+        "map",
+        "mapear",
+        "el largo no cambia",
+        "leyes de map",
+        "cuadrados",
+        "mitades",
+        "sucesores",
+        "numeros-y-cuadrados",
+        "lambda",
+        "append"
+      ],
+      "questions": [
+        "¿cómo elevo al cuadrado todos los números de una lista?",
+        "¿cómo aplico una operación a cada elemento de una lista sin un ciclo?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html": {
+      "hash": "1b902ab5e4178f",
+      "words": [
+        "generar una lista desde un número",
+        "rango de enteros",
+        "comparar igualdades",
+        "ordenar una lista",
+        "sort",
+        "ordenamiento por inserción",
+        "ordenamiento por mezcla",
+        "eq? eqv? equal?"
+      ],
+      "questions": [
+        "¿cómo creo una lista a partir de un número?",
+        "¿qué diferencia hay entre las igualdades de scheme?",
+        "¿cómo ordeno una lista?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#buscar-entre-los-naturales": {
+      "hash": "0c8150bd278538",
+      "words": [
+        "conjetura de goldbach",
+        "par como suma de dos primos",
+        "probar candidatos hasta encontrar",
+        "búsqueda entre naturales",
+        "números primos",
+        "menor divisor",
+        "goldbach",
+        "primo?",
+        "menor-divisor",
+        "remainder",
+        "let con nombre"
+      ],
+      "questions": [
+        "¿cómo encuentro dos primos que sumen un número par?",
+        "¿cómo busco el primer número que cumple una condición?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#comparar-cuatro-igualdades": {
+      "hash": "02fde5ff3d2c51",
+      "words": [
+        "diferencia entre eq? y equal?",
+        "comparar dos listas",
+        "comparar cadenas",
+        "igualdad",
+        "mismo objeto o mismo contenido",
+        "exacto e inexacto",
+        "2 igual a 2.0",
+        "equality",
+        "identidad",
+        "eq?",
+        "eqv?",
+        "equal?",
+        "=",
+        "string=?"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre eq?, eqv?, equal? e =?",
+        "¿por qué eq? da #f con dos listas iguales?",
+        "¿por qué (eqv? 2 2.0) da #f?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#generar-una-lista-desde-un-numero": {
+      "hash": "0747d06ddb5ce3",
+      "words": [
+        "lista de números de m a n",
+        "rango",
+        "range",
+        "iota",
+        "enteros de un intervalo",
+        "cuenta regresiva",
+        "k números consecutivos",
+        "intervalo hacia abajo",
+        "recursión sobre un número",
+        "intervalo",
+        "cuenta-hasta-cero",
+        "consecutivos-desde",
+        "intervalo-en-cualquier-sentido",
+        "cons"
+      ],
+      "questions": [
+        "¿cómo armo la lista de los números del 1 al n?",
+        "¿cómo genero una lista sin recorrer otra lista?",
+        "¿cómo hago un rango de enteros que también vaya hacia abajo?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#lo-que-viene": {
+      "hash": "0ee8b137fdcb66",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#n-copias-de-un-dato": {
+      "hash": "15b534b7233aef",
+      "words": [
+        "repetir un elemento n veces",
+        "lista con n copias",
+        "replicate",
+        "make-list",
+        "repetir una cadena",
+        "cuadrícula",
+        "lista de listas de copias",
+        "no termina con número negativo",
+        "bucle infinito",
+        "argumento fuera del contrato",
+        "copias",
+        "copias-o-vacia",
+        "cadena-repetida",
+        "cuadricula",
+        "string-append"
+      ],
+      "questions": [
+        "¿cómo hago una lista con n copias de un mismo elemento?",
+        "¿por qué mi recursión no termina si le paso un número negativo?",
+        "¿cómo repito una cadena n veces?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#ordenar": {
+      "hash": "07cde6408e073b",
+      "words": [
+        "ordenar una lista",
+        "ordenar de menor a mayor",
+        "sort",
+        "sorting",
+        "ordenamiento por inserción",
+        "insertion sort",
+        "ordenamiento por mezcla",
+        "merge sort",
+        "<="
+      ],
+      "questions": [
+        "¿cómo ordeno una lista de números sin sort?",
+        "¿qué formas hay de ordenar una lista recursivamente?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#por-insercion": {
+      "hash": "19d8a8d17ae6a6",
+      "words": [
+        "ordenar una lista",
+        "poner un número en su lugar",
+        "insertar en una lista ordenada",
+        "ordenamiento por inserción",
+        "insertion sort",
+        "algoritmo de ordenamiento",
+        "ordenar de menor a mayor",
+        "insertado-en-orden",
+        "ordenada-por-insercion",
+        "sort",
+        "<=",
+        "traza de la recursión"
+      ],
+      "questions": [
+        "¿cómo ordeno una lista de números sin usar sort?",
+        "¿cómo inserto un número en una lista que ya está ordenada?",
+        "¿cómo funciona el ordenamiento por inserción?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-6.html#por-mezcla": {
+      "hash": "09ef700f80eb55",
+      "words": [
+        "juntar dos listas ordenadas",
+        "mezclar listas ordenadas",
+        "ordenamiento por mezcla",
+        "merge sort",
+        "merge",
+        "dividir la lista en dos mitades",
+        "divide y vencerás",
+        "posiciones pares e impares",
+        "mezcla",
+        "ordenada-por-mezcla",
+        "repartidas",
+        "recursión mutua",
+        "let"
+      ],
+      "questions": [
+        "¿cómo junto dos listas ordenadas en una sola ordenada?",
+        "¿cómo funciona merge sort en scheme?",
+        "¿cómo parto una lista en dos mitades para ordenarla?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.html": {
+      "hash": "0a67e72dcf863d",
+      "words": [
+        "recursión de cola",
+        "tail recursion",
+        "proceso recursivo",
+        "proceso iterativo",
+        "procedimiento frente a proceso",
+        "acumulador",
+        "invariante",
+        "operaciones pendientes",
+        "llevar la semilla del azar"
+      ],
+      "questions": ["¿qué diferencia hay entre un proceso recursivo y uno iterativo?", "¿qué es la recursión de cola?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.html#dos-procesos-para-el-mismo-calculo": {
+      "hash": "1db33f4d7aad35",
+      "words": [
+        "proceso recursivo",
+        "proceso iterativo",
+        "factorial iterativo",
+        "multiplicaciones pendientes",
+        "traza por sustitución",
+        "la traza crece y se achica",
+        "procedimiento y proceso",
+        "iteración sin bucle",
+        "loop",
+        "suma con acumulador",
+        "fibonacci iterativo",
+        "factorial",
+        "suma-desde"
+      ],
+      "questions": [
+        "¿por qué dos funciones que dan lo mismo generan procesos distintos?",
+        "¿cómo escribo el factorial de forma iterativa?",
+        "¿qué significa que una llamada deje trabajo pendiente?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.html#el-acumulador-y-su-invariante": {
+      "hash": "013a00f242ffb4",
+      "words": [
+        "acumulador",
+        "accumulator",
+        "invariante",
+        "loop invariant",
+        "argumento que lleva el resultado parcial",
+        "potencia iterativa",
+        "factorial con acumulador",
+        "valor inicial del acumulador",
+        "caso base desde el invariante",
+        "producto-por-factorial",
+        "producto-por-potencia",
+        "expt"
+      ],
+      "questions": [
+        "¿qué es el invariante de un acumulador?",
+        "¿cómo escribo una función con acumulador a propósito?",
+        "¿con qué valor empieza el acumulador?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.html#el-estado-que-pasa-de-mano-en-mano": {
+      "hash": "0956a02874c9ee",
+      "words": [
+        "números aleatorios",
+        "elegir al azar",
+        "semilla",
+        "random",
+        "seed",
+        "pasar el estado",
+        "azar sin efectos",
+        "elegir varios elementos distintos",
+        "dos acumuladores",
+        "aleatorio",
+        "elegido-al-azar",
+        "elegidos-al-azar",
+        "let*",
+        "sin-el-k-esimo"
+      ],
+      "questions": [
+        "¿cómo elijo elementos al azar de una lista de forma pura?",
+        "¿cómo encadeno dos sorteos con la semilla?",
+        "¿por qué la semilla es un acumulador?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.html#la-lista-sale-al-reves": {
+      "hash": "070e9b9cafde91",
+      "words": [
+        "la lista sale invertida",
+        "resultado al revés con acumulador",
+        "lista dada vuelta",
+        "armar una lista con acumulador",
+        "cons agrega adelante",
+        "invertir al final",
+        "recorrer de atrás hacia adelante",
+        "par impropio",
+        "reverse",
+        "cons",
+        "list?",
+        "cuadrados-de-cola",
+        "intervalo-sobre"
+      ],
+      "questions": [
+        "¿por qué la lista me sale al revés cuando uso un acumulador?",
+        "¿por qué dar vuelta los argumentos de cons no arregla el orden?",
+        "¿cómo armo una lista en orden con recursión de cola?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.html#la-posicion-de-cola": {
+      "hash": "0c42028fb4412f",
+      "words": [
+        "llamada en posición de cola",
+        "tail call",
+        "tail position",
+        "llamada de cola",
+        "qué queda pendiente después de la llamada",
+        "recursión de cola en let",
+        "recursión de cola en and y or",
+        "cómo reconocer un proceso iterativo",
+        "let",
+        "and",
+        "or",
+        "cond"
+      ],
+      "questions": [
+        "¿cómo sé si una llamada está en posición de cola?",
+        "¿cómo distingo mirando el código si el proceso es iterativo o recursivo?",
+        "¿la última expresión de un and está en posición de cola?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.html#lo-que-viene": {
+      "hash": "0096955454e133",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html": {
+      "hash": "00e5dbad961d19",
+      "words": [
+        "conjuntos",
+        "conjunto con listas",
+        "set",
+        "lista sin repetidos",
+        "sin orden ni repeticiones",
+        "representar un conjunto",
+        "operaciones de conjuntos",
+        "especificación y representación"
+      ],
+      "questions": ["¿cómo represento un conjunto en scheme?", "¿qué diferencia hay entre una lista y un conjunto?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#conjuntos-ordenados": {
+      "hash": "179887a62709bb",
+      "words": [
+        "conjunto ordenado",
+        "lista ordenada sin repetidos",
+        "búsqueda que corta antes",
+        "unión de listas ordenadas",
+        "intersección de listas ordenadas",
+        "recorrer dos listas a la vez",
+        "mezcla sin repetidos",
+        "pertenece-ordenado?",
+        "agregado-en-orden",
+        "union-ordenada",
+        "mezcla",
+        "<"
+      ],
+      "questions": [
+        "¿para qué sirve guardar un conjunto como lista ordenada?",
+        "¿cómo hago la unión de dos conjuntos ordenados sin repetir?",
+        "¿cómo busco en una lista ordenada parando antes?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#dos-representaciones-con-listas": {
+      "hash": "1f70dcd0d74ac6",
+      "words": [
+        "conjunto como lista",
+        "lista con repetidos",
+        "lista sin repetidos",
+        "agregar sin repetir",
+        "cardinal no es el largo",
+        "mismo conjunto distinta lista",
+        "pertenece?",
+        "agregado",
+        "cardinal",
+        "conjunto-vacio",
+        "length",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo agrego un elemento a un conjunto sin repetirlo?",
+        "¿por qué el largo de la lista no es el cardinal del conjunto?",
+        "¿por qué equal? dice que dos conjuntos iguales son distintos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#lo-que-viene": {
+      "hash": "12d3b45f4d02cc",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#operaciones-entre-dos-conjuntos": {
+      "hash": "0cd837745896ea",
+      "words": [
+        "subconjunto",
+        "inclusión de conjuntos",
+        "conjuntos iguales",
+        "intersección",
+        "unión",
+        "elementos en común",
+        "conjuntos disjuntos",
+        "subset",
+        "intersection",
+        "union",
+        "subconjunto?",
+        "conjuntos-iguales?",
+        "se-cortan?",
+        "and",
+        "or"
+      ],
+      "questions": [
+        "¿cómo sé si un conjunto está incluido en otro?",
+        "¿cómo calculo la intersección y la unión de dos listas?",
+        "¿cómo comparo dos conjuntos sin importar el orden?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#que-es-un-conjunto": {
+      "hash": "033d89d83707d9",
+      "words": [
+        "conjunto vacío",
+        "agregar un elemento",
+        "pertenencia",
+        "cardinal",
+        "cantidad de elementos de un conjunto",
+        "leyes de un conjunto",
+        "especificación de un tipo",
+        "bolsa",
+        "multiconjunto",
+        "multiset",
+        "extensionalidad",
+        "el orden no importa",
+        "repeticiones"
+      ],
+      "questions": [
+        "¿qué operaciones definen un conjunto finito?",
+        "¿cuándo dos conjuntos son iguales?",
+        "¿qué diferencia hay entre lista, bolsa y conjunto?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#un-uso-el-vocabulario-de-un-texto": {
+      "hash": "1eb14455ac2061",
+      "words": [
+        "palabras distintas de un texto",
+        "palabras en común entre dos textos",
+        "orden alfabético de símbolos",
+        "ordenar palabras",
+        "texto como lista de símbolos",
+        "vocabulario",
+        "palabras-comunes",
+        "palabra<?",
+        "string<?",
+        "symbol->string",
+        "sort",
+        "interseccion",
+        "sin-repetidos-consecutivos"
+      ],
+      "questions": [
+        "¿cómo obtengo las palabras distintas de un texto?",
+        "¿cómo comparo dos símbolos en orden alfabético?",
+        "¿qué palabras comparten dos textos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#una-lista-hecha-conjunto": {
+      "hash": "082bb01ec0a2ca",
+      "words": [
+        "quitar repetidos",
+        "eliminar duplicados",
+        "remove duplicates",
+        "dejar cada elemento una vez",
+        "primera aparición",
+        "última aparición",
+        "convertir una lista en conjunto",
+        "sin-repetidos",
+        "sin-todos",
+        "pertenece?"
+      ],
+      "questions": [
+        "¿cómo quito los elementos repetidos de una lista?",
+        "¿cómo convierto una lista en un conjunto?",
+        "¿qué aparición se conserva al quitar repetidos?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-8.html#¿es-un-conjunto": {
+      "hash": "0f1e4d3cc50137",
+      "words": [
+        "lista sin repetidos",
+        "verificar que no haya repetidos",
+        "todos distintos",
+        "elementos duplicados",
+        "set?",
+        "conjunto?",
+        "conjunto-con-and?",
+        "eq? frente a equal?",
+        "construir con unión",
+        "pertenece?"
+      ],
+      "questions": [
+        "¿cómo sé si una lista tiene elementos repetidos?",
+        "¿por qué no se construye un conjunto con la unión?",
+        "¿por qué comparar con equal? y no con eq??"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html": {
+      "hash": "17842d274ea8b8",
+      "words": [
+        "funciones finitas",
+        "tabla de dos columnas",
+        "clave y valor",
+        "diccionario",
+        "map de claves",
+        "lista de asociación",
+        "association list",
+        "alist",
+        "contar frecuencias",
+        "relaciones",
+        "autómata"
+      ],
+      "questions": ["¿cómo represento una tabla de claves y valores en scheme?", "¿qué es una función finita?"]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html#extender-quitar-y-sobrescribir": {
+      "hash": "1457ca1804b85e",
+      "words": [
+        "agregar un par a una tabla",
+        "borrar una clave",
+        "reemplazar el valor de una clave",
+        "modificar una tabla sin mutarla",
+        "tabla inmutable",
+        "diccionario",
+        "lista de asociación",
+        "association list",
+        "alist",
+        "estructura persistente",
+        "par tapado",
+        "valor por omisión",
+        "`equal?`",
+        "`eq?`",
+        "`cons`"
+      ],
+      "questions": [
+        "¿cómo agrego o cambio un valor en una tabla sin modificar la original?",
+        "¿cómo quito una clave de una lista de pares?",
+        "¿qué pasa si extiendo una tabla con una clave que ya está?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html#lo-que-viene": {
+      "hash": "18ee93180e99c2",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html#relaciones-y-funciones": {
+      "hash": "0d7c9848149806",
+      "words": [
+        "relación como conjunto de pares",
+        "función finita",
+        "relación inversa",
+        "dar vuelta los pares",
+        "función inyectiva",
+        "primer elemento repetido",
+        "producto cartesiano",
+        "relación binaria",
+        "funcion?",
+        "relacion?",
+        "`pair?`",
+        "`equal?`"
+      ],
+      "questions": [
+        "¿cuál es la diferencia entre una relación y una función?",
+        "¿cómo invierto una relación dando vuelta cada par?",
+        "¿cómo sé si una función es inyectiva?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html#tablas-de-frecuencias": {
+      "hash": "105ed814137d0f",
+      "words": [
+        "contar apariciones",
+        "cuántas veces aparece cada palabra",
+        "contar palabras de un texto",
+        "histograma",
+        "frecuencia de letras",
+        "tally",
+        "word count",
+        "contador por clave",
+        "ordenar por cantidad",
+        "orden alfabético",
+        "`sort`",
+        "`string->list`",
+        "`symbol->string`",
+        "`string<?`"
+      ],
+      "questions": [
+        "¿cómo cuento cuántas veces aparece cada elemento de una lista?",
+        "¿cómo cuento las letras de una cadena?",
+        "¿cómo ordeno una tabla de frecuencias alfabéticamente o por cantidad?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html#un-automata-como-tabla": {
+      "hash": "0631261ab9b77f",
+      "words": [
+        "autómata finito",
+        "máquina de estados",
+        "tabla de transiciones",
+        "estado siguiente",
+        "reconocer una palabra",
+        "estado final",
+        "aceptar una cadena",
+        "finite state machine",
+        "dfa",
+        "proceso iterativo con estado",
+        "`string->list`",
+        "clave que es una lista"
+      ],
+      "questions": [
+        "¿cómo escribo un autómata como una tabla?",
+        "¿cómo hago que un autómata lea una palabra letra por letra?",
+        "¿cómo reconozco si una cadena es aceptada por un autómata?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html#una-base-de-hechos": {
+      "hash": "19dbfc1bf0398e",
+      "words": [
+        "base de hechos",
+        "ternas objeto atributo valor",
+        "clave de dos partes",
+        "base de datos con listas",
+        "atributos de un objeto",
+        "triple store",
+        "constructor y selectores",
+        "buscar un atributo",
+        "reemplazar una terna",
+        "`list`",
+        "`car`",
+        "`cdr`"
+      ],
+      "questions": [
+        "¿cómo guardo varios atributos de un objeto en una lista?",
+        "¿cómo busco el valor de un atributo de un objeto en una lista de ternas?",
+        "¿cómo armo una tabla cuya clave tiene dos partes?"
+      ]
+    },
+    "parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.html#una-tabla-como-lista-de-pares": {
+      "hash": "0661d58a156cda",
+      "words": [
+        "buscar el valor de una clave",
+        "lista de pares clave valor",
+        "valor por omisión",
+        "valor por defecto",
+        "tabla como arreglo",
+        "lookup",
+        "diccionario",
+        "association list",
+        "valor-de",
+        "assq",
+        "assv",
+        "assoc",
+        "clave no encontrada devuelve #f"
+      ],
+      "questions": [
+        "¿cómo busco el valor de una clave en una lista de pares?",
+        "¿qué diferencia hay entre assq, assv y assoc?",
+        "¿por qué assoc devuelve el par entero y no solo el valor?"
       ]
     }
   }

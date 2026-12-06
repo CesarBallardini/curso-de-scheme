@@ -1,16 +1,12 @@
-# Catálogo del capítulo 3 — Recursión sobre secuencias, conjuntos y funciones finitas (borrador)
+# Catálogo del capítulo 3 — Recursión sobre secuencias, conjuntos y funciones finitas
 
-Este archivo tiene dos partes. La primera, el **plan de secciones**, revisa la tabla de la semana 3
-de [parte-1.md](../parte-1.md) a la luz de todas las fuentes y de lo que ya toma la sección 1.8. La
-segunda, el **catálogo**, decide para cada ítem fuente del capítulo 3 en qué ítem del curso se
-convierte; es la entrada de quienes escriben los ejemplos y ejercicios de cada sección. Lleva el
-prefijo `borrador-` para que `make catalogo` no lo haga cumplir hasta que el capítulo esté escrito;
-después se renombra a `capitulo-03.md`.
+Este archivo decide, para cada ítem fuente del capítulo 3, en qué ítem del curso se convierte, y
+`make catalogo` lo hace cumplir contra los archivos y las páginas.
 
 **Fuentes.** Las filas de `plan/banco-de-ejercicios/*.md` con ubicación en el capítulo 3 (diez
 inventarios; `I 3.x`, `I-3.x` y las ubicaciones compartidas como `I-3.x / I-4.5`), los problemas
 de [L-99](../l-99.md) asignados al capítulo 3 (id `L99-Pnn`), las filas de la tabla «Fuera» del
-[borrador del capítulo 1](capitulo-01.md) enviadas al capítulo 3, y el material de FRSF
+[catálogo del capítulo 1](capitulo-01.md) enviadas al capítulo 3, y el material de FRSF
 citado en [cursos-anteriores.md](../cursos-anteriores.md), sección 4 (ids `FRSF-…`, que
 `make catalogo` no exige). Los ids son los de cada inventario: los de 6.001 van sin el prefijo
 `MIT-` que usa `cursos-anteriores.md`.
@@ -30,7 +26,8 @@ primero los ★ y después la práctica de dificultad (1) a (3), con archivo
 kebab-case y ASCII; las funciones se nombran por lo que devuelven (`reversa`, `sin-repetidos`,
 `concatenada`).
 
-**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero. Una fila
+**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero, y coincide
+con la cabecera `; fuentes:` del archivo. Una fila
 agrupada de un inventario (`6037-rec2`, `TEC-EX-15+17`, `C211-24-ps12`…) puede repartirse en
 varios ítems; las `notas` dicen qué parte toma cada uno, y las partes que salen del capítulo se
 listan en «Partes que salen del capítulo». Las `notas`
@@ -73,10 +70,11 @@ vez, el acumulador con su invariante). Cuando una fuente del capítulo 3 es el m
 **Movidos dentro del capítulo.** Un ejercicio que necesita una idea que se presenta más adelante
 pasa a esa sección: los que piden un acumulador o recursión de cola van a 3.7, los que piden
 contar pasos o comparar costos van a 3.10, los de conjuntos a 3.8 y los de tablas a 3.9. La nota lo
-dice, y la sección «Correcciones a los bancos» lista el cambio de ubicación.
+dice, y la ubicación de la fila en su banco ya es la sección que la toma.
 
-**Conteos.** 1060 ids fuente del extracto (los de los inventarios y los de L-99), todos en
-filas del catálogo; además, 48 ids que llegan de otros capítulos (las 9 filas de la tabla «Fuera» del capítulo 1 y lo
+**Conteos.** 1068 ids fuente con ubicación en el capítulo 3 (los de los inventarios, los bancos
+nuevos incluidos, y los de L-99), todos en filas del catálogo o en la tabla «Fuera», como comprueba
+`make catalogo`; además, 48 ids que llegan de otros capítulos (las 9 filas de la tabla «Fuera» del capítulo 1 y lo
 que mandan los demás), 37 ids de FRSF y 5 filas de la tabla «Fuera» que salen del capítulo.
 390 ítems: 48 ejemplos `texto`, 14 ★ y 328 de práctica (3-9-42 se agregó al escribir 3.9). Doce filas agrupadas se
 reparten entre varios ítems (`6037-rec2`, `6090-HW5-1`, `CA-7.8`, `CA-7.11`, `FRM-examen`,
@@ -84,7 +82,7 @@ reparten entre varios ítems (`6037-rec2`, `6090-HW5-1`, `CA-7.8`, `CA-7.11`, `F
 `UCO13-P4-E1..E7`); las partes que salen del capítulo están en «Partes que salen del capítulo»,
 después de la tabla «Fuera».
 
-**Fuentes de los bancos nuevos.** Los 111 ids de `calculo-lambda-tutoriales`, `michaelson`, `felleisen-flatt-pllc`, `articulos-enfoque` y `drawing-programs` con ubicación en el capítulo 3 (más los que otros capítulos mandan aquí) llegaron después de escribir este catálogo. Se acreditan, por afinidad temática, en la columna `fuentes` del ítem de la misma sección (la nota del ítem lo dice); los que pedían un ejercicio sin afín ocupan 12 filas nuevas de práctica (`3-1-13`, `3-4-31`, `3-4-32`, `3-5-50`, `3-6-47`, `3-7-42`, `3-7-43`, `3-7-44`, `3-7-45`, `3-7-46`, `3-9-40`, `3-9-41`). Quien escriba la sección revisa cada acreditación: si el detalle de una fuente no cabe en el ítem, se agrega al reescribir las notas. Los dos ids de `CS017-*-Proy-Bignum` que manda el capítulo 6 forman una sola fila (`3-4-32`).
+**Fuentes de los bancos nuevos.** Los 111 ids de `calculo-lambda-tutoriales`, `michaelson`, `felleisen-flatt-pllc`, `articulos-enfoque` y `drawing-programs` con ubicación en el capítulo 3 (más los que otros capítulos mandan aquí) llegaron después de escribir este catálogo. Se acreditan, por afinidad temática, en la columna `fuentes` del ítem de la misma sección (la nota del ítem lo dice); los que pedían un ejercicio sin afín ocupan 12 filas nuevas de práctica (`3-1-13`, `3-4-31`, `3-4-32`, `3-5-50`, `3-6-47`, `3-7-42`, `3-7-43`, `3-7-44`, `3-7-45`, `3-7-46`, `3-9-40`, `3-9-41`). Los dos ids de `CS017-*-Proy-Bignum` que manda el capítulo 6 forman una sola fila (`3-4-32`).
 
 | Sección | texto | ★ | práctica | ids fuente |
 |---|---|---|---|---|
@@ -101,141 +99,21 @@ después de la tabla «Fuera».
 | **Total** | **48** | **14** | **328** | |
 
 La columna «ids fuente» cuenta los ids distintos de las filas de cada sección, sin los FRSF; un id
-repartido cuenta en cada sección que lo usa. Las horas de la semana no cambian (11 h 20 min sin la
-lectura optativa de 3.10): los ítems nuevos son práctica optativa.
+repartido cuenta en cada sección que lo usa.
 
-## Plan de secciones
+**Notas «Escrito».** La nota de cada ítem empieza por lo que el plan pedía y sigue, desde
+«Escrito (fecha)», con lo que se escribió: nombres de las funciones, datos, alternativas y
+desvíos. Si las dos partes difieren, vale la segunda.
 
-### Lo que cambia respecto de parte-1.md
-
-- **La sección 3.7 se parte.** Trae 254 ids fuente (más que las secciones 3.1 a 3.4 juntas) y
-  mezcla dos temas con ritmos distintos: la recursión de cola, que el programa de FRSF nombra («Recursión
-  de cola») y que es imprescindible, y el análisis de costo, que es una ampliación. Queda así:
-  - **3.7 Recursión de cola y acumuladores** (MacLennan 3.9; *Concrete Abstractions* cap. 3;
-    SICP 1.2.1): proceso recursivo frente a iterativo, posición de cola, el acumulador y su
-    invariante, `invertida` lineal (su cuenta de `cons` frente a la cuadrática de 3.3 está en
-    3.10), y el estado explícito: la semilla de `aleatorio` pasada de mano en mano (L-99
-    P23–P25).
-  - **3.10 Cuánto cuesta un proceso** (MacLennan 3.8, 4.5 y 4.11; *Concrete Abstractions* cap. 4;
-    SICP 1.2.2–1.2.4): contar pasos devolviéndolos como valor, orden de crecimiento (Θ solo
-    mencionada), potencia rápida, recursión en árbol (dar cambio, combinaciones, triángulo de
-    Pascal), el costo de los ordenamientos y de las operaciones de conjuntos y de tablas. Va **al
-    final** del capítulo, después de 3.8 y 3.9, por dos razones: no renumera las secciones 3.8 y
-    3.9, que citan `l-99.md`, el capítulo 1, la sección 4.7 y los proyectos; y puede medir las
-    operaciones de conjuntos y de tablas que esas secciones acaban de escribir.
-- **3.10 es ampliación.** Seis ejemplos (30 min de lectura optativa) y ningún ★: el resto de sus
-  fuentes es práctica. Así la lectura y el camino ★ de la semana entran en las 11 h.
-- **La sección 3.5 suma el molde «filtrar»** (FRSF molde 4), que sus fuentes ya traen: quitar
-  todas las apariciones, quedarse con los que cumplen. Su título pasa a «Transformar y filtrar
-  elemento a elemento».
-- **La sección 3.6 suma ordenar.** Comparar elementos lleva a insertar en una lista ordenada, al
-  ordenamiento por inserción y a la mezcla de dos listas ordenadas. Su título pasa a «Generar,
-  comparar y ordenar». El costo de cada ordenamiento queda para 3.10.
-- **Haskell / ML.** Cada sección lleva un recuadro corto: listas por coincidencia de patrones
-  (`f [] = …`, `f (x:xs) = …`) y firmas (`[a] -> Int`) en 3.1 y 3.4; listas por comprensión
-  (`[x | x <- xs, p x]`, sin equivalente en R5RS) y `zipWith` en 3.5, y otra vez en 3-8-11; el
-  acumulador perezoso en 3.7; un tipo abstracto de conjuntos en 3.8; `lookup` con `Maybe` en 3.9.
-
-### Presupuesto de la semana
-
-| Sección | Lectura | ★ | Ejemplos `texto` | ★ (tiempo) |
-|---|---|---|---|---|
-| 3.1 Listas como secuencias | 20 min | 1 | 4 | 3-1-01 (10 min) |
-| 3.2 Seleccionar elementos | 20 min | 1 | 4 | 3-2-01 (15 min) |
-| 3.3 Concatenar | 25 min | 2 | 3 | 3-3-01, 3-3-02 (20 min) |
-| 3.4 Reducir | 20 min | 1 | 4 | 3-4-01 (10 min) |
-| 3.5 Transformar y filtrar | 35 min | 3 | 8 | 3-5-01 a 3-5-03 (40 min) |
-| 3.6 Generar, comparar y ordenar | 30 min | 2 | 5 | 3-6-01, 3-6-02 (35 min) |
-| 3.7 Recursión de cola y acumuladores | 35 min | 2 | 5 | 3-7-01, 3-7-02 (35 min) |
-| 3.8 Conjuntos finitos | 25 min | 1 | 4 | 3-8-01 (15 min) |
-| 3.9 Funciones finitas | 30 min | 1 | 5 | 3-9-01 (20 min) |
-| **Total 3.1–3.9** | **4 h** | **14** | **42** | **3 h 20 min** |
-| 3.10 Cuánto cuesta un proceso (ampliación) | 30 min, optativa | 0 | 6 | — |
-
-El resto de los ejercicios (4 h) se elige de las páginas de práctica; cada sección los ordena por
-dificultad, y las de dificultad (1) de 3.2 a 3.6 son las que más rinden. Las páginas de práctica
-tienen más de lo que entra en 4 h, porque el curso usa todos los ítems fuente: son práctica de la
-semana y de repaso. Total de la semana: 11 h 20 min (4 h + 3 h 20 min + 4 h), sin la
-lectura optativa de 3.10.
-
-### Sección por sección
-
-**3.1 Listas como secuencias** (MacLennan 2.3–2.4). Una lista es vacía o un `cons` de una cabeza y
-otra lista: la definición recursiva sale de tachar de a un ítem una lista de compras (CA), y de
-ella salen la plantilla de recursión (caso vacío, caso `cons`) y los seis moldes de FRSF, que el
-capítulo recorre en orden. Las leyes de `car`, `cdr`, `cons` y `null?` van como contratos, con la
-corrección de R5RS al lado (pares con punto de 1.3). Retoma los diagramas de cajas y punteros de
-1.3 y las recursiones de 1.8 (`lista-de-atomos?`, `largo`, `copia`), que aquí se leen como
-instancias de la plantilla. Enfoque: una serie corta de predicciones abre la sección (TLS, «predecir
-antes de la regla»); las leyes llegan después de los ejemplos. ★: las leyes como tabla de
-predicciones (3-1-01).
-
-**3.2 Seleccionar elementos** (MacLennan 3.2). El molde «buscar» (`pertenece?`, el primero que
-cumple, `#f` si no hay), recorrer un número y una lista a la vez (`n-esimo`, quitar e insertar por
-posición), y la familia que reconstruye el prefijo: `sin-primero` (TLS `rember`), con la versión
-que pierde los elementos anteriores como paso intermedio que falla. Retoma `k-esimo` y
-`ultimo-par` de 1.8. ★: quitar el k-ésimo (L-99 P20). Enfoque: TLS (la versión equivocada y su
-corrección con `cons`; el sexto mandamiento, simplificar solo lo que ya anda); CA (el barajado
-perfecto como caso de estudio que encadena 3.2 a 3.6).
-
-**3.3 Concatenar** (MacLennan 3.3). `concatenada` por casos sobre el primer argumento, con traza;
-por qué la recursión va sobre la primera lista; `reversa` ingenua con `con-ultimo` (su costo se
-cuenta en 3.10); palíndromos, partir, tramos y rotaciones (L-99 P05, P06, P17–P19); recorrer dos
-listas a la vez (intercalar). ★: `concatenada` sin `append` (3-3-01) y `capicua?` (L-99
-P06). Enfoque: el diseño en cuatro pasos de las soluciones guiadas (PDR-RES-007.1 y 010); la
-actividad de 61A (`cons`, `list` y `append` con dos listas) como cierre.
-
-**3.4 Reducir** (MacLennan 3.4). Los moldes «acumular» y «máximo» de 1.8, nombrados y extendidos:
-el producto, la conjunción y la disyunción de una lista, contar los que cumplen, el mínimo, y el
-valor del caso base como neutro de la operación (quinto mandamiento de TLS). Listas no vacías como
-otra definición de datos (HtDP) y la precondición en el contrato. ★: el mínimo de una lista no
-vacía (3-4-01). Enfoque: TLS (el neutro); CA (pensar en una capa, repaso).
-
-**3.5 Transformar y filtrar elemento a elemento** (MacLennan 3.5). Molde «transformar»
-(`cuadrados`, cada elemento convertido) y molde «filtrar» (quitar todas las apariciones,
-quedarse con los que cumplen), todavía sin orden superior; insertar y sustituir (la familia de
-TLS, encadenada); dos listas en paralelo (cremallera, suma de tuplas de distinto largo);
-codificación por corridas (L-99 P08–P13). ★: duplicar (P14), sin repetidos consecutivos (P08) y
-decodificar (P12). Enfoque: TLS (cada función sale de la anterior; `multiinsertL` que no termina,
-como fila `no-termina`); FRSF (moldes 3 y 4, que vuelven en 5.1 y 5.4).
-
-**3.6 Generar, comparar y ordenar** (MacLennan 3.6–3.7). Generar listas desde un número
-(`intervalo`, L-99 P22; `repetida`, divisores, primos en un rango), comparar (`iguales?` escrita a
-mano; `eq?`, `eqv?`, `equal?` y `=` como tabla de clasificación; `ordenada?`, prefijo y sufijo,
-orden lexicográfico), y ordenar (insertar en una lista ordenada, ordenamiento por inserción,
-mezcla de dos listas ordenadas). ★: la tabla de igualdades (3-6-01) y Goldbach (L-99 P40).
-Enfoque: TLS (`eqan?`, la igualdad general reemplaza a `eq?`); CA (el comparador de tres vías).
-
-**3.7 Recursión de cola y acumuladores** (MacLennan 3.9). Retoma el factorial iterativo de 1.8 (las
-dos cadenas de papel) y lo generaliza: procesos recursivos e iterativos, la posición de cola, el
-acumulador con su invariante escrito como comentario, `invertida` lineal (su cuenta de `cons`, n
-frente a n(n+1)/2, se hace en 3.10), la lista al revés que deja un acumulador y cómo se arregla, y el estado explícito: la
-semilla de `aleatorio` (L-99 P23 como ejemplo). ★: `largo` e `invertida` con acumulador y su
-invariante (Formato 17) y los factores primos (L-99 P35). Enfoque: CA (el invariante; la iteración
-como otra forma de proceso, no como ciclo); SICP 1.2.1 (operaciones pendientes, tabla de variables
-de estado).
-
-**3.8 Conjuntos finitos** (MacLennan 4.1–4.4). El arquetipo de MacLennan (vacío, agregar,
-pertenece, cardinal) y dos prototipos: listas con repetidos y listas sin repetidos; `sin-repetidos`
-(qué aparición se conserva), `conjunto?`, subconjunto, igualdad, unión, intersección y diferencia;
-conjuntos ordenados (la unión lineal). ★: `sin-repetidos` (3-8-01). Enfoque: TLS (`makeset` en sus
-dos versiones; nombrar la diferencia a partir del código); MacLennan (especificación antes que
-implementación).
-
-**3.9 Funciones finitas** (MacLennan 4.9–4.11). Listas de asociación como tablas: aplicar
-(`assq`/`assv`/`assoc` de 1.6, y un `valor-de` propio con valor por omisión), extender (agregar
-adelante tapa la ligadura vieja), sobrescribir, restringir, dominio, componer e invertir;
-relaciones y funciones finitas (TLS `fun?`, `revrel`, `fullfun?`); tablas de frecuencias;
-autómatas finitos como tabla de transiciones (L-99 P96). ★: la base de ternas de FRSF
-(3-9-01). Enfoque: TLS (relación, función, inyectiva); 6.001 (actualización funcional).
-
-**3.10 Cuánto cuesta un proceso** (ampliación; MacLennan 3.8 y 4.5). Contar pasos devolviéndolos
-como valor, nunca midiendo tiempos; la actividad de las cartas (CA); recursión en árbol (Fibonacci
-contado, dar cambio, combinaciones de premios, el triángulo de Pascal), con la señal «mucho
-cómputo, poca variedad»; potencia rápida por cuadrados; orden de crecimiento con Θ solo
-mencionada; el costo de los ordenamientos (selección, inserción, mezcla y rápido, que es
-recursión generativa) y de las operaciones de 3.8 y 3.9. Sin ★. Enfoque: CA (objetos en la mano;
-la potencia modular en cinco versiones); SICP 1.2.2–1.2.4.
+**Plan, horas y decisiones.** El contenido de cada sección y las horas de la semana están en la
+portada del capítulo (`docs/parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/index.md`)
+y en `plan/parte-1.md` (Semana 3): 4 h de lectura, 14 ★ (3 h 20 min) y 4 h de práctica en
+3.1–3.9, 11 h 20 min en total; la sección 3.10 es una ampliación optativa, con 40 min de lectura y
+sin ★, fuera de esas horas. Las decisiones del autor y los valores por omisión están en
+`plan/parte-1.md` («Decisiones» y «Decisiones pendientes de confirmar»). Los cambios de ubicación
+que este catálogo pidió a los bancos (la partición de 3.7 y la nueva 3.10, los ítems movidos entre
+secciones y los que salen del capítulo) y a `l-99.md` ya están aplicados; su registro está en
+`.progreso/respaldo/cambios-ubicacion-bancos.txt`.
 
 ## 3.1 Listas como secuencias
 
@@ -339,21 +217,21 @@ la potencia modular en cinco versiones); SICP 1.2.2–1.2.4.
 | 3-4-02 | práctica | La traza de una reducción | CS017-F17-Lab03 | ejercicios/capitulo-03/3-4-02-traza-de-reduccion.scm | 1 | Formato 6: evaluar a mano `producto` sobre una lista de tres elementos. Del laboratorio, solo la evaluación a mano y las reducciones; duplicar elementos es L-99 P14 (3-5-01) y último y todos menos el último es 3-2-10; «corregir una palabra» no se toma (depende de una biblioteca del curso de origen). Escrito (3/12/2026): filas `predecir` de la traza de `producto` y de `suma`, y dos `clasificar` (llamadas, multiplicaciones y cuál se hace primero). |
 | 3-4-03 | práctica | Sumar, contar y mostrar | FRC-U4-d, TEC-EX-15+17, HtDP2e-ej-138, COMP210-S03-Lab03, DP-3.2-5, DP-5.2-11 | ejercicios/capitulo-03/3-4-03-sumar-contar-mostrar.scm | 1 | Tres funciones sobre la misma lista: la suma (HtDP2e-ej-138: montos positivos, con su definición de datos y la traza), la cantidad (la longitud de TEC-EX-15+17), y `mostrada`, que devuelve la lista como una cadena con los números separados por comas (FRC-U4-d: «mostrar», como valor, con `number->string` y `string-append`). Llega de la tabla «Fuera» del capítulo 1. De COMP210-S03-Lab03, la idea: muchos ejercicios cortos con la misma plantilla; tres de ellos quedan como pruebas de que la plantilla basta. Se acreditan además, por afinidad, de los bancos nuevos: DP-3.2-5, DP-5.2-11. Escrito (3/12/2026): `total`, `cantidad` y `mostrada` (separador entre montos, sin coma final). |
 | 3-4-04 | práctica | Todos y alguno | ML-3.37, ML-3.38, HtDP2e-ej-139, HtDP2e-ej-140, HtDP2e-ej-147, COMP210-S03-HW3-1, CS2500-S23-HW6-2 | ejercicios/capitulo-03/3-4-04-todos-y-alguno.scm | 1 | `todos-verdaderos?` y `alguno-verdadero?` sobre listas de booleanos (HtDP2e-ej-140), como reducciones por conjunción y disyunción (ML-3.37, ML-3.38: el neutro es `#t` para `and` y `#f` para `or`); `todos-positivos?` (HtDP2e-ej-139), `algun-negativo?` y la cantidad de múltiplos de 3 (COMP210-S03-HW3-1), `todas-mas-largas?` que n (CS2500-S23-HW6-2). De HtDP2e-ej-147, las mismas dos funciones para listas no vacías de booleanos, como otra solución. Escrito (3/12/2026): seis funciones; `todas-mas-largas?` pasa a `todas-de-largo-mayor?` (sin «mas» en un identificador); un `clasificar` del valor para la vacía. HtDP2e-ej-147 va en la solución como bloque no ejecutable. |
-| 3-4-05 | práctica | El más caro | CA-15.19, CA-7.8, NAV-9.6, FRBA08-G3-1.5..1.7 | ejercicios/capitulo-03/3-4-05-de-mayor-precio.scm | 1 | Una lista no vacía de artículos `(nombre precio)`: el más caro, el primero si empatan (CA-15.19, de Java a Scheme; su descripción «desde afuera» va en la solución). De CA-7.8, las partes (f) y (g): el máximo de una lista no vacía y su posición, con el criterio de empate. De NAV-9.6, el máximo devuelto y no impreso. De FRBA08-G3-1.5..1.7, la productoria y el máximo; la sublista de los menores a n es 3-5-filtrar. Escrito (3/12/2026): `de-mayor-precio` (el nombre evita «mas») y `posicion-del-maximo`, desde 0; alternativa `en-una-pasada`. Archivo renombrado. La productoria de FRBA08 es `producto` de la sección. |
+| 3-4-05 | práctica | El de mayor precio | CA-15.19, CA-7.8, NAV-9.6, FRBA08-G3-1.5..1.7 | ejercicios/capitulo-03/3-4-05-de-mayor-precio.scm | 1 | Una lista no vacía de artículos `(nombre precio)`: el más caro, el primero si empatan (CA-15.19, de Java a Scheme; su descripción «desde afuera» va en la solución). De CA-7.8, las partes (f) y (g): el máximo de una lista no vacía y su posición, con el criterio de empate. De NAV-9.6, el máximo devuelto y no impreso. De FRBA08-G3-1.5..1.7, la productoria y el máximo; la sublista de los menores a n es 3-5-filtrar. Escrito (3/12/2026): `de-mayor-precio` (el nombre evita «mas») y `posicion-del-maximo`, desde 0; alternativa `en-una-pasada`. Archivo renombrado. La productoria de FRBA08 es `producto` de la sección. |
 | 3-4-06 | práctica | Contar con condiciones | UA-P03-E4, CS2500-S23-HW9-1, HtDP2e-ej-195 | ejercicios/capitulo-03/3-4-06-contar-con-condiciones.scm | 1 | Cuántos pares de una lista de pares tienen sus dos componentes iguales (UA-P03-E4); ¿aparece una cadena una cantidad par de veces?, contando (CS2500-S23-HW9-1); cuántas palabras de un diccionario chico empiezan con una letra (HtDP2e-ej-195, el diccionario en el código). Escrito (3/12/2026): `cantidad-con-componentes-iguales`, `aparece-par-de-veces?` (con `apariciones`) y `cantidad-con-inicial`. |
 | 3-4-07 | práctica | Promedios | UCO-P4-E2, CS2500-S23-Lab5-3, TSPL-3.6.1, 6090-HW5-1, DP-3.2-7, DP-5.2-12 | ejercicios/capitulo-03/3-4-07-promedios.scm | 1 | El promedio de una lista no vacía (CS2500-S23-Lab5-3, la parte de 6090-HW5-1); el de un vector, pasando por `vector->list` (UCO-P4-E2; su versión iterativa vuelve en 3.7); y el de una lista de notas que ignora el símbolo `x` y devuelve `#f` si todas lo son (TSPL-3.6.1, versión pura sin biblioteca). `probar-aprox` donde haga falta. Se acreditan además, por afinidad, de los bancos nuevos: DP-3.2-7, DP-5.2-12. Escrito (3/12/2026): `promedio` (con las mediciones de 3-2-14), `promedio-de-vector` y `promedio-de-notas`. |
 | 3-4-08 | práctica | Contar vocales | NAV-9.14, PF-1..7 | ejercicios/capitulo-03/3-4-08-vocales.scm | 1 | Las vocales de una lista de cadenas, con `string->list` y `pertenece?`. De PF-1..7 (de la tabla «Fuera» del capítulo 1), sus partes sobre texto: contar vocales, «¿más consonantes que vocales?» y la sigla (la cadena de las primeras letras), de Haskell a R5RS. Los factoriales de PF-1..7 están en 3-6-09; sus partes de 4.1 y 5.5 siguen en la tabla «Fuera» del capítulo 1. Escrito (3/12/2026): `cantidad-de-vocales`, `vocales-de-la-lista`, `predominan-las-consonantes?` (por «más consonantes que vocales») y `sigla`; palabras sin tildes. |
 | 3-4-09 | práctica | Juntar cadenas | NAV-9.4, UA-P03-E1b, HtDP2e-ej-141 | ejercicios/capitulo-03/3-4-09-juntar-cadenas.scm | 1 | Concatenar todas las cadenas de una lista con `string-append` como combinador y `""` como neutro (NAV-9.4, HtDP2e-ej-141: completar la plantilla eligiendo el combinador); armar una cadena desde una lista de caracteres sin `list->string` (UA-P03-E1b, Formato 16). Escrito (3/12/2026): `pegadas` y `cadena-de-caracteres` con huecos (Formato 8); la segunda ya apareció como pieza en 3-3-19. |
 | 3-4-10 | práctica | Un tren | C211-24-lab6 | ejercicios/capitulo-03/3-4-10-tren.scm | 1 | Un tren es una lista de vagones `(tipo peso)`: el largo, el peso total, ¿lleva pasajeros?, y la lista de vagones de carga (este último es el molde «filtrar» de 3.5, adelantado). Datos propios. Escrito (3/12/2026): `cantidad-de-vagones`, `peso-total`, `lleva-pasajeros?` y `vagones-de-carga`. |
 | 3-4-11 | práctica | Un examen y unos triángulos | FRM-examen, FRSF-parcial-2C2022-ej4a | ejercicios/capitulo-03/3-4-11-examen-y-triangulos.scm | 1 | La nota máxima de un examen dado como lista de ejercicios con su puntaje (FRSF-parcial-2C2022-ej4a, datos propios). De FRM-examen, el promedio de una lista de registros `(nombre nota1 nota2)` y el área total de una lista de triángulos `(base altura)`; su k-ésimo está en 3-2-n-esimo y su 1..n−1 en 3-6-11. Escrito (3/12/2026): `nota-maxima` (la suma de los puntajes, como en el parcial), `promedio-general` y `area-total`. |
-| 3-4-12 | práctica | La versión más nueva | FRSF-guia2-ej23 | ejercicios/capitulo-03/3-4-12-ultima-version.scm | 1 | Los «hechos» de un programa como lista de ternas `(programa mayor menor)`: la mayor versión de un programa dado. Es el puente con Prolog que propone la guía: la misma base escrita como hechos. Escrito (3/12/2026): `posterior?` y `ultima-version` (el nombre evita «mas»), que devuelve `(mayor menor)` o `#f`. Archivo renombrado. |
+| 3-4-12 | práctica | La última versión | FRSF-guia2-ej23 | ejercicios/capitulo-03/3-4-12-ultima-version.scm | 1 | Los «hechos» de un programa como lista de ternas `(programa mayor menor)`: la mayor versión de un programa dado. Es el puente con Prolog que propone la guía: la misma base escrita como hechos. Escrito (3/12/2026): `posterior?` y `ultima-version` (el nombre evita «mas»), que devuelve `(mayor menor)` o `#f`. Archivo renombrado. |
 | 3-4-13 | práctica | Suma en posiciones pares | FRSF-tp3-2C2025-A-4 | ejercicios/capitulo-03/3-4-13-suma-en-posiciones-pares.scm | 1 | La suma de los elementos en las posiciones 0, 2, 4…, recorriendo de a dos (`cddr`) o con un indicador que alterna. Compárese con 3-2-22. Escrito (3/12/2026): alternativas `dos-funciones` y `con-indicador`. |
 | 3-4-14 | práctica | Sumar los pares | NAV-9.9, DP-3.2-1, DP-5.2-7 | ejercicios/capitulo-03/3-4-14-suma-de-los-pares.scm | 1 | La suma de los números pares de una lista, en una sola recursión: el molde «acumular» con una condición (vuelve en 5.6 como filtrar y plegar). Se acreditan además, por afinidad, de los bancos nuevos: DP-3.2-1, DP-5.2-7. Escrito (3/12/2026): alternativa `sumando-cero`. |
 | 3-4-15 | práctica | Combinación lineal | HtDP2e-ej-398 | ejercicios/capitulo-03/3-4-15-combinacion-lineal.scm | 1 | Dadas la lista de coeficientes y la de valores de las variables, de igual largo, la suma de los productos: dos listas que bajan juntas. Es el producto interno de 3-5-12. Escrito (3/12/2026): `combinacion-lineal`. |
 | 3-4-16 | práctica | Coincidencias hasta el desacuerdo | CS017-F17-HW4-5 | ejercicios/capitulo-03/3-4-16-coincidencias.scm | 1 | Cuántas posiciones coinciden en dos listas desde el principio hasta el primer desacuerdo (o hasta que una se termina). Escrito (3/12/2026): `coincidencias-iniciales`. |
 | 3-4-17 | práctica | Restar de un lado y del otro | CHI-EJ-2.8..2.10, ML-3.39 | ejercicios/capitulo-03/3-4-17-restas.scm | 2 | La suma y el producto de una lista (repaso), y la resta sucesiva asociando a izquierda, `(- (- (- a b) c) d)`, con un auxiliar que lleva el resultado parcial (CHI-EJ-2.8..2.10). De ML-3.39, la reducción por resta desde la derecha, `(- a (- b (- c d)))`, y por qué da las diferencias alternadas: fila `;;; predecir` antes de escribirla. Escrito (3/12/2026): `resta-sucesiva` (con el auxiliar `restado`) y `resta-desde-la-derecha`; alternativa `con-suma`; las filas `predecir` van después del código. |
 | 3-4-18 | práctica | Una serie de precios | FT98-PS2-C1, FT98-PS2-C2, FT98-PS2-C3, FT98-PS2-C5 | ejercicios/capitulo-03/3-4-18-serie-de-precios.scm | 2 | Una serie de precios diarios (propia): la tendencia (último menos primero, C1), el promedio (C2; si el proceso es recursivo o iterativo se pregunta en 3.7), el máximo (C3) y el rango de precios recorriendo a la vez la lista de mínimos y la de máximos (C5). Escrito (3/12/2026): `tendencia`, `promedio`, `maximo` y `mayor-rango` (el mayor rango de un día). |
-| 3-4-19 | práctica | Las más largas | NAV-9.7, UA-P03-E6 | ejercicios/capitulo-03/3-4-19-las-de-mayor-largo.scm | 2 | La cadena más larga de una lista y su longitud como par (UA-P03-E6, segunda parte); la lista de todas las más largas si hay empate (NAV-9.7). Escrito (3/12/2026): `la-de-mayor-largo` (par cadena . largo) y `las-de-mayor-largo`; alternativa `en-una-pasada`. Archivo renombrado. |
+| 3-4-19 | práctica | Las de mayor largo | NAV-9.7, UA-P03-E6 | ejercicios/capitulo-03/3-4-19-las-de-mayor-largo.scm | 2 | La cadena más larga de una lista y su longitud como par (UA-P03-E6, segunda parte); la lista de todas las más largas si hay empate (NAV-9.7). Escrito (3/12/2026): `la-de-mayor-largo` (par cadena . largo) y `las-de-mayor-largo`; alternativa `en-una-pasada`. Archivo renombrado. |
 | 3-4-20 | práctica | Póker | UA-P03-E5 | ejercicios/capitulo-03/3-4-20-poker.scm | 2 | Una carta es un par `(valor . palo)`; para una mano de cinco cartas: el palo de una carta, cuántas cartas hay de un palo y `escalera?` (valores consecutivos crecientes, comparando de a dos). Escrito (3/12/2026): `palo`, `cantidad-del-palo` y `escalera?`, en el orden dado de la mano. |
 | 3-4-21 | práctica | Un texto como cadena | HtDP2e-ej-172 | ejercicios/capitulo-03/3-4-21-texto-como-cadena.scm | 2 | Una lista de líneas, cada una lista de palabras (3-1-07), se junta en una sola cadena con espacios entre palabras y `\n` entre líneas, sin espacio sobrante al final de cada línea. Sin escribir archivos. Escrito (3/12/2026): `linea` y `texto`; el salto de línea se arma con `(string #\newline)`, porque R5RS no tiene el escape. |
 | 3-4-22 | práctica | Como wc | HtDP2e-ej-175 | ejercicios/capitulo-03/3-4-22-como-wc.scm | 2 | Para un texto dado como lista de líneas (cadenas), la lista `(caracteres palabras lineas)`, como el programa `wc`. Una palabra es una racha de caracteres que no son espacio. Escrito (3/12/2026): `palabras-de` (con `sin-la-palabra`) y `conteo-wc`; cada línea suma su salto. |
@@ -365,8 +243,8 @@ la potencia modular en cinco versiones); SICP 1.2.2–1.2.4.
 | 3-4-28 | práctica | El orden de una suma inexacta | HtDP2e-ej-419 | ejercicios/capitulo-03/3-4-28-suma-inexacta.scm | 2 | Formato 2: la suma de una lista de inexactos de magnitudes muy distintas, de izquierda a derecha y de derecha a izquierda, da resultados distintos; filas `;;; predecir` con los dos órdenes y la versión exacta. Retoma 1-2-06. Escrito (3/12/2026): filas con (0.1 0.2 0.3) y (1e16 -1e16 1.0) sumadas desde la derecha y, con `reverse`, desde la izquierda; ningún inexacto grande se escribe; un `clasificar` (siempre, a veces, nunca). |
 | 3-4-29 | práctica | Recorridos de una tortuga | C211-24-ps7b | ejercicios/capitulo-03/3-4-29-tortuga.scm | 2 | Una tortuga lleva su posición `(x y)` y una dirección (uno de cuatro símbolos); un recorrido es una lista de pasos `(gira dir)` o `(avanza n)`. Sin dibujo: el largo de un recorrido (la suma de los avances) y la posición final. Repetir un recorrido k veces es 3-6-15. Escrito (3/12/2026): giros relativos (izquierda, derecha); `largo-del-recorrido` y `posicion-final`, con el estado como argumentos de `destino`. |
 | 3-4-30 | práctica | Vectores y matrices | UCO-P4-E4, UCO13-P4-E1..E7, TSPL-12.1.2, UCO-T5-EJ | ejercicios/capitulo-03/3-4-30-vectores-y-matrices.scm | 2 | Solo lectura de vectores (`vector-ref`, `vector-length`, `vector->list`): el producto escalar de dos vectores, el máximo de un vector y el de una matriz (vector de vectores), y el máximo de los mínimos de cada columna (UCO-P4-E4). De UCO13-P4-E1..E7 (de la tabla «Fuera» del capítulo 1), esas reducciones; su traspuesta, vector por matriz y concatenación de vectores están en 3-5-24; la conversión anidada sigue en la tabla «Fuera» del capítulo 1. De TSPL-12.1.2, `matriz?`: ¿todas las filas son vectores del mismo largo y con números? De UCO-T5-EJ, sus ejemplos de vectores (máximo, maximin, producto de matrices) se rehacen con datos propios; `vector-map` y `build-vector` no son R5RS y `vector-fill!` muta: no se usan. Sus ejemplos de listas anidadas van a 4.5. Escrito (3/12/2026): `producto-escalar`, `maximo-de-matriz`, `maximo-de-los-minimos` (por columnas) y `matriz?`. |
-| 3-4-31 | práctica | El juego para dos y la computadora | DP-3.3-5 | ejercicios/capitulo-03/3-4-31-juego-dos-computadora.scm | 2 | De un banco nuevo (ejercicio). DP-3.3-5: El juego para dos personas y la computadora, con puntaje de ganadas menos perdidas. La adaptación (versión pura, datos propios) la decide quien escriba la sección. Escrito (3/12/2026): piedra, papel o tijera: cada ronda `(ana beto computadora)`; `resultado` y `puntajes`, un par. |
-| 3-4-32 | práctica | Enteros grandes como listas de dígitos | CS017-F07-Proy-Bignum, CS017-F17-Proy-Bignum | ejercicios/capitulo-03/3-4-32-enteros-grandes-listas-digitos.scm | 3 | De un banco nuevo (proyecto). CS017-F07-Proy-Bignum: Bignum: aritmética de enteros grandes como listas [solo título]. CS017-F17-Proy-Bignum: Enteros de tamaño arbitrario como listas de dígitos en base grande: suma, producto y análisis de costo. La adaptación (versión pura, datos propios) la decide quien escriba la sección. Escrito (3/12/2026): base 10, de la cifra menos significativa a la más, el cero como `()`; `suma-grande`, `por-cifra` y `producto-grande`, con `valor` y `cifras` dadas. |
+| 3-4-31 | práctica | Piedra, papel o tijera, entre tres | DP-3.3-5 | ejercicios/capitulo-03/3-4-31-juego-dos-computadora.scm | 2 | De un banco nuevo (ejercicio). DP-3.3-5: El juego para dos personas y la computadora, con puntaje de ganadas menos perdidas. La adaptación (versión pura, datos propios) la decide quien escriba la sección. Escrito (3/12/2026): piedra, papel o tijera: cada ronda `(ana beto computadora)`; `resultado` y `puntajes`, un par. |
+| 3-4-32 | práctica | Enteros grandes como listas de cifras | CS017-F07-Proy-Bignum, CS017-F17-Proy-Bignum | ejercicios/capitulo-03/3-4-32-enteros-grandes-listas-digitos.scm | 3 | De un banco nuevo (proyecto). CS017-F07-Proy-Bignum: Bignum: aritmética de enteros grandes como listas [solo título]. CS017-F17-Proy-Bignum: Enteros de tamaño arbitrario como listas de dígitos en base grande: suma, producto y análisis de costo. La adaptación (versión pura, datos propios) la decide quien escriba la sección. Escrito (3/12/2026): base 10, de la cifra menos significativa a la más, el cero como `()`; `suma-grande`, `por-cifra` y `producto-grande`, con `valor` y `cifras` dadas. |
 
 ## 3.5 Transformar y filtrar elemento a elemento
 
@@ -707,71 +585,15 @@ que `make catalogo` cuenta como cubiertas). Quien escriba el capítulo de destin
 | 3-2-03 | 6037-rec2 | `componer` | 5.5 |
 | 3-4-02 | CS017-F17-Lab03 | «Corregir una palabra» (depende de una biblioteca del curso de origen) | no se toma |
 | 3-4-30 | UCO-T5-EJ | Listas anidadas: aplanar, contar átomos, profundidad, pertenencia profunda | 4.5 |
-| 3-5-cuadrados | ST96-PS3 | SICP 2.36 (`accumulate-n`); el resto de la base electoral, sin verificar | 5.6 Escrito (3/12/2026): `cuadrados` ya tiene su traza en 2-6-traza-de-una-lista: aquí van las dos leyes (largo y concatenación) y las variantes `mitades`, `sucesores` (DP-5.2-18) y `numeros-y-cuadrados` (UCO13-P4-E15), y `map` de 1.8 como cierre. |
+| 3-5-cuadrados | ST96-PS3 | SICP 2.36 (`accumulate-n`); el resto de la base electoral, sin verificar | 5.6 |
 | 3-6-04 | EF-ordenada, FRBA08-G3-1.22 | `ordenada?` con plegado | 5.6 |
 | 3-6-22 | CA-7.9 | Parte (b), con el predicado como argumento | 5.1 |
 | 3-7-invariante | C211-24-ps12 | Acumuladores sobre árboles | 4.4 |
 | 3-7-36 | TSPL-3.3.2 | La versión con `call/cc` | Parte IV |
-| 3-9-frecuencias | C211-24-ps7a | Ancestros reales en un árbol genealógico | 4.4 Escrito (4/12/2026): `anotada` y `frecuencias` (método de diferencias), notas y `"banana"`, ordenadas con `palabra-anterior?` y con `antes-por-cuenta?` (desempate explícito; el `sort` de la biblioteca, que no era estable, se corrigió el 4/12/2026), `frecuencias-por-conteo` con `sin-repetidos` y `apariciones`; `codificada` y la conjetura de costo en prosa. De C211-24-ps7a, solo las frecuencias. |
-| 3-9-14 | CHI-CDP | `lookup` con la acción de éxito como argumento, devuelta currificada | 5.2–5.3 Escrito (4/12/2026): libreta ordenada por nombre: `figura?` (en lugar de `esta?`, que sin tilde se lee «this»), `telefono-de` (o `#f`) y `con-telefono` (reemplaza o inserta en su lugar), con búsquedas que cortan; la búsqueda con acción de éxito currificada de CHI-CDP, solo mencionada (5.2–5.3); alternativa `con-telefono-de`. |
-| 3-9-26 | TLS-lookup-in-entry | La función de respaldo como argumento | 5.2 Escrito (4/12/2026): `entrada` (constructor; selectores dados), `valor-en-entrada` con valor por omisión (auxiliar `valor-en-listas`, como `lookup-in-entry-help`) y `como-tabla`; tabla `clasificar` de qué datos son entradas; alternativa `por-la-tabla`. La función de respaldo de TLS se menciona para 5.2, y los entornos de 4.6 y del capítulo 10. |
-| 3-9-33 | ST97-PS5 | SICP 2.28 (listas profundas) | 4.5 Escrito (4/12/2026): base de cafés (nombre, origen, tueste, precio) con selectores dados; `precio-de`, `de-origen`, `el-de-menor-precio` y `cantidad-por-origen` (con `frecuencias`); alternativa `con-acumulador`. Datos y consultas propios; de ST97-PS5, SICP 2.28 va a 4.5 y 2.37 a 3-5-24, como dice la solución. |
-| 3-9-38 | FRBA08-G5-1 | «Total según un predicado» | 5.4 Escrito (4/12/2026): ventas `(vendedor mes componentes)`; `precio-de-maquina`, `veces-vendido` (con `apariciones`), `total-del-mes`, `total-del-vendedor`, `importes-del-mes` y `vendedor-del-mes` (empate alfabético con `antes-por-cuenta?`, `#f` sin ventas); el total según predicado se menciona para 5.4; alternativa `sin-ordenar`. |
+| 3-9-frecuencias | C211-24-ps7a | Ancestros reales en un árbol genealógico | 4.4 |
+| 3-9-14 | CHI-CDP | `lookup` con la acción de éxito como argumento, devuelta currificada | 5.2–5.3 |
+| 3-9-26 | TLS-lookup-in-entry | La función de respaldo como argumento | 5.2 |
+| 3-9-33 | ST97-PS5 | SICP 2.28 (listas profundas) | 4.5 |
+| 3-9-38 | FRBA08-G5-1 | «Total según un predicado» | 5.4 |
 | 3-10-potencia-rapida | FT97-PS2 | Los diez problemas de orden superior y las fracciones continuas (SICP 1.37) | capítulo 5 |
 | 3-10-18 | CA-12.29 | La versión memoizada (una tabla que se actualiza) | Parte II |
-
-## Correcciones a los bancos
-
-Cambios de ubicación que este catálogo pide a los inventarios; aplicados el 2 de diciembre de 2026
-(la ubicación de cada fila de los bancos es hoy la sección donde la deja este catálogo; el registro
-está en `.progreso/respaldo/cambios-ubicacion-bancos.txt`). La columna «ubicación propuesta» es la sección del ítem que los toma.
-
-| id | banco | ubicación actual | ubicación propuesta | motivo |
-|---|---|---|---|---|
-| TEC-EX-15,17 | cursos-en-castellano | I-3.x | renombrar a `TEC-EX-15+17` | `make catalogo` parte las fuentes por `,` y `;`: el id con coma nunca coincide |
-| PY-fa20-lab14.split-at, CA-ej-perfect-shuffle, CHI-EJ-2.6 | berkeley-cs61a-cs3, concrete-abstractions, cursos-en-castellano | I 3.2 | I 3.3 | Partir una lista y el barajado perfecto son de 3.3 (partir, tramos) |
-| FRBA08-G3-1.17, C311-F24-a1 | cursos-en-castellano, htdp-indiana | I 3.2 | I 3.5 | Son filtrados (molde «filtrar») |
-| UVA-TB-1 | cursos-en-castellano | I-3.5 | I-3.2 | Es una selección por posición |
-| ML-3.36 | maclennan | I 3.4 | I 3.3 | Aplanar un nivel es una concatenación (3-3-01) |
-| UCO-P4-E12, UNAM-P2-E8, HtDP2e-ej-394 | cursos-en-castellano, htdp-indiana | I 3.3 | I 3.6 | Mezclar listas ordenadas va con los ordenamientos (3-6-mezcla) |
-| UCO-P4-E7, HtDP1e-ext-6 | cursos-en-castellano, htdp-indiana | I-3.6 | I-3.7 | Factores primos (L-99 P35, ★ 3-7-02) y azar con semilla (3-7-azar) |
-| CA-7.17, TEC-T1-2.5 | concrete-abstractions, cursos-en-castellano | I 3.6 | I 3.10 | `count-combos` y el ordenamiento rápido van a la sección de costo |
-| 61A-L3.1, 61A-L3.2, 61A-L3.3, 61A-H3.1a, 61A-H3.3, 61A-H3.X1, 61A-H3.X2, 61A-H3.X3, 61A-MT1-1.P2, 61A-MT1-2.P2, 61A-MT1-3.P2, 61A-F3.P3, 61A-N3, CS3-sp01-mt2-P1a, CS3-sp01-mt2-P1b, CS3-sp01-mt2-P1c, CS3-sp01-mt2-P1d, CS3-sp01-f-P6c, CS3-fa04-mt2-P5a, PY-sp22-lab10.pow, PY-fa22-disc10.vir-fib | berkeley-cs61a-cs3 | I 3.7 | I 3.10 | Recursión en árbol, potencia rápida y órdenes de crecimiento (3.7 se parte) |
-| CA-ej-ordenar-cartas, CA-ej-theta, CA-4.1, CA-ej-firma-digital, CA-ej-potencia-modular, CA-4.3, CA-4.4, CA-ej-curva-c, CA-4.6, CA-4.11 a CA-4.18, CA-4.20, CA-ej-reverse-add-to-end, CA-ej-count-combos, CA-7.15, CA-7.18 a CA-7.21, CA-7.44, CA-ej-walk-count, CA-ej-choose-recursivo, CA-12.4, CA-12.5, CA-12.29 | concrete-abstractions | I 3.7 | I 3.10 | Idem |
-| HtDP2e-ej-260, -424 a -428, -431, -434, -435, -441, -442, -484, -486 a -488, -493, -518, -519, COMP210-S03-HW7-1, COMP210-S03-Lab09, CS017-F07-Lab06, CS017-F07-Lab11, CS017-F17-HW3-3, CS017-F17-HW3-4, CS017-F17-HW5-6, CS017-F17-Lab10, CS017-F18-HW2-8, C211-24-Lec22, C211-24-Lec23, C211-24-Lec30 | htdp-indiana | I-3.7 | I-3.10 | Idem |
-| ML-2-ej6, ML-3.32, ML-3-ej7, ML-3-ej9, ML-3.88 a ML-3.92, ML-3.99, ML-3.100 | maclennan | I 3.7 | I 3.10 | Idem |
-| ML-4-ej6, ML-4.41 a ML-4.44, ML-4.46 a ML-4.49, ML-4.65 | maclennan | I 3.8 | I 3.10 | El costo de los conjuntos se mide en 3.10 |
-| ML-4.81, ML-4.82, ML-4.88, ML-4.90 | maclennan | I 3.9 | I 3.10 | El costo de las tablas se mide en 3.10 |
-| L4-ej2, L4-ej5 a L4-ej8, L4-ej10 a L4-ej15, L13-ej9, Q1-13 a Q1-18, FA02-Q1-17, P2-3, MITP-ps4prs-1, FA02-P1-5, FA02-P1-10, FT98-PS1-T2, ST98-PS2-T3, FT98-PS9-T1, ST98-Q1-3, 6037-rec1b, FT97-PS2 | mit-6001 | I 3.7 | I 3.10 | Idem |
-| TSPL-3.2.4, TSPL-12.2.1, TSPL-12.2.2 | tspl4 | I 3.7 | I 3.10 | Idem |
-| HtDP1e-ext-15 | htdp-indiana | I-3.7 | I-4.4 / I-4.6 | Recursión sobre árboles (tabla «Fuera») |
-| PY-sp21-hw08.accumulate-tail | berkeley-cs61a-cs3 | I 3.7 | I 5.6 | Orden superior (tabla «Fuera») |
-| TYS-6.3-ej2 | fixnum-days | I 3.7 | II | Mutación con `set-cdr!` (tabla «Fuera») |
-| UNAM-P3-E3, UNAM-P3-E4 | cursos-en-castellano | I-3.8 | I-4.6 | Expresiones como árboles (tabla «Fuera») |
-| FRBA-M4b, FRM-TP5 | cursos-en-castellano | I-3.x | I-3.1 | Recuadro de 3-1-plantilla (el árbol de FRM-TP5 sigue en I-4.2) |
-| UCO-T5-EJ | cursos-en-castellano | I-3.x / I-4.5 | I-3.4 / I-4.5 | Sus vectores van a 3-4-30 |
-| FT96-PS3-T, ST98-PS3-T1, FT96-PS5-T, ST96-PS3 | mit-6001 | I 3.x | I 3.1 (y 3.2, 3.3, 3.5, 3.6, 3.7) | Grupos de SICP repartidos; cada ítem dice qué ejercicio toma |
-
-## Cambios propuestos al plan
-
-Para [parte-1.md](../parte-1.md) y [l-99.md](../l-99.md). El autor aceptó la partición de 3.7 y la
-nueva sección 3.10 (2 de diciembre de 2026); los cambios se aplicaron el mismo día a ambos archivos,
-y `TEC-EX-15,17` se renombró `TEC-EX-15+17` en su banco.
-
-1. **Partir 3.7.** En la tabla de la semana 3: 3.7 pasa a «Recursión de cola y acumuladores»
-   (proceso recursivo e iterativo, posición de cola, invariante, la lista al revés, `invertida`
-   lineal, factores primos, azar con semilla) y se agrega al final **3.10 «Cuánto cuesta un
-   proceso»**, marcada como ampliación (contar pasos, recursión en árbol, potencia rápida, órdenes
-   de crecimiento, costo de ordenamientos, conjuntos y tablas; ordenamiento rápido).
-2. **Retitular 3.5 y 3.6:** «Transformar y filtrar elemento a elemento» (suma el molde 4 de FRSF)
-   y «Generar, comparar y ordenar» (suma inserción ordenada, ordenamiento por inserción y por
-   selección, y la mezcla).
-3. **Presupuesto:** 4 h de lectura y 14 ★ (3 h 20 min) en 3.1–3.9; 3.10 suma 30 min de
-   lectura optativa y no tiene ★.
-4. **l-99.md:** P37 y P38 pasan de 3.7 a 3.10; P23–P25 quedan en 3.7 («estado explícito»); P35 es
-   ★ de 3.7 y P36 práctica. P96 se resuelve en el aceptador genérico de 3-9-22 junto con
-   FRSF-guia2-ej32.
-5. **Recuadros Haskell / ML** por sección: patrones y firmas (3.1, 3.4), comprensiones (3.5, 3.8),
-   `zipWith` (3.5), acumulador perezoso (3.7, se retoma en 6.4), tipo abstracto de conjuntos
-   (3.8), `lookup` con `Maybe` (3.9).
-6. **Renombrar en el banco** `TEC-EX-15,17` a `TEC-EX-15+17` (ver «Correcciones a los bancos»).

@@ -1,5 +1,52 @@
 # Parte I — Programación funcional pura (plan detallado)
 
+## Próximo paso
+
+**Estado al 6/12/2026.** Capítulos 1, 2 y 3 cerrados. El cierre del capítulo 3 (portada con
+«Ejercicios», «Resumen» y «Temas que se retoman», palabras clave del asistente, catálogo
+`catalogo-parte-1/capitulo-03.md`) está en la rama `feat/cierre-capitulo-03`, para que el autor
+haga commit (incluido `tools/assistant/keywords.json`) y la fusione.
+
+**Siguiente: la sección 4.1, «Registros y variantes», que abre el capítulo 4, «Árboles y grafos»,**
+en su propia rama, `feat/seccion-4-1`, creada desde `main` después de fusionar el cierre del
+capítulo 3. La escribe un solo agente que sigue `.progreso/brief-seccion.md` entero (N.M = 4.1,
+NN = 04, con la parte de la portada que corresponde a la primera sección) y lleva sus notas en
+`.progreso/seccion-4-1.md`; se revisa antes de empezar la 4.2. Después, una sección por vez, cada
+una en su rama (`feat/seccion-4-2`, …), y al final el cierre del capítulo 4, como el del 3
+(`.progreso/cierre-capitulo-03.md`).
+
+Lo que la 4.1 necesita, sin buscar:
+
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-04.md`: encabezado (roles, formatos,
+  movidos, conteos), «Plan de secciones» (convenciones de datos: el registro como lista etiquetada
+  `(punto 3 4)` con constructor `crea-punto`, selectores y predicado; la «regla de oro» de la
+  cátedra), «### 4.1 Registros y variantes» (contenido, enfoque, diagramas: 50 min de lectura y
+  45 min de ★), «Presupuesto de la semana» y las filas de «## 4.1»: 6 ejemplos `texto`
+  (`4-1-estado-de-un-juego`, `4-1-registros`, `4-1-registro-nuevo`, `4-1-numero-o-error`,
+  `4-1-catalogo-etiquetado`, `4-1-tipos-recursivos`), 2 ★ (`4-1-01` figuras, `4-1-02` la hora del
+  día en dos representaciones, Formato 15) y 48 de práctica. La sección tiene 282 ids fuente: si
+  pesa como pesó la 3.7, su práctica se escribe en tandas paralelas, cada una con su archivo de
+  notas (`.progreso/seccion-4-1-tanda-x.md`), como en 3.7, 3.9 y 3.10.
+- **Decisiones del capítulo 4** (valores por omisión, en «Decisiones pendientes de confirmar»):
+  la altura de un nodo solo es 0 y la del árbol vacío −1; el árbol n-ario es siempre
+  `(valor hijo …)`; las variables de 4.6 se evalúan por sustitución (el entorno es del capítulo
+  10); los 13 ★ se mantienen.
+- **Portada del capítulo 4:** `docs/parte-1/capitulo-04-arboles-y-grafos/index.md`, escrita con la
+  4.1, con `## Secciones` (4.2–4.7 «en preparación») y el comentario que marca dónde van
+  «Ejercicios», «Resumen» y «Temas que se retoman» al cerrar. Presupuesto: 4 h 20 min de lectura,
+  13 ★ (3 h 27 min) y 4 h de práctica, unas 11 h 45 min.
+- **Encadenado:** el `next` de `seccion-3-10.md` pasa de `/notacion` a la portada del capítulo 4;
+  la portada sigue a la 4.1, y la 4.1 a `/notacion` hasta que exista la 4.2. La barra lateral, en
+  `docs/.vitepress/config.mts`, como la del capítulo 3.
+- **Lo que el estudiante ya sabe** (del capítulo 3): recursión sobre listas por casos, los moldes,
+  `concatenada`, acumuladores con `let` con nombre (3.7), conjuntos sin repetidos (3.8) y tablas
+  como listas de asociación (3.9), con las firmas `(lista-de t)`, `(conjunto-de t)` y
+  `(tabla-de c v)` de `docs/notacion.md`. Todavía no hay orden superior: donde una fuente pasa una
+  función, el ítem la fija y la generalización va a «Fuera», al capítulo 5.
+- **Comprobaciones:** `make test e=capitulo-04`, `make pureza`, `make parte-1`,
+  `make racket e=capitulo-04` (todo desvío nuevo, a `plan/desvios-r5rs.md` con su regla), `make lint`
+  y `make docs`; al final `make check`.
+
 ## Marco
 
 - **Público**: estudiantes de segundo año que ya programaron en algún lenguaje imperativo, pero no en
@@ -149,12 +196,18 @@ asociación.
 
 **Presupuesto.** 3.1–3.9: 4 h de lectura, 14 ★ (3 h 20 min) y 4 h de práctica elegida: 11 h
 20 min (3.9 pasó de 25 a 30 min, 4/12/2026). **3.10 es optativa y queda fuera de las 11 h**
-(30 min de lectura, sin ★). Va al final para no
+(40 min de lectura, decisión del autor del 6/12/2026, y sin ★). Va al final para no
 renumerar 3.8 y 3.9, que citan `l-99.md`, el capítulo 1, 4.7 y los proyectos, y para medir las
 operaciones que esas secciones acaban de escribir. La 3.7 se partió en dos porque traía 254 ids
 fuente: la recursión de cola (que el programa de FRSF nombra) quedó en 3.7 y el costo pasó a 3.10.
 Recuadros Haskell / ML: patrones y firmas (3.1, 3.4), listas por comprensión y `zipWith` (3.5), el
 acumulador perezoso (3.7), tipo abstracto de conjuntos (3.8), `lookup` con `Maybe` (3.9).
+
+**Cerrado el 6/12/2026.** 48 ejemplos y 342 ejercicios: 14 ★, en el texto de 3.1–3.9, y 328 de
+práctica (290 de 3.1–3.9 y 38 de 3.10), con 171 soluciones alternativas. Cada página de práctica
+abre con un recorrido sugerido de dos o tres ejercicios; la portada los reúne. La semana suma
+11 h 20 min (4 h de lectura, 3 h 20 min de ★ y 4 h de práctica), más los 40 min optativos de 3.10.
+El catálogo es `catalogo-parte-1/capitulo-03.md`, que `make catalogo` hace cumplir.
 
 ## Semana 4 — Capítulo 4: Árboles y grafos
 
@@ -484,8 +537,8 @@ correspondientes se escriben como ejercicios de código corrientes o en prosa.
 ## Decisiones pendientes de confirmar
 
 Todas son **valores por omisión** adoptados el 2/12/2026 al conciliar los catálogos de los capítulos
-2 a 6; el autor las puede vetar. Los detalles están en cada borrador; los del capítulo 2, cuyo
-catálogo ya se cerró, están solo aquí.
+2 a 6; el autor las puede vetar. Los detalles están en cada borrador; los de los capítulos 2 y 3,
+cuyos catálogos ya se cerraron, están solo aquí.
 
 - **Capítulo 2:**
   - las firmas se escriben como datos, en filas `;;; escribir` con la notación fija
