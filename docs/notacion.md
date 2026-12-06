@@ -1,7 +1,8 @@
 # Notación del curso
 
-Esta página reúne las notaciones que usa el curso para valores, estructuras de datos y términos del
-cálculo lambda. Cada capítulo las presenta cuando las necesita; aquí quedan juntas para consultarlas.
+Esta página reúne las notaciones que usa el curso para valores, estructuras de datos, firmas, costos y
+términos del cálculo lambda. Cada capítulo las presenta cuando las necesita; aquí quedan juntas para
+consultarlas.
 
 ## Valores
 
@@ -82,6 +83,54 @@ flowchart TD
   P -->|no| R["1 + el largo del cdr"]
   R --> P
 ```
+
+## Firmas
+
+Una **firma** dice qué tipo de dato recibe un procedimiento y qué tipo devuelve, en un comentario
+sobre su definición (sección 2.4):
+
+```scheme sin-ejecutar
+; firma: numero numero -> booleano
+(define (suficiente? estimacion x)
+  ...)
+```
+
+Los tipos se escriben en castellano, en singular y sin tildes:
+
+| Tipo | Sus valores |
+|---|---|
+| `numero` | los números |
+| `entero` | los enteros |
+| `natural` | los enteros exactos desde 0 |
+| `booleano` | `#t` y `#f` |
+| `cadena`, `caracter`, `simbolo` | las cadenas, los caracteres y los símbolos |
+| `(lista-de t)` | las listas cuyos elementos son de tipo `t` |
+| `(lista-no-vacia-de t)` | las listas de `t` con al menos un elemento (sección 3.4) |
+| `(par-de t u)` | los pares con un `t` en el `car` y un `u` en el `cdr` |
+| `(t -> u)` | los procedimientos que reciben un `t` y devuelven un `u` |
+| `(conjunto-de t)` | las listas sin repetidos que representan un conjunto de `t` (sección 3.8) |
+| `(conjunto-ordenado-de t)` | los conjuntos de `t` escritos en orden creciente (sección 3.8) |
+| `(tabla-de c v)` | las listas de pares `(clave . valor)`; si una clave se repite, vale el primer par (sección 3.9) |
+| `(relacion-de a b)` | los conjuntos de pares `(a . b)` (sección 3.9) |
+
+Una letra minúscula, como `t` o `a`, está en lugar de cualquier tipo: `(lista-de a) -> natural`
+es la firma de `largo`, que sirve para listas de cualquier cosa.
+
+## Costo de un proceso
+
+El costo de un proceso se mide contando pasos (llamadas, `cons`, comparaciones), no con un reloj
+(sección 3.10). Su **orden de crecimiento** dice qué le pasa a la cuenta cuando el tamaño $n$ del
+dato se duplica: $T(n) = \Theta(g(n))$ cuando, desde algún $n$ en adelante,
+$c_1\, g(n) \le T(n) \le c_2\, g(n)$ para dos constantes positivas $c_1$ y $c_2$.
+
+| Orden | Si $n$ se duplica, los pasos… |
+|---|---|
+| $\Theta(1)$, constante | no cambian |
+| $\Theta(\log n)$, logarítmico | suman un paso |
+| $\Theta(n)$, lineal | se duplican |
+| $\Theta(n \log n)$ | algo más que se duplican |
+| $\Theta(n^2)$, cuadrático | se cuadruplican |
+| $\Theta(2^n)$, exponencial | se elevan al cuadrado |
 
 ## Cómputos que no terminan
 
