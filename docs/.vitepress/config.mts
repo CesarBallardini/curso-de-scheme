@@ -402,6 +402,28 @@ export default defineConfig({
               },
             ],
           },
+          {
+            text: "Capítulo 4 — Árboles y grafos",
+            link: "/parte-1/capitulo-04-arboles-y-grafos/",
+            // One entry per section, linking to its page (seccion-4-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "4.1 Registros y variantes",
+                link: "/parte-1/capitulo-04-arboles-y-grafos/seccion-4-1",
+                items: [
+                  {
+                    text: "Práctica 4.1",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/practica-4-1",
+                  },
+                  {
+                    text: "Soluciones 4.1",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/soluciones-4-1",
+                  },
+                ],
+              },
+            ],
+          },
         ],
       },
       { text: "Notación del curso", link: "/notacion" },

@@ -3,8 +3,8 @@ prev:
   text: "3.9 Funciones finitas"
   link: /parte-1/capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "Capítulo 4 — Árboles y grafos"
+  link: /parte-1/capitulo-04-arboles-y-grafos/
 ---
 
 # 3.10 Cuánto cuesta un proceso

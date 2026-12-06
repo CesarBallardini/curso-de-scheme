@@ -2,50 +2,54 @@
 
 ## Próximo paso
 
-**Estado al 6/12/2026.** Capítulos 1, 2 y 3 cerrados. El cierre del capítulo 3 (portada con
-«Ejercicios», «Resumen» y «Temas que se retoman», palabras clave del asistente, catálogo
-`catalogo-parte-1/capitulo-03.md`) está en la rama `feat/cierre-capitulo-03`, para que el autor
-haga commit (incluido `tools/assistant/keywords.json`) y la fusione.
+**Estado al 6/12/2026.** Capítulos 1, 2 y 3 cerrados y en `main`. Capítulo 4: la sección 4.1
+«Registros y variantes» y la portada del capítulo están escritas y verificadas (`make check`
+pasa; notas en `.progreso/seccion-4-1.md`) en la rama `feat/seccion-4-1`, para que el autor haga
+commit y la fusione.
 
-**Siguiente: la sección 4.1, «Registros y variantes», que abre el capítulo 4, «Árboles y grafos»,**
-en su propia rama, `feat/seccion-4-1`, creada desde `main` después de fusionar el cierre del
-capítulo 3. La escribe un solo agente que sigue `.progreso/brief-seccion.md` entero (N.M = 4.1,
-NN = 04, con la parte de la portada que corresponde a la primera sección) y lleva sus notas en
-`.progreso/seccion-4-1.md`; se revisa antes de empezar la 4.2. Después, una sección por vez, cada
-una en su rama (`feat/seccion-4-2`, …), y al final el cierre del capítulo 4, como el del 3
+**Siguiente: la sección 4.2, «Árboles binarios»,** en su propia rama, `feat/seccion-4-2`, creada
+desde `main` después de fusionar la 4.1 (o desde `feat/seccion-4-1` si todavía no se fusionó y
+el autor fusiona con commit de merge). La escribe un solo agente que sigue
+`.progreso/brief-seccion.md` entero (N.M = 4.2, NN = 04) y lleva sus notas en
+`.progreso/seccion-4-2.md`; se revisa antes de empezar la 4.3. Después, una sección por vez hasta
+la 4.7, cada una en su rama, y al final el cierre del capítulo 4, como el del 3
 (`.progreso/cierre-capitulo-03.md`).
 
-Lo que la 4.1 necesita, sin buscar:
+Lo que la 4.2 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-04.md`: encabezado (roles, formatos,
-  movidos, conteos), «Plan de secciones» (convenciones de datos: el registro como lista etiquetada
-  `(punto 3 4)` con constructor `crea-punto`, selectores y predicado; la «regla de oro» de la
-  cátedra), «### 4.1 Registros y variantes» (contenido, enfoque, diagramas: 50 min de lectura y
-  45 min de ★), «Presupuesto de la semana» y las filas de «## 4.1»: 6 ejemplos `texto`
-  (`4-1-estado-de-un-juego`, `4-1-registros`, `4-1-registro-nuevo`, `4-1-numero-o-error`,
-  `4-1-catalogo-etiquetado`, `4-1-tipos-recursivos`), 2 ★ (`4-1-01` figuras, `4-1-02` la hora del
-  día en dos representaciones, Formato 15) y 48 de práctica. La sección tiene 282 ids fuente: si
-  pesa como pesó la 3.7, su práctica se escribe en tandas paralelas, cada una con su archivo de
-  notas (`.progreso/seccion-4-1-tanda-x.md`), como en 3.7, 3.9 y 3.10.
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-04.md`: «### 4.2 Árboles binarios» (contenido,
+  enfoque, diagramas: 40 min de lectura y 35 min de ★), «Presupuesto de la semana» y las filas de
+  «## 4.2»: 5 ejemplos `texto` (`4-2-dos-arboles-vacios`, `4-2-constructores-y-selectores`,
+  `4-2-medir`, `4-2-espejo`, `4-2-recorridos`), 3 ★ (`4-2-01` contar hojas, `4-2-02` nodos de un
+  nivel, `4-2-03` ¿es simétrico?) y 23 de práctica; 71 ids fuente. La práctica puede ir en hasta
+  cinco tandas paralelas, cada una con su archivo de notas (`.progreso/seccion-4-2-tanda-x.md`).
+- **Árboles** (regla del curso): el primer ejemplo muestra el árbol vacío como `'()` y como
+  `'nil`; después los constructores y selectores esconden la elección, y cada ejemplo usa la
+  notación que le conviene, por lo general la compacta con `'()`. Representación `(valor izq der)`.
+  Diagramas de árboles con `dot`; cajas y punteros con `dot cajas` (⏚ para `'()`).
 - **Decisiones del capítulo 4** (valores por omisión, en «Decisiones pendientes de confirmar»):
   la altura de un nodo solo es 0 y la del árbol vacío −1; el árbol n-ario es siempre
   `(valor hijo …)`; las variables de 4.6 se evalúan por sustitución (el entorno es del capítulo
   10); los 13 ★ se mantienen.
-- **Portada del capítulo 4:** `docs/parte-1/capitulo-04-arboles-y-grafos/index.md`, escrita con la
-  4.1, con `## Secciones` (4.2–4.7 «en preparación») y el comentario que marca dónde van
-  «Ejercicios», «Resumen» y «Temas que se retoman» al cerrar. Presupuesto: 4 h 20 min de lectura,
-  13 ★ (3 h 27 min) y 4 h de práctica, unas 11 h 45 min.
-- **Encadenado:** el `next` de `seccion-3-10.md` pasa de `/notacion` a la portada del capítulo 4;
-  la portada sigue a la 4.1, y la 4.1 a `/notacion` hasta que exista la 4.2. La barra lateral, en
-  `docs/.vitepress/config.mts`, como la del capítulo 3.
-- **Lo que el estudiante ya sabe** (del capítulo 3): recursión sobre listas por casos, los moldes,
-  `concatenada`, acumuladores con `let` con nombre (3.7), conjuntos sin repetidos (3.8) y tablas
-  como listas de asociación (3.9), con las firmas `(lista-de t)`, `(conjunto-de t)` y
-  `(tabla-de c v)` de `docs/notacion.md`. Todavía no hay orden superior: donde una fuente pasa una
-  función, el ítem la fija y la generalización va a «Fuera», al capítulo 5.
+- **Lo que 4.1 dejó fijado** (`.progreso/seccion-4-1.md`, «Decisiones»): todo registro es una lista
+  etiquetada `(punto 3 4)` con `crea-…`, un selector por campo y un predicado
+  `(and (pair? x) (eq? (car x) 'punto))`; la «regla de oro» va en un recuadro `tip`; los ítems
+  de dos representaciones (Formato 15) usan el sufijo `-b`; el recuadro ML usa OCaml; los nombres
+  de tipo de registro y variante (`punto`, `figura`, …) están en «Firmas» de `docs/notacion.md`.
+  4.1 deja a 4.2 los árboles y la recursión sobre tipos recursivos más allá del circuito y las
+  cajas de `4-1-tipos-recursivos`.
+- **Encadenado:** la 4.2 sigue a la 4.1 (el `next` de la 4.1 pasa de `/notacion` a la 4.2) y va a
+  `/notacion` hasta que exista la 4.3. Barra lateral en `docs/.vitepress/config.mts`, bajo el
+  capítulo 4; línea de la 4.2 en `## Secciones` de la portada.
+- **Lo que el estudiante ya sabe:** el capítulo 3 entero (recursión sobre listas, acumuladores,
+  conjuntos, tablas, costo) y los registros de 4.1. Todavía no hay orden superior: donde una
+  fuente pasa una función, el ítem la fija y la generalización va a «Fuera», al capítulo 5.
 - **Comprobaciones:** `make test e=capitulo-04`, `make pureza`, `make parte-1`,
   `make racket e=capitulo-04` (todo desvío nuevo, a `plan/desvios-r5rs.md` con su regla), `make lint`
   y `make docs`; al final `make check`.
+- **Preguntas abiertas de la 4.1** (por omisión, sin cambios; el autor puede vetarlas): los ids
+  4-1-01 y 4-1-02 siguen el catálogo aunque el texto presenta antes el 02; `periodo` (4-1-47) y
+  `anio` (4-1-05) quedan como nombres distintos del año.
 
 ## Marco
 

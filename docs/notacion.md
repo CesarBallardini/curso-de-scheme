@@ -112,6 +112,7 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `(conjunto-ordenado-de t)` | los conjuntos de `t` escritos en orden creciente (sección 3.8) |
 | `(tabla-de c v)` | las listas de pares `(clave . valor)`; si una clave se repite, vale el primer par (sección 3.9) |
 | `(relacion-de a b)` | los conjuntos de pares `(a . b)` (sección 3.9) |
+| `punto`, `empleado`, `figura`, … | los registros y los tipos con variantes que define cada programa, con el nombre de su etiqueta o del tipo (sección 4.1) |
 
 Una letra minúscula, como `t` o `a`, está en lugar de cualquier tipo: `(lista-de a) -> natural`
 es la firma de `largo`, que sirve para listas de cualquier cosa.
