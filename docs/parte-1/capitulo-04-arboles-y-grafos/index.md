@@ -75,8 +75,9 @@ página aparte para cada sección.
   representación; registros con constructor, selectores y predicado, y la regla de oro; cambiar un
   campo construyendo otro registro; variantes etiquetadas, un número o un error, y el despacho con
   `case`; los tipos recursivos, puente a los árboles.
-- 4.2 Árboles binarios (en preparación): el árbol como lista `(valor izq der)`, con constructores y
-  selectores que esconden el árbol vacío; medir, reflejar y recorrer.
+- [4.2 Árboles binarios](./seccion-4-2.md): el árbol como lista `(valor izq der)`, con `'()` o
+  `nil` como árbol vacío, escondidos detrás de constructores y selectores; la plantilla «Recursión
+  sobre un árbol»; contar, medir la altura, reflejar y recorrer en preorden, inorden y posorden.
 - 4.3 Árboles binarios de búsqueda (en preparación): buscar bajando por una rama, insertar
   devolviendo un árbol nuevo, y ordenar con un recorrido inorden.
 - 4.4 Árboles n-arios (en preparación): un nodo con la lista de sus hijos, la recursión mutua entre
