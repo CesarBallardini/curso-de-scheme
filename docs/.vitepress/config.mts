@@ -422,6 +422,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "4.2 Árboles binarios",
+                link: "/parte-1/capitulo-04-arboles-y-grafos/seccion-4-2",
+                items: [
+                  {
+                    text: "Práctica 4.2",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/practica-4-2",
+                  },
+                  {
+                    text: "Soluciones 4.2",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/soluciones-4-2",
+                  },
+                ],
+              },
             ],
           },
         ],
