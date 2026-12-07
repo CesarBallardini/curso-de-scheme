@@ -3,8 +3,8 @@ prev:
   text: "5.1 Funciones como valores"
   link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "5.3 Secciones y currificación"
+  link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3
 ---
 
 # 5.2 Abstracción funcional

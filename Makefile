@@ -162,8 +162,15 @@ hoot-check: ## Check docs/public/hoot/ and the Hoot sources against hoot/hoot.lo
 
 ## --- The site --------------------------------------------------------------
 
+# Node's default heap limit in the container (2240 MB on a 13.6 GB host) is too
+# small for the build: with chapter 5's section 5.3 (2026-12-07) the heap passed
+# 2000 MB and the build aborted with "JavaScript heap out of memory". Measured
+# with a higher limit: 3.5 GB peak resident, heap past 2 GB. 4096 MB gives about
+# twice the measured heap; measure again before raising it.
+DOCS_HEAP_MB := 4096
+
 docs: ## Build the site into docs/.vitepress/dist (a dead link or an unknown exercise id fails the build)
-	$(NODE) npx vitepress build docs
+	$(subst docker run,docker run -e NODE_OPTIONS=--max-old-space-size=$(DOCS_HEAP_MB),$(NODE)) npx vitepress build docs
 
 docs-serve: ## Serve the site at http://localhost:5173/curso-de-scheme/ (reload with F5; DOCS_HMR=1 for live reload)
 	$(subst docker run,docker run -it -e DOCS_HMR -e CHOKIDAR_USEPOLLING=1 -e CHOKIDAR_INTERVAL=1000 -p $(PORT):$(PORT),$(NODE)) npx vitepress dev docs --host 0.0.0.0 --port $(PORT)
