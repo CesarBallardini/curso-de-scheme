@@ -1462,9 +1462,9 @@ más que devolver un valor fijo. Recibir una función como argumento es el tema 
 versión vuelve en la sección 5.2.
 
 **Para qué sirve esta forma.** Una lista de entradas es un **entorno**: el nombre de cada variable y su
-valor. El evaluador de la sección 4.6 y el proyecto del capítulo 10 guardan así las variables de una
-expresión: cada `lambda` aplicada agrega una entrada con sus parámetros y sus argumentos, que son dos
-listas del mismo largo.
+valor. El evaluador del proyecto del capítulo 10 guarda así las variables de una
+expresión: cada `lambda` aplicada agrega una entrada con sus parámetros y sus argumentos, que son
+dos listas del mismo largo.
 
 ## Ejercicio 3-9-27 — Reemplazos dados por una tabla {#ejercicio-3-9-27}
 

@@ -1,0 +1,104 @@
+---
+prev:
+  text: "4.7 Grafos"
+  link: /parte-1/capitulo-04-arboles-y-grafos/seccion-4-7
+next:
+  text: "5.1 Funciones como valores"
+  link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1
+---
+
+# Capítulo 5 — Funciones de orden superior
+
+Los capítulos 3 y 4 escribieron muchas funciones que se parecen demasiado. `cuadrados`, `mitades` y
+`sucesores` recorren una lista de la misma manera y solo cambian la cuenta que le hacen a cada
+elemento. Los filtros cambian solo la pregunta que decide si un elemento queda; las sumas, los
+productos y los máximos, solo la operación que junta los resultados y el valor de la lista vacía.
+Cada vez se volvió a escribir la recursión entera, para que su forma se aprendiera de memoria. Este
+capítulo da el paso siguiente: la parte que cambia pasa a ser un **argumento**, y la recursión se
+escribe una sola vez.
+
+Para eso hace falta tratar a un procedimiento como a cualquier otro valor: darle un nombre, pasarlo
+como argumento, devolverlo como resultado y guardarlo en una lista. Una función que recibe funciones
+o devuelve una función se llama **de orden superior**. El capítulo empieza por esa idea y por la
+primera de esas funciones, `map`, que sale de las tres transformaciones de arriba. Sigue con la
+manera de encontrar el patrón común de dos funciones y de convertirlo en una sola; con las funciones
+que se arman fijando un argumento de otra; con `filtrar`, que recibe la pregunta; con la composición;
+y con los plegados, que reciben la operación con que se junta una lista o un árbol. Después
+aparecen las funciones que construyen funciones, los datos hechos de funciones y los funcionales
+definidos por recursión. El capítulo termina con la búsqueda: generar todos los candidatos de un
+problema y quedarse con los que cumplen, como en el acertijo de las ocho reinas.
+
+El recorrido sigue el capítulo 6 de *Functional Programming: Practice and Theory*, de Bruce
+MacLennan, con su enfoque de siempre: cada abstracción sale de dos o tres funciones concretas que ya
+están escritas, nunca al revés. De *Concrete Abstractions*, de Hailperin, Kaiser y Knight, vienen las
+fábricas de procedimientos y los juegos en los que una estrategia es una función; de *The Little
+Schemer*, la manera de abstraer una familia entera de funciones con un solo argumento nuevo. Como en
+los capítulos anteriores, nada se modifica: las funciones que se pasan y se devuelven son puras, y
+cada resultado es un valor nuevo.
+
+El capítulo cierra con la presentación de los cuatro proyectos de los capítulos 7 a 10. El que se
+elija se empieza esta semana.
+
+## Objetivos del capítulo
+
+Al terminar el capítulo, quien lo estudia puede:
+
+- tratar un procedimiento como un valor: nombrarlo, pasarlo como argumento, devolverlo como
+  resultado y guardarlo en una lista o en un registro;
+- escribir el contrato de una función que recibe o devuelve funciones, con firmas como
+  `(a -> b) (lista-de a) -> (lista-de b)`;
+- reconocer la parte que cambia entre dos o tres funciones de primer orden, y convertirla en un
+  parámetro;
+- escribir y usar `mapeo`, `filtrar`, `plegar-derecha` y `plegar-izquierda`, y con ellas reescribir
+  sin recursión funciones de los capítulos 3 y 4;
+- fijar un argumento de una función, y pasar de una función de varios argumentos a una cadena de
+  funciones de un argumento cada una (currificación);
+- componer funciones, y construir funciones nuevas a partir de otras sin nombrar sus argumentos;
+- representar un dato con funciones, como un conjunto representado por su pregunta de pertenencia;
+- definir funcionales por recursión, como la función que aplica otra n veces;
+- resolver un problema de búsqueda generando sus candidatos y quedándose con los que cumplen.
+
+::: info Tiempo estimado
+
+- Leer las secciones 5.1 a 5.9, ejecutar y modificar sus ejemplos y hacer las actividades:
+  **4 h 05 min**.
+- Resolver los 13 ejercicios marcados con ★, que están en el texto de cada sección:
+  **3 h 15 min**. Con la lectura, el recorrido mínimo de la semana lleva unas **7 h 20 min**.
+- Resolver ejercicios de las páginas de práctica: **4 h**.
+- Total: unas **11 h 20 min**.
+
+:::
+
+Como en los capítulos 2 a 4, los ejercicios marcados con ★ están en el texto de cada sección, en el
+lugar donde se usan. Los demás están en la **página de práctica** de la sección, enlazada al final
+del texto y ordenada por dificultad. Las páginas de práctica tienen más ejercicios de los que entran
+en la semana: son también práctica de repaso. Las soluciones, explicadas paso a paso, están en una
+página aparte para cada sección.
+
+## Secciones
+
+- [5.1 Funciones como valores](./seccion-5-1.md): un procedimiento se nombra, se pasa, se devuelve y
+  se guarda en una lista como un número; `'(cubo cuadrado)` frente a `(list cubo cuadrado)`;
+  `dos-veces`, que recibe y devuelve una función; de `cuadrados`, `mitades` y `sucesores` a
+  `mapeo`, y las firmas de orden superior; la derivada como función que devuelve otra; estrategias
+  de juego como funciones del estado.
+- 5.2 Abstracción funcional (en preparación): `lambda` sin nombre; extraer el patrón común de dos
+  funciones; sumatorias e `insert-g`; `map` sobre listas anidadas y sobre los hijos de un árbol
+  n-ario; las combinaciones.
+- 5.3 Secciones y currificación (en preparación): fijar un argumento de una función; funciones de
+  un argumento que devuelven funciones; ordenar con el comparador como argumento.
+- 5.4 Filtrar (en preparación): `filtrar`, que R5RS no trae, con la pregunta como argumento; las
+  listas por comprensión de Haskell.
+- 5.5 Componer y construir (en preparación): `componer`; aplicar varias funciones al mismo
+  argumento.
+- 5.6 Reducir y acumular (en preparación): `plegar-derecha` y `plegar-izquierda`; el capítulo 3
+  reescrito con ellas; `plegar-arbol` para árboles binarios y n-arios.
+- 5.7 Funciones constantes, construcción condicional y datos hechos de funciones (en preparación):
+  `constante`, `identidad` y `condicional`; un conjunto como su pregunta de pertenencia; secuencias
+  que responden mensajes.
+- 5.8 Funcionales recursivos (en preparación): funcionales definidos por recursión, como la función
+  aplicada n veces.
+- 5.9 Búsqueda (en preparación): generar y probar con `mapeo-aplanado` y `filtrar`, en las ocho
+  reinas; la mejor elección, en la mochila; la presentación de los proyectos.
+
+<!-- Al cerrar el capítulo van aquí ## Proyectos, ## Ejercicios, ## Resumen y ## Temas que se retoman. -->

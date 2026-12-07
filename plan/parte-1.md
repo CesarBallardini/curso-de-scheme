@@ -2,71 +2,66 @@
 
 ## Próximo paso
 
-**Estado al 6/12/2026.** Capítulos 1, 2 y 3 cerrados y en `main`. Capítulo 4: la portada, la 4.1
-«Registros y variantes» (PR #6) y la 4.2 «Árboles binarios» (PR #7) están en `main`. La 4.3
-«Árboles binarios de búsqueda» está escrita y verificada (`make check` pasa; notas en
-`.progreso/seccion-4-3.md`) en la rama `feat/seccion-4-3`, para que el autor haga commit y la
-fusione.
+**Estado al 7/12/2026.** Capítulos 1, 2 y 3 cerrados y en `main`. Capítulo 4 cerrado (catálogo
+`capitulo-04.md`; notas en `.progreso/seccion-4-*.md` y `cierre-capitulo-04.md`): 4.1 a 4.3 en
+`main` (PR #6 a #8), y 4.4 a 4.7 y el cierre en `feat/seccion-4-4`, sin commit. El capítulo 5 está
+en curso.
 
-**Siguiente: la sección 4.4, «Árboles n-arios»,** en su propia rama, `feat/seccion-4-4`, creada
-desde `main` después de fusionar la 4.3 (o desde `feat/seccion-4-3` ya empujada, si todavía no se
-fusionó). Si `.progreso/seccion-4-4.md` existe y no termina en `Done`, retomarla desde esa nota.
-La escribe un solo agente que sigue `.progreso/brief-seccion.md` entero (N.M = 4.4, NN = 04) y
-lleva sus notas en `.progreso/seccion-4-4.md`; se revisa antes de empezar la 4.5. Después, una
-sección por vez hasta la 4.7, cada una en su rama, y al final el cierre del capítulo 4, como el
-del 3 (`.progreso/cierre-capitulo-03.md`).
+**Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
+coordinador escribe el resto de la Parte I sin preguntar ni esperar fusiones: toma el valor por
+omisión que recomienda cada agente y lo anota en «Decisiones pendientes de confirmar», para que el
+autor lo vete después. El trabajo se acumula en la rama que esté activa; después de cada sección el
+coordinador entrega comandos de commit como punto de control optativo. Orden, una tarea por vez,
+cada una revisada antes de la siguiente:
 
-Lo que la 4.4 necesita, sin buscar:
+1. 4.4, 4.5, 4.6 y 4.7; cierre del capítulo 4 (como `.progreso/cierre-capitulo-03.md`).
+2. Capítulo 5: 5.1 a 5.9 (`borrador-capitulo-05.md`); cierre, con la presentación de los
+   proyectos al final del capítulo.
+3. Capítulo 6: 6.1 a 6.8 (`borrador-capitulo-06.md`); cierre.
+4. Capítulos 7 a 10, los proyectos: primero su plan y su catálogo (de «Capítulos 7 a 10» y de las
+   filas «Fuera» que los catálogos mandan allí), después sus secciones, una etapa por sección.
+5. Cierre de la Parte I: portada, README, estado del plan.
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-04.md`: «### 4.4 Árboles n-arios»
-  (contenido, enfoque, diagramas: 35 min de lectura y 10 min de ★) y las filas de «## 4.4»: 4
-  ejemplos `texto` (`4-4-arbol-y-bosque`, `4-4-genealogia`, `4-4-directorios`, `4-4-caminos`), 1 ★
-  (`4-4-01` longitud de camino interna, L-99 P71) y 29 de práctica (`4-4-02` a `4-4-30`). La
-  práctica es larga: hasta cinco tandas paralelas, con notas `.progreso/seccion-4-4-tanda-x.md`,
-  brief y pedidos como en la 4.2 (`.progreso/seccion-4-2-brief-tandas.md` y
-  `-pedidos-tandas.md`).
-- **El árbol n-ario** es siempre `(valor hijo …)`, con la hoja `(a)` (decisión del capítulo 4); la
-  abreviatura de L-99 (hoja = símbolo) queda como variante de P70B en 4-4-02. Recursión mutua
-  árbol/bosque con la plantilla doble de HtDP 19–20; la versión con `map` se anuncia, no se
-  escribe (es el ejemplo de 5.2). Recuadro Haskell / ML: `data Rosa a = Nodo a [Rosa a]`, con su
-  línea OCaml. DOT del árbol n-ario y del árbol de directorios (carpetas como cajas, archivos como
-  elipses).
-- **Lo que 4.2 y 4.3 dejaron fijado** (`.progreso/seccion-4-2.md` y `.progreso/seccion-4-3.md`,
-  «Decisiones»): constructores `crea-…`, un selector por campo y predicado; nada de `car`/`cdr`
-  fuera de los selectores (recuadro `tip`); la altura de una hoja es 0; los niveles empiezan en 1
-  en la raíz; las pruebas de los ★ se repiten con otra representación cuando la interfaz la
-  esconde. El árbol binario usa `arbol-vacio`, `crea-arbol`, `arbol-raiz`, `arbol-izq`,
-  `arbol-der`; la 4.4 elige nombres propios para el n-ario (por ejemplo `crea-nodo`,
-  `nodo-valor`, `nodo-hijos`) que no choquen con esos. Para mostrar estructura compartida, `eq?`
-  sobre pares (el informe lo especifica; Hoot y Racket coinciden). El sombreado de nodos en DOT
-  va con borde grueso de color, no con relleno, por el modo oscuro.
-- **Promesas hacia la 4.4:** `seccion-4-3.md` (l. ~385: un nodo con cualquier cantidad de hijos
-  en una lista). Buscar «4.4» y «sección 4.4» en `docs/parte-1/` y `ejercicios/`, anotar cada una y
-  cumplirla.
-- **Encadenado:** la 4.4 sigue a la 4.3 (el `next` de la 4.3 pasa de `/notacion` a la 4.4) y va a
-  `/notacion` hasta que exista la 4.5. Barra lateral en `docs/.vitepress/config.mts`, bajo el
-  capítulo 4; línea de la 4.4 en `## Secciones` de la portada; fila del capítulo 4 de
-  `docs/parte-1/index.md` («En preparación: secciones 4.1 a 4.4»); filas de la 4.4 del catálogo
-  marcadas «Escrito (fecha): …».
-- **Decisiones del capítulo 4** (valores por omisión, en «Decisiones pendientes de confirmar»):
-  las variables de 4.6 se evalúan por sustitución (el entorno es del capítulo 10); los 13 ★ se
-  mantienen.
-- **Lo que el estudiante ya sabe:** el capítulo 3 entero, los registros de 4.1, los árboles
-  binarios de 4.2 y los de búsqueda de 4.3. Todavía no hay orden superior: donde una fuente pasa
-  una función, el ítem la fija y la generalización va a «Fuera», al capítulo 5.
-- **Comprobaciones:** `make test e=capitulo-04`, `make pureza`, `make parte-1`,
-  `make racket e=capitulo-04` (todo desvío nuevo, a `plan/desvios-r5rs.md` con su regla),
-  `make lint` y `make docs`; al final `make check`.
-- **Preguntas abiertas de la 4.3** (por omisión, sin cambios; el autor puede vetarlas): lectura de
-  unos 30 min contra 25 de presupuesto (la semana queda en unas 11 h 53 min); `insertado` no guarda
-  repetidos y el ordenamiento se llama `ordenada-sin-repetidos`; los repetidos van a la derecha en
-  4-3-08 y a cualquier lado en 4-3-06; las pruebas con el símbolo `no-mirar` en ramas que no deben
-  recorrerse (4-3-08, 4-3-10); 4-3-12 con balanceo puro al estilo Okasaki; 4-3-06 con libros
-  latinoamericanos reales y sus años. DP-Q7.1-7 pasó de 4-3-01 a 4-7-05 (banco corregido).
-- **Preguntas abiertas de la 4.2** (por omisión, sin cambios): `neato` con posiciones fijas en
-  4-2-21 y 4-2-22; «balanceado» de 4-2-13 como alturas de los hijos que difieren a lo sumo en 1;
-  la parte C211 de 4-2-15 y todo 4-2-19 adaptados de la descripción del banco; 4-2-04, 4-2-10 y
-  4-2-18 con partes agregadas; 4-2-26 compara con `=`; el archivo de 4-2-09 conserva `mas`.
+Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
+`Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
+
+**Siguiente: el capítulo 5, «Funciones de orden superior», sección 5.1 «Funciones como
+valores».** Si `.progreso/seccion-5-1.md` existe y no termina en `Done`, retomarla desde esa nota.
+La escribe un solo agente con el pedido estándar `.progreso/pedido-seccion.md` (N.M = 5.1,
+NN = 05), con notas en `.progreso/seccion-5-1.md` y la práctica (29 ítems) en hasta cinco tandas.
+Como es la primera sección del capítulo, también escribe su portada,
+`docs/parte-1/capitulo-05-funciones-de-orden-superior/index.md` (introducción, «Objetivos del
+capítulo», «Tiempo estimado» y `## Secciones` con 5.2 a 5.9 «en preparación», como la portada del
+capítulo 4 al escribir la 4.1), su bloque en la barra lateral, la fila del capítulo 5 de
+`docs/parte-1/index.md` («En preparación: sección 5.1») y el `next` de la 4.7 hacia la portada del
+capítulo 5. Después, 5.2 a 5.9, una por vez, y el cierre con `.progreso/pedido-cierre.md`.
+
+Lo que la 5.1 necesita, sin buscar:
+
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: su introducción, «### 5.1 Funciones
+  como valores» (30 min de lectura; ★ 25 min), «Presupuesto» y las filas de «## 5.1»: 5 ejemplos
+  `texto` (`5-1-funciones-como-datos`, `5-1-dos-veces`, `5-1-de-cuadrados-a-map`,
+  `5-1-derivada`, `5-1-estrategias-de-nim`), 2 ★ (`5-1-01` `mapeo` propio y una transformación de
+  3.5 sin recursión, Formato 9; `5-1-02` predecir con funciones como argumento y resultado) y 29
+  de práctica (`5-1-03` a `5-1-31`).
+- **Semana 5** de este plan: el objetivo (reconocer los patrones de los capítulos 3 y 4 y
+  abstraerlos), la tabla de secciones, los recuadros Haskell / ML (las comprensiones en 5.4 y 5.9)
+  y la regla de que una solución de los capítulos 3 y 4 reescrita con orden superior cita el ítem
+  del 5 que lo hace. El capítulo presenta los proyectos 7 a 10 al final (5.9 e `index.md`).
+- **Nombres:** la regla del curso (una función se nombra por lo que devuelve; las conocidas, con
+  la traducción de su nombre: `filtrar`, `plegar`, `componer`); los del borrador (`mapeo`,
+  `mapeo-aplanado`, `insert-g`), confirmados por omisión.
+- **Enfoque:** MacLennan 6.1–6.2 (`map` sale de dos funciones concretas, `cuadrados` y
+  `duplicar-todos` de 3.5); `lambda` y `map` ya se vieron en 1.5 y 1.8: aquí son valores. Firmas
+  de orden superior en el contrato (2.8) con la notación de «Firmas» de `docs/notacion.md`
+  (`(t -> u)`). Recuadro Haskell / ML con `map :: (a -> b) -> [a] -> [b]` y OCaml.
+- **Promesas hacia el capítulo 5:** los capítulos 2 a 4 mandan muchas generalizaciones aquí
+  (tablas «Fuera» de `plan/catalogo-parte-1/capitulo-0{1,2,3,4}.md` y textos «capítulo 5»,
+  «sección 5.N»). Buscar «5.1» y «capítulo 5» en `docs/parte-1/` y `ejercicios/`, anotar las que
+  tocan a la 5.1 y cumplirlas; las de otras secciones quedan anotadas para ellas.
+- **Convenciones de los capítulos 3 y 4:** las de las notas de sus secciones («Decisiones»):
+  recuadro `tip`, Haskell / ML con OCaml, resaltado DOT con borde grueso naranja, nombres de tipo
+  en «Firmas».
 
 ## Marco
 
@@ -253,6 +248,20 @@ Ejercicios tipo: medir y transformar árboles binarios; un árbol de búsqueda c
 (descendientes, generaciones); el valor de una expresión y su tabla de verdad; en un grafo de
 ciudades, ¿hay camino de A a B?, ¿cuáles son alcanzables?; ¿tiene ciclos? (`4-7-12`, de práctica,
 dificultad 3).
+
+**Presupuesto.** Lectura real de las secciones (al escribirlas): 4.1 50 min, 4.2 40, 4.3 30, 4.4 38,
+4.5 35, 4.6 35 y 4.7 45, 4 h 33 min en total (el plan preveía 4 h 20: la 4.3, la 4.4 y la 4.7 salieron
+más largas). 13 ★ (3 h 27 min) y 4 h de práctica: unas 12 h, en el borde superior de 11 h ± 1. Si la
+semana pesa, `4-7-03` (el Ej. 4 de los parciales de FRSF, el ★ más largo) es el candidato a pasar a
+práctica. Recuadros Haskell / ML (con OCaml desde 4.4): tuplas, registros y `data` con variantes, y
+`Maybe` y `Either` (4.1); el árbol polimórfico (4.2); el árbol de búsqueda (4.3); el árbol rosa
+(4.4); la S-expresión como tipo (4.5); la expresión y su valor por patrones (4.6); el camino como
+`Maybe` (4.7).
+
+**Cerrado el 7/12/2026.** 30 ejemplos y 180 ejercicios: 13 ★, en el texto de 4.1–4.7, y 167 de
+práctica, con 186 soluciones alternativas. Cada página de práctica abre con un recorrido sugerido de
+tres ejercicios (3 h 50 min entre las siete); la portada los reúne. El catálogo es
+`catalogo-parte-1/capitulo-04.md`, que `make catalogo` hace cumplir.
 
 ## Semana 5 — Capítulo 5: Funciones de orden superior
 
@@ -558,7 +567,7 @@ correspondientes se escriben como ejercicios de código corrientes o en prosa.
 ## Decisiones pendientes de confirmar
 
 Todas son **valores por omisión** adoptados el 2/12/2026 al conciliar los catálogos de los capítulos
-2 a 6; el autor las puede vetar. Los detalles están en cada borrador; los de los capítulos 2 y 3,
+2 a 6; el autor las puede vetar. Los detalles están en cada borrador; los de los capítulos 2, 3 y 4,
 cuyos catálogos ya se cerraron, están solo aquí.
 
 - **Capítulo 2:**
@@ -595,6 +604,48 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - `NAV-13.2` queda en la Parte II;
   - las variables de 4.6 se evalúan por sustitución (el entorno es del capítulo 10);
   - los 13 ★ se mantienen, con `4-7-03` como candidato a pasar a práctica.
+  - **Al escribir las secciones** (6 y 7/12/2026; desde la 4.4, modo autónomo, sin consulta):
+    - 4.1: los ids 4-1-01 y 4-1-02 siguen el catálogo aunque el texto presenta antes el 02;
+      `periodo` (4-1-47) y `anio` (4-1-05) quedan como nombres distintos del año;
+    - 4.2: `neato` con posiciones fijas en 4-2-21 y 4-2-22; «balanceado» (4-2-13) es que las
+      alturas de los hijos difieren a lo sumo en 1 en cada nodo (el escaneo de la fuente no se
+      leía); la parte C211 de 4-2-15 y todo 4-2-19 salen de la descripción del banco (las páginas
+      no cargaban); 4-2-04, 4-2-10 y 4-2-18 con partes agregadas; 4-2-26 compara con `=`; el
+      archivo de 4-2-09 conserva `mas` en el nombre;
+    - 4.3: lectura de unos 30 min contra 25; `insertado` no guarda repetidos y el ordenamiento se
+      llama `ordenada-sin-repetidos`; los repetidos van a la derecha en 4-3-08 y a cualquier lado
+      en 4-3-06; pruebas con el símbolo `no-mirar` en ramas que no deben recorrerse (4-3-08,
+      4-3-10); 4-3-12 con balanceo puro al estilo Okasaki; 4-3-06 con libros latinoamericanos
+      reales; DP-Q7.1-7 pasó de 4-3-01 a 4-7-05 (banco corregido);
+    - 4.4: lectura de unos 38 min contra 35; cada función n-aria es un par con sufijos `-nario` y
+      `-bosque`; el campo de tamaño se llama `bytes`; 4-4-13 pone al hijo único a la izquierda
+      (como 61A); en 4-4-23 una hoja «supera a sus hijos» si su valor es mayor que 0; en 4-4-20 un
+      prefijo de una palabra del lenguaje no es palabra; la persona de la guía es `abonado`;
+      4-4-28 sale de la descripción del banco (la fuente no se leía).
+    - 4.5: `atomo?` de 1.6 cuenta `'()` como átomo, así que `(aplanada '(sol () mar))` ⇒
+      `(sol () mar)` (TLS y PDR-RES-011 lo descartan; el texto lo dice); 4-5-15 da
+      `primer-atomo` y pide `primera-hoja`; `iguales?` reusa el nombre de 3-6-03; sufijos
+      `-profunda` donde chocaría con una función plana del capítulo 3; `profundidad` solo recibe
+      listas; XML como `(nombre ((atributo "valor") …) contenido …)` y JSON como `(arreglo …)` y
+      `(objeto (nombre . valor) …)`, sin `null`.
+    - 4.6: dar valores a las variables sustituyendo en la fórmula con `sustituida` (de 4.5) queda
+      lejos del proyecto del capítulo 10; la infija con paréntesis usa los caracteres `#\(` y
+      `#\)`; los paréntesis «mínimos» de 4-6-12 conservan la forma del árbol (`1 + (2 + 3)`); la
+      potencia es `^`; 4-6-10 se llama `frecuencias-de-identificadores`; 4-6-14 deja afuera el
+      tipo «palabra» de Logo; 4-6-15 usa el literal `(conjunto …)` y el universo 0..99. El
+      coordinador corrigió dos referencias viejas: `seccion-1-9.md` (`sort` se usa primero en
+      3.6, no en 4.6) y `soluciones-3-9.md` (solo el capítulo 10 guarda variables en un
+      entorno).
+    - 4.7: la lista de adyacencia es una tabla de 3.9, `(nodo vecino …)`; la forma de L-99 y de
+      la guía, `(nodo (vecinos))`, se muestra como variación (`cadr`); lectura de unos 45 min
+      contra 40; en 4-7-06 los ciclos de un grafo no dirigido incluyen ir y volver por la misma
+      arista y cada ciclo aparece en los dos sentidos (como L-99); en 4-7-02 un grafo sin nodos
+      es conexo; 4-7-04 es una tabla `predecir`; la falla del Formato 7 de 4-7-07 es propia (no
+      se tuvo el texto de FT98-PS6-T2); 4-7-03 llama `actividades` a la `lista-actividades` del
+      parcial.
+    - Cierre (7/12/2026): la semana 4 queda en unas 12 h, en el borde de 11 h ± 1, con los 13 ★
+      (4-7-03, el ★ más largo, sigue como ★); se aceptan las lecturas más largas de 4.3 y 4.4; en
+      la portada los ★ de 4.1 van en el orden de la página (4-1-02 primero).
 - **Capítulo 5:** los nombres de las funciones tal como los traen los ítems del borrador
   (`mapeo-aplanado`, `insert-g` y los demás); P58 y P84 pasan de ★ a práctica; P83, P85 y P94 pasan
   de 5.8 a 5.9 (la tabla de `l-99.md` queda con 2 ★: P28 y P48).

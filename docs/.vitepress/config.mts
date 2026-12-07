@@ -450,6 +450,84 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "4.4 Árboles n-arios",
+                link: "/parte-1/capitulo-04-arboles-y-grafos/seccion-4-4",
+                items: [
+                  {
+                    text: "Práctica 4.4",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/practica-4-4",
+                  },
+                  {
+                    text: "Soluciones 4.4",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/soluciones-4-4",
+                  },
+                ],
+              },
+              {
+                text: "4.5 Listas anidadas como árboles",
+                link: "/parte-1/capitulo-04-arboles-y-grafos/seccion-4-5",
+                items: [
+                  {
+                    text: "Práctica 4.5",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/practica-4-5",
+                  },
+                  {
+                    text: "Soluciones 4.5",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/soluciones-4-5",
+                  },
+                ],
+              },
+              {
+                text: "4.6 Expresiones aritméticas",
+                link: "/parte-1/capitulo-04-arboles-y-grafos/seccion-4-6",
+                items: [
+                  {
+                    text: "Práctica 4.6",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/practica-4-6",
+                  },
+                  {
+                    text: "Soluciones 4.6",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/soluciones-4-6",
+                  },
+                ],
+              },
+              {
+                text: "4.7 Grafos",
+                link: "/parte-1/capitulo-04-arboles-y-grafos/seccion-4-7",
+                items: [
+                  {
+                    text: "Práctica 4.7",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/practica-4-7",
+                  },
+                  {
+                    text: "Soluciones 4.7",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/soluciones-4-7",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            text: "Capítulo 5 — Funciones de orden superior",
+            link: "/parte-1/capitulo-05-funciones-de-orden-superior/",
+            // One entry per section, linking to its page (seccion-5-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "5.1 Funciones como valores",
+                link: "/parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1",
+                items: [
+                  {
+                    text: "Práctica 5.1",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/practica-5-1",
+                  },
+                  {
+                    text: "Soluciones 5.1",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/soluciones-5-1",
+                  },
+                ],
+              },
             ],
           },
         ],

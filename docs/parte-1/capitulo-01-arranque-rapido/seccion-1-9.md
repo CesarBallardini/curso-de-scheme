@@ -101,8 +101,8 @@ cualquier bloque, sin cargar nada. Dos procedimientos de uso corriente y tres fo
 `sort` **no es R5RS**. En DrRacket, con el lenguaje «R5RS» (`#lang r5rs`) no existe, y el nombre da
 `sort: unbound identifier`. Con el lenguaje Racket (`#lang racket` o `racket/base`) existe, es
 estable y recibe los mismos dos argumentos en el mismo orden, así que los ejemplos de esta página
-dan lo mismo allí. Racket además admite palabras clave (`#:key`), que el curso no usa. El capítulo 4
-(sección 4.6) lo usa por primera vez.
+dan lo mismo allí. Racket además admite palabras clave (`#:key`), que el curso no usa. Después de esta
+página, la sección 3.6 lo usa por primera vez, para comparar con el ordenamiento por inserción.
 
 ### `aleatorio`
 

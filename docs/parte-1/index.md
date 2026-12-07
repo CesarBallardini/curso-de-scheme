@@ -9,8 +9,8 @@ cálculo lambda y demostraciones por inducción. Ocupa seis semanas, con un cap�
 | [1](./capitulo-01-arranque-rapido/) | Arranque rápido | Escrito |
 | [2](./capitulo-02-funciones-y-transparencia-referencial/) | Funciones y transparencia referencial | Escrito |
 | [3](./capitulo-03-secuencias-conjuntos-y-funciones-finitas/) | Secuencias, conjuntos y funciones finitas | Escrito |
-| [4](./capitulo-04-arboles-y-grafos/) | Árboles y grafos | En preparación: secciones 4.1 a 4.3 |
-| 5 | Funciones de orden superior | Pendiente |
+| [4](./capitulo-04-arboles-y-grafos/) | Árboles y grafos | Escrito |
+| [5](./capitulo-05-funciones-de-orden-superior/) | Funciones de orden superior | En preparación: sección 5.1 |
 | 6 | Evaluación, cálculo lambda, inducción y proyecto integrador | Pendiente |
 
 ## Reglas de la Parte I

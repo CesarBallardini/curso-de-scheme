@@ -212,7 +212,8 @@
       "questions": [
         "¿cómo se dibuja una lista con cajas y flechas?",
         "¿qué significa el símbolo ⏚ en los diagramas?",
-        "¿cómo se dibuja una lista dentro de otra?"
+        "¿cómo se dibuja una lista dentro de otra?",
+        "¿cómo se dibuja la lista vacía?"
       ]
     },
     "notacion.html#calculo-lambda": {
@@ -266,23 +267,24 @@
       "questions": ["¿qué significa theta de n?", "¿qué pasa con los pasos de cada orden cuando el dato se duplica?"]
     },
     "notacion.html#firmas": {
-      "hash": "18f521962bb25d",
+      "hash": "13c73d578e0f66",
       "words": [
-        "firma de una función",
-        "tipo de dato que recibe y devuelve",
-        "signatura",
+        "firma",
+        "tipo de dato",
+        "signature",
         "type signature",
-        "contrato",
+        "qué recibe y qué devuelve",
         "lista-de",
-        "par-de",
         "tabla-de",
         "conjunto-de",
-        "relacion-de",
-        "tipo genérico con letra",
-        "natural entero booleano"
+        "arbol-de",
+        "s-expresion",
+        "grafo",
+        "variable de tipo",
+        "comentario ; firma:"
       ],
       "questions": [
-        "¿qué es una firma y cómo se escribe?",
+        "¿cómo se escribe la firma de un procedimiento?",
         "¿qué significa (lista-de a) en una firma?",
         "¿qué tipos se usan en las firmas del curso?"
       ]
@@ -301,10 +303,12 @@
       "questions": ["¿qué significa e ⇒ v?", "¿cómo se escribe el valor de una expresión en el curso?"]
     },
     "parte-1/": {
-      "hash": "061dd1e107de2c",
+      "hash": "1efca843d433fc",
       "words": [
         "programación funcional pura",
         "paradigma funcional",
+        "temario de la parte i",
+        "capítulos del curso",
         "funciones puras",
         "transparencia referencial",
         "recursión",
@@ -313,12 +317,12 @@
         "cálculo lambda",
         "demostración por inducción",
         "functional programming",
-        "programa de la parte i",
-        "temario del curso"
+        "plan de seis semanas"
       ],
       "questions": [
-        "¿qué temas tiene la primera parte del curso?",
-        "¿en qué orden se ven los capítulos de programación funcional?"
+        "¿qué temas tiene la parte i del curso?",
+        "¿cuántas semanas dura la programación funcional pura?",
+        "¿qué capítulos ya están escritos?"
       ]
     },
     "parte-1/#reglas-de-la-parte-i": {
@@ -2999,26 +3003,26 @@
       ]
     },
     "parte-1/capitulo-01-arranque-rapido/seccion-1-9.html#sort": {
-      "hash": "183473ab978ad3",
+      "hash": "02338f2a454896",
       "words": [
         "ordenar una lista",
-        "ordenar de menor a mayor",
         "ordenar de mayor a menor",
+        "ordenar cadenas alfabéticamente",
+        "ordenar con un criterio propio",
+        "ordenamiento estable",
+        "sorting",
         "sort",
-        "orden estable",
-        "criterio de ordenamiento",
         "string<?",
         "char<?",
-        "ordenar cadenas por largo",
-        "sort unbound identifier",
-        "no es r5rs",
-        "#lang racket",
-        "ordenar sin cambiar el original"
+        "comparador de dos argumentos",
+        "sort: unbound identifier",
+        "sort no es r5rs",
+        "lista nueva sin modificar la original"
       ],
       "questions": [
-        "¿cómo ordeno una lista?",
-        "¿por qué sort da unbound identifier en drracket r5rs?",
-        "¿sort modifica la lista original?"
+        "¿cómo ordeno una lista de números?",
+        "¿cómo ordeno palabras por su largo?",
+        "¿por qué sort da unbound identifier en drracket con r5rs?"
       ]
     },
     "parte-1/capitulo-02-funciones-y-transparencia-referencial/": {
@@ -6917,6 +6921,1521 @@
         "¿cómo busco el valor de una clave en una lista de pares?",
         "¿qué diferencia hay entre assq, assv y assoc?",
         "¿por qué assoc devuelve el par entero y no solo el valor?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/": {
+      "hash": "08f1a25eb4d4a4",
+      "words": [
+        "árboles y grafos",
+        "datos que no son listas planas",
+        "registros",
+        "variantes",
+        "tipos recursivos",
+        "árbol binario",
+        "árbol de búsqueda",
+        "árbol con muchos hijos",
+        "listas anidadas",
+        "expresiones aritméticas como árbol",
+        "grafos con ciclos",
+        "estructuras de datos",
+        "data structures",
+        "trees",
+        "graphs"
+      ],
+      "questions": [
+        "¿cómo represento un árbol o un grafo con listas?",
+        "¿qué se ve en el capítulo de árboles y grafos?",
+        "¿cómo recorro datos que tienen partes de la misma clase?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/#ejercicios": {
+      "hash": "0c191f185554f7",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/#objetivos-del-capitulo": {
+      "hash": "186cab8c80b99d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/#resumen": {
+      "hash": "1e17dd04dbf11c",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/#secciones": {
+      "hash": "04d2cdb57c5124",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/#temas-que-se-retoman": {
+      "hash": "10aa4deab6f58d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-1.html": {
+      "hash": "0ae74e32b1ebd7",
+      "words": [
+        "ejercicios de registros",
+        "ejercicios de variantes",
+        "práctica de registros y variantes",
+        "constructor selectores y predicado",
+        "regla de oro",
+        "otra representación del mismo dato",
+        "lista etiquetada",
+        "recorrido sugerido",
+        "ejercicios resueltos"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios de registros y variantes?",
+        "¿por qué verificar prueba mi código con otra representación?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-1.html#dificultad-1": {
+      "hash": "1205e0dec525ae",
+      "words": [
+        "juego con tres montones",
+        "estado como par de pares",
+        "nim",
+        "usar solo la interfaz",
+        "clasificar constructor selector o predicado",
+        "jugada de la computadora",
+        "cons",
+        "cadr",
+        "cddr",
+        "ejercicios fáciles de registros"
+      ],
+      "questions": [
+        "¿cómo guardo tres números en pares anidados?",
+        "¿cómo reconozco cuál función es el constructor y cuál el selector?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-1.html#dificultad-2": {
+      "hash": "11712ade9e5dad",
+      "words": [
+        "número de cuatro cifras",
+        "dos representaciones del estado",
+        "jugada como dato",
+        "sacar más fichas de las que hay",
+        "elegir una representación",
+        "quotient",
+        "remainder",
+        "estado siguiente",
+        "abstracción de datos"
+      ],
+      "questions": [
+        "¿cómo cambio la representación del estado sin cambiar las funciones que lo usan?",
+        "¿cómo represento una jugada del juego como un dato?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-1.html#dificultad-3": {
+      "hash": "1aec254ba95ab3",
+      "words": [
+        "tipo enumerado",
+        "semáforo",
+        "tipos isomorfos",
+        "isomorfismo",
+        "tipo producto",
+        "tipo suma",
+        "tipo unidad",
+        "izquierda y derecha",
+        "either",
+        "booleanos como suma",
+        "propiedad distributiva de tipos",
+        "algebraic data types",
+        "case"
+      ],
+      "questions": [
+        "¿qué es un tipo enumerado y cómo lo escribo?",
+        "¿cuándo dos tipos son isomorfos?",
+        "¿cómo represento un tipo suma con izquierda y derecha?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-2.html": {
+      "hash": "00142dd6841133",
+      "words": [
+        "ejercicios de árboles binarios",
+        "práctica de árboles",
+        "barrera de abstracción",
+        "nil como árbol vacío",
+        "árbol de personas",
+        "recorrido sugerido",
+        "ejercicios resueltos"
+      ],
+      "questions": ["¿dónde hay ejercicios de árboles binarios?", "¿por qué verificar prueba mi árbol con nil?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-2.html#dificultad-1": {
+      "hash": "0e78c1f3e215b6",
+      "words": [
+        "hojas de un árbol",
+        "nodos internos",
+        "suma de las hojas",
+        "lista de hojas",
+        "escribir el árbol de un dibujo",
+        "árbol a partir del dibujo",
+        "hoja?",
+        "append",
+        "ejercicios fáciles de árboles"
+      ],
+      "questions": ["¿cómo obtengo la lista de hojas de un árbol?", "¿cómo escribo como lista el árbol de un dibujo?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-2.html#dificultad-2": {
+      "hash": "1b3e83398d5196",
+      "words": [
+        "árbol genealógico de ancestros",
+        "árbol de antepasados",
+        "padre y madre",
+        "ojos azules",
+        "ancestro más lejano",
+        "generación",
+        "family tree",
+        "desconocido",
+        "par nombre generación"
+      ],
+      "questions": [
+        "¿cómo busco si algún antepasado cumple una condición?",
+        "¿cómo encuentro el ancestro más lejano en un árbol genealógico?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-2.html#dificultad-3": {
+      "hash": "1f23f32c39bfdf",
+      "words": [
+        "dibujar un árbol en el plano",
+        "disposición compacta",
+        "coordenadas de cada nodo",
+        "contorno de un árbol",
+        "separación entre subárboles",
+        "tree layout",
+        "ubicar nodos",
+        "l-99"
+      ],
+      "questions": ["¿cómo calculo dónde dibujar cada nodo de un árbol?", "¿qué es el contorno de un árbol?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-3.html": {
+      "hash": "1538df91ac7a3a",
+      "words": [
+        "ejercicios de árboles de búsqueda",
+        "práctica abb",
+        "ejercicios bst",
+        "barrera de abstracción del árbol",
+        "crea-arbol",
+        "arbol-raiz",
+        "arbol-izq",
+        "arbol-der",
+        "nil como árbol vacío"
+      ],
+      "questions": ["¿dónde practico árboles binarios de búsqueda?", "¿qué ejercicios de abb conviene hacer primero?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-3.html#dificultad-1": {
+      "hash": "0587603b261de6",
+      "words": [
+        "menor elemento de un abb",
+        "mayor elemento de un abb",
+        "mínimo y máximo de un árbol",
+        "bajar siempre a la izquierda",
+        "mismo conjunto distintos árboles",
+        "orden de inserción",
+        "menor-abb",
+        "mayor-abb"
+      ],
+      "questions": [
+        "¿cómo encuentro el mínimo de un árbol de búsqueda sin recorrerlo entero?",
+        "¿por qué insertar los mismos números en otro orden da otro árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-3.html#dificultad-2": {
+      "hash": "0457fcbb0ac612",
+      "words": [
+        "suma del camino de búsqueda",
+        "contar palabras de un texto",
+        "diccionario en un árbol",
+        "frecuencia de palabras",
+        "árbol de cadenas",
+        "ignorar mayúsculas",
+        "string<?",
+        "string-ci=?",
+        "string-ci<?",
+        "pares palabra cuenta"
+      ],
+      "questions": [
+        "¿cómo cuento cuántas veces aparece cada palabra con un árbol de búsqueda?",
+        "¿cómo ordeno un árbol por cadenas en vez de números?",
+        "¿cómo sumo los nodos que recorre una búsqueda?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-3.html#dificultad-3": {
+      "hash": "1ff040b2f7fad2",
+      "words": [
+        "valores entre dos cotas",
+        "rango en un abb",
+        "range query",
+        "borrar de un árbol de búsqueda",
+        "eliminar un nodo",
+        "delete bst",
+        "reemplazar por el menor del subárbol derecho",
+        "nodo con dos hijos",
+        "sin append",
+        "sin-elemento",
+        "entre-cotas"
+      ],
+      "questions": [
+        "¿cómo borro un valor de un árbol binario de búsqueda?",
+        "¿qué hago al borrar un nodo que tiene dos hijos?",
+        "¿cómo saco los valores de un rango sin recorrer todo el árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-4.html": {
+      "hash": "11571e727a4eee",
+      "words": [
+        "ejercicios de árboles n-arios",
+        "práctica árboles generales",
+        "ejercicios de bosques",
+        "barrera del árbol n-ario",
+        "crea-nodo",
+        "nodo-valor",
+        "nodo-hijos",
+        "nodo-hoja?"
+      ],
+      "questions": [
+        "¿dónde practico árboles con muchos hijos?",
+        "¿qué ejercicios de árboles n-arios conviene hacer primero?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-4.html#dificultad-1": {
+      "hash": "0709cebf7ee897",
+      "words": [
+        "reconocer un árbol n-ario",
+        "predicado es un árbol",
+        "notación de l-99",
+        "valor simple",
+        "recorrido posorden",
+        "postorder",
+        "de abajo hacia arriba",
+        "posorden de un bosque",
+        "pair?",
+        "append"
+      ],
+      "questions": [
+        "¿cómo verifico si un dato es un árbol n-ario?",
+        "¿cómo listo los nodos de un árbol n-ario en posorden?",
+        "¿cómo se escribe un árbol en la notación abreviada de l-99?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-4.html#dificultad-2": {
+      "hash": "1ca9944dbfedb5",
+      "words": [
+        "nodo con más hijos",
+        "máximo grado de un árbol",
+        "branching factor",
+        "total de hijos",
+        "mayor valor de un árbol n-ario",
+        "máximo de un bosque no vacío",
+        "arbusto",
+        "horquilla con ramas",
+        "recursión mutua árbol y bosque",
+        "max",
+        "length"
+      ],
+      "questions": [
+        "¿cómo encuentro el nodo con más hijos en un árbol n-ario?",
+        "¿cómo calculo el mayor valor de un árbol con muchos hijos?",
+        "¿cómo recorro un arbusto hecho de listas de listas?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-4.html#dificultad-3": {
+      "hash": "11f2dae9558056",
+      "words": [
+        "suma de los hijos de un nodo",
+        "nodo mayor que la suma de sus hijos",
+        "suma de las raíces de un bosque",
+        "marcar nodos con 1 y 0",
+        "árbol de la misma forma",
+        "todos los nodos cumplen",
+        "uniones en paralelo",
+        "costo de las piezas"
+      ],
+      "questions": [
+        "¿cómo verifico que cada nodo supere la suma de sus hijos?",
+        "¿cómo armo un árbol de la misma forma con marcas en cada nodo?",
+        "¿cómo sumo solo las raíces de los hijos sin bajar más?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-5.html": {
+      "hash": "19e43d4465d113",
+      "words": [
+        "ejercicios de listas anidadas",
+        "práctica recursión profunda",
+        "ejercicios de s-expresiones",
+        "tres preguntas",
+        "atomo?",
+        "car",
+        "cdr",
+        "null?"
+      ],
+      "questions": [
+        "¿dónde practico recursión sobre listas anidadas?",
+        "¿qué ejercicios de listas anidadas conviene hacer primero?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-5.html#dificultad-1": {
+      "hash": "053794eb94518f",
+      "words": [
+        "dibujar listas anidadas",
+        "lista de niveles",
+        "hojas por nivel",
+        "contar apariciones profundas",
+        "occur*",
+        "quitar en todos los niveles",
+        "rember*",
+        "insertar a cualquier profundidad",
+        "insertr*",
+        "insertl*",
+        "nombre de función bueno",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo quito un elemento de una lista anidada en todos los niveles?",
+        "¿cómo inserto un elemento después de cada aparición en una lista anidada?",
+        "¿cómo cuento las apariciones de un átomo a cualquier profundidad?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-5.html#dificultad-2": {
+      "hash": "0f3dfb8b80fb75",
+      "words": [
+        "sustituir varios a la vez",
+        "intercambiar dos átomos",
+        "reemplazos simultáneos",
+        "quedarse con los números",
+        "filtrar en lista anidada",
+        "quitar impares a cualquier profundidad",
+        "hojas mayores que n",
+        "number?",
+        "encontrar el error"
+      ],
+      "questions": [
+        "¿cómo reemplazo varios átomos a la vez en una lista anidada?",
+        "¿cómo filtro los números de una lista anidada conservando su forma?",
+        "¿por qué hacer los cambios de a uno no sirve para intercambiar?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-5.html#dificultad-3": {
+      "hash": "001fd8b6198253",
+      "words": [
+        "mezclar dos listas anidadas",
+        "recorrer dos árboles a la vez",
+        "nivel de una hoja",
+        "sumar hoja a hoja",
+        "zip de listas anidadas",
+        "pares de hojas",
+        "misma forma",
+        "camino de car y cdr",
+        "cadr",
+        "cddr"
+      ],
+      "questions": [
+        "¿cómo recorro dos listas anidadas juntas?",
+        "¿cómo sumo dos listas anidadas de la misma forma hoja por hoja?",
+        "¿cómo encuentro la combinación de car y cdr que llega a un elemento?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-6.html": {
+      "hash": "06f3f9406e3a12",
+      "words": [
+        "ejercicios de expresiones aritméticas",
+        "práctica árboles de expresión",
+        "barrera de abstracción",
+        "crea-operacion",
+        "operador",
+        "primer-operando",
+        "segundo-operando",
+        "constante?",
+        "recorrido sugerido"
+      ],
+      "questions": [
+        "¿qué ejercicios hago sobre expresiones aritméticas?",
+        "¿qué barrera uso para recorrer una expresión?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-6.html#dificultad-1": {
+      "hash": "1bd80905a85ea4",
+      "words": [
+        "traza de valor",
+        "traza de posfija",
+        "predecir llamadas recursivas",
+        "orden de evaluación de argumentos",
+        "árbol de cadenas",
+        "unir cadenas de las hojas",
+        "concatenar strings",
+        "string-append",
+        "string?"
+      ],
+      "questions": [
+        "¿cómo hago la traza de una función sobre un árbol de expresión?",
+        "¿cómo pego todas las cadenas de las hojas de un árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-6.html#dificultad-2": {
+      "hash": "15c30d03f1f289",
+      "words": [
+        "notación infija",
+        "operador en el medio",
+        "infix",
+        "calculadora infija",
+        "cambiar la representación",
+        "potencia",
+        "expt",
+        "reconocer una expresión aritmética",
+        "gramática",
+        "the little schemer",
+        "car cadr caddr"
+      ],
+      "questions": [
+        "¿cómo calculo el valor de una expresión escrita con el operador en el medio?",
+        "¿cómo cambio la representación sin tocar la función valor?",
+        "¿cómo sé si una lista es una expresión aritmética válida?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-6.html#dificultad-3": {
+      "hash": "0525f118fd5d1e",
+      "words": [
+        "paréntesis necesarios",
+        "precedencia de operadores",
+        "asociatividad a izquierda",
+        "quitar paréntesis que sobran",
+        "operator precedence",
+        "capicúa",
+        "palíndromo",
+        "paridad alternada",
+        "gramática de secuencias",
+        "reconocedor"
+      ],
+      "questions": [
+        "¿cómo pongo solo los paréntesis necesarios en una expresión infija?",
+        "¿cómo escribo un reconocedor a partir de una gramática?",
+        "¿cómo sé si una secuencia de cifras es capicúa y alterna la paridad?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-7.html": {
+      "hash": "0bd0c2cb5a465d",
+      "words": [
+        "ejercicios de grafos",
+        "práctica de grafos",
+        "lista de adyacencia",
+        "vecinos",
+        "nodos",
+        "eq?",
+        "memq",
+        "recorrido sugerido"
+      ],
+      "questions": ["¿qué ejercicios hago sobre grafos?", "¿cómo se dan los grafos en los ejercicios?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-7.html#dificultad-1": {
+      "hash": "06234db4fe1524",
+      "words": [
+        "orden de visita",
+        "profundidad y anchura a mano",
+        "búsqueda que no termina",
+        "grafo de una salida",
+        "detectar que vuelvo a un nodo",
+        "ciclos que pasan por un nodo",
+        "todos los ciclos",
+        "assq",
+        "no-termina"
+      ],
+      "questions": [
+        "¿en qué orden visita los nodos cada recorrido?",
+        "¿por qué la búsqueda ingenua de un camino no termina?",
+        "¿cómo encuentro todos los ciclos que pasan por un nodo?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-7.html#dificultad-2": {
+      "hash": "133fd017fb2653",
+      "words": [
+        "agenda como pila o cola",
+        "cambiar profundidad por anchura",
+        "dfs con pila",
+        "bfs con cola",
+        "todos los caminos",
+        "caminos sin repetir nodos",
+        "caminos de menos aristas a más",
+        "error en la profundidad",
+        "append",
+        "reverse",
+        "memq"
+      ],
+      "questions": [
+        "¿cómo paso de recorrido en anchura a profundidad cambiando una línea?",
+        "¿cómo encuentro todos los caminos entre dos nodos en anchura?",
+        "¿por qué falla un recorrido en profundidad que descarta los visitados al apilar?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/practica-4-7.html#dificultad-3": {
+      "hash": "1d4afc62fc6f42",
+      "words": [
+        "correlativas",
+        "prerrequisitos de materias",
+        "plan de estudios",
+        "detectar un ciclo",
+        "grafo dirigido acíclico",
+        "cycle detection",
+        "dependencias circulares",
+        "misioneros y caníbales",
+        "cruzar el río",
+        "grafo implícito",
+        "espacio de estados",
+        "vecinos que se calculan"
+      ],
+      "questions": [
+        "¿cómo sé si un grafo dirigido tiene un ciclo?",
+        "¿cómo obtengo todas las materias que hay que aprobar antes de una?",
+        "¿cómo resuelvo misioneros y caníbales como búsqueda en un grafo?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html": {
+      "hash": "087091d6e6c875",
+      "words": [
+        "datos hechos de campos",
+        "datos con varias formas",
+        "registros",
+        "variantes",
+        "record",
+        "struct",
+        "tipo suma",
+        "círculo o rectángulo",
+        "número o error",
+        "no mirar adentro del dato",
+        "interfaz y representación",
+        "tipos de datos definidos por el usuario"
+      ],
+      "questions": [
+        "¿cómo guardo un dato con varios campos, como un empleado?",
+        "¿cómo represento un dato que puede ser de una clase o de otra?",
+        "¿qué es un registro en scheme?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html#cambiar-un-campo-es-construir-otro-registro": {
+      "hash": "1055434f88b7d8",
+      "words": [
+        "modificar un campo",
+        "actualizar un registro",
+        "registro nuevo con un campo distinto",
+        "inmutabilidad",
+        "immutable update",
+        "sin set!",
+        "copiar los demás campos",
+        "mover un punto",
+        "escalar un punto",
+        "cambiar el título de un libro",
+        "el original no cambia",
+        "cadddr",
+        "equal?",
+        "eq?"
+      ],
+      "questions": [
+        "¿cómo cambio un campo de un registro sin modificarlo?",
+        "¿cómo muevo un punto si no puedo usar set!?",
+        "¿por qué el registro original sigue igual?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html#lo-que-viene": {
+      "hash": "124cebcd805940",
+      "words": [
+        "práctica de registros",
+        "ejercicios de registros y variantes",
+        "representaciones intercambiables",
+        "registro que guarda un total",
+        "mazo de cartas",
+        "semáforo",
+        "fechas",
+        "racionales y polinomios"
+      ],
+      "questions": ["¿dónde practico registros y variantes?", "¿qué ejercicios hay sobre registros?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html#primero-lo-que-se-le-pregunta": {
+      "hash": "0fe66e9bc28198",
+      "words": [
+        "interfaz de un dato",
+        "representación de un dato",
+        "separar uso y almacenamiento",
+        "abstracción de datos",
+        "data abstraction",
+        "tipo abstracto de datos",
+        "tad",
+        "juego de dos montones de fichas",
+        "nim",
+        "estado del juego",
+        "cambiar la representación sin tocar el programa",
+        "quotient",
+        "remainder",
+        "dos datos en un número"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre la interfaz y la representación de un dato?",
+        "¿cómo cambio la forma de guardar un dato sin cambiar el resto del programa?",
+        "¿cómo guardo el estado de un juego?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html#registros": {
+      "hash": "0ea28b1a447565",
+      "words": [
+        "lista etiquetada",
+        "dato con campos",
+        "constructor",
+        "selector",
+        "predicado de tipo",
+        "record",
+        "struct",
+        "tupla",
+        "regla de oro",
+        "no usar car y cdr fuera de los selectores",
+        "punto del plano",
+        "segmento",
+        "empleado",
+        "cadr",
+        "caddr"
+      ],
+      "questions": [
+        "¿cómo defino un registro con listas?",
+        "¿qué son el constructor, los selectores y el predicado?",
+        "¿cómo sé si un dato es un punto?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html#tipos-que-se-contienen-a-si-mismos": {
+      "hash": "1cae3fa1b981a1",
+      "words": [
+        "tipo recursivo",
+        "dato que contiene otro de su misma clase",
+        "recursive data type",
+        "definición recursiva de datos",
+        "cajas dentro de cajas",
+        "circuito de resistencias",
+        "serie y paralelo",
+        "plantilla por variante",
+        "null?",
+        "pair?",
+        "number?",
+        "puente a los árboles"
+      ],
+      "questions": [
+        "¿qué es un tipo recursivo?",
+        "¿cómo recorro un dato que tiene adentro otro del mismo tipo?",
+        "¿cómo calculo la resistencia de un circuito en serie y paralelo?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html#un-catalogo-con-tres-clases-de-articulos": {
+      "hash": "1726115bde6f78",
+      "words": [
+        "operaciones genéricas",
+        "despacho por etiqueta",
+        "dispatch on type",
+        "varias clases de datos",
+        "película libro o disco",
+        "catálogo de una tienda",
+        "etiqueta de tipo",
+        "case",
+        "cddddr",
+        "cadddr",
+        "polimorfismo",
+        "pattern matching"
+      ],
+      "questions": [
+        "¿cómo escribo una función que sirva para varias clases de datos?",
+        "¿cómo uso case para elegir según la etiqueta?",
+        "¿para qué sirve la etiqueta de un registro?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-1.html#variantes-un-numero-o-un-error": {
+      "hash": "1ab5cdf3582661",
+      "words": [
+        "devolver un error como dato",
+        "resultado que puede fallar",
+        "división por cero",
+        "variantes etiquetadas",
+        "tipo suma",
+        "either",
+        "maybe",
+        "option",
+        "unión etiquetada",
+        "tagged union",
+        "una cláusula por variante",
+        "number->string",
+        "symbol->string",
+        "string-append"
+      ],
+      "questions": [
+        "¿cómo hago que una función devuelva un error en vez de detener el programa?",
+        "¿cómo evito el error de dividir por cero?",
+        "¿cómo distingo si el resultado es un número o un error?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-2.html": {
+      "hash": "10a7787999afd2",
+      "words": [
+        "árbol binario",
+        "binary tree",
+        "dos subárboles",
+        "cuadro de un torneo",
+        "árbol de antepasados",
+        "contar nodos",
+        "altura de un árbol",
+        "reflejar un árbol",
+        "recorrer un árbol",
+        "una llamada recursiva por subárbol"
+      ],
+      "questions": [
+        "¿qué es un árbol binario?",
+        "¿cómo recorro un árbol con recursión?",
+        "¿en qué se diferencia un árbol de una lista?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-2.html#esconder-el-vacio-constructores-y-selectores": {
+      "hash": "0df5852f6cf788",
+      "words": [
+        "constructores de árbol",
+        "selectores de árbol",
+        "barrera de abstracción",
+        "crea-arbol",
+        "crea-hoja",
+        "arbol-raiz",
+        "arbol-izq",
+        "arbol-der",
+        "arbol-vacio?",
+        "contar nodos",
+        "buscar un valor en un árbol",
+        "pertenece al árbol",
+        "molde árbol",
+        "and",
+        "or"
+      ],
+      "questions": [
+        "¿cómo escribo código que sirva con '() y con nil como árbol vacío?",
+        "¿cómo cuento los nodos de un árbol?",
+        "¿cómo busco si un valor está en un árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-2.html#lo-que-viene": {
+      "hash": "0659099c0f281e",
+      "words": [
+        "práctica de árboles binarios",
+        "códigos de huffman",
+        "árbol balanceado",
+        "árbol completo",
+        "reconstruir un árbol desde sus recorridos",
+        "recorrido por niveles",
+        "dibujar un árbol",
+        "móviles",
+        "torneo"
+      ],
+      "questions": ["¿dónde practico árboles binarios?", "¿qué ejercicios hay sobre árboles binarios?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-2.html#medir-un-arbol": {
+      "hash": "003295abc8e5a5",
+      "words": [
+        "altura de un árbol",
+        "profundidad de un árbol",
+        "es hoja",
+        "contar hojas",
+        "sumar los valores de un árbol",
+        "tree height",
+        "max",
+        "altura del árbol vacío -1",
+        "cantidad de llamadas recursivas",
+        "árbol degenerado como lista",
+        "árbol lleno"
+      ],
+      "questions": [
+        "¿cómo calculo la altura de un árbol?",
+        "¿por qué el árbol vacío tiene altura -1?",
+        "¿cómo sumo todos los valores de un árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-2.html#recorrer-un-arbol": {
+      "hash": "1887cd15563595",
+      "words": [
+        "recorrido de un árbol",
+        "preorden",
+        "inorden",
+        "posorden",
+        "preorder",
+        "inorder",
+        "postorder",
+        "tree traversal",
+        "listar los nodos",
+        "árbol a lista",
+        "append",
+        "cons",
+        "inorden ordenado en árbol de búsqueda"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre preorden, inorden y posorden?",
+        "¿cómo paso los valores de un árbol a una lista?",
+        "¿por qué el inorden de un árbol de búsqueda sale ordenado?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-2.html#un-arbol-escrito-como-lista": {
+      "hash": "05b87602378231",
+      "words": [
+        "representar un árbol con listas",
+        "lista de tres elementos",
+        "valor izquierdo derecho",
+        "árbol vacío",
+        "nil",
+        "lista vacía como árbol vacío",
+        "raíz",
+        "hoja",
+        "hijos de un nodo",
+        "es un árbol",
+        "null?",
+        "list?",
+        "length",
+        "cadr",
+        "caddr"
+      ],
+      "questions": [
+        "¿cómo escribo un árbol binario como una lista?",
+        "¿el árbol vacío es '() o nil?",
+        "¿cómo sé si un dato es un árbol binario?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-2.html#un-arbol-nuevo-desde-otro": {
+      "hash": "1f45ba0cd7ad58",
+      "words": [
+        "espejo de un árbol",
+        "reflejar un árbol",
+        "invertir izquierdo y derecho",
+        "mirror tree",
+        "transformar un árbol",
+        "map sobre un árbol",
+        "elevar al cuadrado cada nodo",
+        "construir un árbol nuevo",
+        "el original no cambia",
+        "pensar en una capa",
+        "equal?"
+      ],
+      "questions": [
+        "¿cómo invierto un árbol intercambiando izquierda y derecha?",
+        "¿cómo aplico una operación a cada valor de un árbol?",
+        "¿cómo devuelvo un árbol nuevo sin modificar el original?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-3.html": {
+      "hash": "07818b6e60a1ff",
+      "words": [
+        "árbol binario de búsqueda",
+        "binary search tree",
+        "bst",
+        "abb",
+        "búsqueda binaria",
+        "buscar más rápido que en una lista",
+        "descartar la mitad",
+        "insertar en un árbol",
+        "construir un árbol desde una lista",
+        "ordenar con un árbol",
+        "costo de buscar"
+      ],
+      "questions": [
+        "¿cómo busco un valor sin recorrer toda la lista?",
+        "¿qué es un árbol binario de búsqueda?",
+        "¿cómo inserto un valor en un árbol ordenado?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-3.html#buscar-bajando-por-un-solo-lado": {
+      "hash": "00f681d0427f64",
+      "words": [
+        "buscar en un árbol de búsqueda",
+        "pertenece a un abb",
+        "búsqueda binaria",
+        "binary search",
+        "descartar la mitad del árbol",
+        "cuántos nodos visita",
+        "costo de buscar",
+        "árbol balanceado vs cadena",
+        "altura del árbol",
+        "eficiencia de árboles frente a listas",
+        "member en árbol",
+        "pertenece-abb?"
+      ],
+      "questions": [
+        "¿cómo busco un valor en un árbol binario de búsqueda?",
+        "¿por qué buscar en un abb es más rápido que en una lista?",
+        "¿de qué depende cuántas comparaciones hace la búsqueda?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-3.html#construir-desde-una-lista-y-ordenar": {
+      "hash": "1bcd1d811a1911",
+      "words": [
+        "armar un árbol desde una lista",
+        "lista a árbol de búsqueda",
+        "ordenar con un árbol",
+        "tree sort",
+        "ordenamiento por árbol",
+        "recorrido inorden",
+        "inorder",
+        "preorden",
+        "forma del árbol según el orden",
+        "árbol degenerado",
+        "acumulador",
+        "lista->abb",
+        "altura"
+      ],
+      "questions": [
+        "¿cómo construyo un árbol de búsqueda a partir de una lista?",
+        "¿por qué el recorrido inorden de un abb da la lista ordenada?",
+        "¿por qué el mismo conjunto da árboles de formas distintas?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-3.html#el-orden-como-promesa": {
+      "hash": "0e623033765a25",
+      "words": [
+        "árbol binario de búsqueda",
+        "abb",
+        "binary search tree",
+        "bst",
+        "menores a la izquierda mayores a la derecha",
+        "invariante del árbol",
+        "condición de orden en cada nodo",
+        "árbol ordenado",
+        "propiedad de búsqueda",
+        "subárbol izquierdo menor"
+      ],
+      "questions": [
+        "¿qué es un árbol binario de búsqueda?",
+        "¿alcanza con que cada hijo esté del lado correcto de su padre?",
+        "¿qué invariante cumple un abb?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-3.html#insertar-devuelve-un-arbol-nuevo": {
+      "hash": "01234dba0c7bc9",
+      "words": [
+        "insertar en un árbol de búsqueda",
+        "agregar un elemento al abb",
+        "insert bst",
+        "árbol nuevo sin modificar el viejo",
+        "estructura persistente",
+        "compartir nodos",
+        "copiar el camino",
+        "path copying",
+        "sin repetidos",
+        "conjunto como árbol",
+        "eq?",
+        "insertado"
+      ],
+      "questions": [
+        "¿cómo agrego un valor a un árbol binario de búsqueda sin modificarlo?",
+        "¿qué partes del árbol se copian al insertar y cuáles se comparten?",
+        "¿qué pasa si inserto un valor que ya está?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-3.html#lo-que-viene": {
+      "hash": "1f16719e74e6b3",
+      "words": [
+        "menor y mayor de un abb",
+        "sucesor",
+        "valores entre dos cotas",
+        "borrar de un árbol de búsqueda",
+        "árbol de altura mínima",
+        "árboles rojinegros",
+        "red-black tree"
+      ],
+      "questions": ["¿qué ejercicios hay sobre árboles binarios de búsqueda?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-4.html": {
+      "hash": "059139a393c195",
+      "words": [
+        "árbol n-ario",
+        "árbol con muchos hijos",
+        "cantidad variable de hijos",
+        "árbol general",
+        "rose tree",
+        "hijos en una lista",
+        "recursión mutua",
+        "árbol genealógico",
+        "árbol de directorios",
+        "carpetas y subcarpetas",
+        "caminos a las hojas"
+      ],
+      "questions": [
+        "¿cómo represento un árbol donde cada nodo tiene cualquier cantidad de hijos?",
+        "¿cómo recorro un árbol cuyos hijos están en una lista?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-4.html#caminos-de-la-raiz-a-las-hojas": {
+      "hash": "07b833d711fc74",
+      "words": [
+        "caminos de la raíz a las hojas",
+        "todos los caminos de un árbol",
+        "root to leaf paths",
+        "camino hasta un valor",
+        "ruta a un nodo",
+        "buscar en árbol n-ario",
+        "agregar la raíz adelante de cada camino",
+        "lista de listas",
+        "append",
+        "equal?",
+        "camino-hasta"
+      ],
+      "questions": [
+        "¿cómo obtengo todos los caminos de la raíz a cada hoja?",
+        "¿cómo encuentro el camino desde la raíz hasta un valor?",
+        "¿qué devuelvo si el valor no está en el árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-4.html#lo-que-viene": {
+      "hash": "19bb8b56e76d53",
+      "words": [
+        "ejercicios de árboles n-arios",
+        "posorden",
+        "reflejar un árbol",
+        "árbol de prefijos",
+        "trie",
+        "modelos de directorios de htdp",
+        "lista de materiales"
+      ],
+      "questions": ["¿qué ejercicios hay sobre árboles n-arios?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-4.html#un-arbol-de-directorios": {
+      "hash": "11dba80ebee794",
+      "words": [
+        "árbol de directorios",
+        "carpetas y archivos",
+        "sistema de archivos",
+        "file system",
+        "subcarpetas",
+        "tamaño total en bytes",
+        "buscar un archivo por nombre",
+        "niveles del árbol",
+        "htdp",
+        "crea-carpeta",
+        "crea-archivo"
+      ],
+      "questions": [
+        "¿cómo modelo carpetas con subcarpetas y archivos?",
+        "¿cómo calculo cuántos bytes ocupan todos los archivos de una carpeta?",
+        "¿cómo sé cuántas veces aparece un archivo en el árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-4.html#un-arbol-genealogico": {
+      "hash": "1028d282052c73",
+      "words": [
+        "árbol genealógico",
+        "descendientes",
+        "hijos y nietos",
+        "family tree",
+        "generaciones",
+        "contar personas",
+        "registro persona con lista de hijos",
+        "persona y lista de personas",
+        "cddddr",
+        "cadddr",
+        "max"
+      ],
+      "questions": [
+        "¿cómo represento los descendientes de una persona?",
+        "¿cómo cuento cuántas generaciones tiene un árbol genealógico?",
+        "¿cómo cuento las personas de un árbol de descendientes?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-4.html#un-nodo-y-la-lista-de-sus-hijos": {
+      "hash": "0b43aa08b6999c",
+      "words": [
+        "bosque",
+        "lista de árboles",
+        "forest",
+        "funciones mutuamente recursivas",
+        "dos funciones que se llaman entre sí",
+        "mutual recursion",
+        "hoja n-aria",
+        "no hay árbol n-ario vacío",
+        "contar nodos",
+        "notación de l-99",
+        "crea-nodo",
+        "nodo-hijos",
+        "nodo-hoja?",
+        "list-ref"
+      ],
+      "questions": [
+        "¿qué es un bosque en un árbol n-ario?",
+        "¿cómo escribo dos funciones que se llaman entre sí para recorrer un árbol?",
+        "¿por qué un árbol n-ario no puede estar vacío?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-5.html": {
+      "hash": "19c842f064cf77",
+      "words": [
+        "listas anidadas",
+        "lista de listas",
+        "nested lists",
+        "lista dentro de lista",
+        "árbol sin barrera",
+        "recursión sobre car y cdr",
+        "recursión doble",
+        "deep recursion",
+        "contar átomos",
+        "aplanar",
+        "profundidad de una lista",
+        "the little schemer"
+      ],
+      "questions": ["¿cómo recorro una lista que tiene listas adentro?", "¿por qué una lista anidada es un árbol?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-5.html#aplanar": {
+      "hash": "0e1bdb43858b7f",
+      "words": [
+        "aplanar una lista",
+        "flatten",
+        "sacar los paréntesis interiores",
+        "quitar sublistas",
+        "lista plana de átomos",
+        "aplanar a cualquier profundidad",
+        "aplanar sin append",
+        "acumulador resto",
+        "l-99 problema 7",
+        "append",
+        "cons",
+        "aplanada"
+      ],
+      "questions": [
+        "¿cómo convierto una lista anidada en una lista plana?",
+        "¿cómo aplano una lista sin usar append?",
+        "¿qué pasa con una lista vacía dentro de la lista al aplanar?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-5.html#lo-que-viene": {
+      "hash": "00461250e26f56",
+      "words": [
+        "ejercicios de listas anidadas",
+        "xml como s-expresiones",
+        "json como s-expresiones",
+        "pares con punto",
+        "matrices como listas de filas"
+      ],
+      "questions": ["¿qué ejercicios hay sobre listas anidadas?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-5.html#profundidad": {
+      "hash": "056c85da3d28a9",
+      "words": [
+        "profundidad de una lista",
+        "nivel de anidamiento",
+        "cuántos paréntesis encierran",
+        "depth",
+        "nesting depth",
+        "máxima profundidad",
+        "dónde va el +1",
+        "max",
+        "traza de profundidad",
+        "profundidad vs altura"
+      ],
+      "questions": [
+        "¿cómo calculo cuántos niveles de paréntesis tiene una lista?",
+        "¿por qué se suma uno al bajar al car y no al cdr?",
+        "¿qué profundidad tiene una lista vacía?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-5.html#sustituir-a-cualquier-profundidad": {
+      "hash": "131d0d9d42b1a9",
+      "words": [
+        "reemplazar un átomo en todos los niveles",
+        "sustituir en lista anidada",
+        "subst",
+        "subst*",
+        "replace deep",
+        "conservar la forma de la lista",
+        "cons en vez de append",
+        "reemplazar variable por expresión",
+        "equal?",
+        "sustituida"
+      ],
+      "questions": [
+        "¿cómo reemplazo un elemento en todos los niveles de una lista anidada?",
+        "¿por qué sustituir conserva los paréntesis y aplanar no?",
+        "¿cómo cambio una variable por un número dentro de una expresión?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-5.html#una-lista-con-listas-adentro": {
+      "hash": "14838feb6a53fe",
+      "words": [
+        "s-expresión",
+        "s-expression",
+        "átomo",
+        "lista anidada como árbol",
+        "hojas son los átomos",
+        "contar átomos a cualquier profundidad",
+        "contar hojas",
+        "count leaves",
+        "cajas y punteros",
+        "tres preguntas: vacía, átomo, lista",
+        "atomo?",
+        "pair?",
+        "null?",
+        "car",
+        "cdr"
+      ],
+      "questions": [
+        "¿qué es una s-expresión?",
+        "¿cómo cuento los átomos de una lista con sublistas?",
+        "¿cómo se dibuja una lista anidada como árbol?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-6.html": {
+      "hash": "0c04fa0733eceb",
+      "words": [
+        "expresiones aritméticas",
+        "árbol de expresión",
+        "expression tree",
+        "evaluar una cuenta",
+        "intérprete",
+        "notación posfija",
+        "calculadora de pila",
+        "tabla de verdad",
+        "operadores y operandos",
+        "maclennan"
+      ],
+      "questions": [
+        "¿cómo represento una cuenta aritmética como un árbol?",
+        "¿cómo empiezo a escribir un intérprete de expresiones?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-6.html#de-arbol-a-posfija": {
+      "hash": "1637c598b2796a",
+      "words": [
+        "notación posfija",
+        "notación polaca inversa",
+        "reverse polish notation",
+        "postfix",
+        "calculadora de pila",
+        "recorrido en posorden",
+        "postorder",
+        "pasar una expresión a posfija",
+        "operador después de los operandos",
+        "sin append",
+        "acumulador",
+        "append",
+        "posfija-sobre"
+      ],
+      "questions": [
+        "¿cómo paso un árbol de expresión a notación posfija?",
+        "¿cómo armo la posfija sin usar append?",
+        "¿qué tiene que ver la posfija con una calculadora de pila?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-6.html#el-valor-de-una-expresion": {
+      "hash": "1d97b73b0f5d2f",
+      "words": [
+        "evaluar una expresión",
+        "calcular el valor de un árbol de expresión",
+        "evaluador",
+        "eval aritmético",
+        "calculadora",
+        "despachar por operador",
+        "estructura del dominio",
+        "error con cdr en vez de cadr",
+        "case",
+        "cddr",
+        "value"
+      ],
+      "questions": [
+        "¿cómo calculo el valor de una expresión aritmética guardada como lista?",
+        "¿por qué falla usar cdr para tomar el operando?",
+        "¿cómo elijo la operación según el símbolo del operador?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-6.html#expresiones-logicas-y-su-tabla-de-verdad": {
+      "hash": "17ce7c7e732fdf",
+      "words": [
+        "tabla de verdad",
+        "fórmula lógica",
+        "expresión booleana",
+        "conectivos y o no",
+        "truth table",
+        "evaluar una fórmula",
+        "sustituir variables por #t o #f",
+        "lógica proposicional",
+        "l-99 problema 47",
+        "case",
+        "and",
+        "or",
+        "not",
+        "boolean?"
+      ],
+      "questions": [
+        "¿cómo calculo la tabla de verdad de una fórmula?",
+        "¿cómo evalúo una expresión lógica con variables?",
+        "¿cómo represento una fórmula con y, o, no como lista?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-6.html#lo-que-viene": {
+      "hash": "1d696c9a4b7885",
+      "words": [
+        "calculadora infija",
+        "prefija e infija",
+        "gramática y reconocedor",
+        "evaluador de expresiones",
+        "entorno de variables"
+      ],
+      "questions": [
+        "¿qué ejercicios hay sobre expresiones aritméticas?",
+        "¿dónde se sigue con el evaluador de expresiones?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-6.html#tres-notaciones-un-arbol": {
+      "hash": "1938fa40f1ab42",
+      "words": [
+        "notación infija",
+        "notación prefija",
+        "notación posfija",
+        "notación polaca",
+        "polaca inversa",
+        "rpn",
+        "precedencia de operadores",
+        "gramática de expresiones",
+        "bnf",
+        "preorden posorden inorden",
+        "barrera de abstracción",
+        "crea-operacion",
+        "operador",
+        "primer-operando",
+        "number?"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre notación infija, prefija y posfija?",
+        "¿por qué la notación polaca no necesita paréntesis?",
+        "¿qué listas son expresiones aritméticas válidas?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-7.html": {
+      "hash": "1b59c399620335",
+      "words": [
+        "grafos",
+        "graph",
+        "nodos y aristas",
+        "ciclos",
+        "red de páginas",
+        "grafo dirigido",
+        "lista de visitados",
+        "no entrar en un ciclo",
+        "recorrido en profundidad y anchura",
+        "camino más corto",
+        "laberinto"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre un árbol y un grafo?",
+        "¿cómo recorro un grafo sin quedarme en un ciclo?",
+        "¿cómo represento un grafo en scheme?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-7.html#alcanzables-y-un-camino": {
+      "hash": "19cebb9cbb93b9",
+      "words": [
+        "nodos alcanzables",
+        "buscar un camino",
+        "vuelta atrás",
+        "backtracking",
+        "path finding",
+        "hay camino entre dos nodos",
+        "evitar nodos ya pasados",
+        "devolver #f si no hay",
+        "memq",
+        "eq?"
+      ],
+      "questions": [
+        "¿cómo encuentro un camino entre dos nodos de un grafo?",
+        "¿qué es la vuelta atrás o backtracking?",
+        "¿cómo sé a qué nodos se llega desde uno?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-7.html#aristas-con-datos": {
+      "hash": "1e9874079b284e",
+      "words": [
+        "aristas con datos",
+        "grafo con pesos",
+        "aristas rotuladas",
+        "weighted graph",
+        "transiciones entre estados",
+        "proceso productivo",
+        "costo y tiempo",
+        "secuencia de actividades válida",
+        "lista de aristas",
+        "autómata"
+      ],
+      "questions": [
+        "¿cómo represento un grafo cuyas aristas tienen costo o distancia?",
+        "¿cómo verifico que una secuencia de actividades lleva de un estado a otro?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-7.html#lo-que-viene": {
+      "hash": "0eb4166d8735db",
+      "words": [
+        "ejercicios de grafos",
+        "coloreo de grafos",
+        "prerrequisitos de materias",
+        "misioneros y caníbales",
+        "detectar un ciclo"
+      ],
+      "questions": ["¿qué ejercicios hay sobre grafos?", "¿qué viene después del capítulo de árboles y grafos?"]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-7.html#recorrer-en-anchura": {
+      "hash": "1319dec45001f9",
+      "words": [
+        "recorrido en anchura",
+        "breadth-first search",
+        "bfs",
+        "cola",
+        "queue",
+        "pila",
+        "stack",
+        "fifo",
+        "por niveles",
+        "camino más corto",
+        "camino con menos pasos",
+        "laberinto",
+        "append",
+        "reverse"
+      ],
+      "questions": [
+        "¿cómo recorro un grafo en anchura?",
+        "¿cómo encuentro el camino más corto en un grafo?",
+        "¿qué diferencia hay entre una cola y una pila en un recorrido?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-7.html#recorrer-en-profundidad": {
+      "hash": "170719c9b15c33",
+      "words": [
+        "recorrido en profundidad",
+        "depth-first search",
+        "dfs",
+        "nodos visitados",
+        "recursión que no termina",
+        "ciclo infinito",
+        "recursión generativa",
+        "visitados como argumento",
+        "memq",
+        "append",
+        "l-99 problema 87"
+      ],
+      "questions": [
+        "¿por qué mi recorrido de un grafo no termina?",
+        "¿cómo recorro un grafo en profundidad sin repetir nodos?",
+        "¿cómo llevo los nodos visitados sin modificar nada?"
+      ]
+    },
+    "parte-1/capitulo-04-arboles-y-grafos/seccion-4-7.html#un-grafo-como-tabla": {
+      "hash": "1fe111783b1e13",
+      "words": [
+        "lista de adyacencia",
+        "adjacency list",
+        "lista de aristas",
+        "vecinos de un nodo",
+        "grafo dirigido y no dirigido",
+        "representar un grafo",
+        "camino y ciclo",
+        "edges",
+        "assq",
+        "memq",
+        "función finita"
+      ],
+      "questions": [
+        "¿cómo represento un grafo como lista?",
+        "¿cómo obtengo los vecinos de un nodo?",
+        "¿cómo paso de una lista de aristas a una lista de adyacencia?"
       ]
     }
   }

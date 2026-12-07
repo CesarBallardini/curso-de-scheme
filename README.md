@@ -25,10 +25,9 @@ los cita y se sigue su enfoque, y no se los reproduce (ver `libros/README.md`).
 ## Estado
 
 Está construida la infraestructura (fase A): el sitio, los bloques ejecutables, la biblioteca del curso,
-los verificadores y la integración continua. El texto está en preparación: los capítulos 1, 2 y 3 de la
-Parte I están escritos y cerrados; del capítulo 4 están publicadas las secciones 4.1 a 4.3, y los
-capítulos 4 a 6 están planificados, con su catálogo en borrador; sus secciones se publican a medida
-que se escriben.
+los verificadores y la integración continua. El texto está en preparación: los capítulos 1 a 4 de la
+Parte I están escritos y cerrados, y los capítulos 5 y 6 están planificados, con su catálogo en
+borrador; sus secciones se publican a medida que se escriben.
 El plan del curso está en `plan/`.
 
 | Parte | Tema | Fuentes principales |
@@ -47,7 +46,9 @@ En Windows, los comandos se ejecutan desde Git Bash. No hace falta Node ni Guile
   la primera vez que la necesita: `tools/node/Dockerfile` agrega npm 12 a la imagen `node:24`,
   fijada por digest. Los únicos scripts de instalación que npm ejecuta son los de esbuild, aprobados
   con su versión en `allowScripts` (`package.json`);
-- Playwright y Chromium corren en la imagen `mcr.microsoft.com/playwright:v1.65.0-noble`;
+- Playwright y Chromium (para `make bdd`) corren en la imagen que construye
+  `tools/node-playwright/Dockerfile`: la de Node más el Chromium sin interfaz de Playwright y sus
+  bibliotecas, en la versión de `playwright` de `package.json`;
 - Guile Hoot 0.9.0 corre en la imagen que construye `hoot/Dockerfile`;
 - Racket 9.0 con R5RS (para `make racket`) corre en la imagen que construye
   `tools/node-racket/Dockerfile`: la de Node más Racket 9.0 mínimo y el paquete `r5rs-lib`, instalado
