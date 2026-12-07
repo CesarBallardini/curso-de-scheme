@@ -2,10 +2,10 @@
 
 ## Próximo paso
 
-**Estado al 7/12/2026.** Capítulos 1, 2 y 3 cerrados y en `main`. Capítulo 4 cerrado (catálogo
-`capitulo-04.md`; notas en `.progreso/seccion-4-*.md` y `cierre-capitulo-04.md`): 4.1 a 4.3 en
-`main` (PR #6 a #8), y 4.4 a 4.7 y el cierre en `feat/seccion-4-4`, sin commit. El capítulo 5 está
-en curso.
+**Estado al 7/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
+`capitulo-04.md`). Capítulo 5: la portada y la 5.1 «Funciones como valores» están en `main` (notas
+en `.progreso/seccion-5-1.md`). La 5.2 «Abstracción funcional» está escrita y verificada en
+`feat/capitulo-05`. La 5.3 está en curso.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar ni esperar fusiones: toma el valor por
@@ -25,43 +25,37 @@ cada una revisada antes de la siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: el capítulo 5, «Funciones de orden superior», sección 5.1 «Funciones como
-valores».** Si `.progreso/seccion-5-1.md` existe y no termina en `Done`, retomarla desde esa nota.
-La escribe un solo agente con el pedido estándar `.progreso/pedido-seccion.md` (N.M = 5.1,
-NN = 05), con notas en `.progreso/seccion-5-1.md` y la práctica (29 ítems) en hasta cinco tandas.
-Como es la primera sección del capítulo, también escribe su portada,
-`docs/parte-1/capitulo-05-funciones-de-orden-superior/index.md` (introducción, «Objetivos del
-capítulo», «Tiempo estimado» y `## Secciones` con 5.2 a 5.9 «en preparación», como la portada del
-capítulo 4 al escribir la 4.1), su bloque en la barra lateral, la fila del capítulo 5 de
-`docs/parte-1/index.md` («En preparación: sección 5.1») y el `next` de la 4.7 hacia la portada del
-capítulo 5. Después, 5.2 a 5.9, una por vez, y el cierre con `.progreso/pedido-cierre.md`.
+**Siguiente: la sección 5.3, «Secciones y currificación».** Si `.progreso/seccion-5-3.md` existe y
+no termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 5.3, NN = 05), con notas en `.progreso/seccion-5-3.md` y la
+práctica (26 ítems) en hasta cinco tandas. Después, 5.4 a 5.9 y el cierre del capítulo 5 con
+`.progreso/pedido-cierre.md` (que agrega `## Proyectos` a la portada).
 
-Lo que la 5.1 necesita, sin buscar:
+Lo que la 5.3 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: su introducción, «### 5.1 Funciones
-  como valores» (30 min de lectura; ★ 25 min), «Presupuesto» y las filas de «## 5.1»: 5 ejemplos
-  `texto` (`5-1-funciones-como-datos`, `5-1-dos-veces`, `5-1-de-cuadrados-a-map`,
-  `5-1-derivada`, `5-1-estrategias-de-nim`), 2 ★ (`5-1-01` `mapeo` propio y una transformación de
-  3.5 sin recursión, Formato 9; `5-1-02` predecir con funciones como argumento y resultado) y 29
-  de práctica (`5-1-03` a `5-1-31`).
-- **Semana 5** de este plan: el objetivo (reconocer los patrones de los capítulos 3 y 4 y
-  abstraerlos), la tabla de secciones, los recuadros Haskell / ML (las comprensiones en 5.4 y 5.9)
-  y la regla de que una solución de los capítulos 3 y 4 reescrita con orden superior cita el ítem
-  del 5 que lo hace. El capítulo presenta los proyectos 7 a 10 al final (5.9 e `index.md`).
-- **Nombres:** la regla del curso (una función se nombra por lo que devuelve; las conocidas, con
-  la traducción de su nombre: `filtrar`, `plegar`, `componer`); los del borrador (`mapeo`,
-  `mapeo-aplanado`, `insert-g`), confirmados por omisión.
-- **Enfoque:** MacLennan 6.1–6.2 (`map` sale de dos funciones concretas, `cuadrados` y
-  `duplicar-todos` de 3.5); `lambda` y `map` ya se vieron en 1.5 y 1.8: aquí son valores. Firmas
-  de orden superior en el contrato (2.8) con la notación de «Firmas» de `docs/notacion.md`
-  (`(t -> u)`). Recuadro Haskell / ML con `map :: (a -> b) -> [a] -> [b]` y OCaml.
-- **Promesas hacia el capítulo 5:** los capítulos 2 a 4 mandan muchas generalizaciones aquí
-  (tablas «Fuera» de `plan/catalogo-parte-1/capitulo-0{1,2,3,4}.md` y textos «capítulo 5»,
-  «sección 5.N»). Buscar «5.1» y «capítulo 5» en `docs/parte-1/` y `ejercicios/`, anotar las que
-  tocan a la 5.1 y cumplirlas; las de otras secciones quedan anotadas para ellas.
-- **Convenciones de los capítulos 3 y 4:** las de las notas de sus secciones («Decisiones»):
-  recuadro `tip`, Haskell / ML con OCaml, resaltado DOT con borde grueso naranja, nombres de tipo
-  en «Firmas».
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.3 Secciones y currificación»
+  (30 min de lectura; ★ 35 min) y las filas de «## 5.3»: 5 ejemplos `texto` (`5-3-fabricas`,
+  `5-3-secciones`, `5-3-currificar`, `5-3-aplica-si`, `5-3-ordenar-con-comparador`), 2 ★ (`5-3-01`
+  `selecciona`, FRSF, Formato 18; `5-3-02` L-99 P28, ordenar listas por longitud y por frecuencia
+  de longitud) y 26 de práctica (`5-3-03` a `5-3-28`).
+- **Enfoque:** MacLennan 6.5–6.6; *Concrete Abstractions* 5.3 (fábricas y números
+  autoverificables, en la práctica). Las secciones de MacLennan no existen en Scheme: se escriben
+  con `lambda` o con las dos funciones `seccion-izquierda` y `seccion-derecha`. Ordenar con un
+  comparador: el `sort` estable de la biblioteca y un ordenamiento por mezcla con el predicado
+  como argumento. Recuadro Haskell / ML: currificación de Haskell (`suma :: Int -> Int -> Int`,
+  `map (+ 1)`, secciones `(+ 1)`, `(2 *)`), y en ML/OCaml la versión currificada frente a la de
+  tuplas (`FRC-U4-c`).
+- **Lo que 5.1 y 5.2 dejaron fijado** (notas `.progreso/seccion-5-{1,2}.md`, «Decisiones»):
+  `mapeo`, `mapeo-aplanado`, `sumatoria`, `copias-juntadas`, `acumulado`, `insertado-segun`,
+  `antepuesto-a-cada-una`; la receta de abstracción (recuadro `tip`); la séptima regla de
+  «Reglas de la recursión» (el noveno mandamiento); tipos `natural-positivo`, `(o-falso t)` y la
+  firma `(-> a)`; nombres que evitan choques (`mapeado-por-niveles`, `agrupamientos`,
+  `e-por-la-serie`, `primero-o-defecto`, `tabulada`). 5-2-23 ya escribe `filtrar` y
+  `primero-que-cumple` como casos de `procesado` (la 5.4 lo cita).
+- **Promesas:** buscar «5.3» en `docs/parte-1/` y `ejercicios/` (por ejemplo `1-7-sumador`, que la
+  5.3 retoma como fábrica) y cumplir cada una.
+- **Encadenado:** el `next` de la 5.2 pasa a la 5.3; barra lateral; línea en `## Secciones` de la
+  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.3»).
 
 ## Marco
 
@@ -649,6 +643,22 @@ cuyos catálogos ya se cerraron, están solo aquí.
 - **Capítulo 5:** los nombres de las funciones tal como los traen los ítems del borrador
   (`mapeo-aplanado`, `insert-g` y los demás); P58 y P84 pasan de ★ a práctica; P83, P85 y P94 pasan
   de 5.8 a 5.9 (la tabla de `l-99.md` queda con 2 ★: P28 y P48).
+  - **Al escribir las secciones** (desde el 7/12/2026, modo autónomo, sin consulta):
+    - 5.1: `antepuesto-a-cada-una` (el nombre de 3-6-20) en lugar de `antepuesto-a-cada`; la
+      notación de firma `(-> a)` para un procedimiento sin argumentos (5-1-19), a agregar en
+      «Firmas» al cerrar el capítulo; la fila `(lambda x)` mal formada de una tabla
+      `;;; clasificar` va marcada `; contraejemplo`, porque `make pureza` la rechaza; DP-2.2-3
+      repite ML-6.3 y queda acreditada en 5-1-11; 5-1-26 (Monte Carlo) corre 1000–1500 pruebas
+      (unos 7 s en Hoot con el arranque de Docker), a revisar a mano si Verificar se siente lento;
+      `5-1-de-cuadrados-a-map` usa `cuadrados`, `mitades` y `sucesores` de 3.5 (no existe
+      `duplicar-todos`) y `length` en lugar del seno de MacLennan, para que los valores sean
+      exactos.
+    - 5.2: `copias-juntadas` (por `juntar-copias`) y `acumulado` (por el `combina` de la
+      cátedra); tipos nuevos `natural-positivo` y `(o-falso t)` en «Firmas»; 5-2-23 escribe
+      `filtrar` y `primero-que-cumple` antes de la 5.4, que la cita; lectura de 35–40 min contra
+      35; nombres que evitan choques: `mapeado-por-niveles`, `agrupamientos`, `e-por-la-serie`,
+      `primero-o-defecto`, `tabulada`; 5-2-14 muestra el desvío conocido `precision-inexacta`
+      (`exp`), fuera de las pruebas.
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
     `(primeros n f)`, nunca un flujo entero;
