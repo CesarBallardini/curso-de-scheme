@@ -82,9 +82,10 @@ página aparte para cada sección.
   `dos-veces`, que recibe y devuelve una función; de `cuadrados`, `mitades` y `sucesores` a
   `mapeo`, y las firmas de orden superior; la derivada como función que devuelve otra; estrategias
   de juego como funciones del estado.
-- 5.2 Abstracción funcional (en preparación): `lambda` sin nombre; extraer el patrón común de dos
-  funciones; sumatorias e `insert-g`; `map` sobre listas anidadas y sobre los hijos de un árbol
-  n-ario; las combinaciones.
+- [5.2 Abstracción funcional](./seccion-5-2.md): `lambda` sin nombre; la receta de abstracción,
+  que convierte en parámetros las diferencias entre dos funciones; `sumatoria`, `copias-juntadas`
+  e `insertado-segun`; `map` sobre listas anidadas y sobre los hijos de un árbol n-ario, sin la
+  función del bosque; las combinaciones de k elementos y `mapeo-aplanado`.
 - 5.3 Secciones y currificación (en preparación): fijar un argumento de una función; funciones de
   un argumento que devuelven funciones; ordenar con el comparador como argumento.
 - 5.4 Filtrar (en preparación): `filtrar`, que R5RS no trae, con la pregunta como argumento; las

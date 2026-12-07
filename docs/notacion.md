@@ -102,12 +102,14 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `numero` | los números |
 | `entero` | los enteros |
 | `natural` | los enteros exactos desde 0 |
+| `natural-positivo` | los enteros exactos desde 1 (sección 5.2) |
 | `booleano` | `#t` y `#f` |
 | `cadena`, `caracter`, `simbolo` | las cadenas, los caracteres y los símbolos |
 | `atomo` | lo que no es un par: números, booleanos, caracteres, cadenas, símbolos y la lista vacía (sección 1.6) |
 | `(lista-de t)` | las listas cuyos elementos son de tipo `t` |
 | `(lista-no-vacia-de t)` | las listas de `t` con al menos un elemento (sección 3.4) |
 | `(par-de t u)` | los pares con un `t` en el `car` y un `u` en el `cdr` |
+| `(o-falso t)` | un valor de tipo `t`, o `#f` cuando no hay ninguno, como lo que devuelve `member` (sección 5.2) |
 | `(t -> u)` | los procedimientos que reciben un `t` y devuelven un `u` |
 | `(conjunto-de t)` | las listas sin repetidos que representan un conjunto de `t` (sección 3.8) |
 | `(conjunto-ordenado-de t)` | los conjuntos de `t` escritos en orden creciente (sección 3.8) |

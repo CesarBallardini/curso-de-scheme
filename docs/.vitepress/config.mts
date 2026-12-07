@@ -528,6 +528,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "5.2 Abstracción funcional",
+                link: "/parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2",
+                items: [
+                  {
+                    text: "Práctica 5.2",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/practica-5-2",
+                  },
+                  {
+                    text: "Soluciones 5.2",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/soluciones-5-2",
+                  },
+                ],
+              },
             ],
           },
         ],
