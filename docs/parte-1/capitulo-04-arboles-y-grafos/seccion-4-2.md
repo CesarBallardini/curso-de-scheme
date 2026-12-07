@@ -3,8 +3,8 @@ prev:
   text: "4.1 Registros y variantes"
   link: /parte-1/capitulo-04-arboles-y-grafos/seccion-4-1
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "4.3 Árboles binarios de búsqueda"
+  link: /parte-1/capitulo-04-arboles-y-grafos/seccion-4-3
 ---
 
 # 4.2 Árboles binarios

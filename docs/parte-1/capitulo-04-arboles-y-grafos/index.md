@@ -78,8 +78,9 @@ página aparte para cada sección.
 - [4.2 Árboles binarios](./seccion-4-2.md): el árbol como lista `(valor izq der)`, con `'()` o
   `nil` como árbol vacío, escondidos detrás de constructores y selectores; la plantilla «Recursión
   sobre un árbol»; contar, medir la altura, reflejar y recorrer en preorden, inorden y posorden.
-- 4.3 Árboles binarios de búsqueda (en preparación): buscar bajando por una rama, insertar
-  devolviendo un árbol nuevo, y ordenar con un recorrido inorden.
+- [4.3 Árboles binarios de búsqueda](./seccion-4-3.md): el orden como invariante; buscar bajando
+  por un solo subárbol, con el costo medido por la altura; insertar devolviendo un árbol nuevo que
+  comparte con el viejo lo que no cambia; construir desde una lista y ordenar con el inorden.
 - 4.4 Árboles n-arios (en preparación): un nodo con la lista de sus hijos, la recursión mutua entre
   árbol y bosque, árboles genealógicos y de directorios.
 - 4.5 Listas anidadas como árboles (en preparación): las S-expresiones como árboles, aplanar,

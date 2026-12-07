@@ -415,7 +415,7 @@ dudosa o parcial. **ubicación** es una sección de la Parte I (`I N.M`), un pro
 | DP-Q7.1-4 | Diferencia entre una base de datos relacional y una funcional | bases de datos | pregunta | 2 | puro | DP-ej-funciones-como-relaciones | I 8 | pdf 263 |
 | DP-Q7.1-5 | Qué es un efecto lateral maligno | efectos | pregunta | 1 | puro | DP-ej-efectos-benignos-y-malignos | I 2.1 | pdf 263 |
 | DP-Q7.1-6 | De qué maneras se controla la evaluación y para qué | evaluación diferida | pregunta | 2 | puro | DP-ej-control-de-evaluacion | I 6.2 | pdf 263 |
-| DP-Q7.1-7 | Qué garantiza que la búsqueda en un grafo encuentre una solución si la hay | búsqueda completa | pregunta | 2 | puro | DP-ej-busqueda-en-grafos | I 4.3 | pdf 263 |
+| DP-Q7.1-7 | Qué garantiza que la búsqueda en un grafo encuentre una solución si la hay | búsqueda completa | pregunta | 2 | puro | DP-ej-busqueda-en-grafos | I 4.7 | pdf 263 |
 | DP-ej-ta-te-ti-que-aprende | Cuatro mejoras del jugador de ta-te-ti: aprender de las derrotas, recordar mejor, jugar mejor y estorbar al rival | juego con aprendizaje | ejemplo | 3 | **azar**; memoria como argumento | DP-ej-ta-te-ti; WFM-ej-minimax [?] | III | pdf 264–276 |
 
 ### Capítulo 8 — Adult Things
