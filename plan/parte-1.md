@@ -4,8 +4,8 @@
 
 **Estado al 7/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
 `capitulo-04.md`). Capítulo 5: la portada y la 5.1 «Funciones como valores» están en `main` (notas
-en `.progreso/seccion-5-1.md`). La 5.2 «Abstracción funcional» está escrita y verificada en
-`feat/capitulo-05`. La 5.3 está en curso.
+en `.progreso/seccion-5-1.md`), y también la 5.2 «Abstracción funcional». La 5.3 «Secciones y
+currificación» está escrita y verificada en `feat/seccion-5-3`. La 5.4 sigue.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar ni esperar fusiones: toma el valor por
@@ -25,37 +25,34 @@ cada una revisada antes de la siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 5.3, «Secciones y currificación».** Si `.progreso/seccion-5-3.md` existe y
-no termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
-`.progreso/pedido-seccion.md` (N.M = 5.3, NN = 05), con notas en `.progreso/seccion-5-3.md` y la
-práctica (26 ítems) en hasta cinco tandas. Después, 5.4 a 5.9 y el cierre del capítulo 5 con
+**Siguiente: la sección 5.4, «Filtrar».** Si `.progreso/seccion-5-4.md` existe y no termina en
+`Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 5.4, NN = 05), con notas en `.progreso/seccion-5-4.md` y la
+práctica (21 ítems) en hasta cinco tandas. Después, 5.5 a 5.9 y el cierre del capítulo 5 con
 `.progreso/pedido-cierre.md` (que agrega `## Proyectos` a la portada).
 
-Lo que la 5.3 necesita, sin buscar:
+Lo que la 5.4 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.3 Secciones y currificación»
-  (30 min de lectura; ★ 35 min) y las filas de «## 5.3»: 5 ejemplos `texto` (`5-3-fabricas`,
-  `5-3-secciones`, `5-3-currificar`, `5-3-aplica-si`, `5-3-ordenar-con-comparador`), 2 ★ (`5-3-01`
-  `selecciona`, FRSF, Formato 18; `5-3-02` L-99 P28, ordenar listas por longitud y por frecuencia
-  de longitud) y 26 de práctica (`5-3-03` a `5-3-28`).
-- **Enfoque:** MacLennan 6.5–6.6; *Concrete Abstractions* 5.3 (fábricas y números
-  autoverificables, en la práctica). Las secciones de MacLennan no existen en Scheme: se escriben
-  con `lambda` o con las dos funciones `seccion-izquierda` y `seccion-derecha`. Ordenar con un
-  comparador: el `sort` estable de la biblioteca y un ordenamiento por mezcla con el predicado
-  como argumento. Recuadro Haskell / ML: currificación de Haskell (`suma :: Int -> Int -> Int`,
-  `map (+ 1)`, secciones `(+ 1)`, `(2 *)`), y en ML/OCaml la versión currificada frente a la de
-  tuplas (`FRC-U4-c`).
-- **Lo que 5.1 y 5.2 dejaron fijado** (notas `.progreso/seccion-5-{1,2}.md`, «Decisiones»):
-  `mapeo`, `mapeo-aplanado`, `sumatoria`, `copias-juntadas`, `acumulado`, `insertado-segun`,
-  `antepuesto-a-cada-una`; la receta de abstracción (recuadro `tip`); la séptima regla de
-  «Reglas de la recursión» (el noveno mandamiento); tipos `natural-positivo`, `(o-falso t)` y la
-  firma `(-> a)`; nombres que evitan choques (`mapeado-por-niveles`, `agrupamientos`,
-  `e-por-la-serie`, `primero-o-defecto`, `tabulada`). 5-2-23 ya escribe `filtrar` y
-  `primero-que-cumple` como casos de `procesado` (la 5.4 lo cita).
-- **Promesas:** buscar «5.3» en `docs/parte-1/` y `ejercicios/` (por ejemplo `1-7-sumador`, que la
-  5.3 retoma como fábrica) y cumplir cada una.
-- **Encadenado:** el `next` de la 5.2 pasa a la 5.3; barra lateral; línea en `## Secciones` de la
-  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.3»).
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.4 Filtrar» (25 min de lectura;
+  ★ 15 min) y las filas de «## 5.4»: 3 ejemplos `texto` (`5-4-filtrar`, `5-4-alguno-y-todos`,
+  `5-4-arboles-balanceados`, L-99 P55 con las funciones de árboles de 4.2), 1 ★ (`5-4-01`
+  `partir`, las particiones del ordenamiento rápido, y el filtro opuesto, con `filtrar` y sin
+  recursión, Formato 9) y 21 de práctica (`5-4-02` a `5-4-22`).
+- **Enfoque:** MacLennan 6.7, `filtrar` como arquetipo, con sus lemas; tres funciones de primer
+  orden (positivos, pares, mayores que un tope) llevan a `filtrar`; `alguno?` y `todos?`; generar
+  y filtrar. FRBA-M5 da la motivación (deudores, palíndromos, facturas grandes). Recuadro Haskell /
+  ML: `filter`, `any`, `all`, `takeWhile` y **listas por comprensión** (`[f x | x <- xs, p x]` es
+  `map f (filter p xs)`; FRBA08-G2-4.1..4.5 y PY-fa22-lab12.list-comp-func).
+- **Lo que 5.1 a 5.3 dejaron fijado** (notas `.progreso/seccion-5-{1,2,3}.md`, «Decisiones»):
+  `mapeo`, `mapeo-aplanado`, `sumatoria`, `acumulado`, `insertado-segun`; 5-2-23 ya escribe
+  `filtrar` y `primero-que-cumple` como casos de `procesado`, y 5-2-17 usa `filtrar` y `alguno?`:
+  la 5.4 los cita y no los contradice. De la 5.3: las fábricas de predicados van sin `?`
+  (`mayor-que`, `igual-a`), `seccion-izquierda` y `seccion-derecha`, `currificar`,
+  `ordenada-por-mezcla-segun`; el dilema del prisionero usa `coopera`/`traiciona` y la historia
+  con la jugada más reciente primero (lo sigue 5-4-11).
+- **Promesas:** buscar «5.4» en `docs/parte-1/` y `ejercicios/` y cumplir cada una.
+- **Encadenado:** el `next` de la 5.3 pasa a la 5.4; barra lateral; línea en `## Secciones` de la
+  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.4»).
 
 ## Marco
 
@@ -659,6 +656,15 @@ cuyos catálogos ya se cerraron, están solo aquí.
       35; nombres que evitan choques: `mapeado-por-niveles`, `agrupamientos`, `e-por-la-serie`,
       `primero-o-defecto`, `tabulada`; 5-2-14 muestra el desvío conocido `precision-inexacta`
       (`exp`), fuera de las pruebas.
+    - 5.3: las fábricas de predicados van sin `?` (`mayor-que`, `igual-a`, como `al-menos-temas`
+      de 5-1-08); `currificar`, `descurrificar` y `voltear` en infinitivo, como `filtrar`; el
+      ordenamiento del ejemplo es `ordenada-por-mezcla-segun` (no `ordenada-segun`, demasiado
+      cerca de `ordenada-segun?` de 5-3-11), y la fila 5-8-25 del borrador pasa a ese nombre; el
+      `selecciona` de FRSF es `quienes-hacen`; el dilema del prisionero usa `coopera`/`traiciona`
+      (como 3-2-18) y la historia con la jugada más reciente primero, a seguir en 5-4-11, 5-5-12 y
+      5-6-21; FT98-PS2-C9 es `merge2` (recorrido paralelo), no una fusión ordenada, y su fila del
+      banco `mit-6001.md` se corrigió; `k-curry` (una macro) es `parcialmente-aplicada`, sin macro;
+      5-3-13 suma dos filas `clasificar`.
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
     `(primeros n f)`, nunca un flujo entero;

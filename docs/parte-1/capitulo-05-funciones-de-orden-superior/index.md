@@ -86,8 +86,10 @@ página aparte para cada sección.
   que convierte en parámetros las diferencias entre dos funciones; `sumatoria`, `copias-juntadas`
   e `insertado-segun`; `map` sobre listas anidadas y sobre los hijos de un árbol n-ario, sin la
   función del bosque; las combinaciones de k elementos y `mapeo-aplanado`.
-- 5.3 Secciones y currificación (en preparación): fijar un argumento de una función; funciones de
-  un argumento que devuelven funciones; ordenar con el comparador como argumento.
+- [5.3 Secciones y currificación](./seccion-5-3.md): fábricas de procedimientos que devuelven
+  funciones armadas con sus datos; secciones, que fijan un argumento de una función de dos
+  (`seccion-izquierda` y `seccion-derecha`); `currificar` y la aplicación parcial; `aplicada-si`;
+  ordenar con el comparador como argumento, con una mezcla estable y con `sort`.
 - 5.4 Filtrar (en preparación): `filtrar`, que R5RS no trae, con la pregunta como argumento; las
   listas por comprensión de Haskell.
 - 5.5 Componer y construir (en preparación): `componer`; aplicar varias funciones al mismo
