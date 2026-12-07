@@ -436,6 +436,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "4.3 Árboles binarios de búsqueda",
+                link: "/parte-1/capitulo-04-arboles-y-grafos/seccion-4-3",
+                items: [
+                  {
+                    text: "Práctica 4.3",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/practica-4-3",
+                  },
+                  {
+                    text: "Soluciones 4.3",
+                    link: "/parte-1/capitulo-04-arboles-y-grafos/soluciones-4-3",
+                  },
+                ],
+              },
             ],
           },
         ],

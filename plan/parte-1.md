@@ -2,60 +2,71 @@
 
 ## Próximo paso
 
-**Estado al 6/12/2026.** Capítulos 1, 2 y 3 cerrados y en `main`. Capítulo 4: la 4.1 «Registros y
-variantes» y la portada están en `main` (PR #6). La 4.2 «Árboles binarios» está escrita y
-verificada (`make check` pasa; notas en `.progreso/seccion-4-2.md`) en la rama
-`feat/seccion-4-2`, para que el autor haga commit y la fusione.
+**Estado al 6/12/2026.** Capítulos 1, 2 y 3 cerrados y en `main`. Capítulo 4: la portada, la 4.1
+«Registros y variantes» (PR #6) y la 4.2 «Árboles binarios» (PR #7) están en `main`. La 4.3
+«Árboles binarios de búsqueda» está escrita y verificada (`make check` pasa; notas en
+`.progreso/seccion-4-3.md`) en la rama `feat/seccion-4-3`, para que el autor haga commit y la
+fusione.
 
-**Siguiente: la sección 4.3, «Árboles binarios de búsqueda»,** en su propia rama,
-`feat/seccion-4-3`, creada desde `main` después de fusionar la 4.2. Si
-`.progreso/seccion-4-3.md` existe y no termina en `Done`, retomarla desde esa nota. La escribe un
-solo agente que sigue `.progreso/brief-seccion.md` entero (N.M = 4.3, NN = 04) y lleva sus notas en
-`.progreso/seccion-4-3.md`; se revisa antes de empezar la 4.4. Después, una sección por vez hasta
-la 4.7, cada una en su rama, y al final el cierre del capítulo 4, como el del 3
-(`.progreso/cierre-capitulo-03.md`).
+**Siguiente: la sección 4.4, «Árboles n-arios»,** en su propia rama, `feat/seccion-4-4`, creada
+desde `main` después de fusionar la 4.3 (o desde `feat/seccion-4-3` ya empujada, si todavía no se
+fusionó). Si `.progreso/seccion-4-4.md` existe y no termina en `Done`, retomarla desde esa nota.
+La escribe un solo agente que sigue `.progreso/brief-seccion.md` entero (N.M = 4.4, NN = 04) y
+lleva sus notas en `.progreso/seccion-4-4.md`; se revisa antes de empezar la 4.5. Después, una
+sección por vez hasta la 4.7, cada una en su rama, y al final el cierre del capítulo 4, como el
+del 3 (`.progreso/cierre-capitulo-03.md`).
 
-Lo que la 4.3 necesita, sin buscar:
+Lo que la 4.4 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-04.md`: «### 4.3 Árboles binarios de
-  búsqueda» (contenido, enfoque, diagramas: 25 min de lectura y 15 min de ★) y las filas de
-  «## 4.3»: 3 ejemplos `texto` (`4-3-buscar`, `4-3-insertar` con el diagrama de la estructura
-  compartida, `4-3-construir-y-ordenar`, L-99 P57), 1 ★ (`4-3-01` ¿es un ABB?) y 11 de práctica
-  (`4-3-02` a `4-3-12`). `UA-P08-E7` tiene su segunda parte en `4-3-insertar` (la primera está en
-  4-2-10). La práctica es corta: un solo agente basta; si conviene, hasta cinco tandas paralelas
-  con notas `.progreso/seccion-4-3-tanda-x.md`, como en la 4.2.
-- **Lo que 4.2 dejó fijado** (`.progreso/seccion-4-2.md`, «Decisiones»): la interfaz del árbol
-  binario es `arbol-vacio` (un valor), `arbol-vacio?`, `crea-arbol r i d`, `crea-hoja`,
-  `arbol-raiz`, `arbol-izq`, `arbol-der`, con representación `(valor izq der)` y `'()` por lo
-  general; nada de `car`/`cdr` fuera de los selectores (recuadro `tip`); la altura del árbol vacío
-  es −1 y la de una hoja 0; los niveles empiezan en 1 en la raíz; `(arbol-de t)` en «Firmas» de
-  `docs/notacion.md`. Ejemplos con nombres que la 4.3 puede reusar: `cantidad-nodos`,
-  `pertenece-arbol?`, `altura`, `inorden`, `preorden-sobre` (el «sobre» que evita `append`). Las
-  pruebas de los ★ se repiten con `'nil` como árbol vacío, para que Verificar note el código que
-  pregunta `null?` en vez de usar los selectores.
-- **Promesas de la 4.2 a la 4.3:** `seccion-4-2.md` (l. ~420 y ~440: buscar bajando por un solo
-  lado), `soluciones-4-2.md` (l. ~334, ~665, ~848, ~874, ~1284 y ~1727: buscar e insertar en un
-  ABB, el inorden ordenado). Buscar «4.3» en las páginas de la 4.2 y cumplir cada una.
-- **Encadenado:** la 4.3 sigue a la 4.2 (el `next` de la 4.2 pasa de `/notacion` a la 4.3) y va a
-  `/notacion` hasta que exista la 4.4. Barra lateral en `docs/.vitepress/config.mts`, bajo el
-  capítulo 4; línea de la 4.3 en `## Secciones` de la portada; fila del capítulo 4 de
-  `docs/parte-1/index.md` («En preparación: secciones 4.1 a 4.3»).
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-04.md`: «### 4.4 Árboles n-arios»
+  (contenido, enfoque, diagramas: 35 min de lectura y 10 min de ★) y las filas de «## 4.4»: 4
+  ejemplos `texto` (`4-4-arbol-y-bosque`, `4-4-genealogia`, `4-4-directorios`, `4-4-caminos`), 1 ★
+  (`4-4-01` longitud de camino interna, L-99 P71) y 29 de práctica (`4-4-02` a `4-4-30`). La
+  práctica es larga: hasta cinco tandas paralelas, con notas `.progreso/seccion-4-4-tanda-x.md`,
+  brief y pedidos como en la 4.2 (`.progreso/seccion-4-2-brief-tandas.md` y
+  `-pedidos-tandas.md`).
+- **El árbol n-ario** es siempre `(valor hijo …)`, con la hoja `(a)` (decisión del capítulo 4); la
+  abreviatura de L-99 (hoja = símbolo) queda como variante de P70B en 4-4-02. Recursión mutua
+  árbol/bosque con la plantilla doble de HtDP 19–20; la versión con `map` se anuncia, no se
+  escribe (es el ejemplo de 5.2). Recuadro Haskell / ML: `data Rosa a = Nodo a [Rosa a]`, con su
+  línea OCaml. DOT del árbol n-ario y del árbol de directorios (carpetas como cajas, archivos como
+  elipses).
+- **Lo que 4.2 y 4.3 dejaron fijado** (`.progreso/seccion-4-2.md` y `.progreso/seccion-4-3.md`,
+  «Decisiones»): constructores `crea-…`, un selector por campo y predicado; nada de `car`/`cdr`
+  fuera de los selectores (recuadro `tip`); la altura de una hoja es 0; los niveles empiezan en 1
+  en la raíz; las pruebas de los ★ se repiten con otra representación cuando la interfaz la
+  esconde. El árbol binario usa `arbol-vacio`, `crea-arbol`, `arbol-raiz`, `arbol-izq`,
+  `arbol-der`; la 4.4 elige nombres propios para el n-ario (por ejemplo `crea-nodo`,
+  `nodo-valor`, `nodo-hijos`) que no choquen con esos. Para mostrar estructura compartida, `eq?`
+  sobre pares (el informe lo especifica; Hoot y Racket coinciden). El sombreado de nodos en DOT
+  va con borde grueso de color, no con relleno, por el modo oscuro.
+- **Promesas hacia la 4.4:** `seccion-4-3.md` (l. ~385: un nodo con cualquier cantidad de hijos
+  en una lista). Buscar «4.4» y «sección 4.4» en `docs/parte-1/` y `ejercicios/`, anotar cada una y
+  cumplirla.
+- **Encadenado:** la 4.4 sigue a la 4.3 (el `next` de la 4.3 pasa de `/notacion` a la 4.4) y va a
+  `/notacion` hasta que exista la 4.5. Barra lateral en `docs/.vitepress/config.mts`, bajo el
+  capítulo 4; línea de la 4.4 en `## Secciones` de la portada; fila del capítulo 4 de
+  `docs/parte-1/index.md` («En preparación: secciones 4.1 a 4.4»); filas de la 4.4 del catálogo
+  marcadas «Escrito (fecha): …».
 - **Decisiones del capítulo 4** (valores por omisión, en «Decisiones pendientes de confirmar»):
-  el árbol n-ario es siempre `(valor hijo …)`; las variables de 4.6 se evalúan por sustitución (el
-  entorno es del capítulo 10); los 13 ★ se mantienen.
-- **Lo que el estudiante ya sabe:** el capítulo 3 entero (recursión sobre listas, acumuladores,
-  conjuntos, tablas, costo con Θ), los registros de 4.1 y los árboles binarios de 4.2. Todavía no
-  hay orden superior: donde una fuente pasa una función (la comparación, por ejemplo), el ítem la
-  fija y la generalización va a «Fuera», al capítulo 5.
+  las variables de 4.6 se evalúan por sustitución (el entorno es del capítulo 10); los 13 ★ se
+  mantienen.
+- **Lo que el estudiante ya sabe:** el capítulo 3 entero, los registros de 4.1, los árboles
+  binarios de 4.2 y los de búsqueda de 4.3. Todavía no hay orden superior: donde una fuente pasa
+  una función, el ítem la fija y la generalización va a «Fuera», al capítulo 5.
 - **Comprobaciones:** `make test e=capitulo-04`, `make pureza`, `make parte-1`,
-  `make racket e=capitulo-04` (todo desvío nuevo, a `plan/desvios-r5rs.md` con su regla), `make lint`
-  y `make docs`; al final `make check`.
-- **Preguntas abiertas de la 4.2** (por omisión, sin cambios; el autor puede vetarlas): `neato`
-  con posiciones fijas en 4-2-21 y 4-2-22; «balanceado» de 4-2-13 definido como alturas de los
-  hijos que difieren a lo sumo en 1 en cada nodo (el escaneo de la fuente no se leía); la parte
-  C211 de 4-2-15 y todo 4-2-19 adaptados de la descripción del banco (las páginas no cargaban);
-  4-2-04, 4-2-10 y 4-2-18 con partes agregadas; 4-2-26 compara con `=`; el archivo de 4-2-09
-  conserva `mas` en el nombre.
+  `make racket e=capitulo-04` (todo desvío nuevo, a `plan/desvios-r5rs.md` con su regla),
+  `make lint` y `make docs`; al final `make check`.
+- **Preguntas abiertas de la 4.3** (por omisión, sin cambios; el autor puede vetarlas): lectura de
+  unos 30 min contra 25 de presupuesto (la semana queda en unas 11 h 53 min); `insertado` no guarda
+  repetidos y el ordenamiento se llama `ordenada-sin-repetidos`; los repetidos van a la derecha en
+  4-3-08 y a cualquier lado en 4-3-06; las pruebas con el símbolo `no-mirar` en ramas que no deben
+  recorrerse (4-3-08, 4-3-10); 4-3-12 con balanceo puro al estilo Okasaki; 4-3-06 con libros
+  latinoamericanos reales y sus años. DP-Q7.1-7 pasó de 4-3-01 a 4-7-05 (banco corregido).
+- **Preguntas abiertas de la 4.2** (por omisión, sin cambios): `neato` con posiciones fijas en
+  4-2-21 y 4-2-22; «balanceado» de 4-2-13 como alturas de los hijos que difieren a lo sumo en 1;
+  la parte C211 de 4-2-15 y todo 4-2-19 adaptados de la descripción del banco; 4-2-04, 4-2-10 y
+  4-2-18 con partes agregadas; 4-2-26 compara con `=`; el archivo de 4-2-09 conserva `mas`.
 
 ## Marco
 
