@@ -104,6 +104,7 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `natural` | los enteros exactos desde 0 |
 | `booleano` | `#t` y `#f` |
 | `cadena`, `caracter`, `simbolo` | las cadenas, los caracteres y los símbolos |
+| `atomo` | lo que no es un par: números, booleanos, caracteres, cadenas, símbolos y la lista vacía (sección 1.6) |
 | `(lista-de t)` | las listas cuyos elementos son de tipo `t` |
 | `(lista-no-vacia-de t)` | las listas de `t` con al menos un elemento (sección 3.4) |
 | `(par-de t u)` | los pares con un `t` en el `car` y un `u` en el `cdr` |
@@ -113,10 +114,22 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `(tabla-de c v)` | las listas de pares `(clave . valor)`; si una clave se repite, vale el primer par (sección 3.9) |
 | `(relacion-de a b)` | los conjuntos de pares `(a . b)` (sección 3.9) |
 | `(arbol-de t)` | los árboles binarios cuyos nodos tienen valores de tipo `t` (sección 4.2) |
+| `(arbol-nario-de t)` | los árboles n-arios cuyos nodos tienen valores de tipo `t` (sección 4.4) |
+| `(bosque-de t)` | las listas de árboles n-arios con valores de tipo `t`; es `(lista-de (arbol-nario-de t))` (sección 4.4) |
+| `s-expresion` | un átomo o una lista de S-expresiones, a cualquier profundidad (sección 4.5) |
+| `expresion` | una expresión aritmética: un número, o una operación con un operador y dos expresiones (sección 4.6) |
+| `formula` | una fórmula lógica: `#t`, `#f`, una variable, o un conectivo (`y`, `o`, `no`) con sus fórmulas (sección 4.6) |
+| `nodo` | los nodos de un grafo; en el curso, símbolos, que se comparan con `eq?` (sección 4.7) |
+| `grafo` | una lista de adyacencia: una fila `(nodo vecino …)` por nodo; es `(tabla-de nodo (lista-de nodo))` (sección 4.7) |
+| `arbol-de-pares` | un átomo, o un par cuyo `car` y cuyo `cdr` son árboles de pares; admite pares con punto (sección 4.5) |
 | `punto`, `empleado`, `figura`, … | los registros y los tipos con variantes que define cada programa, con el nombre de su etiqueta o del tipo (sección 4.1) |
 
 Una letra minúscula, como `t` o `a`, está en lugar de cualquier tipo: `(lista-de a) -> natural`
 es la firma de `largo`, que sirve para listas de cualquier cosa.
+
+Una función puede ser argumento o resultado de otra, y su tipo va entre paréntesis en el lugar que
+ocupa: `(a -> b) (lista-de a) -> (lista-de b)` es la firma de `mapeo`, que recibe una función, y
+`(a -> a) -> (a -> a)`, la de `dos-veces`, que además devuelve una (sección 5.1).
 
 ## Costo de un proceso
 

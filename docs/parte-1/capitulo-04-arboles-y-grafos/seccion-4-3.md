@@ -3,8 +3,8 @@ prev:
   text: "4.2 Árboles binarios"
   link: /parte-1/capitulo-04-arboles-y-grafos/seccion-4-2
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "4.4 Árboles n-arios"
+  link: /parte-1/capitulo-04-arboles-y-grafos/seccion-4-4
 ---
 
 # 4.3 Árboles binarios de búsqueda

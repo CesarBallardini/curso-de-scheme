@@ -12,10 +12,8 @@
 .DEFAULT_GOAL := help
 
 # Pinned by digest, like the base image of hoot/Dockerfile. Node 24.22.3 runs
-# the TypeScript tools directly (type stripping); the Playwright image matches
-# the playwright and @playwright/test versions of package.json.
+# the TypeScript tools directly (type stripping).
 NODE_BASE        := node:24@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623
-PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe
 RACKET_BASE      := racket/racket:9.0@sha256:0df2ce4e5ce1c11b3825d3e4de45ca9ff2f5d133f25c847c53dd725562c475fb
 
 # node:24 bundles npm 11. tools/node/Dockerfile adds this npm on top of
@@ -29,6 +27,13 @@ NODE_IMAGE  := curso-de-scheme/node:24-npm$(NPM_VERSION)-$(shell printf %.12s $(
 # NODE_IMAGE, for make racket and make unit-racket; the tag names the Node
 # image and a checksum of that Dockerfile.
 NODE_RACKET_IMAGE := $(subst curso-de-scheme/node:,curso-de-scheme/node-racket:,$(NODE_IMAGE))-racket9.0-$(shell cksum < tools/node-racket/Dockerfile | cut -d" " -f1)
+
+# tools/node-playwright/Dockerfile adds Playwright's headless Chromium to
+# NODE_IMAGE, for make bdd. PLAYWRIGHT_VERSION is read from package.json, so the
+# browser revision always matches the playwright package; the tag names the
+# Node image, that version and a checksum of the Dockerfile.
+PLAYWRIGHT_VERSION := $(shell grep -o '"playwright": "[^"]*"' package.json | cut -d'"' -f4)
+NODE_PLAYWRIGHT_IMAGE := $(subst curso-de-scheme/node:,curso-de-scheme/node-playwright:,$(NODE_IMAGE))-playwright$(PLAYWRIGHT_VERSION)-$(shell cksum < tools/node-playwright/Dockerfile | cut -d" " -f1)
 
 UV := uv run --frozen
 
@@ -50,7 +55,9 @@ NODE = { $(NODE_BUILD); } && $(DOCKER) $(NODE_IMAGE)
 NODE_RACKET_BUILD = $(NODE_BUILD) && { docker image inspect $(NODE_RACKET_IMAGE) >/dev/null 2>&1 \
   || docker build -q -t $(NODE_RACKET_IMAGE) --build-arg NODE_IMAGE=$(NODE_IMAGE) --build-arg RACKET_BASE=$(RACKET_BASE) tools/node-racket >/dev/null; }
 NODE_RACKET = { $(NODE_RACKET_BUILD); } && $(DOCKER) $(NODE_RACKET_IMAGE)
-BROWSER = $(DOCKER) --ipc=host $(PLAYWRIGHT_IMAGE)
+NODE_PLAYWRIGHT_BUILD = $(NODE_BUILD) && { docker image inspect $(NODE_PLAYWRIGHT_IMAGE) >/dev/null 2>&1 \
+  || docker build -q -t $(NODE_PLAYWRIGHT_IMAGE) --build-arg NODE_IMAGE=$(NODE_IMAGE) --build-arg PLAYWRIGHT_VERSION=$(PLAYWRIGHT_VERSION) tools/node-playwright >/dev/null; }
+BROWSER = { $(NODE_PLAYWRIGHT_BUILD); } && $(DOCKER) --ipc=host $(NODE_PLAYWRIGHT_IMAGE)
 CLI := node src/adapters/cli
 
 PORT ?= 5173

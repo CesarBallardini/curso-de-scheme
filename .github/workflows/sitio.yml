@@ -35,7 +35,8 @@ jobs:
         run: make node-modules
 
       # make bdd builds the site first (make docs), then runs the features of
-      # features/ in the Playwright image against `vitepress preview`.
+      # features/ in the image tools/node-playwright/Dockerfile builds, against
+      # `vitepress preview`.
       - name: Build the site and run the browser features
         run: make bdd
 
