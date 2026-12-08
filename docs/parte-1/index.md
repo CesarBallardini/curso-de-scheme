@@ -3,6 +3,7 @@
 La Parte I presenta el núcleo del paradigma funcional: funciones puras, transparencia referencial,
 recursión, funciones de orden superior, datos representados con listas, evaluación diferida,
 cálculo lambda y demostraciones por inducción. Ocupa seis semanas, con un capítulo por semana.
+Los capítulos 7 a 10 son cuatro proyectos integradores: se elige uno, que empieza en la semana 5.
 
 | Capítulo | Tema | Estado |
 |---|---|---|
@@ -10,8 +11,12 @@ cálculo lambda y demostraciones por inducción. Ocupa seis semanas, con un cap�
 | [2](./capitulo-02-funciones-y-transparencia-referencial/) | Funciones y transparencia referencial | Escrito |
 | [3](./capitulo-03-secuencias-conjuntos-y-funciones-finitas/) | Secuencias, conjuntos y funciones finitas | Escrito |
 | [4](./capitulo-04-arboles-y-grafos/) | Árboles y grafos | Escrito |
-| [5](./capitulo-05-funciones-de-orden-superior/) | Funciones de orden superior | En preparación: secciones 5.1 a 5.6 |
-| 6 | Evaluación, cálculo lambda, inducción y proyecto integrador | Pendiente |
+| [5](./capitulo-05-funciones-de-orden-superior/) | Funciones de orden superior | En preparación: secciones 5.1 a 5.7 |
+| 6 | Evaluación diferida y cálculo lambda | Pendiente |
+| 7 | Proyecto: rutas en un mapa | Pendiente |
+| 8 | Proyecto: una base de datos | Pendiente |
+| 9 | Proyecto: un reductor del cálculo lambda | Pendiente |
+| 10 | Proyecto: un evaluador de expresiones | Pendiente |
 
 ## Reglas de la Parte I
 

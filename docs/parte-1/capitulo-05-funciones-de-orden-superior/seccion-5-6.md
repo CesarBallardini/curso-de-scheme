@@ -3,8 +3,8 @@ prev:
   text: "5.5 Componer y construir"
   link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "5.7 Funciones constantes, construcción condicional y datos hechos de funciones"
+  link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7
 ---
 
 # 5.6 Reducir y acumular
