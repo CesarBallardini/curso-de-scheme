@@ -3,8 +3,8 @@ prev:
   text: "5.2 Abstracción funcional"
   link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "5.4 Filtrar"
+  link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4
 ---
 
 # 5.3 Secciones y currificación
