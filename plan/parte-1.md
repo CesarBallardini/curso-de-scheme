@@ -4,19 +4,22 @@
 
 **Estado al 8/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
 `capitulo-04.md`). Capítulo 5: la portada y la 5.1 «Funciones como valores» están en `main` (notas
-en `.progreso/seccion-5-1.md`), y también la 5.2 a la 5.5 (`81995cb`). La 5.6 «Reducir y
-acumular» está escrita y verificada en `feat/seccion-5-6`. La 5.7 sigue.
+en `.progreso/seccion-5-1.md`), y también la 5.2 a la 5.6 (`adf4ccf`). La 5.7 «Funciones constantes,
+construcción condicional y datos hechos de funciones» está escrita y verificada en
+`feat/seccion-5-7`. La 5.8 sigue.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
-coordinador escribe el resto de la Parte I sin preguntar ni esperar fusiones: toma el valor por
+coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
 omisión que recomienda cada agente y lo anota en «Decisiones pendientes de confirmar», para que el
-autor lo vete después. El trabajo se acumula en la rama que esté activa; después de cada sección el
-coordinador entrega comandos de commit como punto de control optativo. Orden, una tarea por vez,
-cada una revisada antes de la siguiente:
+autor lo vete después. Cada sección va en su rama (`feat/seccion-N-M`, que crea el autor). Cuando
+una sección queda verificada y ningún agente escribe, el coordinador entrega los comandos de commit
+y lanza la siguiente cuando el autor hace el commit o dice «go»: un commit tomado con un agente
+escribiendo se lleva archivos a medio hacer. Orden, una tarea por vez, cada una revisada antes de la
+siguiente:
 
-1. 4.4, 4.5, 4.6 y 4.7; cierre del capítulo 4 (como `.progreso/cierre-capitulo-03.md`).
-2. Capítulo 5: 5.1 a 5.9 (`borrador-capitulo-05.md`); cierre, con la presentación de los
-   proyectos al final del capítulo.
+1. 4.4, 4.5, 4.6 y 4.7; cierre del capítulo 4 (como `.progreso/cierre-capitulo-03.md`). Hecho.
+2. Capítulo 5: 5.1 a 5.9 (`borrador-capitulo-05.md`; 5.1 a 5.6 en `main`, la 5.7 escrita);
+   cierre, con la presentación de los proyectos al final del capítulo.
 3. Capítulo 6: 6.1 a 6.8 (`borrador-capitulo-06.md`); cierre.
 4. Capítulos 7 a 10, los proyectos: primero su plan y su catálogo (de «Capítulos 7 a 10» y de las
    filas «Fuera» que los catálogos mandan allí), después sus secciones, una etapa por sección.
@@ -25,37 +28,35 @@ cada una revisada antes de la siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 5.7, «Funciones constantes, construcción condicional y datos hechos de
-funciones».** Si `.progreso/seccion-5-7.md` existe y no termina en `Done`, retomarla desde esa
-nota. La escribe un solo agente con el pedido estándar `.progreso/pedido-seccion.md` (N.M = 5.7,
-NN = 05), con notas en `.progreso/seccion-5-7.md` y la práctica (17 ítems, `5-7-02` a `5-7-18`) en
-hasta cinco tandas. Después, 5.8 y 5.9 y el cierre del capítulo 5 con `.progreso/pedido-cierre.md`
-(que agrega `## Proyectos` a la portada).
+**Siguiente: la sección 5.8, «Funcionales recursivos».** Si `.progreso/seccion-5-8.md` existe y no
+termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 5.8, NN = 05), con notas en `.progreso/seccion-5-8.md` y la
+práctica (25 ítems, `5-8-02` a `5-8-26`) en hasta cinco tandas. Después, la 5.9 y el cierre del
+capítulo 5 con `.progreso/pedido-cierre.md` (que agrega `## Proyectos` a la portada).
 
-Lo que la 5.7 necesita, sin buscar:
+Lo que la 5.8 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.7 Funciones constantes,
-  construcción condicional y datos hechos de funciones» (25 min de lectura; ★ 15 min) y las filas
-  de «## 5.7»: 4 ejemplos `texto` (`5-7-constante-e-identidad`, `5-7-construccion-condicional`,
-  `5-7-conjuntos-como-predicados`, `5-7-secuencias-por-mensajes`), 1 ★ (`5-7-01`
-  `map-condicional` con una lista de pares (condición, función), FRSF) y 17 de práctica.
-- **Enfoque:** MacLennan 6.13–6.14 y 7.2 (conjuntos recursivos): `constante` e `identidad`; la
-  longitud como suma de unos; la construcción condicional `(condicional p f g)`; datos
-  representados por funciones: conjuntos como predicados (vacío es `(constante #f)`, agregar es una
-  construcción condicional), figuras como predicados de pertenencia, una secuencia que responde a
-  mensajes (*Concrete Abstractions* 9, sin estado), el estado de Nim como función. El conjunto de
-  los conjuntos que no se contienen no termina: se muestra en un bloque `sin-ejecutar` o con la
-  respuesta `no-termina` en una tabla, nunca en una prueba. Es la sección que más crece respecto
-  del plan («Cambios propuestos al plan» del borrador). Recuadro Haskell / ML: `const`, `id`; `if`
-  frente a las guardas; tipos suma (`Either a a`) para la etiqueta de ML-6.116.
-- **Lo que 5.1 a 5.6 dejaron fijado** (notas `.progreso/seccion-5-{1..6}.md`, «Decisiones»):
-  `mapeo`, `filtrar`, `alguno?`, `todos?`, `componer`, `compuesta`, `plegar-derecha`,
-  `plegar-izquierda`, `acumula`; los nombres de la FRSF que son órdenes pasan a nombrar el valor
-  (`map-condicional` también) y el enunciado cita el original; la construcción de 5.5 devuelve una
-  lista; las estrategias de Nim de 5-1-estrategias-de-nim.
-- **Promesas:** buscar «5.7» en `docs/parte-1/` y `ejercicios/` y cumplir cada una.
-- **Encadenado:** el `next` de la 5.6 pasa a la 5.7; barra lateral; línea en `## Secciones` de la
-  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.7»).
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.8 Funcionales recursivos» (20
+  min de lectura; ★ 10 min) y las filas de «## 5.8»: 3 ejemplos `texto` (`5-8-version-repetida`,
+  `5-8-map-como-ecuacion`, `5-8-metodo-de-newton`), 1 ★ (`5-8-01` `repetida` por composición, con
+  la identidad como caso base) y 25 de práctica.
+- **Enfoque:** MacLennan 6.16; *Concrete Abstractions* 5 (`repeated`): una fábrica recursiva, la
+  función que aplica f n veces, con un `define` interno que le da nombre; `map` como ecuación entre
+  funciones; el método de Newton general, que combina la derivada de 5.1 con una mejora
+  iterativa; desplegar, iterar, «mientras». Los colectores de *The Little Schemer* van como un
+  único ejercicio (3) de la práctica, sin nombrar el paso de continuaciones. Recuadro Haskell /
+  ML: `iterate`, `until` (el «mientras» de ML-6.145), `unfoldr`.
+- **Lo que 5.1 a 5.7 dejaron fijado** (notas `.progreso/seccion-5-{1..7}.md`, «Decisiones», y las
+  de este plan en «Decisiones pendientes de confirmar»): `mapeo`, `filtrar`, `componer`,
+  `compuesta`, `plegar-derecha`, `plegar-izquierda`, `acumula`, `currificar`, `constante`,
+  `identidad`, `condicional`; la derivada de `5-1-derivada` y la
+  bisección de 5-3-23; los nombres de la FRSF que son órdenes pasan a nombrar el valor y el
+  enunciado cita el original; la fila 5-8-25 usa `ordenada-por-mezcla-segun` de 5.3. Cuidado con
+  `sqrt` sobre cuadrados perfectos exactos (desvío `sqrt-exacta`) y con los inexactos de Newton:
+  las pruebas usan `probar-aprox`.
+- **Promesas:** buscar «5.8» en `docs/parte-1/` y `ejercicios/` y cumplir cada una.
+- **Encadenado:** el `next` de la 5.7 pasa a la 5.8; barra lateral; línea en `## Secciones` de la
+  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.8»).
 
 ## Marco
 
@@ -695,6 +696,15 @@ cuyos catálogos ya se cerraron, están solo aquí.
       escribieron desde las filas del banco (5-6-18, 5-6-19 y 5-6-31), a revisar si las fuentes
       vuelven; los nombres del curso reemplazan a los del catálogo (`largo`, `reversa`,
       `intervalo`, `suma`, `producto`).
+    - 5.7: `map-condicional` es `mapeo-condicional` (el archivo conserva su nombre); los conjuntos
+      como predicados reusan la interfaz de 3.8 (`pertenece?`, `agregado`, `union`,
+      `interseccion`, `diferencia`) más `complemento` de 5-5-08, con otra representación, como en
+      4.1; las figuras usan los puntos de 4.1 y predicados de un argumento (HtDP usa x e y); un
+      mensaje desconocido o un índice fuera de rango devuelven un símbolo, no un error; nombres
+      que evitan choques: `predicado-ampliado`, `conteo-*`, `conjunto-de-pares`; el conjunto de
+      Russell no aparece en ninguna prueba (bloque `sin-ejecutar` y filas `no-termina` de 5-7-15,
+      que tarda unos 70 s en verificarse sola); la solución de 5-7-17 muestra a propósito un
+      `probar` que falla, y 5-7-16 una prueba con un largo falso, las dos explicadas.
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
     `(primeros n f)`, nunca un flujo entero;

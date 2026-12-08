@@ -100,9 +100,10 @@ página aparte para cada sección.
 - [5.6 Reducir y acumular](./seccion-5-6.md): `plegar-derecha` y `plegar-izquierda`, cuándo dan lo
   mismo y el `acumula` de la cátedra; el capítulo 3 reescrito con ellas; la sumatoria como tubería;
   `plegar-arbol` para árboles binarios y n-arios; consultas sobre registros.
-- 5.7 Funciones constantes, construcción condicional y datos hechos de funciones (en preparación):
-  `constante`, `identidad` y `condicional`; un conjunto como su pregunta de pertenencia; secuencias
-  que responden mensajes.
+- [5.7 Funciones constantes, construcción condicional y datos hechos de funciones](./seccion-5-7.md):
+  `constante`, `identidad` y `condicional`; la tabla de frecuencias; un conjunto como su pregunta de
+  pertenencia, figuras y el conjunto de los que no se contienen; secuencias y estados que responden
+  mensajes.
 - 5.8 Funcionales recursivos (en preparación): funcionales definidos por recursión, como la función
   aplicada n veces.
 - 5.9 Búsqueda (en preparación): generar y probar con `mapeo-aplanado` y `filtrar`, en las ocho
