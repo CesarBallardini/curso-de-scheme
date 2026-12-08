@@ -97,8 +97,9 @@ página aparte para cada sección.
   la construcción, que aplica varias funciones al mismo argumento; colchas de texto que se giran y
   se apilan; definiciones a nivel de funciones, sin nombrar los datos; la tabla de verdad de n
   variables.
-- 5.6 Reducir y acumular (en preparación): `plegar-derecha` y `plegar-izquierda`; el capítulo 3
-  reescrito con ellas; `plegar-arbol` para árboles binarios y n-arios.
+- [5.6 Reducir y acumular](./seccion-5-6.md): `plegar-derecha` y `plegar-izquierda`, cuándo dan lo
+  mismo y el `acumula` de la cátedra; el capítulo 3 reescrito con ellas; la sumatoria como tubería;
+  `plegar-arbol` para árboles binarios y n-arios; consultas sobre registros.
 - 5.7 Funciones constantes, construcción condicional y datos hechos de funciones (en preparación):
   `constante`, `identidad` y `condicional`; un conjunto como su pregunta de pertenencia; secuencias
   que responden mensajes.

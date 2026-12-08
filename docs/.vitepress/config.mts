@@ -584,6 +584,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "5.6 Reducir y acumular",
+                link: "/parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6",
+                items: [
+                  {
+                    text: "Práctica 5.6",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/practica-5-6",
+                  },
+                  {
+                    text: "Soluciones 5.6",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/soluciones-5-6",
+                  },
+                ],
+              },
             ],
           },
         ],
