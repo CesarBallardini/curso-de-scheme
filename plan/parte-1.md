@@ -2,10 +2,11 @@
 
 ## Próximo paso
 
-**Estado al 7/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
+**Estado al 8/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
 `capitulo-04.md`). Capítulo 5: la portada y la 5.1 «Funciones como valores» están en `main` (notas
-en `.progreso/seccion-5-1.md`), y también la 5.2 «Abstracción funcional». La 5.3 «Secciones y
-currificación» está escrita y verificada en `feat/seccion-5-3`. La 5.4 sigue.
+en `.progreso/seccion-5-1.md`), y también la 5.2 «Abstracción funcional» y la 5.3 «Secciones y
+currificación». La 5.4 «Filtrar» y la 5.5 «Componer y construir» están escritas y verificadas en
+`feat/seccion-5-4`. La 5.6 sigue.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar ni esperar fusiones: toma el valor por
@@ -25,34 +26,36 @@ cada una revisada antes de la siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 5.4, «Filtrar».** Si `.progreso/seccion-5-4.md` existe y no termina en
-`Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
-`.progreso/pedido-seccion.md` (N.M = 5.4, NN = 05), con notas en `.progreso/seccion-5-4.md` y la
-práctica (21 ítems) en hasta cinco tandas. Después, 5.5 a 5.9 y el cierre del capítulo 5 con
-`.progreso/pedido-cierre.md` (que agrega `## Proyectos` a la portada).
+**Siguiente: la sección 5.6, «Reducir y acumular».** Si `.progreso/seccion-5-6.md` existe y no
+termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 5.6, NN = 05), con notas en `.progreso/seccion-5-6.md` y la
+práctica (37 ítems, `5-6-03` a `5-6-39`) en hasta cinco tandas. Después, 5.7 a 5.9 y el cierre del
+capítulo 5 con `.progreso/pedido-cierre.md` (que agrega `## Proyectos` a la portada).
 
-Lo que la 5.4 necesita, sin buscar:
+Lo que la 5.6 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.4 Filtrar» (25 min de lectura;
-  ★ 15 min) y las filas de «## 5.4»: 3 ejemplos `texto` (`5-4-filtrar`, `5-4-alguno-y-todos`,
-  `5-4-arboles-balanceados`, L-99 P55 con las funciones de árboles de 4.2), 1 ★ (`5-4-01`
-  `partir`, las particiones del ordenamiento rápido, y el filtro opuesto, con `filtrar` y sin
-  recursión, Formato 9) y 21 de práctica (`5-4-02` a `5-4-22`).
-- **Enfoque:** MacLennan 6.7, `filtrar` como arquetipo, con sus lemas; tres funciones de primer
-  orden (positivos, pares, mayores que un tope) llevan a `filtrar`; `alguno?` y `todos?`; generar
-  y filtrar. FRBA-M5 da la motivación (deudores, palíndromos, facturas grandes). Recuadro Haskell /
-  ML: `filter`, `any`, `all`, `takeWhile` y **listas por comprensión** (`[f x | x <- xs, p x]` es
-  `map f (filter p xs)`; FRBA08-G2-4.1..4.5 y PY-fa22-lab12.list-comp-func).
-- **Lo que 5.1 a 5.3 dejaron fijado** (notas `.progreso/seccion-5-{1,2,3}.md`, «Decisiones»):
-  `mapeo`, `mapeo-aplanado`, `sumatoria`, `acumulado`, `insertado-segun`; 5-2-23 ya escribe
-  `filtrar` y `primero-que-cumple` como casos de `procesado`, y 5-2-17 usa `filtrar` y `alguno?`:
-  la 5.4 los cita y no los contradice. De la 5.3: las fábricas de predicados van sin `?`
-  (`mayor-que`, `igual-a`), `seccion-izquierda` y `seccion-derecha`, `currificar`,
-  `ordenada-por-mezcla-segun`; el dilema del prisionero usa `coopera`/`traiciona` y la historia
-  con la jugada más reciente primero (lo sigue 5-4-11).
-- **Promesas:** buscar «5.4» en `docs/parte-1/` y `ejercicios/` y cumplir cada una.
-- **Encadenado:** el `next` de la 5.3 pasa a la 5.4; barra lateral; línea en `## Secciones` de la
-  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.4»).
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.6 Reducir y acumular» (30 min
+  de lectura; ★ 30 min) y las filas de «## 5.6»: 5 ejemplos `texto` (`5-6-plegar-derecha`,
+  `5-6-plegar-izquierda`, `5-6-sumatoria-con-plegar`, `5-6-plegar-arbol`, `5-6-registros`), 2 ★
+  (`5-6-01` funciones del capítulo 3 rehechas con plegados, Formato 9; `5-6-02` `reduceIz`, FRSF,
+  Formato 18) y 37 de práctica.
+- **Enfoque:** MacLennan 6.11–6.12: `plegar-derecha` desde `suma` y `producto` (3.4);
+  `plegar-izquierda` con acumulador (3.7); cuándo dan lo mismo (asociatividad y neutro; sumas de
+  inexactos que difieren, mostradas con los dos valores); rango → `map` → plegado como tubería;
+  `plegar-arbol` para árboles binarios y n-arios; consultas sobre registros con `filtrar`, `map` y
+  plegar. La reducción en árbol se nombra y va a la práctica. El `acumular` de la cátedra
+  (`componer-funciones` como `(acumular componer identidad)`). Recuadro Haskell / ML: `foldr` y
+  `foldl` con sus firmas (el orden de los argumentos de la función cambia; en ML, `foldl` no lo
+  cambia), `scanl`.
+- **Lo que 5.1 a 5.5 dejaron fijado** (notas `.progreso/seccion-5-{1..5}.md`, «Decisiones»):
+  `mapeo`, `filtrar`, `alguno?`, `todos?`, `particion`, `componer`, `sumatoria`, `acumulado`; los
+  nombres de la FRSF que son órdenes pasan a nombrar el valor (`reduceIz` también) y el enunciado
+  cita el original; la construcción devuelve una lista; el dilema del prisionero (5-6-21 sigue la
+  firma de 5.3 y 5.4).
+- **Promesas:** buscar «5.6» en `docs/parte-1/` y `ejercicios/` (por ejemplo la traza del plegado
+  de HtDP2e-ej-283 que 5-1-04 dejó para aquí) y cumplir cada una.
+- **Encadenado:** el `next` de la 5.5 pasa a la 5.6; barra lateral; línea en `## Secciones` de la
+  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.6»).
 
 ## Marco
 
@@ -665,6 +668,24 @@ cuyos catálogos ya se cerraron, están solo aquí.
       5-6-21; FT98-PS2-C9 es `merge2` (recorrido paralelo), no una fusión ordenada, y su fila del
       banco `mit-6001.md` se corrigió; `k-curry` (una macro) es `parcialmente-aplicada`, sin macro;
       5-3-13 suma dos filas `clasificar`.
+    - 5.4: el `partir` de la cátedra es `particion` (el nombre de 3-5-32), y conserva los valores
+      iguales al pivote, a diferencia de la cátedra; ST98-Q1-7 (5-4-16) cubre las dos lecturas
+      (si un empaque respeta la capacidad, y por qué la prueba recibe el objeto); 5-4-13 usa un
+      rango de salarios en lugar de edades, para reusar el registro de 4-1-07; la estrategia de
+      tres jugadores para 5-5-12 es `(mias suyas-1 suyas-2) -> jugada`, y con semilla
+      `(mias suyas-1 suyas-2 semilla) -> (jugada . semilla)`; la práctica tiene 22 ítems (5-4-23
+      incluido), no 21; `nodos-que-cumplen` y `balanceado-en-altura?` evitan choques de nombres;
+      las preguntas grandes de L-99 (15 y 57 nodos) se responden en las soluciones, sin prueba,
+      porque pasan de 5 s en Hoot.
+    - 5.5: los nombres de la FRSF que son órdenes pasan a nombrar el valor (`mapeo-encadenado`,
+      `filtro-de-todos`, `aplicada-en`, `mapeos-sucesivos`), y el enunciado cita el original; la
+      construcción devuelve una lista, no un par, y el producto directo trabaja sobre listas de
+      dos elementos (la diagonal es `(x x)`); lectura de unos 27 min contra 25; 5-5-32 (tipos de
+      combinadores) queda en 5.5, con tablas y derivaciones en KaTeX; nombres que evitan choques:
+      `valores-en`, `par-diagonal`, `en-negativo`, `a-escala`, `aplicacion-a`,
+      `selector-del-valor`; el empleado de 4.1 no tiene algunos campos: 5-5-06 usa una lista de
+      `bajas`, 5-5-18 horas > 160, 5-5-19 el `valor-de` de 3.9; 5-5-30 corrige la regla de la
+      fuente (el producto de las pilas debe ser 48, no la suma 11).
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
     `(primeros n f)`, nunca un flujo entero;

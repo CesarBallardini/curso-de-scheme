@@ -556,6 +556,34 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "5.4 Filtrar",
+                link: "/parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4",
+                items: [
+                  {
+                    text: "Práctica 5.4",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/practica-5-4",
+                  },
+                  {
+                    text: "Soluciones 5.4",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/soluciones-5-4",
+                  },
+                ],
+              },
+              {
+                text: "5.5 Componer y construir",
+                link: "/parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5",
+                items: [
+                  {
+                    text: "Práctica 5.5",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/practica-5-5",
+                  },
+                  {
+                    text: "Soluciones 5.5",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/soluciones-5-5",
+                  },
+                ],
+              },
             ],
           },
         ],

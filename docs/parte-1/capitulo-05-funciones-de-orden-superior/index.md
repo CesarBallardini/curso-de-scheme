@@ -90,10 +90,13 @@ página aparte para cada sección.
   funciones armadas con sus datos; secciones, que fijan un argumento de una función de dos
   (`seccion-izquierda` y `seccion-derecha`); `currificar` y la aplicación parcial; `aplicada-si`;
   ordenar con el comparador como argumento, con una mezcla estable y con `sort`.
-- 5.4 Filtrar (en preparación): `filtrar`, que R5RS no trae, con la pregunta como argumento; las
-  listas por comprensión de Haskell.
-- 5.5 Componer y construir (en preparación): `componer`; aplicar varias funciones al mismo
-  argumento.
+- [5.4 Filtrar](./seccion-5-4.md): `filtrar`, que R5RS no trae, con la pregunta como argumento, y lo
+  que se sabe de cualquier filtro; `alguno?` y `todos?`, y lo que dan con la lista vacía; generar y
+  filtrar, con los árboles completamente balanceados; las listas por comprensión de Haskell.
+- [5.5 Componer y construir](./seccion-5-5.md): `componer` y las tuberías de `filtrar` y `map`;
+  la construcción, que aplica varias funciones al mismo argumento; colchas de texto que se giran y
+  se apilan; definiciones a nivel de funciones, sin nombrar los datos; la tabla de verdad de n
+  variables.
 - 5.6 Reducir y acumular (en preparación): `plegar-derecha` y `plegar-izquierda`; el capítulo 3
   reescrito con ellas; `plegar-arbol` para árboles binarios y n-arios.
 - 5.7 Funciones constantes, construcción condicional y datos hechos de funciones (en preparación):
