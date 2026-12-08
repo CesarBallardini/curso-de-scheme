@@ -104,8 +104,9 @@ página aparte para cada sección.
   `constante`, `identidad` y `condicional`; la tabla de frecuencias; un conjunto como su pregunta de
   pertenencia, figuras y el conjunto de los que no se contienen; secuencias y estados que responden
   mensajes.
-- 5.8 Funcionales recursivos (en preparación): funcionales definidos por recursión, como la función
-  aplicada n veces.
+- [5.8 Funcionales recursivos](./seccion-5-8.md): `repetida`, la función aplicada n veces, como
+  fábrica con un `define` interno y como composición; `map` como ecuación entre funciones; la mejora
+  iterativa y el método de Newton; iterar, «mientras» y desplegar.
 - 5.9 Búsqueda (en preparación): generar y probar con `mapeo-aplanado` y `filtrar`, en las ocho
   reinas; la mejor elección, en la mochila; la presentación de los proyectos.
 

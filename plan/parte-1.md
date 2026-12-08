@@ -4,9 +4,8 @@
 
 **Estado al 8/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
 `capitulo-04.md`). Capítulo 5: la portada y la 5.1 «Funciones como valores» están en `main` (notas
-en `.progreso/seccion-5-1.md`), y también la 5.2 a la 5.6 (`adf4ccf`). La 5.7 «Funciones constantes,
-construcción condicional y datos hechos de funciones» está escrita y verificada en
-`feat/seccion-5-7`. La 5.8 sigue.
+en `.progreso/seccion-5-1.md`), y también la 5.2 a la 5.7 (`39349f5`). La 5.8 «Funcionales recursivos»
+está escrita y verificada en `feat/seccion-5-8`. La 5.9 «Búsqueda» sigue.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -18,7 +17,7 @@ escribiendo se lleva archivos a medio hacer. Orden, una tarea por vez, cada una 
 siguiente:
 
 1. 4.4, 4.5, 4.6 y 4.7; cierre del capítulo 4 (como `.progreso/cierre-capitulo-03.md`). Hecho.
-2. Capítulo 5: 5.1 a 5.9 (`borrador-capitulo-05.md`; 5.1 a 5.6 en `main`, la 5.7 escrita);
+2. Capítulo 5: 5.1 a 5.9 (`borrador-capitulo-05.md`; 5.1 a 5.7 en `main`, la 5.8 escrita);
    cierre, con la presentación de los proyectos al final del capítulo.
 3. Capítulo 6: 6.1 a 6.8 (`borrador-capitulo-06.md`); cierre.
 4. Capítulos 7 a 10, los proyectos: primero su plan y su catálogo (de «Capítulos 7 a 10» y de las
@@ -28,35 +27,35 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 5.8, «Funcionales recursivos».** Si `.progreso/seccion-5-8.md` existe y no
-termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
-`.progreso/pedido-seccion.md` (N.M = 5.8, NN = 05), con notas en `.progreso/seccion-5-8.md` y la
-práctica (25 ítems, `5-8-02` a `5-8-26`) en hasta cinco tandas. Después, la 5.9 y el cierre del
-capítulo 5 con `.progreso/pedido-cierre.md` (que agrega `## Proyectos` a la portada).
+**Siguiente: la sección 5.9, «Búsqueda».** Si `.progreso/seccion-5-9.md` existe y no termina en
+`Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 5.9, NN = 05), con notas en `.progreso/seccion-5-9.md` y la
+práctica (37 ítems, `5-9-02` a `5-9-38`) en hasta cinco tandas. Después, el cierre del capítulo 5
+con `.progreso/pedido-cierre.md`, que además agrega `## Proyectos` a la portada (los proyectos 7 a
+10, de «Capítulos 7 a 10» de este plan).
 
-Lo que la 5.8 necesita, sin buscar:
+Lo que la 5.9 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.8 Funcionales recursivos» (20
-  min de lectura; ★ 10 min) y las filas de «## 5.8»: 3 ejemplos `texto` (`5-8-version-repetida`,
-  `5-8-map-como-ecuacion`, `5-8-metodo-de-newton`), 1 ★ (`5-8-01` `repetida` por composición, con
-  la identidad como caso base) y 25 de práctica.
-- **Enfoque:** MacLennan 6.16; *Concrete Abstractions* 5 (`repeated`): una fábrica recursiva, la
-  función que aplica f n veces, con un `define` interno que le da nombre; `map` como ecuación entre
-  funciones; el método de Newton general, que combina la derivada de 5.1 con una mejora
-  iterativa; desplegar, iterar, «mientras». Los colectores de *The Little Schemer* van como un
-  único ejercicio (3) de la práctica, sin nombrar el paso de continuaciones. Recuadro Haskell /
-  ML: `iterate`, `until` (el «mientras» de ML-6.145), `unfoldr`.
-- **Lo que 5.1 a 5.7 dejaron fijado** (notas `.progreso/seccion-5-{1..7}.md`, «Decisiones», y las
-  de este plan en «Decisiones pendientes de confirmar»): `mapeo`, `filtrar`, `componer`,
-  `compuesta`, `plegar-derecha`, `plegar-izquierda`, `acumula`, `currificar`, `constante`,
-  `identidad`, `condicional`; la derivada de `5-1-derivada` y la
-  bisección de 5-3-23; los nombres de la FRSF que son órdenes pasan a nombrar el valor y el
-  enunciado cita el original; la fila 5-8-25 usa `ordenada-por-mezcla-segun` de 5.3. Cuidado con
-  `sqrt` sobre cuadrados perfectos exactos (desvío `sqrt-exacta`) y con los inexactos de Newton:
-  las pruebas usan `probar-aprox`.
-- **Promesas:** buscar «5.8» en `docs/parte-1/` y `ejercicios/` y cumplir cada una.
-- **Encadenado:** el `next` de la 5.7 pasa a la 5.8; barra lateral; línea en `## Secciones` de la
-  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.8»).
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.9 Búsqueda» (25 min de lectura;
+  ★ 15 min) y las filas de «## 5.9»: 2 ejemplos `texto` (`5-9-ocho-reinas`, L-99 P90, y
+  `5-9-mochila`), 1 ★ (`5-9-01`, las permutaciones de una lista) y 37 de práctica.
+- **Enfoque:** generar y probar con `mapeo-aplanado` y `filtrar`: las ocho reinas, colocadas
+  columna por columna con la «lista de éxitos» (una búsqueda devuelve todas las soluciones como
+  lista, sin efectos ni vuelta atrás explícita); la mejor caja de bombones que no supera un peso
+  (recursión en árbol: usar o descartar). Los acertijos de L-99 (P91–P99) quedan en la práctica,
+  con tamaños chicos: Verificar corta a los 5 s, así que cada prueba debe terminar holgadamente en
+  Hoot; una pregunta grande se responde en la solución, sin prueba (como 5-4-20 y 5-4-22).
+  Recuadro Haskell / ML: las reinas como lista por comprensión con dos generadores.
+- **Lo que 5.1 a 5.8 dejaron fijado** (notas `.progreso/seccion-5-{1..8}.md`, «Decisiones», y las
+  de este plan en «Decisiones pendientes de confirmar»): `mapeo`, `mapeo-aplanado`, `filtrar`,
+  `alguno?`, `todos?`, `componer`, `plegar-derecha`, `plegar-izquierda`, `acumula`, `repetida`,
+  `antepuesto-a-cada-una` y las combinaciones de `5-2-combinaciones`, `particion`; los nombres de
+  la FRSF que son órdenes pasan a nombrar el valor y el enunciado cita el original. Las
+  permutaciones pueden haber aparecido en el capítulo 3: buscarlas y citarlas, no repetirlas.
+- **Promesas:** buscar «5.9» en `docs/parte-1/` y `ejercicios/` y cumplir cada una.
+- **Encadenado:** el `next` de la 5.8 pasa a la 5.9; barra lateral; línea en `## Secciones` de la
+  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a
+  5.9»). El `next` de la 5.9 queda en `/notacion` hasta que exista el capítulo 6.
 
 ## Marco
 
@@ -705,6 +704,16 @@ cuyos catálogos ya se cerraron, están solo aquí.
       Russell no aparece en ninguna prueba (bloque `sin-ejecutar` y filas `no-termina` de 5-7-15,
       que tarda unos 70 s en verificarse sola); la solución de 5-7-17 muestra a propósito un
       `probar` que falla, y 5-7-16 una prueba con un largo falso, las dos explicadas.
+    - 5.8: `construir-lista n f` conserva el orden de 5-6-03 (5-8-02), aunque el capítulo suele
+      poner la función primero; `mapeo` se currifica solo en el ejemplo `5-8-map-como-ecuacion`
+      (sin el `lambda` que lo envuelve no termina en orden aplicativo; esa versión va en un bloque
+      `sin-ejecutar`); 5-8-22 (programar por ejemplos, sin la consigna original) toma un patrón
+      como plantilla de posiciones, o dos copias de una unidad, terminado en el símbolo `etc`;
+      lectura de unos 23 min contra 20; el colector de 5-8-19 va último, como en *The Little
+      Schemer* y 5-1-19; Newton solo con polinomios, para que Hoot y Racket den los mismos
+      dígitos; nombres que difieren del catálogo: `valor-posfijo`, `reescrita`,
+      `reescrita-n-veces`, `sin-repetidos`, `peso-del-arbol`, `integrante`; COMP210, C311 y C211
+      (archive.org no responde) se escribieron desde las filas del banco.
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
     `(primeros n f)`, nunca un flujo entero;

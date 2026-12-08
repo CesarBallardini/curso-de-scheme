@@ -3,8 +3,8 @@ prev:
   text: "5.6 Reducir y acumular"
   link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "5.8 Funcionales recursivos"
+  link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8
 ---
 
 # 5.7 Funciones constantes, construcción condicional y datos hechos de funciones
