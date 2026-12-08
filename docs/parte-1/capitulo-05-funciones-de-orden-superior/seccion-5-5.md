@@ -3,8 +3,8 @@ prev:
   text: "5.4 Filtrar"
   link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "5.6 Reducir y acumular"
+  link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6
 ---
 
 # 5.5 Componer y construir

@@ -4,9 +4,8 @@
 
 **Estado al 8/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
 `capitulo-04.md`). Capítulo 5: la portada y la 5.1 «Funciones como valores» están en `main` (notas
-en `.progreso/seccion-5-1.md`), y también la 5.2 «Abstracción funcional» y la 5.3 «Secciones y
-currificación». La 5.4 «Filtrar» y la 5.5 «Componer y construir» están escritas y verificadas en
-`feat/seccion-5-4`. La 5.6 sigue.
+en `.progreso/seccion-5-1.md`), y también la 5.2 a la 5.5 (`81995cb`). La 5.6 «Reducir y
+acumular» está escrita y verificada en `feat/seccion-5-6`. La 5.7 sigue.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar ni esperar fusiones: toma el valor por
@@ -26,36 +25,37 @@ cada una revisada antes de la siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 5.6, «Reducir y acumular».** Si `.progreso/seccion-5-6.md` existe y no
-termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
-`.progreso/pedido-seccion.md` (N.M = 5.6, NN = 05), con notas en `.progreso/seccion-5-6.md` y la
-práctica (37 ítems, `5-6-03` a `5-6-39`) en hasta cinco tandas. Después, 5.7 a 5.9 y el cierre del
-capítulo 5 con `.progreso/pedido-cierre.md` (que agrega `## Proyectos` a la portada).
+**Siguiente: la sección 5.7, «Funciones constantes, construcción condicional y datos hechos de
+funciones».** Si `.progreso/seccion-5-7.md` existe y no termina en `Done`, retomarla desde esa
+nota. La escribe un solo agente con el pedido estándar `.progreso/pedido-seccion.md` (N.M = 5.7,
+NN = 05), con notas en `.progreso/seccion-5-7.md` y la práctica (17 ítems, `5-7-02` a `5-7-18`) en
+hasta cinco tandas. Después, 5.8 y 5.9 y el cierre del capítulo 5 con `.progreso/pedido-cierre.md`
+(que agrega `## Proyectos` a la portada).
 
-Lo que la 5.6 necesita, sin buscar:
+Lo que la 5.7 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.6 Reducir y acumular» (30 min
-  de lectura; ★ 30 min) y las filas de «## 5.6»: 5 ejemplos `texto` (`5-6-plegar-derecha`,
-  `5-6-plegar-izquierda`, `5-6-sumatoria-con-plegar`, `5-6-plegar-arbol`, `5-6-registros`), 2 ★
-  (`5-6-01` funciones del capítulo 3 rehechas con plegados, Formato 9; `5-6-02` `reduceIz`, FRSF,
-  Formato 18) y 37 de práctica.
-- **Enfoque:** MacLennan 6.11–6.12: `plegar-derecha` desde `suma` y `producto` (3.4);
-  `plegar-izquierda` con acumulador (3.7); cuándo dan lo mismo (asociatividad y neutro; sumas de
-  inexactos que difieren, mostradas con los dos valores); rango → `map` → plegado como tubería;
-  `plegar-arbol` para árboles binarios y n-arios; consultas sobre registros con `filtrar`, `map` y
-  plegar. La reducción en árbol se nombra y va a la práctica. El `acumular` de la cátedra
-  (`componer-funciones` como `(acumular componer identidad)`). Recuadro Haskell / ML: `foldr` y
-  `foldl` con sus firmas (el orden de los argumentos de la función cambia; en ML, `foldl` no lo
-  cambia), `scanl`.
-- **Lo que 5.1 a 5.5 dejaron fijado** (notas `.progreso/seccion-5-{1..5}.md`, «Decisiones»):
-  `mapeo`, `filtrar`, `alguno?`, `todos?`, `particion`, `componer`, `sumatoria`, `acumulado`; los
-  nombres de la FRSF que son órdenes pasan a nombrar el valor (`reduceIz` también) y el enunciado
-  cita el original; la construcción devuelve una lista; el dilema del prisionero (5-6-21 sigue la
-  firma de 5.3 y 5.4).
-- **Promesas:** buscar «5.6» en `docs/parte-1/` y `ejercicios/` (por ejemplo la traza del plegado
-  de HtDP2e-ej-283 que 5-1-04 dejó para aquí) y cumplir cada una.
-- **Encadenado:** el `next` de la 5.5 pasa a la 5.6; barra lateral; línea en `## Secciones` de la
-  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.6»).
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-05.md`: «### 5.7 Funciones constantes,
+  construcción condicional y datos hechos de funciones» (25 min de lectura; ★ 15 min) y las filas
+  de «## 5.7»: 4 ejemplos `texto` (`5-7-constante-e-identidad`, `5-7-construccion-condicional`,
+  `5-7-conjuntos-como-predicados`, `5-7-secuencias-por-mensajes`), 1 ★ (`5-7-01`
+  `map-condicional` con una lista de pares (condición, función), FRSF) y 17 de práctica.
+- **Enfoque:** MacLennan 6.13–6.14 y 7.2 (conjuntos recursivos): `constante` e `identidad`; la
+  longitud como suma de unos; la construcción condicional `(condicional p f g)`; datos
+  representados por funciones: conjuntos como predicados (vacío es `(constante #f)`, agregar es una
+  construcción condicional), figuras como predicados de pertenencia, una secuencia que responde a
+  mensajes (*Concrete Abstractions* 9, sin estado), el estado de Nim como función. El conjunto de
+  los conjuntos que no se contienen no termina: se muestra en un bloque `sin-ejecutar` o con la
+  respuesta `no-termina` en una tabla, nunca en una prueba. Es la sección que más crece respecto
+  del plan («Cambios propuestos al plan» del borrador). Recuadro Haskell / ML: `const`, `id`; `if`
+  frente a las guardas; tipos suma (`Either a a`) para la etiqueta de ML-6.116.
+- **Lo que 5.1 a 5.6 dejaron fijado** (notas `.progreso/seccion-5-{1..6}.md`, «Decisiones»):
+  `mapeo`, `filtrar`, `alguno?`, `todos?`, `componer`, `compuesta`, `plegar-derecha`,
+  `plegar-izquierda`, `acumula`; los nombres de la FRSF que son órdenes pasan a nombrar el valor
+  (`map-condicional` también) y el enunciado cita el original; la construcción de 5.5 devuelve una
+  lista; las estrategias de Nim de 5-1-estrategias-de-nim.
+- **Promesas:** buscar «5.7» en `docs/parte-1/` y `ejercicios/` y cumplir cada una.
+- **Encadenado:** el `next` de la 5.6 pasa a la 5.7; barra lateral; línea en `## Secciones` de la
+  portada; fila del capítulo 5 de `docs/parte-1/index.md` («En preparación: secciones 5.1 a 5.7»).
 
 ## Marco
 
@@ -686,6 +686,15 @@ cuyos catálogos ya se cerraron, están solo aquí.
       `selector-del-valor`; el empleado de 4.1 no tiene algunos campos: 5-5-06 usa una lista de
       `bajas`, 5-5-18 horas > 160, 5-5-19 el `valor-de` de 3.9; 5-5-30 corrige la regla de la
       fuente (el producto de las pilas debe ser 48, no la suma 11).
+    - 5.6: el `acumular` de la cátedra (el *accumulate* de SICP; `plegar-derecha` currificado) se
+      llama `acumula`, por pedido del autor (8/12/2026), y el texto cita el nombre de la cátedra;
+      `componer-funciones` es `compuesta` y `reduceIz` es `reduccion-izquierda` (el archivo conserva
+      `5-6-02-reduce-iz.scm`); el bloque de Standard ML del recuadro usa la cerca `ocaml`, porque
+      Shiki no tiene gramática de SML; el ejemplo de registros usa `area` en lugar de `puesto`, para no poner cargos con género en los
+      datos; Q2 (6.001 sp05, el PDF no da texto) y C211-24-lab15a (las páginas no responden) se
+      escribieron desde las filas del banco (5-6-18, 5-6-19 y 5-6-31), a revisar si las fuentes
+      vuelven; los nombres del curso reemplazan a los del catálogo (`largo`, `reversa`,
+      `intervalo`, `suma`, `producto`).
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
     `(primeros n f)`, nunca un flujo entero;
