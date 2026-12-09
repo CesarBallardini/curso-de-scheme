@@ -642,6 +642,28 @@ export default defineConfig({
               },
             ],
           },
+          {
+            text: "Capítulo 6 — Evaluación diferida y cálculo lambda",
+            link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/",
+            // One entry per section, linking to its page (seccion-6-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "6.1 Orden de evaluación",
+                link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-1",
+                items: [
+                  {
+                    text: "Práctica 6.1",
+                    link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-1",
+                  },
+                  {
+                    text: "Soluciones 6.1",
+                    link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/soluciones-6-1",
+                  },
+                ],
+              },
+            ],
+          },
         ],
       },
       { text: "Notación del curso", link: "/notacion" },

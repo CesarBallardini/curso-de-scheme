@@ -2,9 +2,9 @@
 
 ## Próximo paso
 
-**Estado al 8/12/2026.** Capítulos 1 a 5 cerrados (el 5 con su catálogo `capitulo-05.md`; sus
-secciones 5.1 a 5.9 en `main`, `69e9a72`, y su cierre verificado en `feat/cierre-capitulo-05`, notas
-`.progreso/cierre-capitulo-05.md`). Sigue el capítulo 6, desde la 6.1.
+**Estado al 9/12/2026.** Capítulos 1 a 5 cerrados y en `main` (`84fb239`). Capítulo 6: la portada y
+la 6.1 «Orden de evaluación» están escritas y verificadas en `feat/seccion-6-1` (notas
+`.progreso/seccion-6-1.md`). Sigue la palabra de respuesta `promesa`, y después la 6.2.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -27,39 +27,30 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 6.1, «Orden de evaluación».** Si `.progreso/seccion-6-1.md` existe y no
-termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
-`.progreso/pedido-seccion.md` (N.M = 6.1, NN = 06), con notas en `.progreso/seccion-6-1.md`, en la
-rama `feat/seccion-6-1` (la crea el autor). La práctica tiene 7 ítems: sin tandas.
+**Siguiente: la palabra de respuesta `promesa`, antes de la 6.2.** Si
+`.progreso/herramienta-promesa.md` existe y no termina en `Done`, retomarla desde esa nota. La hace
+un solo agente, en la rama `feat/predecir-promesa` (la crea el autor). Después, la 6.2 «Evaluación
+diferida» con `.progreso/pedido-seccion.md` (N.M = 6.2, NN = 06), y la 6.3.
 
-Lo que la 6.1 necesita, sin buscar:
+Lo que la herramienta necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-06.md`: «### El capítulo en una página»,
-  «### Presupuesto de la semana», «### 6.1 Orden de evaluación» (25 min de lectura; ★ 25 min) y
-  las filas de «## 6.1»: 3 ejemplos `texto` (`6-1-dos-ordenes`, `6-1-bot`,
-  `6-1-formas-especiales`), 2 ★ (`6-1-01`, `6-1-02`) y 7 de práctica (`6-1-03` a `6-1-09`).
-- **Portada del capítulo:** como primera sección, escribe
-  `docs/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/index.md` (introducción,
-  «Objetivos», «Tiempo estimado» con el presupuesto del borrador, `## Secciones`), como hizo la 5.1
-  con la del capítulo 5, y su fila en `docs/parte-1/index.md` («En preparación: sección 6.1»). El
-  `next` de la 5.9 pasa de `/notacion` a la portada del capítulo 6, y el `prev` de la portada a la
-  5.9, como entre 4.7 y el capítulo 5.
-- **Enfoque:** predecir antes de explicar; los ejemplos de las fuentes que imprimen o cuentan con
-  un contador devuelven la cuenta como valor. En el texto, un cálculo que no termina se escribe
-  $\bot$ (KaTeX); en las tablas, la respuesta es `no-termina`. Cada fila `no-termina` espera el
-  corte de 5 s: usar pocas. Recuadro Haskell / ML: ML evalúa por valor como Scheme; Haskell por
-  necesidad, así que un `si` común funciona y `&&` es una función de biblioteca.
-- **Herramientas:** la 6.1 no necesita ninguna nueva. Las que el capítulo pide más adelante
-  («Decisiones pendientes de confirmar», Capítulo 6) se construyen antes de la sección que las usa,
-  cada una en su rama: la palabra `promesa` antes de la 6.2; la comparación de términos salvo
-  renombre (`; comparar: alfa`) y la escritura de `λ` en la casilla antes de la 6.4; la
-  demostración guiada (`DG`, «Formatos pendientes de construir») antes de la 6.8.
-- **Lo que el capítulo 5 dejó fijado:** sus nombres (`mapeo`, `filtrar`, `plegar-derecha`,
-  `acumula`, `componer`…), las firmas `(-> a)`, `(o-falso t)` y `(t o u)` de `docs/notacion.md`,
-  y las promesas hacia el capítulo 6 que lista su portada en `## Temas que se retoman`.
-- **Promesas:** buscar «6.1», «sección 6.1» y «capítulo 6» en `docs/parte-1/` y `ejercicios/`, y
-  cumplir las que tocan a la 6.1 (1.9 anticipó `delay` y `force`; 2.2 y 2.6, el modelo de
-  sustitución).
+- **La decisión** («Decisiones pendientes de confirmar», Capítulo 6): `promesa` es una quinta
+  palabra de respuesta de las filas `predecir`, como `procedimiento`; las filas nunca piden un
+  flujo entero, sino `(primeros n f)`.
+- **El código:** `src/core/predict/answer.ts` (palabras, resultados, pistas: hoy `#<` lleva a la
+  pista de `procedimiento`); `src/core/deviations/printing.ts` y `difference.ts` (cómo se compara
+  lo que escriben Hoot y Racket). Medir primero qué escribe cada uno para `(delay 1)` y para una
+  promesa ya forzada, y tratar los dos casos.
+- **Pruebas:** unitarias junto a las de `procedimiento` (`tests/core/predict-answer.test.ts`,
+  `tests/application/predict.test.ts`), una con `runner.wasm`
+  (`tests/hoot/predict.hoot.test.ts`) y la comparación con Racket si cambia.
+- **Documentación:** las listas de palabras en README.md, `docs/` (la página que explica las
+  tablas y `docs/notacion.md` si las nombra) y el texto de las pistas; buscar «procedimiento o
+  nada» y «no-termina, procedimiento» en todo el repositorio.
+- **Verificación:** `make test`, `make lint`, `make typecheck`, `make bdd`, `make check`.
+- **Palabras clave:** desde la 6.1, `make check` informa una sección desactualizada y
+  `make asistente-claves` 12 sin palabras al día (las nuevas del capítulo 6). Se regeneran en el
+  cierre del capítulo 6, como en los anteriores.
 
 ## Marco
 
@@ -774,6 +765,22 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - Fibonacci sin memoria se muestra en el texto, no con una fila `no-termina`;
   - nombres de los flujos: `cabeza`, `cola`, `primeros`, `elemento`, `mapa-flujo`, `filtrar-flujo`,
     `sumar-flujos`, `iterado` (los proyectos 7 y 8 los usan).
+  - **Al escribir las secciones** (desde el 9/12/2026, modo autónomo, sin consulta):
+    - 6.1: la cuenta de evaluaciones de `6-1-dos-ordenes` es pura (el orden normal se simula con
+      procedimientos sin argumentos que devuelven `(valor . 1)`), y la llamada del texto,
+      `(cuadrado (primero (+ 2 3) (* 4 6)))`, muestra a la vez el trabajo repetido y el ahorrado; las
+      trazas van en una tabla de dos columnas en lugar del DOT del árbol (el catálogo admite las
+      dos); la evaluación por necesidad se nombra en 6.1 (la sección 2.6 la prometía allí) y se
+      remite a 6.2; el caso de `6-1-bot` que no termina va en el texto como bloque que se corta con
+      Detener, como en 1.8, no como fila; los errores hacen el papel de ⊥ en
+      `6-1-formas-especiales`, para que se pueda ejecutar; el menú de orden normal de 6-1-01 tiene
+      la opción `⊥ (no termina)`; la pregunta «¿conviene?» de CA-10.34 se responde en la solución de
+      6-1-02, con un `si-demorado` que anticipa 6.2; en 6-1-03, el `and` de Pascal es «no lo
+      especifica» (la norma ISO 7185 deja a la implementación si se calculan los dos operandos),
+      aunque MacLennan lo trata como estricto; en 6-1-07 las filas con `random` son cadenas;
+      6-1-08 usa `(ackermann 4 2)` para `no-termina` (A(4,1) termina en Racket en decenas de
+      segundos); cinco filas `no-termina` en la sección; `nuevo-si`, `empieza-con?`,
+      `intercambiada` y `mayor-que-si-misma` son nombres nuevos; lectura de unos 28 min contra 25.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.
