@@ -42,8 +42,8 @@ propios), lo que el ítem supone de otros capítulos y el **formato de respuesta
   (`;;; predecir`, `;;; clasificar`, `;;; escribir`; ver `.progreso/predecir-inmediato.md` y la
   decisión «Predecir el valor con interacción inmediata» de `plan/parte-1.md`). Nunca
   `(define respuesta-N …)`. Una respuesta de `predecir` es el valor como lo escribe el intérprete o
-  una de las palabras `error`, `no-termina`, `procedimiento` y `nada`; para las promesas se propone
-  `promesa` (ver «Decisiones para el autor»).
+  una de las palabras `error`, `no-termina`, `procedimiento`, `promesa` y `nada` (`promesa`, para
+  el valor de un `delay`, está hecha desde el 9/12/2026; ver «Decisiones para el autor»).
 - **Términos como respuesta** (Formatos 4 y 5 de `cursos-anteriores.md`, sección 3): una fila
   `escribir` cuya respuesta es la lista del término, `'(λ x (x y))`. La comparación es textual, así
   que el enunciado fija el nombre nuevo cuando un paso pide renombrar («la primera letra libre de

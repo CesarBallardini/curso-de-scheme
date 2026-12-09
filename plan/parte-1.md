@@ -2,9 +2,9 @@
 
 ## Próximo paso
 
-**Estado al 9/12/2026.** Capítulos 1 a 5 cerrados y en `main` (`84fb239`). Capítulo 6: la portada y
-la 6.1 «Orden de evaluación» están escritas y verificadas en `feat/seccion-6-1` (notas
-`.progreso/seccion-6-1.md`). Sigue la palabra de respuesta `promesa`, y después la 6.2.
+**Estado al 9/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada y la 6.1
+en `main` (`37efc88`). La palabra de respuesta `promesa` está hecha y verificada en
+`feat/predecir-promesa` (notas `.progreso/herramienta-promesa.md`). Sigue la 6.2.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -27,30 +27,37 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la palabra de respuesta `promesa`, antes de la 6.2.** Si
-`.progreso/herramienta-promesa.md` existe y no termina en `Done`, retomarla desde esa nota. La hace
-un solo agente, en la rama `feat/predecir-promesa` (la crea el autor). Después, la 6.2 «Evaluación
-diferida» con `.progreso/pedido-seccion.md` (N.M = 6.2, NN = 06), y la 6.3.
+**Siguiente: la sección 6.2, «Evaluación diferida».** Si `.progreso/seccion-6-2.md` existe y no
+termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 6.2, NN = 06), con notas en `.progreso/seccion-6-2.md`, en la
+rama `feat/seccion-6-2` (la crea el autor). La práctica tiene 4 ítems: sin tandas. Después, la 6.3
+«Flujos y listas infinitas»; antes de la 6.4, la comparación salvo renombre y la escritura de `λ`.
 
-Lo que la herramienta necesita, sin buscar:
+Lo que la 6.2 necesita, sin buscar:
 
-- **La decisión** («Decisiones pendientes de confirmar», Capítulo 6): `promesa` es una quinta
-  palabra de respuesta de las filas `predecir`, como `procedimiento`; las filas nunca piden un
-  flujo entero, sino `(primeros n f)`.
-- **El código:** `src/core/predict/answer.ts` (palabras, resultados, pistas: hoy `#<` lleva a la
-  pista de `procedimiento`); `src/core/deviations/printing.ts` y `difference.ts` (cómo se compara
-  lo que escriben Hoot y Racket). Medir primero qué escribe cada uno para `(delay 1)` y para una
-  promesa ya forzada, y tratar los dos casos.
-- **Pruebas:** unitarias junto a las de `procedimiento` (`tests/core/predict-answer.test.ts`,
-  `tests/application/predict.test.ts`), una con `runner.wasm`
-  (`tests/hoot/predict.hoot.test.ts`) y la comparación con Racket si cambia.
-- **Documentación:** las listas de palabras en README.md, `docs/` (la página que explica las
-  tablas y `docs/notacion.md` si las nombra) y el texto de las pistas; buscar «procedimiento o
-  nada» y «no-termina, procedimiento» en todo el repositorio.
-- **Verificación:** `make test`, `make lint`, `make typecheck`, `make bdd`, `make check`.
-- **Palabras clave:** desde la 6.1, `make check` informa una sección desactualizada y
-  `make asistente-claves` 12 sin palabras al día (las nuevas del capítulo 6). Se regeneran en el
-  cierre del capítulo 6, como en los anteriores.
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-06.md`: «### 6.2 Evaluación diferida» (25 min
+  de lectura; ★ 15 min) y las filas de «## 6.2»: 3 ejemplos `texto` (`6-2-promesas`,
+  `6-2-naturales-perezosos`, `6-2-una-sola-vez`), 1 ★ (`6-2-01`) y 4 de práctica (`6-2-02` a
+  `6-2-05`).
+- **La palabra `promesa`** (hecha el 9/12/2026): una fila `predecir` cuyo valor es una promesa,
+  forzada o no, se responde `promesa`. Una promesa dentro de una lista no tiene respuesta posible:
+  las filas preguntan `(force p)`, `(primeros n f)` o `(cabeza f)`. En los archivos de ejemplo,
+  `make ejemplos` compara el texto literal y Hoot escribe `#<<promise>>` (Racket `#<promise>`):
+  una forma cuyo valor es una promesa va sin `; ⇒`, y el texto explica cómo la escribe cada uno.
+  Una fila `promesa` real permite agregar un paso BDD que la conteste, junto al de `procedimiento`.
+- **Enfoque:** las formas no son nuevas (1.9 las anticipó): la sección explica para qué sirven. La
+  memoria de la promesa se observa por el costo (Fibonacci sobre una lista infinita, exponencial con
+  procedimientos sin argumentos y lineal con promesas), sin filas `no-termina` para lo que solo
+  tarda. Recuadro Haskell / ML: Haskell es perezoso por omisión; ML demora a mano con `fn () => e`.
+- **Lo que la 6.1 dejó fijado** (notas `.progreso/seccion-6-1.md`, «Decisiones»): ⊥ en KaTeX en el
+  texto y `no-termina` en las tablas; `nuevo-si` y el `si-demorado` de la solución de 6-1-02, que
+  anticipa la 6.2; la opción «⊥ (no termina)» de los menús.
+- **Nombres de los flujos** («Decisiones pendientes de confirmar», Capítulo 6): `cabeza`, `cola`,
+  `primeros`, `elemento`, `mapa-flujo`, `filtrar-flujo`, `sumar-flujos`, `iterado`. La 6.2 usa los
+  que necesite, con esos nombres.
+- **Promesas:** buscar «6.2» y «sección 6.2» en `docs/parte-1/` y `ejercicios/`, y cumplirlas.
+- **Palabras clave:** las secciones del capítulo 6 y `practica-1-1#como-se-responde` quedan sin
+  palabras al día hasta el cierre del capítulo 6, que las regenera.
 
 ## Marco
 
@@ -436,8 +443,8 @@ reducción de 6.4–6.7. Las pruebas ocultas de esos ejercicios usan una copia d
     compara con la respuesta. Muestra ✓ o ✗ enseguida, sin el Verificar de todo el ejercicio.
   - **Tras un ✗:** se puede reintentar, y un botón «Ver el valor» por fila muestra el valor y deja
     la fila marcada como vista.
-  - **Comparación:** la respuesta se escribe como la imprime el intérprete, más tres palabras:
-    `error`, `no-termina` y `procedimiento`.
+  - **Comparación:** la respuesta se escribe como la imprime el intérprete, más cinco palabras:
+    `error`, `no-termina`, `procedimiento`, `promesa` (desde el capítulo 6) y `nada`.
   - **Respuestas fuera de la página:** el navegador las calcula, así que no viajan en el HTML.
   - **Clasificaciones** (¿expresión, definición o error?, ¿forma especial o procedimiento?): un
     menú por fila que se corrige al elegir. La respuesta viaja en la página, codificada.
@@ -755,7 +762,14 @@ cuyos catálogos ya se cerraron, están solo aquí.
       `practica-5-5.md` recuperan la tilde («posición», 5-5-26 y 5-5-31).
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
-    `(primeros n f)`, nunca un flujo entero;
+    `(primeros n f)`, nunca un flujo entero. **Hecha (9/12/2026, rama `feat/predecir-promesa`,
+    notas `.progreso/herramienta-promesa.md`):** una fila cuyo valor entero es una promesa se
+    responde `promesa`, forzada o no (Hoot escribe `#<<promise>>` y Racket `#<promise>`, y ninguno
+    distingue una forzada); responder `#<promise>` da la pista «Una promesa se responde con la
+    palabra promesa.»; una promesa dentro de una lista, como `(1 . #<<promise>>)`, es parte del
+    valor y no tiene respuesta escribible, igual que un procedimiento dentro de una lista, así que
+    `make ejercicios` rechaza esa fila; `make racket` escribe toda promesa `#<promise>` antes de
+    comparar;
   - un término se compara con el esperado hasta el renombre de variables (α-equivalencia), con una
     marca por tabla; la casilla escribe `λ` con un botón o convirtiendo `\`;
   - solo 2 ★ en 6.8 (30 min; la semana suma 15 ★ y 3 h 20), contra «a lo sumo una docena»; las otras

@@ -1,5 +1,5 @@
 // An in-memory SchemeEvaluator for fast tests: a tiny Scheme that knows
-// integers, strings, quote, define, if, +, -, *, =, car, the course's probar
+// integers, strings, quote, define, if, delay, +, -, *, =, car, the course's probar
 // forms and one loop that never ends, `(let loop () (loop))`. It honours the
 // SchemeEvaluator and Stoppable contract like the real adapter does
 // (tests/contract/evaluator-contract.ts).
@@ -8,7 +8,7 @@ import type { Evaluation, FormResult } from "../../src/core/results/evaluation.t
 import { readScheme, type Datum } from "../../src/core/sexp/reader.ts";
 import type { EvaluateOptions, SchemeEvaluator, Stoppable } from "../../src/ports/scheme-evaluator.ts";
 
-type Value = number | string | boolean | Value[] | Procedure | { symbol: string };
+type Value = number | string | boolean | Value[] | Procedure | { symbol: string } | { delayed: Datum };
 
 interface Procedure {
   readonly params: readonly string[];
@@ -24,6 +24,8 @@ function written(value: Value): string {
   if (typeof value === "boolean") return value ? "#t" : "#f";
   if (Array.isArray(value)) return `(${value.map(written).join(" ")})`;
   if ("symbol" in value) return value.symbol;
+  // As Hoot writes a promise.
+  if ("delayed" in value) return "#<<promise>>";
   return "#<procedure>";
 }
 
@@ -57,6 +59,7 @@ class Interpreter {
       const test = this.value(args[0], env);
       return this.evaluate((test === false ? args[2] : args[1]) ?? datum, env);
     }
+    if (name === "delay") return { delayed: args[0] ?? datum };
     if (name === "let" && args[0]?.kind === "symbol") throw new Forever();
     if (name === "probar") {
       this.probar(args, env);

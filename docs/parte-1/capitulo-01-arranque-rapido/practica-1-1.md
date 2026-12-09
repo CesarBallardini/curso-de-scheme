@@ -30,6 +30,7 @@ fila tal como lo escribe el intérprete, y se comprueba con el botón de la fila
 | un booleano | `#t` o `#f` |
 | un símbolo o una lista | `mate`, `(1 2)`, sin comilla delante |
 | un procedimiento | `procedimiento` |
+| una promesa, el valor de un `delay` (capítulo 6) | `promesa` |
 | una forma que da un error | `error` |
 | una forma que no termina | `no-termina` |
 | una forma que no devuelve ningún valor, como un `define` | `nada` |
