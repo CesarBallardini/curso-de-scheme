@@ -3,8 +3,8 @@
 ## Próximo paso
 
 **Estado al 9/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada y la 6.1
-en `main` (`37efc88`). La palabra de respuesta `promesa` está hecha y verificada en
-`feat/predecir-promesa` (notas `.progreso/herramienta-promesa.md`). Sigue la 6.2.
+en `main` (`37efc88`). La palabra `promesa` está en `feat/predecir-promesa` (`908f206`), y la 6.2
+«Evaluación diferida» escrita y verificada sobre ella, sin commit. Sigue la 6.3.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -27,37 +27,36 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 6.2, «Evaluación diferida».** Si `.progreso/seccion-6-2.md` existe y no
-termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
-`.progreso/pedido-seccion.md` (N.M = 6.2, NN = 06), con notas en `.progreso/seccion-6-2.md`, en la
-rama `feat/seccion-6-2` (la crea el autor). La práctica tiene 4 ítems: sin tandas. Después, la 6.3
-«Flujos y listas infinitas»; antes de la 6.4, la comparación salvo renombre y la escritura de `λ`.
+**Siguiente: la sección 6.3, «Flujos y listas infinitas».** Si `.progreso/seccion-6-3.md` existe y
+no termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 6.3, NN = 06), con notas en `.progreso/seccion-6-3.md`, en la
+rama `feat/seccion-6-3` (la crea el autor), y la práctica (39 ítems, `6-3-03` a `6-3-41`) en hasta
+cinco tandas. Después, antes de la 6.4, la comparación de términos salvo renombre
+(`; comparar: alfa`) y la escritura de `λ` en la casilla, en su rama.
 
-Lo que la 6.2 necesita, sin buscar:
+Lo que la 6.3 necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-06.md`: «### 6.2 Evaluación diferida» (25 min
-  de lectura; ★ 15 min) y las filas de «## 6.2»: 3 ejemplos `texto` (`6-2-promesas`,
-  `6-2-naturales-perezosos`, `6-2-una-sola-vez`), 1 ★ (`6-2-01`) y 4 de práctica (`6-2-02` a
-  `6-2-05`).
-- **La palabra `promesa`** (hecha el 9/12/2026): una fila `predecir` cuyo valor es una promesa,
-  forzada o no, se responde `promesa`. Una promesa dentro de una lista no tiene respuesta posible:
-  las filas preguntan `(force p)`, `(primeros n f)` o `(cabeza f)`. En los archivos de ejemplo,
-  `make ejemplos` compara el texto literal y Hoot escribe `#<<promise>>` (Racket `#<promise>`):
-  una forma cuyo valor es una promesa va sin `; ⇒`, y el texto explica cómo la escribe cada uno.
-  Una fila `promesa` real permite agregar un paso BDD que la conteste, junto al de `procedimiento`.
-- **Enfoque:** las formas no son nuevas (1.9 las anticipó): la sección explica para qué sirven. La
-  memoria de la promesa se observa por el costo (Fibonacci sobre una lista infinita, exponencial con
-  procedimientos sin argumentos y lineal con promesas), sin filas `no-termina` para lo que solo
-  tarda. Recuadro Haskell / ML: Haskell es perezoso por omisión; ML demora a mano con `fn () => e`.
-- **Lo que la 6.1 dejó fijado** (notas `.progreso/seccion-6-1.md`, «Decisiones»): ⊥ en KaTeX en el
-  texto y `no-termina` en las tablas; `nuevo-si` y el `si-demorado` de la solución de 6-1-02, que
-  anticipa la 6.2; la opción «⊥ (no termina)» de los menús.
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-06.md`: «### 6.3 Flujos y listas infinitas»
+  (40 min de lectura; ★ 30 min) y las filas de «## 6.3»: 4 ejemplos `texto` (`6-3-flujos`,
+  `6-3-criba`, `6-3-implicitos`, `6-3-secuencias`), 2 ★ (`6-3-01`, `6-3-02`) y 39 de práctica.
 - **Nombres de los flujos** («Decisiones pendientes de confirmar», Capítulo 6): `cabeza`, `cola`,
-  `primeros`, `elemento`, `mapa-flujo`, `filtrar-flujo`, `sumar-flujos`, `iterado`. La 6.2 usa los
-  que necesite, con esos nombres.
-- **Promesas:** buscar «6.2» y «sección 6.2» en `docs/parte-1/` y `ejercicios/`, y cumplirlas.
-- **Palabras clave:** las secciones del capítulo 6 y `practica-1-1#como-se-responde` quedan sin
-  palabras al día hasta el cierre del capítulo 6, que las regenera.
+  `primeros`, `elemento`, `mapa-flujo`, `filtrar-flujo`, `sumar-flujos`, `iterado`. La 6.2 ya
+  definió localmente `cola`, `elemento`, `primeros`, `mapa-flujo` y `sumar-flujos`, y usó `car` por
+  `cabeza`: la 6.3 los presenta formalmente, con las mismas definiciones, y los proyectos 7 y 8 los
+  usan.
+- **Respuestas:** una fila cuyo valor es un flujo entero no se pregunta: se pregunta
+  `(primeros n f)` o `(cabeza f)`; `promesa` responde `(cola f)` sin forzar si hace falta. En los
+  ejemplos, una forma cuyo valor es una promesa va sin `; ⇒` (Hoot escribe `#<<promise>>`).
+- **Tiempo:** cada prueba termina holgada en los 5 s de Hoot; la aritmética exacta (series con
+  racionales) y los tamaños chicos lo aseguran. Sin filas `no-termina` para lo que solo tarda.
+- **Promesas de otras secciones:** la 6.2 dejó para la 6.3 las reinas que se detienen en la
+  primera solución (5.9 y la portada del capítulo 5) y el `takeWhile` perezoso
+  (`soluciones-5-4`); buscar además «6.3» y «sección 6.3» en `docs/parte-1/` y `ejercicios/`.
+- **Lo que 6.1 y 6.2 dejaron fijado:** sus notas, «Decisiones»; ⊥ en KaTeX en el texto y
+  `no-termina` en las tablas; el costo se muestra con cuentas derivadas del código, no con un
+  contador.
+- **Palabras clave:** las del capítulo 6 y `practica-1-1#como-se-responde` se regeneran en el
+  cierre del capítulo 6.
 
 ## Marco
 
@@ -795,6 +794,20 @@ cuyos catálogos ya se cerraron, están solo aquí.
       6-1-08 usa `(ackermann 4 2)` para `no-termina` (A(4,1) termina en Racket en decenas de
       segundos); cinco filas `no-termina` en la sección; `nuevo-si`, `empieza-con?`,
       `intercambiada` y `mayor-que-si-misma` son nombres nuevos; lectura de unos 28 min contra 25.
+    - 6.2: la memoria de una promesa no se puede contar como valor en un programa puro (un
+      contador dentro del valor da lo mismo con promesas que sin ellas), así que el costo de
+      Fibonacci se muestra con cuentas derivadas del código ($T(k) = T(k-1) + T(k-2) + 1$ sumas
+      para producir el par k sin memoria; filas `escribir` de 6-2-04 y una tabla del texto) y con un
+      bloque del texto que tarda unos 10 s (el elemento 30 sin memoria), sin filas `no-termina`;
+      6-2-04 da los números de Fibonacci menos uno, no los números mismos, por cómo recorre el
+      código; `cola`, `elemento`, `primeros`, `mapa-flujo` y `sumar-flujos` se definen en los
+      ejemplos con los nombres de 6.3, y `car` hace de `cabeza`; las versiones sin memoria llevan el
+      sufijo `-sin-memoria`; las formas cuyo valor es una promesa van sin `; ⇒`; la versión ansiosa
+      de los naturales es un bloque del texto (Hoot la corta al agotar la pila, con un error interno),
+      no una fila; la ecuación de `mapeo` de 5.8 corre con `(delay (mapeo f))`, en un bloque del
+      texto; `si-diferido` (6-2-03) recibe también la condición envuelta, como la llamada por nombre
+      de TSPL 12.7.5, a diferencia del `si-demorado` de la solución de 6-1-02; la metáfora del
+      recuadro Haskell es un turnero; lectura de unos 30 min contra 25.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.

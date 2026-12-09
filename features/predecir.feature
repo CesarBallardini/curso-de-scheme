@@ -25,6 +25,11 @@ Característica: Predecir el valor, fila por fila
     Y se presiona Enter en la respuesta 9 del ejercicio "1-1-01"
     Entonces la fila 9 del ejercicio "1-1-01" dice "✓ Correcto."
     Y el ejercicio "1-1-01" cuenta "Correctas: 2 de 20"
+    Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-2"
+    Cuando se escribe "promesa" en la respuesta 1 del ejercicio "6-2-02"
+    Y se presiona Enter en la respuesta 1 del ejercicio "6-2-02"
+    Entonces la fila 1 del ejercicio "6-2-02" dice "✓ Correcto."
+    Y el ejercicio "6-2-02" cuenta "Correctas: 1 de 11"
 
   Escenario: Una respuesta incorrecta da ✗ y ofrece ver el valor
     Dado que se abre la práctica "parte-1/capitulo-01-arranque-rapido/practica-1-1"

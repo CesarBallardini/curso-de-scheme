@@ -3,8 +3,8 @@ prev:
   text: "Capítulo 6 — Evaluación diferida y cálculo lambda"
   link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "6.2 Evaluación diferida"
+  link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-2
 ---
 
 # 6.1 Orden de evaluación

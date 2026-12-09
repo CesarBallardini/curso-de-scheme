@@ -89,8 +89,9 @@ página aparte para cada sección.
   normal, contando cuántas veces se calcula cada argumento; $\bot$, el valor de un cálculo que no
   termina, y las funciones parciales; funciones estrictas e indulgentes, y por qué `if`, `and` y
   `or` son formas especiales.
-- 6.2 Evaluación diferida (en preparación): promesas con `delay` y `force`; calcular solo cuando
-  hace falta, y una sola vez.
+- [6.2 Evaluación diferida](./seccion-6-2.md): promesas con `delay` y `force`, que calculan solo
+  cuando hace falta y una sola vez; los naturales definidos a partir de sí mismos, como lista
+  infinita; Fibonacci, exponencial sin memoria y lineal con promesas.
 - 6.3 Flujos y listas infinitas (en preparación): un flujo como `(cons a (delay resto))`; los
   naturales, Fibonacci y la criba de Eratóstenes; tomar los primeros n, transformar y filtrar.
 - 6.4 Cálculo lambda: sintaxis (en preparación): términos; variables libres y ligadas; sustitución
