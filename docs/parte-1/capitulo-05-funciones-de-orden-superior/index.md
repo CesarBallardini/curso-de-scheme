@@ -107,7 +107,9 @@ página aparte para cada sección.
 - [5.8 Funcionales recursivos](./seccion-5-8.md): `repetida`, la función aplicada n veces, como
   fábrica con un `define` interno y como composición; `map` como ecuación entre funciones; la mejora
   iterativa y el método de Newton; iterar, «mientras» y desplegar.
-- 5.9 Búsqueda (en preparación): generar y probar con `mapeo-aplanado` y `filtrar`, en las ocho
-  reinas; la mejor elección, en la mochila; la presentación de los proyectos.
+- [5.9 Búsqueda](./seccion-5-9.md): generar y probar con `mapeo-aplanado` y `filtrar`; la lista de
+  éxitos; las n reinas columna por columna, podando con la prueba; las permutaciones; la mejor caja
+  de bombones que no pasa de un peso, usando o descartando cada clase; la presentación de los
+  proyectos de los capítulos 7 a 10.
 
 <!-- Al cerrar el capítulo van aquí ## Proyectos, ## Ejercicios, ## Resumen y ## Temas que se retoman. -->

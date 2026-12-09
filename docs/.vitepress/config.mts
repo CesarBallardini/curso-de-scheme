@@ -626,6 +626,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "5.9 Búsqueda",
+                link: "/parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9",
+                items: [
+                  {
+                    text: "Práctica 5.9",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/practica-5-9",
+                  },
+                  {
+                    text: "Soluciones 5.9",
+                    link: "/parte-1/capitulo-05-funciones-de-orden-superior/soluciones-5-9",
+                  },
+                ],
+              },
             ],
           },
         ],
