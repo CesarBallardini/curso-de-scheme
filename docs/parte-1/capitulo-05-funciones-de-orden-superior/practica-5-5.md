@@ -572,7 +572,7 @@ sección 5.4. No se dibuja nada: los resultados son números y listas de puntos.
 
 [Solución del ejercicio 5-5-25](./soluciones-5-5.md#ejercicio-5-5-25)
 
-::: ejercicio 5-5-26 Aplicar en una posicion y por pares consecutivos
+::: ejercicio 5-5-26 Aplicar en una posición y por pares consecutivos
 **(2)** Cinco funciones de la cátedra sobre posiciones de una lista, que se cuentan desde 1. Los
 nombres de la cátedra (`Aplica`, `aplica-all`, `mapeoPares`, `aplicaMapeos`) son órdenes; aquí se
 nombran por el valor. El bloque trae `intervalo`, de la sección 3.6.
@@ -770,7 +770,7 @@ también con dos, cuatro y seis montones? ¿Y con dos, tres y cuatro?
 
 [Solución del ejercicio 5-5-30](./soluciones-5-5.md#ejercicio-5-5-30)
 
-::: ejercicio 5-5-31 El selector de una posicion
+::: ejercicio 5-5-31 El selector de una posición
 **(3)** Una estructura es una lista con listas adentro, a cualquier profundidad, como las
 S-expresiones de la sección 4.5. El bloque trae `componer`, de esta sección.
 

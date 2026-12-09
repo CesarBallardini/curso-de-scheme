@@ -267,25 +267,28 @@
       "questions": ["¿qué significa theta de n?", "¿qué pasa con los pasos de cada orden cuando el dato se duplica?"]
     },
     "notacion.html#firmas": {
-      "hash": "13c73d578e0f66",
+      "hash": "04b91517633e9b",
       "words": [
-        "firma",
-        "tipo de dato",
+        "firma de una función",
+        "tipo de dato que recibe y devuelve",
         "signature",
         "type signature",
-        "qué recibe y qué devuelve",
+        "comentario firma",
         "lista-de",
+        "natural-positivo",
+        "o-falso",
+        "tipos genéricos",
+        "letra en lugar de cualquier tipo",
+        "polimorfismo",
+        "tipo de una función",
         "tabla-de",
-        "conjunto-de",
         "arbol-de",
-        "s-expresion",
-        "grafo",
-        "variable de tipo",
-        "comentario ; firma:"
+        "un tipo o el otro",
+        "procedimiento sin argumentos"
       ],
       "questions": [
         "¿cómo se escribe la firma de un procedimiento?",
-        "¿qué significa (lista-de a) en una firma?",
+        "¿qué significa (lista-de a) -> natural?",
         "¿qué tipos se usan en las firmas del curso?"
       ]
     },
@@ -303,26 +306,24 @@
       "questions": ["¿qué significa e ⇒ v?", "¿cómo se escribe el valor de una expresión en el curso?"]
     },
     "parte-1/": {
-      "hash": "1efca843d433fc",
+      "hash": "00a91d315b987b",
       "words": [
         "programación funcional pura",
         "paradigma funcional",
-        "temario de la parte i",
-        "capítulos del curso",
         "funciones puras",
-        "transparencia referencial",
-        "recursión",
-        "funciones de orden superior",
-        "evaluación diferida",
-        "cálculo lambda",
-        "demostración por inducción",
+        "temario de la parte i",
+        "plan de la materia",
+        "capítulos y semanas",
+        "proyectos integradores",
+        "cronograma",
         "functional programming",
-        "plan de seis semanas"
+        "qué capítulos hay",
+        "proyecto final"
       ],
       "questions": [
         "¿qué temas tiene la parte i del curso?",
-        "¿cuántas semanas dura la programación funcional pura?",
-        "¿qué capítulos ya están escritos?"
+        "¿cuántas semanas dura cada capítulo?",
+        "¿cuáles son los proyectos para elegir?"
       ]
     },
     "parte-1/#reglas-de-la-parte-i": {
@@ -8436,6 +8437,2055 @@
         "¿cómo represento un grafo como lista?",
         "¿cómo obtengo los vecinos de un nodo?",
         "¿cómo paso de una lista de aristas a una lista de adyacencia?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/": {
+      "hash": "170957f371ec71",
+      "words": [
+        "funciones de orden superior",
+        "pasar una función como argumento",
+        "función que devuelve una función",
+        "no repetir la misma recursión",
+        "parte que cambia como parámetro",
+        "higher-order functions",
+        "map",
+        "filter",
+        "fold",
+        "reduce",
+        "composición de funciones",
+        "búsqueda generar y probar",
+        "ocho reinas"
+      ],
+      "questions": [
+        "¿qué es una función de orden superior?",
+        "¿cómo evito escribir la misma recursión muchas veces?",
+        "¿qué se ve en el capítulo de map, filtrar y plegar?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/#ejercicios": {
+      "hash": "19a4cc6099c657",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/#objetivos-del-capitulo": {
+      "hash": "15ea652640c330",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/#proyectos": {
+      "hash": "097388edb71168",
+      "words": [
+        "elegir proyecto",
+        "cuándo empezar el proyecto",
+        "proyecto integrador",
+        "rutas en un mapa",
+        "base de datos",
+        "reductor del cálculo lambda",
+        "evaluador de expresiones",
+        "trabajo práctico final",
+        "qué secciones supone cada proyecto",
+        "recorrido en profundidad y en anchura",
+        "consultas sobre registros"
+      ],
+      "questions": [
+        "¿qué proyecto me conviene elegir?",
+        "¿cuándo puedo empezar el proyecto?",
+        "¿qué secciones necesito para cada proyecto?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/#resumen": {
+      "hash": "12cc9b6390295f",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/#secciones": {
+      "hash": "19229830379411",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/#temas-que-se-retoman": {
+      "hash": "174a5eade93135",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-1.html": {
+      "hash": "191be65b27793f",
+      "words": [
+        "ejercicios de funciones como valores",
+        "práctica de map",
+        "ejercicios de orden superior",
+        "recorrido sugerido",
+        "ejercicios de estrategias de juego",
+        "ejercicios de firmas",
+        "map",
+        "mapeo"
+      ],
+      "questions": ["¿dónde practico funciones como valores y map?", "¿qué ejercicios hago si tengo una hora?"]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-1.html#dificultad-1": {
+      "hash": "085c992c88e5a4",
+      "words": [
+        "es un valor o una aplicación",
+        "parámetro en el lugar del operador",
+        "traza por sustitución con funciones",
+        "predecir el valor de una lambda",
+        "define corto y define con lambda",
+        "forma larga de define",
+        "funciones como argumento",
+        "ejercicios fáciles de orden superior",
+        "lambda",
+        "procedimiento como resultado"
+      ],
+      "questions": [
+        "¿cómo escribo un define con lambda en vez del define corto?",
+        "¿cómo trazo una llamada que recibe una función?",
+        "¿qué devuelve una expresión con lambda?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-1.html#dificultad-2": {
+      "hash": "0e7ff9fcb7c328",
+      "words": [
+        "agregar un elemento delante de cada lista",
+        "transponer una matriz",
+        "transpuesta",
+        "lista de pares a par de listas",
+        "unzip",
+        "zip",
+        "transacciones bancarias",
+        "retiros y depósitos",
+        "convertir registros con map",
+        "map sin recursión",
+        "antepuesto-a-cada-una"
+      ],
+      "questions": [
+        "¿cómo transpongo una matriz con map?",
+        "¿cómo convierto una lista de registros a otro formato sin recursión?",
+        "¿cómo pongo un elemento al principio de cada sublista?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-1.html#dificultad-3": {
+      "hash": "185653488f6d29",
+      "words": [
+        "jugada válida",
+        "jugadas leídas de una lista",
+        "jugador humano sin teclado",
+        "validar una jugada",
+        "predicado como parámetro",
+        "primer intento válido",
+        "estrategia con estado",
+        "partida computadora contra persona",
+        "juego de los montones",
+        "nim"
+      ],
+      "questions": [
+        "¿cómo simulo un jugador que escribe sus jugadas sin leer del teclado?",
+        "¿cómo descarto las jugadas imposibles?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-2.html": {
+      "hash": "16c371e81c3571",
+      "words": [
+        "ejercicios de abstracción funcional",
+        "práctica de sumatoria",
+        "ejercicios de lambda",
+        "recorrido sugerido",
+        "ejercicios de combinaciones",
+        "mapeo-aplanado"
+      ],
+      "questions": ["¿dónde practico la abstracción funcional?", "¿qué ejercicios de la 5.2 hago si tengo una hora?"]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-2.html#dificultad-1": {
+      "hash": "122e5c3712c862",
+      "words": [
+        "ejercicios con sumatoria",
+        "suma de potencias",
+        "suma telescópica",
+        "serie armónica alternada",
+        "suma de los pares entre a y b",
+        "aproximar el número e",
+        "sumatoria iterativa",
+        "acumulador",
+        "combinar elementos de derecha a izquierda",
+        "fold right",
+        "factorial"
+      ],
+      "questions": [
+        "¿cómo aproximo e con la serie de factoriales?",
+        "¿cómo hago una sumatoria con proceso iterativo?",
+        "¿cómo escribo suma y concatenación como un solo patrón?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-2.html#dificultad-2": {
+      "hash": "1188e6b3f963fb",
+      "words": [
+        "sustituir el primero con insertado-segun",
+        "reemplazar un elemento",
+        "quitar la primera aparición",
+        "función de armar",
+        "combinar n copias iterativo",
+        "potencia rápida",
+        "exponenciación rápida",
+        "operación asociativa",
+        "logaritmo de n pasos",
+        "fast exponentiation"
+      ],
+      "questions": [
+        "¿cómo sustituyo un elemento usando insertado-segun?",
+        "¿cómo hago copias-juntadas en tiempo logarítmico?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-2.html#dificultad-3": {
+      "hash": "07bcd21bb546c9",
+      "words": [
+        "buscar una clave en una tabla",
+        "pasar qué hacer si se encuentra",
+        "procedimiento sin argumentos",
+        "continuación de éxito y fracaso",
+        "callback",
+        "tabla de pares",
+        "libreta de teléfonos",
+        "búsqueda sin recursión propia",
+        "recorrer una lista con funciones",
+        "filtrar",
+        "pertenece?",
+        "equal?",
+        "lambda"
+      ],
+      "questions": [
+        "¿cómo escribo una búsqueda una sola vez y cambio lo que devuelve?",
+        "¿cómo paso como argumento qué hacer cuando no encuentro la clave?",
+        "¿cómo escribo filtrar sin recursión usando otra función?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-3.html": {
+      "hash": "1981b1459b4c09",
+      "words": [
+        "ejercicios de currificación",
+        "ejercicios de fábricas de funciones",
+        "práctica de secciones",
+        "ejercicios de ordenar con comparador",
+        "recorrido sugerido",
+        "sort",
+        "currificar",
+        "seccion-izquierda",
+        "seccion-derecha"
+      ],
+      "questions": [
+        "¿qué ejercicios hay sobre funciones que devuelven funciones?",
+        "¿qué ejercicios hago primero si tengo una hora?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-3.html#dificultad-1": {
+      "hash": "15146c707764ec",
+      "words": [
+        "predecir fábricas",
+        "descurrificar",
+        "uncurry",
+        "voltear",
+        "flip",
+        "invertir el orden de los argumentos",
+        "aplicar una función currificada a una lista",
+        "contar aplicaciones",
+        "cuántos argumentos espera",
+        "firma de una función",
+        "currificar",
+        "recta y pendiente"
+      ],
+      "questions": [
+        "¿cómo deshago la currificación de una función?",
+        "¿cómo hago una función que reciba los argumentos en el otro orden?",
+        "¿cuántos argumentos espera un procedimiento fabricado?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-3.html#dificultad-2": {
+      "hash": "13c7e6647e0e2c",
+      "words": [
+        "dígito verificador",
+        "número que se verifica solo",
+        "isbn",
+        "código de barras",
+        "número de tarjeta",
+        "suma de cifras divisible",
+        "lista de cifras",
+        "fábrica de verificadores",
+        "check digit",
+        "error de tipeo",
+        "posición desde la derecha"
+      ],
+      "questions": [
+        "¿cómo verifico un código de libro o de producto?",
+        "¿cómo hago una fábrica de predicados que valide números?",
+        "¿cómo sé si la suma de las cifras es divisible por un número?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-3.html#dificultad-3": {
+      "hash": "1a50772dfa0f4e",
+      "words": [
+        "quicksort",
+        "ordenamiento rápido",
+        "pivote",
+        "plantilla de ordenamiento",
+        "partir, ordenar y unir",
+        "divide y vencerás",
+        "ordenar por inserción",
+        "ordenar por mezcla",
+        "string-ci<?",
+        "filtrar",
+        "mezcla-segun"
+      ],
+      "questions": [
+        "¿cómo escribo quicksort con un comparador?",
+        "¿qué tienen en común el ordenamiento por inserción y por mezcla?",
+        "¿cómo paso como argumentos cómo partir y cómo unir una lista?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-4.html": {
+      "hash": "0afc948773ad41",
+      "words": [
+        "ejercicios de filtrar",
+        "ejercicios de filter",
+        "práctica de alguno? y todos?",
+        "recorrido sugerido",
+        "filtrar",
+        "alguno?",
+        "todos?",
+        "rechazados"
+      ],
+      "questions": ["¿qué ejercicios hay para practicar filtrar?", "¿qué ejercicios hago primero si tengo una hora?"]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-4.html#dificultad-1": {
+      "hash": "17126268b0afee",
+      "words": [
+        "filtrar sin recursión",
+        "consultas sobre un inventario",
+        "registros con selectores",
+        "artículos más baratos",
+        "sacar un elemento de una lista",
+        "nombres comunes a dos listas",
+        "palabras más frecuentes",
+        "filtrar listas de listas",
+        "filtrar",
+        "alguno?",
+        "todos?",
+        "lambda"
+      ],
+      "questions": [
+        "¿cómo escribo una consulta sobre una lista de registros sin recursión?",
+        "¿cómo saco de una lista los artículos con cierto nombre?",
+        "¿cómo me quedo con los nombres que están en dos listas?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-4.html#dificultad-2": {
+      "hash": "0b194f783943bc",
+      "words": [
+        "dilema del prisionero",
+        "estrategia de tres jugadores",
+        "ojo por ojo",
+        "tit for tat",
+        "coopera o traiciona",
+        "historia de jugadas",
+        "estrategia con semilla",
+        "aleatorio",
+        "reconocer una estrategia",
+        "alguno?",
+        "todos?",
+        "primeros"
+      ],
+      "questions": [
+        "¿cómo escribo estrategias del dilema del prisionero para tres jugadores?",
+        "¿cómo sé si un jugador jugó según una estrategia?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-4.html#dificultad-3": {
+      "hash": "03249f343681ae",
+      "words": [
+        "árbol binario frondoso",
+        "árbol binario completo",
+        "full binary tree",
+        "cada nodo tiene dos hijos o ninguno",
+        "todos los árboles de n hojas",
+        "generar y filtrar árboles",
+        "contar árboles",
+        "crea-hoja",
+        "hoja?",
+        "arboles-de",
+        "mapeo-aplanado"
+      ],
+      "questions": [
+        "¿cómo genero todos los árboles en que cada nodo tiene dos hijos?",
+        "¿cómo sé si un árbol binario es frondoso?",
+        "¿cuántos árboles frondosos hay de n hojas?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-5.html": {
+      "hash": "0d1d226d723a06",
+      "words": [
+        "ejercicios de composición",
+        "ejercicios de componer funciones",
+        "práctica de construcción",
+        "recorrido sugerido",
+        "componer",
+        "construccion",
+        "filtrar",
+        "alguno?",
+        "todos?"
+      ],
+      "questions": [
+        "¿qué ejercicios hay para practicar componer funciones?",
+        "¿qué ejercicios hago primero si tengo una hora?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-5.html#dificultad-1": {
+      "hash": "0de7254fd21ed4",
+      "words": [
+        "escribir componer",
+        "construcción a mano",
+        "valores de varias funciones en un punto",
+        "map al revés",
+        "sumar los valores de varias funciones",
+        "selectores con componer",
+        "cddr",
+        "caddr",
+        "autocompuesta",
+        "argumentos variables",
+        "apply",
+        "map"
+      ],
+      "questions": [
+        "¿cómo escribo componer sin mirar el ejemplo?",
+        "¿cómo aplico una lista de funciones a cada elemento de una lista?",
+        "¿cómo escribo caddr con componer, car y cdr?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-5.html#dificultad-2": {
+      "hash": "07dde9456396c2",
+      "words": [
+        "repetir una imagen",
+        "imagen como lista de cadenas",
+        "tablero de ajedrez",
+        "cambiar # por punto",
+        "negativo de una imagen",
+        "colcha rectangular",
+        "versión iterativa con acumulador",
+        "combinar estrategias",
+        "dilema del prisionero",
+        "string-append",
+        "map con dos listas",
+        "append",
+        "quilt",
+        "checkerboard"
+      ],
+      "questions": [
+        "¿cómo repito una imagen hecha de cadenas en filas y columnas?",
+        "¿cómo armo un damero que alterne dos imágenes?",
+        "¿cómo combino dos estrategias del dilema del prisionero?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-5.html#dificultad-3": {
+      "hash": "1a5786a7e5bebd",
+      "words": [
+        "imagen como procedimiento",
+        "medio de dibujo",
+        "apilar dos imágenes",
+        "girar una imagen",
+        "media vuelta",
+        "molinete",
+        "curva c",
+        "fractal recursivo",
+        "contar segmentos y triángulos",
+        "mensajes a un procedimiento",
+        "punto con cons",
+        "concrete abstractions",
+        "pinwheel"
+      ],
+      "questions": [
+        "¿cómo pongo una imagen encima de otra cuando la imagen es una función?",
+        "¿cómo hago un medio que en vez de dibujar resuma la figura?",
+        "¿cómo dibujo la curva c de forma recursiva?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-6.html": {
+      "hash": "1ca821e994f381",
+      "words": [
+        "ejercicios de plegados",
+        "ejercicios de fold",
+        "practicar reducir y acumular",
+        "recorrido sugerido",
+        "ejercicios con soluciones",
+        "práctica con foldr y foldl"
+      ],
+      "questions": [
+        "¿dónde practico ejercicios de plegar por la izquierda y por la derecha?",
+        "¿qué ejercicios de plegados hago si tengo una hora?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-6.html#dificultad-1": {
+      "hash": "19a68e6947af3a",
+      "words": [
+        "escribir foldr y foldl a mano",
+        "reducción de lista no vacía",
+        "último elemento como valor inicial",
+        "producto con un plegado",
+        "construir una lista con f de 0 a n-1",
+        "build-list",
+        "plegar-derecha",
+        "plegar-izquierda",
+        "reduccion-derecha",
+        "construir-lista"
+      ],
+      "questions": [
+        "¿cómo escribo yo mismo plegar-derecha y plegar-izquierda?",
+        "¿cómo armo la lista (f 0) (f 1) ... (f n-1)?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-6.html#dificultad-2": {
+      "hash": "14ba6791eaa06b",
+      "words": [
+        "componer una lista de funciones",
+        "aplicar funciones en orden",
+        "función identidad para la lista vacía",
+        "sumar valores de varias funciones",
+        "predecir composiciones",
+        "encadenada",
+        "suma-de-funciones",
+        "componer",
+        "elevada"
+      ],
+      "questions": [
+        "¿cómo compongo una lista de funciones con un plegado?",
+        "¿cómo sumo los valores de varias funciones en un mismo punto sin apply?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-6.html#dificultad-3": {
+      "hash": "08ae765291f848",
+      "words": [
+        "quitar repetidos consecutivos con fold",
+        "comprimir duplicados",
+        "lista ordenada con un plegado",
+        "acumulador con más de un dato",
+        "elecciones por distrito",
+        "ganador por mayoría",
+        "contar electores",
+        "desempate alfabético",
+        "sort",
+        "reduccion-izquierda",
+        "ordenada?"
+      ],
+      "questions": [
+        "¿cómo elimino elementos repetidos seguidos usando un solo plegado?",
+        "¿cómo verifico si una lista está ordenada con un fold?",
+        "¿cómo calculo el ganador de una elección sin recursión propia?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-7.html": {
+      "hash": "13dff513da1b10",
+      "words": [
+        "ejercicios de funciones constantes",
+        "ejercicios de construcción condicional",
+        "ejercicios de conjuntos como predicados",
+        "práctica de paso de mensajes",
+        "recorrido sugerido",
+        "ejercicios con soluciones"
+      ],
+      "questions": [
+        "¿dónde practico funciones constantes y la construcción condicional?",
+        "¿qué ejercicios de la sección 5.7 hago si tengo una hora?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-7.html#dificultad-1": {
+      "hash": "071aea831d829e",
+      "words": [
+        "escribir constante",
+        "cadena de espacios",
+        "reemplazar letras por blancos",
+        "todas las parejas de un grupo",
+        "pares sin repetir",
+        "string->list",
+        "list->string",
+        "#\\space",
+        "map",
+        "intervalo",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo convierto una palabra en una cadena de blancos del mismo largo?",
+        "¿cómo armo todas las parejas posibles de una lista?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-7.html#dificultad-2": {
+      "hash": "10a9a037d49a79",
+      "words": [
+        "contar votos",
+        "escrutinio",
+        "tabla de frecuencias",
+        "contar ocurrencias",
+        "lista de pares candidato votos",
+        "votos en blanco",
+        "contar vocales",
+        "condicional",
+        "plegar-izquierda",
+        "constante",
+        "identidad",
+        "string->list"
+      ],
+      "questions": [
+        "¿cómo cuento los votos de cada candidato sin recursión propia?",
+        "¿cómo cuento las vocales de una palabra con un plegado?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-7.html#dificultad-3": {
+      "hash": "08c4f0dee2a70d",
+      "words": [
+        "conjunto cofinito",
+        "conjunto al que le faltan pocos elementos",
+        "complemento finito",
+        "variante etiquetada",
+        "unión e intersección cerradas",
+        "comparar conjuntos sin orden",
+        "conjuntos finitos e infinitos",
+        "barrera de abstracción",
+        "pertenece?",
+        "complemento",
+        "mismo-conjunto?"
+      ],
+      "questions": [
+        "¿cómo represento conjuntos como «todos menos el 1 y el 2»?",
+        "¿cómo hago unión e intersección de conjuntos finitos y cofinitos?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-8.html": {
+      "hash": "1d0e133bb74a10",
+      "words": [
+        "ejercicios de funcionales recursivos",
+        "ejercicios de repetida",
+        "ejercicios de mejora iterativa",
+        "práctica de iterados",
+        "recorrido sugerido",
+        "ejercicios con soluciones"
+      ],
+      "questions": [
+        "¿dónde practico funciones que aplican otra n veces?",
+        "¿qué ejercicios de la sección 5.8 hago si tengo una hora?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-8.html#dificultad-1": {
+      "hash": "00ff6953f518aa",
+      "words": [
+        "lista a partir de los índices",
+        "generar lista con una función",
+        "elemento según su posición",
+        "build-list",
+        "construir-lista",
+        "lista de 0 a n-1",
+        "lista de 1 a n",
+        "matriz identidad",
+        "lista de recíprocos",
+        "primeros números pares",
+        "lambda sin nombre",
+        "función anónima como argumento"
+      ],
+      "questions": [
+        "¿cómo armo una lista aplicando una función a cada índice?",
+        "¿hay un build-list en r5rs?",
+        "¿cómo construyo la matriz identidad como lista de filas?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-8.html#dificultad-2": {
+      "hash": "19ff9e56066f6e",
+      "words": [
+        "aplicar una función n veces",
+        "repetida",
+        "composición repetida",
+        "caso recursivo de repetida",
+        "componer",
+        "identidad",
+        "orden de composición invertido",
+        "lista de 1 a n sin recursión",
+        "enteros entre a y b",
+        "contar seises en tiradas de dado",
+        "aleatorio con semilla",
+        "pasar la semilla",
+        "monte carlo"
+      ],
+      "questions": [
+        "¿cómo aplico una función n veces seguidas?",
+        "¿cómo cuento cuántos seis salen al tirar un dado n veces sin efectos?",
+        "¿qué pasa si compongo en el orden equivocado?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-8.html#dificultad-3": {
+      "hash": "048255fd7776d0",
+      "words": [
+        "ciclo while",
+        "mientras se cumpla una condición",
+        "while loop",
+        "bucle sin recursión explícita",
+        "backus",
+        "condicional",
+        "construcción condicional",
+        "map y filter con mientras",
+        "plegar-izquierda",
+        "iterados",
+        "estado pendientes y hechos",
+        "rep de maclennan",
+        "aplicar una vez por cada elemento",
+        "largo de una lista"
+      ],
+      "questions": [
+        "¿cómo escribo un while en programación funcional?",
+        "¿cómo repito un paso mientras se cumpla una condición?",
+        "¿se puede escribir map y filter sin que se llamen a sí mismas?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-9.html": {
+      "hash": "03fbacba18992b",
+      "words": [
+        "ejercicios de búsqueda",
+        "recorrido sugerido",
+        "práctica de generar y probar",
+        "acertijos en tamaño chico",
+        "permutaciones",
+        "mapeo-aplanado",
+        "filtrar",
+        "todos?"
+      ],
+      "questions": [
+        "¿qué ejercicios de búsqueda hago si tengo una hora?",
+        "¿por qué los acertijos de la práctica son de tamaño chico?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-9.html#dificultad-1": {
+      "hash": "0e257187b151e4",
+      "words": [
+        "dos reinas se amenazan",
+        "misma fila columna o diagonal",
+        "casilla como par columna fila",
+        "dibujar el tablero",
+        "tablero como lista de cadenas",
+        "amenaza?",
+        "dibujo-del-tablero",
+        "list->string",
+        "map sobre intervalo",
+        "lista de caracteres a cadena"
+      ],
+      "questions": [
+        "¿cómo decido si dos reinas se amenazan?",
+        "¿cómo dibujo un tablero de ajedrez como cadenas sin recursión?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-9.html#dificultad-2": {
+      "hash": "0c828292b3bcd5",
+      "words": [
+        "casillas libres",
+        "tablero inicial",
+        "poner una reina en el tablero",
+        "verificador de soluciones",
+        "fábrica de predicados",
+        "función que devuelve un predicado",
+        "todos los pares de casillas",
+        "combinaciones",
+        "todos?",
+        "verificador-de-reinas",
+        "tablero-con-reina"
+      ],
+      "questions": [
+        "¿cómo represento el tablero por sus casillas libres?",
+        "¿cómo verifico que una lista de casillas resuelve las n reinas?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/practica-5-9.html#dificultad-3": {
+      "hash": "07b877f6fd90be",
+      "words": [
+        "completar las n reinas",
+        "tablero empezado",
+        "casillas prohibidas",
+        "todas las soluciones",
+        "primera solución",
+        "detenerse en la primera",
+        "devolver #f si no hay solución",
+        "backtracking",
+        "lista de éxitos",
+        "place-queens",
+        "tablero-empezado",
+        "reinas-completadas"
+      ],
+      "questions": [
+        "¿cómo completo un tablero que ya tiene reinas puestas?",
+        "¿cómo encuentro solo la primera solución sin armar la lista de todas?",
+        "¿qué devuelvo si no hay ninguna solución?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html": {
+      "hash": "0589e0eb0937ff",
+      "words": [
+        "funciones como valores",
+        "funciones de primera clase",
+        "first-class functions",
+        "pasar una función como argumento",
+        "devolver una función",
+        "guardar funciones en una lista",
+        "orden superior",
+        "higher-order",
+        "procedimiento como dato",
+        "map"
+      ],
+      "questions": ["¿una función es un valor como un número?", "¿qué puedo hacer con un procedimiento en scheme?"]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html#devolver-una-funcion-dos-veces": {
+      "hash": "0f126ff882da38",
+      "words": [
+        "función que devuelve otra función",
+        "aplicar una función dos veces",
+        "dos-veces",
+        "twice",
+        "clausura",
+        "closure",
+        "lambda que recuerda",
+        "doble paréntesis",
+        "((f x) y)",
+        "cuatro-veces",
+        "traza por sustitución",
+        "#<procedure>"
+      ],
+      "questions": [
+        "¿cómo hago una función que devuelva otra función?",
+        "¿por qué el resultado es #<procedure> y no un número?",
+        "¿por qué hacen falta dos pares de paréntesis?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html#estrategias-como-funciones": {
+      "hash": "1a3ebafc091ed5",
+      "words": [
+        "estrategia de juego",
+        "jugador como función",
+        "juego de los montones de fichas",
+        "nim",
+        "función del estado a la jugada",
+        "partida entre dos estrategias",
+        "pasar estrategias como argumento",
+        "estado del juego",
+        "turnos"
+      ],
+      "questions": [
+        "¿cómo represento la estrategia de un jugador con una función?",
+        "¿cómo simulo una partida entre dos estrategias?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html#la-derivada-una-funcion-que-devuelve-otra": {
+      "hash": "0d991beb58052b",
+      "words": [
+        "derivada numérica",
+        "aproximar la derivada",
+        "pendiente de la recta",
+        "derivative",
+        "segunda derivada",
+        "dx",
+        "función que devuelve otra",
+        "números inexactos",
+        "error de redondeo",
+        "derivada"
+      ],
+      "questions": ["¿cómo calculo la derivada de una función en scheme?", "¿por qué la derivada no da exactamente 10?"]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html#la-firma-de-una-funcion-de-orden-superior": {
+      "hash": "055af1b8048f89",
+      "words": [
+        "tipo de una función que recibe funciones",
+        "firma con flechas",
+        "contrato",
+        "signatura",
+        "type signature",
+        "(a -> b)",
+        "variables de tipo",
+        "polimorfismo",
+        "tipo de map",
+        "flecha en el resultado",
+        "error lejos de donde está"
+      ],
+      "questions": [
+        "¿cómo escribo la firma de una función que recibe otra función?",
+        "¿qué significa (a -> b) (lista-de a) -> (lista-de b)?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html#lo-que-viene": {
+      "hash": "1e46fb847ea79e",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html#recibir-una-funcion-de-cuadrados-a-mapeo": {
+      "hash": "00b2a5800b641e",
+      "words": [
+        "aplicar una función a cada elemento",
+        "transformar todos los elementos de una lista",
+        "map",
+        "mapeo",
+        "mapear",
+        "mapcar",
+        "cuadrados",
+        "mitades",
+        "sucesores",
+        "plantilla transformar",
+        "la cuenta como parámetro",
+        "map en haskell",
+        "lambda",
+        "even?",
+        "length"
+      ],
+      "questions": [
+        "¿cómo aplico una función a todos los elementos de una lista?",
+        "¿cómo escribo map yo mismo?",
+        "¿cómo junto cuadrados, mitades y sucesores en una sola función?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-1.html#un-procedimiento-es-un-valor": {
+      "hash": "01dad6cfd8b90d",
+      "words": [
+        "función de primera clase",
+        "first-class function",
+        "función de primer orden",
+        "orden superior",
+        "guardar funciones en una lista",
+        "función sin nombre",
+        "procedure?",
+        "lambda",
+        "list",
+        "#<procedure>",
+        "lista de símbolos en vez de funciones",
+        "función como argumento",
+        "string-append",
+        "error al aplicar un símbolo"
+      ],
+      "questions": [
+        "¿por qué no puedo aplicar el car de '(cuadrado cubo)?",
+        "¿qué diferencia hay entre '(f g) y (list f g)?",
+        "¿qué es una función de orden superior?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html": {
+      "hash": "0d3f8b103ed5d3",
+      "words": [
+        "abstraer funciones parecidas",
+        "generalizar una función",
+        "abstracción",
+        "abstraction",
+        "convertir la diferencia en parámetro",
+        "factorizar código repetido",
+        "dry",
+        "funciones sin nombre",
+        "lambda"
+      ],
+      "questions": ["¿cómo junto dos funciones parecidas en una sola?", "¿qué es la abstracción funcional?"]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#combinaciones-de-k-elementos": {
+      "hash": "0cc20a6e41aa3e",
+      "words": [
+        "combinaciones de k elementos",
+        "elegir k elementos de una lista",
+        "subconjuntos de tamaño k",
+        "combinations",
+        "número combinatorio",
+        "flatmap",
+        "mapcan",
+        "concatmap",
+        "mapeo-aplanado",
+        "map y append",
+        "l-99 problema 26",
+        "append"
+      ],
+      "questions": [
+        "¿cómo genero todas las combinaciones de k elementos de una lista?",
+        "¿qué diferencia hay entre map y mapeo-aplanado?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#combinar-n-copias": {
+      "hash": "0d3a6f0b29182d",
+      "words": [
+        "repetir una operación n veces",
+        "potencia como multiplicaciones repetidas",
+        "operación como parámetro",
+        "potencia modular",
+        "remainder",
+        "repetir una cadena",
+        "apilar dibujos",
+        "append",
+        "string-append",
+        "copias-juntadas",
+        "potencia"
+      ],
+      "questions": [
+        "¿cómo hago una función que junte n copias con cualquier operación?",
+        "¿cómo calculo la potencia modular sin números enormes?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#funciones-sin-nombre": {
+      "hash": "01a1eafb167403",
+      "words": [
+        "función anónima",
+        "anonymous function",
+        "lambda",
+        "función sin nombre",
+        "x ↦ 2x",
+        "aplicar una lambda en el lugar",
+        "map con dos listas",
+        "lambda que usa variables de afuera",
+        "valores absolutos",
+        "define con lambda",
+        "lambda que sobra",
+        "abs"
+      ],
+      "questions": [
+        "¿cómo paso una función a map sin definirla antes?",
+        "¿para qué sirve lambda?",
+        "¿cuándo una lambda está de más?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#insertar-a-izquierda-o-a-derecha-con-una-sola-funcion": {
+      "hash": "1ded786bad59f5",
+      "words": [
+        "insertar antes o después de un elemento",
+        "insertar a la izquierda",
+        "insertar a la derecha",
+        "insertl insertr",
+        "the little schemer",
+        "función de armar como parámetro",
+        "insertado-segun",
+        "equal?",
+        "cons"
+      ],
+      "questions": [
+        "¿cómo escribo insertar a izquierda y a derecha con una sola función?",
+        "¿cómo paso como argumento la manera de armar el resultado?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#la-receta-de-abstraccion": {
+      "hash": "05a091b93e8d89",
+      "words": [
+        "pasos para abstraer",
+        "receta de diseño",
+        "design recipe",
+        "marcar las diferencias",
+        "comparar dos funciones",
+        "parámetro nuevo",
+        "how to design programs",
+        "generalizar",
+        "comprobar con las pruebas de antes"
+      ],
+      "questions": [
+        "¿cuáles son los pasos para abstraer dos funciones?",
+        "¿cómo sé qué parámetro agregar al generalizar?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#lo-que-viene": {
+      "hash": "0b462a522a144f",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#map-en-listas-anidadas-y-en-arboles-n-arios": {
+      "hash": "0870d140849320",
+      "words": [
+        "map en listas anidadas",
+        "recorrer un árbol n-ario con map",
+        "evitar la recursión mutua",
+        "función del bosque",
+        "hijos de un nodo",
+        "cuadrados en profundidad",
+        "deep map",
+        "tree map",
+        "map",
+        "pair?",
+        "árbol n-ario"
+      ],
+      "questions": [
+        "¿cómo recorro un árbol n-ario sin la función del bosque?",
+        "¿cómo aplico map a una lista con sublistas?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-2.html#tres-sumas-y-una-sumatoria": {
+      "hash": "174c418d1c9d08",
+      "words": [
+        "sumatoria",
+        "suma entre dos cotas",
+        "sumar los cuadrados de a a b",
+        "suma de una serie",
+        "sigma",
+        "summation",
+        "término y siguiente",
+        "aproximar pi",
+        "serie de pi/8",
+        "suma de enteros",
+        "lambda"
+      ],
+      "questions": [
+        "¿cómo escribo una sumatoria general en scheme?",
+        "¿cómo sumo los términos de una serie entre a y b?",
+        "¿cómo aproximo pi con una serie?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3.html": {
+      "hash": "19d3066cc7c8a4",
+      "words": [
+        "funciones que devuelven funciones",
+        "fábrica de procedimientos",
+        "fijar un argumento",
+        "currificación",
+        "currying",
+        "aplicación parcial",
+        "partial application",
+        "clausura",
+        "closure",
+        "ordenar con un comparador",
+        "lambda"
+      ],
+      "questions": [
+        "¿una función puede devolver otra función?",
+        "¿qué es currificar una función?",
+        "¿cómo evito escribir tantas lambda parecidas?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3.html#currificar": {
+      "hash": "078d4ff6aaaa58",
+      "words": [
+        "currificar",
+        "currying",
+        "curry",
+        "haskell curry",
+        "schönfinkel",
+        "argumentos de a uno",
+        "aplicación parcial",
+        "partial application",
+        "función que espera el segundo argumento",
+        "lista de funciones",
+        "lambda dentro de lambda",
+        "suma currificada",
+        "expt",
+        "list-ref",
+        "substring"
+      ],
+      "questions": [
+        "¿qué es currificar una función de dos argumentos?",
+        "¿qué diferencia hay entre (suma 2 3) y ((suma-c 2) 3)?",
+        "¿por qué da error llamar a una función currificada con dos argumentos?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3.html#fabricas-de-procedimientos": {
+      "hash": "131496d4df57b0",
+      "words": [
+        "función que devuelve una función",
+        "fábrica de procedimientos",
+        "fábrica de predicados",
+        "clausura",
+        "closure",
+        "make-adder",
+        "multiplicador",
+        "doble y triple",
+        "guardar datos en un procedimiento",
+        "mayor-que",
+        "igual-a",
+        "doblador",
+        "equal? currificado",
+        "lambda dentro de una función"
+      ],
+      "questions": [
+        "¿cómo hago una función que fabrique otras funciones?",
+        "¿cómo armo un predicado como mayor que 5 sin escribir la lambda cada vez?",
+        "¿qué se evalúa en ((multiplicador 3) 7)?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3.html#lo-que-viene": {
+      "hash": "0891f011798f2a",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3.html#ordenar-con-un-comparador": {
+      "hash": "0d83ce508b810b",
+      "words": [
+        "ordenar con cualquier criterio",
+        "comparador",
+        "comparator",
+        "ordenar de mayor a menor",
+        "ordenar cadenas alfabéticamente",
+        "ordenar por largo",
+        "ordenamiento por mezcla",
+        "merge sort",
+        "ordenamiento estable",
+        "mezcla-segun",
+        "ordenada-por-mezcla-segun",
+        "sort",
+        "string<?",
+        "menor?"
+      ],
+      "questions": [
+        "¿cómo ordeno una lista de mayor a menor o por otro criterio?",
+        "¿cómo paso la comparación como argumento de un ordenamiento?",
+        "¿cómo ordeno pares por su segundo elemento?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3.html#secciones-fijar-un-argumento": {
+      "hash": "19b19441bb1a69",
+      "words": [
+        "fijar un argumento",
+        "sección de un operador",
+        "operator section",
+        "fijar el primer argumento",
+        "fijar el segundo argumento",
+        "seccion-izquierda",
+        "seccion-derecha",
+        "map sin lambda",
+        "sumar uno a cada elemento",
+        "operación no conmutativa",
+        "sucesores",
+        "pertenece?",
+        "notación de maclennan"
+      ],
+      "questions": [
+        "¿cómo paso a map una suma con un número fijo sin escribir lambda?",
+        "¿qué diferencia hay entre fijar el argumento de la izquierda y el de la derecha?",
+        "¿por qué importa el lado con la resta o la división?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-3.html#una-condicion-y-una-operacion": {
+      "hash": "1a0a5083e969c0",
+      "words": [
+        "aplicar una función solo a algunos elementos",
+        "transformar los que cumplen una condición",
+        "aplicasi",
+        "aplica-si",
+        "aplicada-si",
+        "función interna que recorre",
+        "valor absoluto de cada número",
+        "descuento a los precios",
+        "map con if",
+        "devolver una función de listas",
+        "negative?"
+      ],
+      "questions": [
+        "¿cómo aplico una operación solo a los elementos que cumplen una condición?",
+        "¿cómo devuelvo una función que recorre una lista?",
+        "¿cómo escribo aplicasi de la cátedra?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4.html": {
+      "hash": "159664068a4f9a",
+      "words": [
+        "quedarse con algunos elementos",
+        "seleccionar elementos que cumplen",
+        "filter",
+        "filtrar",
+        "alguno?",
+        "todos?",
+        "generar y filtrar",
+        "map no alcanza",
+        "resultado más corto"
+      ],
+      "questions": [
+        "¿cómo me quedo con los elementos de una lista que cumplen una condición?",
+        "¿por qué map no sirve para sacar elementos de una lista?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4.html#generar-y-filtrar": {
+      "hash": "0c3e1e5c23175c",
+      "words": [
+        "generar todos los candidatos",
+        "generar y filtrar",
+        "generate and test",
+        "fuerza bruta",
+        "árboles binarios balanceados",
+        "todos los árboles de n nodos",
+        "l-99 problema 55",
+        "mapeo-aplanado",
+        "flatmap",
+        "intervalo",
+        "cantidad-nodos",
+        "crea-arbol",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo genero todos los árboles binarios de n nodos?",
+        "¿cómo encuentro los árboles completamente balanceados?",
+        "¿qué hago si es más fácil reconocer una solución que construirla?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4.html#la-particion-sin-recursion": {
+      "hash": "11e424a624cffd",
+      "words": [
+        "partir una lista en dos",
+        "menores y mayores que un valor",
+        "particion",
+        "partir",
+        "partition",
+        "rechazados",
+        "los que no cumplen",
+        "remove-if",
+        "reject",
+        "par de listas",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo separo una lista en los menores y los mayores que un número?",
+        "¿cómo obtengo los elementos que no cumplen un predicado?",
+        "¿cómo escribo particion sin recursión?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4.html#lo-que-se-sabe-de-cualquier-filtro": {
+      "hash": "002d6f0f89b3a8",
+      "words": [
+        "propiedades de filtrar",
+        "demostrar que filtrar es correcto",
+        "lemas de filtrar",
+        "intersección con filtrar",
+        "filtrar dos veces",
+        "si y solo si",
+        "pertenece?",
+        "seccion-derecha",
+        "corrección de un programa"
+      ],
+      "questions": [
+        "¿qué propiedades cumple siempre filtrar?",
+        "¿cómo escribo la intersección de dos conjuntos con filtrar?",
+        "¿por qué filtrar dos veces da lo mismo que una?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4.html#lo-que-viene": {
+      "hash": "1a81b45895ad51",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4.html#tres-filtros-y-una-abstraccion": {
+      "hash": "12eb69740826ec",
+      "words": [
+        "quedarse con los que cumplen",
+        "filter",
+        "filtrar",
+        "pasar el predicado como argumento",
+        "seleccionar de una lista",
+        "deudores",
+        "palabra capicúa",
+        "palíndromo",
+        "string->list",
+        "reverse",
+        "receta de abstracción",
+        "lista de pares"
+      ],
+      "questions": [
+        "¿cómo escribo filter en scheme?",
+        "¿cómo saco de una lista los clientes con saldo negativo?",
+        "¿cómo sé si una palabra es capicúa?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-4.html#¿alguno-¿todos": {
+      "hash": "0ca1acebe1664f",
+      "words": [
+        "algún elemento cumple",
+        "todos los elementos cumplen",
+        "existe",
+        "para todo",
+        "cuantificadores",
+        "any",
+        "every",
+        "all",
+        "some",
+        "alguno?",
+        "todos?",
+        "lista vacía da verdadero",
+        "neutro de and y or",
+        "(and) y (or) sin argumentos",
+        "distancia entre puntos"
+      ],
+      "questions": [
+        "¿cómo pregunto si algún elemento de una lista cumple una condición?",
+        "¿por qué todos? de la lista vacía da #t?",
+        "¿cómo sé si todas las notas son mayores o iguales a 4?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5.html": {
+      "hash": "160dcdf5ee07fc",
+      "words": [
+        "combinar funciones",
+        "composición de funciones",
+        "function composition",
+        "tubería",
+        "pipeline",
+        "aplicar varias funciones al mismo dato",
+        "definir sin nombrar los datos",
+        "point-free",
+        "componer",
+        "colchas"
+      ],
+      "questions": ["¿cómo armo una función nueva juntando otras?", "¿cómo aplico una función al resultado de otra?"]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5.html#colchas-de-texto": {
+      "hash": "11d1acc1a9df2b",
+      "words": [
+        "dibujar con texto",
+        "colchas",
+        "quilt",
+        "girar una imagen",
+        "rotar 90 grados",
+        "apilar imágenes",
+        "poner lado a lado",
+        "imagen como lista de cadenas",
+        "media vuelta",
+        "componer giros",
+        "list->string",
+        "string->list",
+        "string-append",
+        "apply map list"
+      ],
+      "questions": [
+        "¿cómo giro una imagen hecha de cadenas?",
+        "¿cómo armo un dibujo combinando bloques girados y apilados?",
+        "¿cómo pongo dos imágenes una al lado de la otra?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5.html#componer": {
+      "hash": "067454161e39c7",
+      "words": [
+        "aplicar una función al resultado de otra",
+        "composición de funciones",
+        "function composition",
+        "f después de g",
+        "f ∘ g",
+        "tubería",
+        "pipeline",
+        "componer",
+        "define sin parámetro",
+        "cadr como composición",
+        "el orden de la composición importa",
+        "asociatividad",
+        "filtrar y map encadenados",
+        "seccion-izquierda"
+      ],
+      "questions": [
+        "¿cómo compongo dos funciones en scheme?",
+        "¿en qué orden se aplican las funciones al componer?",
+        "¿cómo encadeno filtrar y map sin escribir una lambda?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5.html#construir-varias-funciones-un-argumento": {
+      "hash": "00ad798a3a0e64",
+      "words": [
+        "aplicar varias funciones al mismo argumento",
+        "lista de funciones",
+        "construcción",
+        "construccion",
+        "juxt",
+        "fanout",
+        "armar una tabla de valores",
+        "funcall de common lisp",
+        "argumentos variables con punto",
+        "apply",
+        "max",
+        "sin cos tan",
+        "procedimiento como valor"
+      ],
+      "questions": [
+        "¿cómo aplico una lista de funciones a un mismo valor?",
+        "¿puedo guardar funciones en una lista y llamarlas?",
+        "¿por qué en scheme no hace falta funcall?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5.html#definir-sin-nombrar-los-datos": {
+      "hash": "1041345c55bd64",
+      "words": [
+        "definir una función sin nombrar sus argumentos",
+        "estilo sin puntos",
+        "point-free",
+        "tacit programming",
+        "nivel de las funciones",
+        "nivel de los objetos",
+        "backus",
+        "promedio de una lista",
+        "cociente de dos funciones",
+        "sueldo con horas extra",
+        "apply",
+        "componer",
+        "construccion",
+        "seccion-izquierda"
+      ],
+      "questions": [
+        "¿cómo defino el promedio sin nombrar la lista?",
+        "¿qué diferencia hay entre definir a nivel de los datos y de las funciones?",
+        "¿cómo divido dos funciones para obtener otra?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5.html#lo-que-viene": {
+      "hash": "168c1bcd0019d2",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-5.html#una-tabla-de-verdad-de-n-variables": {
+      "hash": "18bb1867ceedea",
+      "words": [
+        "tabla de verdad",
+        "truth table",
+        "todas las combinaciones de verdadero y falso",
+        "asignaciones de booleanos",
+        "2 a la n filas",
+        "tautología",
+        "fórmula lógica de n variables",
+        "l-99 problema 48",
+        "apply con lista de argumentos",
+        "operador punto de haskell",
+        "point-free",
+        "todos?",
+        "map",
+        "apply"
+      ],
+      "questions": [
+        "¿cómo genero la tabla de verdad de una fórmula de n variables?",
+        "¿cómo genero todas las combinaciones de #t y #f?",
+        "¿cómo sé si una fórmula es una tautología?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html": {
+      "hash": "065e37be44d443",
+      "words": [
+        "reducir una lista a un valor",
+        "juntar todos los elementos",
+        "reducción",
+        "acumulación",
+        "fold",
+        "reduce",
+        "plegado",
+        "molde acumular",
+        "sumar sin recursión",
+        "foldr y foldl",
+        "valor de partida"
+      ],
+      "questions": [
+        "¿cómo reduzco una lista a un solo valor con una función general?",
+        "¿qué diferencia hay entre reducir y acumular?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html#acumular-por-la-izquierda": {
+      "hash": "1d2f1930ac4a78",
+      "words": [
+        "fold left",
+        "foldl",
+        "plegado por la izquierda",
+        "acumulador",
+        "recursión de cola",
+        "sin cuentas pendientes",
+        "resta da distinto según el orden",
+        "dirección del plegado",
+        "cifras de un número",
+        "invertir una lista con plegado",
+        "plegar-izquierda",
+        "suma-desde",
+        "0.6000000000000001"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre plegar por la izquierda y por la derecha?",
+        "¿por qué la resta da distinto con foldl y foldr?",
+        "¿cómo acumulo de izquierda a derecha sin dejar cuentas pendientes?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html#consultas-sobre-registros": {
+      "hash": "1b551106f5008e",
+      "words": [
+        "consulta sobre una lista de registros",
+        "mayor sueldo",
+        "máximo de una lista",
+        "promedio",
+        "total",
+        "filtrar y luego map",
+        "base de datos con listas",
+        "select where",
+        "legajo",
+        "max",
+        "eq?",
+        "cadddr",
+        "lista vacía en máximo"
+      ],
+      "questions": [
+        "¿cómo busco el mayor sueldo de un área en una lista de registros?",
+        "¿cómo combino filtrar, map y un plegado para una consulta?",
+        "¿qué pasa si el área no tiene nadie y la lista queda vacía?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html#cuando-dan-lo-mismo": {
+      "hash": "04afa09971b818",
+      "words": [
+        "operación asociativa",
+        "elemento neutro",
+        "foldl y foldr dan lo mismo",
+        "redondeo de flotantes",
+        "suma inexacta no asociativa",
+        "0.6000000000000001",
+        "reducción en árbol",
+        "partir la lista a la mitad",
+        "paralelismo",
+        "probar-aprox",
+        "largo maximo reversa con plegado",
+        "mapeo con un plegado"
+      ],
+      "questions": [
+        "¿cuándo plegar por la izquierda y por la derecha dan el mismo resultado?",
+        "¿por qué 0.1 + 0.2 + 0.3 da 0.6000000000000001?",
+        "¿cómo escribo largo, máximo o reversa con un plegado?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html#la-sumatoria-como-tuberia": {
+      "hash": "1463645d1e7e81",
+      "words": [
+        "sumatoria con map y fold",
+        "tubería de funciones",
+        "pipeline",
+        "map filter reduce",
+        "etapas separadas",
+        "suma de cuadrados de impares",
+        "factorial con plegado",
+        "intervalo",
+        "filtrar",
+        "componer",
+        "seccion-izquierda",
+        "odd?",
+        "map"
+      ],
+      "questions": [
+        "¿cómo calculo una sumatoria combinando map y un plegado?",
+        "¿cómo encadeno filtrar, map y sumar en una sola función?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html#lo-que-viene": {
+      "hash": "14bcd90ee18407",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html#plegar-por-la-derecha": {
+      "hash": "18a170f9f66839",
+      "words": [
+        "sumar todos los elementos de una lista",
+        "fold right",
+        "foldr",
+        "plegado por la derecha",
+        "reduce",
+        "cuentas pendientes",
+        "cambiar cons por otra función",
+        "abstraer suma y producto",
+        "and como argumento",
+        "componer una lista de funciones",
+        "acumula",
+        "plegar-derecha",
+        "cons",
+        "append",
+        "lambda"
+      ],
+      "questions": [
+        "¿cómo escribo suma y producto con una sola función?",
+        "¿por qué no puedo pasar and como argumento?",
+        "¿qué hace foldr en scheme?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-6.html#plegar-un-arbol": {
+      "hash": "135ab99c2728e4",
+      "words": [
+        "fold sobre árboles",
+        "recorrer un árbol con una función general",
+        "suma de un árbol",
+        "cantidad de nodos",
+        "altura de un árbol",
+        "espejo de un árbol",
+        "recorrido inorden",
+        "árbol n-ario",
+        "catamorfismo",
+        "plegar-arbol",
+        "crea-arbol",
+        "arbol-vacio?",
+        "max"
+      ],
+      "questions": [
+        "¿cómo generalizo las funciones sobre árboles binarios en un solo plegado?",
+        "¿cómo calculo la altura o la suma de un árbol con un fold?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7.html": {
+      "hash": "0c6e329a2dc21f",
+      "words": [
+        "función identidad",
+        "función constante",
+        "construcción condicional",
+        "if entre funciones",
+        "funciones como datos",
+        "conjunto como función",
+        "conjunto infinito",
+        "pertenencia",
+        "característica de un conjunto",
+        "identity",
+        "const",
+        "lambda"
+      ],
+      "questions": [
+        "¿cómo represento un conjunto infinito como una función?",
+        "¿qué es una función constante o la identidad?",
+        "¿un dato puede ser una función?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7.html#conjuntos-como-predicados": {
+      "hash": "13c37d38dfb273",
+      "words": [
+        "conjunto infinito",
+        "conjunto como función",
+        "función característica",
+        "pertenece un elemento",
+        "conjunto de los pares",
+        "unión e intersección de predicados",
+        "complemento",
+        "diferencia de conjuntos",
+        "conjunto vacío y universal",
+        "agregar un elemento",
+        "member",
+        "or",
+        "and",
+        "not"
+      ],
+      "questions": [
+        "¿cómo represento el conjunto de todos los números pares?",
+        "¿cómo hago unión e intersección de conjuntos que son funciones?",
+        "¿cómo sé si un elemento pertenece a un conjunto definido por un predicado?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7.html#datos-que-responden-mensajes": {
+      "hash": "0062a2d0dc0fea",
+      "words": [
+        "paso de mensajes",
+        "message passing",
+        "dato que es un procedimiento",
+        "objeto que responde preguntas",
+        "secuencia sin guardar los números",
+        "rango de enteros",
+        "interfaz de selectores",
+        "mensaje desconocido",
+        "estado del juego",
+        "nim",
+        "case",
+        "símbolos como mensajes",
+        "length"
+      ],
+      "questions": [
+        "¿cómo hago un dato que responda preguntas como un objeto?",
+        "¿cómo guardo la secuencia del 3 al 100 sin guardar todos los números?",
+        "¿qué es el paso de mensajes en scheme?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7.html#funciones-constantes-y-la-identidad": {
+      "hash": "009a2e0fcb02c9",
+      "words": [
+        "función que siempre devuelve lo mismo",
+        "función que devuelve su argumento",
+        "función identidad",
+        "función constante",
+        "neutro de componer",
+        "largo con map y suma",
+        "identity",
+        "const",
+        "constante",
+        "identidad",
+        "lambda",
+        "map",
+        "error aunque no use el argumento"
+      ],
+      "questions": [
+        "¿cómo hago una función que siempre devuelva el mismo valor?",
+        "¿para qué sirve la función identidad?",
+        "¿por qué da error una función constante si el argumento falla?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7.html#la-construccion-condicional": {
+      "hash": "103bf98033347d",
+      "words": [
+        "if entre dos funciones",
+        "elegir una función según una condición",
+        "reemplazar elementos en una lista",
+        "cambiar un valor por otro en una lista",
+        "contar cuántas veces aparece cada palabra",
+        "tabla de frecuencias",
+        "valor absoluto",
+        "collatz",
+        "condicional",
+        "igual-a",
+        "map",
+        "even?",
+        "quotient"
+      ],
+      "questions": [
+        "¿cómo aplico una función u otra según un predicado?",
+        "¿cómo reemplazo todas las apariciones de un elemento en una lista?",
+        "¿cómo cuento cuántas veces aparece cada palabra en un texto?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7.html#lo-que-viene": {
+      "hash": "0b6df8cf1fcb1d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7.html#los-conjuntos-que-no-se-contienen": {
+      "hash": "1faae6eeb69f68",
+      "words": [
+        "paradoja de russell",
+        "conjunto que se contiene a sí mismo",
+        "aplicar una función a sí misma",
+        "no termina",
+        "bucle infinito",
+        "contradicción",
+        "teoría de conjuntos",
+        "autorreferencia",
+        "pertenece?",
+        "not"
+      ],
+      "questions": [
+        "¿qué pasa si un conjunto se pregunta si se pertenece a sí mismo?",
+        "¿por qué la paradoja de russell da un cálculo que no termina?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8.html": {
+      "hash": "0f141b9c6c4336",
+      "words": [
+        "funcional recursivo",
+        "función que devuelve funciones definida por recursión",
+        "aplicar una función n veces",
+        "fábrica de procedimientos",
+        "mejorar una aproximación",
+        "método de newton",
+        "map como ecuación",
+        "higher-order recursive function"
+      ],
+      "questions": [
+        "¿cómo escribo una función que aplique otra n veces?",
+        "¿qué es un funcional definido por recursión?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8.html#iterar-«mientras»-y-desplegar": {
+      "hash": "04c618d7fa6ac5",
+      "words": [
+        "while funcional",
+        "iterate",
+        "until",
+        "unfoldr",
+        "unfold",
+        "desplegar una lista desde una semilla",
+        "lista de iterados",
+        "generar una lista",
+        "lo contrario de fold",
+        "sucesión x f(x) f(f(x))",
+        "backus",
+        "haskell",
+        "semilla aleatoria"
+      ],
+      "questions": [
+        "¿cómo hago un while en programación funcional?",
+        "¿cómo genero una lista a partir de una semilla?",
+        "¿cómo obtengo la lista de x, f(x), f(f(x))?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8.html#la-mejora-iterativa-y-el-metodo-de-newton": {
+      "hash": "15b664fd41bffa",
+      "words": [
+        "método de newton",
+        "encontrar el cero de una función",
+        "raíz cuadrada aproximada",
+        "raíz cúbica",
+        "mejorar una estimación hasta que alcance",
+        "aproximaciones sucesivas",
+        "tolerancia",
+        "derivada numérica",
+        "recta tangente",
+        "no comparar inexactos con =",
+        "newton-raphson",
+        "abs"
+      ],
+      "questions": [
+        "¿cómo encuentro el cero de una función con el método de newton?",
+        "¿cómo repito una mejora hasta que la aproximación sea suficientemente buena?",
+        "¿por qué no comparo números inexactos con =?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8.html#la-version-repetida-de-una-funcion": {
+      "hash": "0d39b88988c8e9",
+      "words": [
+        "aplicar una función n veces",
+        "repetir una función",
+        "composición repetida",
+        "producto como suma repetida",
+        "potencia como producto repetido",
+        "define interno",
+        "fábrica de procedimientos",
+        "iterar una función",
+        "version-repetida",
+        "repetida",
+        "seccion-izquierda",
+        "#<procedure>"
+      ],
+      "questions": [
+        "¿cómo aplico una función n veces seguidas?",
+        "¿cómo escribo la multiplicación como sumas repetidas con una función general?",
+        "¿cómo devuelvo un procedimiento que se llama a sí mismo?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8.html#lo-que-viene": {
+      "hash": "0598b53c32df44",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8.html#map-como-ecuacion-entre-funciones": {
+      "hash": "0e9723f3027733",
+      "words": [
+        "map sin nombrar la lista",
+        "definir map con funciones",
+        "ecuación entre funciones",
+        "producto directo de pares",
+        "programación sin argumentos",
+        "point-free",
+        "desplegar una definición",
+        "map de map",
+        "mapeo",
+        "condicional",
+        "identidad",
+        "null?",
+        "length"
+      ],
+      "questions": [
+        "¿cómo se define map como una ecuación entre funciones?",
+        "¿por qué hace falta una lambda para que mapeo no se llame infinitamente?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9.html": {
+      "hash": "0a3a0d399eaf5c",
+      "words": [
+        "búsqueda de soluciones",
+        "generar y probar",
+        "generate and test",
+        "fuerza bruta",
+        "lista de éxitos",
+        "list of successes",
+        "todas las soluciones",
+        "sin vuelta atrás",
+        "backtracking",
+        "ocho reinas",
+        "problema de optimización",
+        "mapeo-aplanado",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo resuelvo un problema que no tiene fórmula, probando candidatos?",
+        "¿qué es la lista de éxitos?",
+        "¿cómo busco soluciones sin volver atrás y sin efectos?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9.html#generar-y-probar": {
+      "hash": "00017526956161",
+      "words": [
+        "armar todos los candidatos",
+        "quedarse con los que cumplen",
+        "tiradas de dos dados",
+        "dados que suman 7",
+        "pares de dos listas",
+        "producto cartesiano",
+        "ciclos anidados",
+        "nested loops",
+        "flatmap",
+        "mapeo-aplanado",
+        "filtrar",
+        "intervalo",
+        "map",
+        "append"
+      ],
+      "questions": [
+        "¿cómo genero todos los pares posibles de dos listas?",
+        "¿qué tiradas de dos dados suman 7?",
+        "¿por qué uso mapeo-aplanado en lugar de map afuera?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9.html#la-mejor-caja-de-bombones": {
+      "hash": "09c4b403ac0107",
+      "words": [
+        "problema de la mochila",
+        "knapsack",
+        "mochila con repetición",
+        "elegir con un presupuesto",
+        "mayor puntaje sin pasar un peso",
+        "encontrar la mejor solución",
+        "optimización",
+        "caja de bombones",
+        "todas las combinaciones posibles",
+        "registro con barrera de abstracción",
+        "apply +",
+        "map",
+        "append"
+      ],
+      "questions": [
+        "¿cómo resuelvo el problema de la mochila en scheme?",
+        "¿cómo elijo la mejor combinación que no pase de un peso?",
+        "¿cómo genero todas las cajas posibles con elementos repetidos?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9.html#las-ocho-reinas": {
+      "hash": "01798b79d09e0a",
+      "words": [
+        "ocho reinas",
+        "n reinas",
+        "eight queens",
+        "reinas en un tablero de ajedrez",
+        "reinas que se amenazan",
+        "misma fila o diagonal",
+        "colocar columna por columna",
+        "podar candidatos",
+        "lista de éxitos",
+        "se-amenazan?",
+        "segura?",
+        "todos?",
+        "mapeo-aplanado",
+        "map cons"
+      ],
+      "questions": [
+        "¿cómo resuelvo el problema de las ocho reinas?",
+        "¿cómo sé si dos reinas se amenazan en diagonal?",
+        "¿cómo evito generar todos los tableros antes de probarlos?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9.html#los-acertijos-de-la-practica": {
+      "hash": "08a614b0c9629d",
+      "words": [
+        "acertijos",
+        "subconjuntos que suman un objetivo",
+        "dar el cambio",
+        "particiones de un número",
+        "cifrado de césar",
+        "amigo invisible",
+        "recorrido del caballo",
+        "sudoku",
+        "nonogramas",
+        "crucigrama",
+        "distancia de edición",
+        "subsecuencia creciente más larga",
+        "minimax",
+        "misioneros y caníbales",
+        "reconocedores de gramáticas"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios de sudoku o del recorrido del caballo?",
+        "¿qué acertijos de búsqueda hay para practicar?"
+      ]
+    },
+    "parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9.html#los-proyectos-de-los-capitulos-7-a-10": {
+      "hash": "109818b468bf0b",
+      "words": [
+        "proyecto integrador",
+        "trabajo final",
+        "elegir un proyecto",
+        "rutas en un mapa",
+        "base de datos",
+        "reductor del cálculo lambda",
+        "evaluador de expresiones",
+        "qué secciones supone cada proyecto",
+        "búsqueda en profundidad y en anchura",
+        "derivación simbólica",
+        "seleccionar proyectar unir"
+      ],
+      "questions": [
+        "¿qué proyectos hay para elegir en la parte i?",
+        "¿qué necesito saber antes de empezar un proyecto?",
+        "¿cuándo empiezo el proyecto?"
       ]
     }
   }

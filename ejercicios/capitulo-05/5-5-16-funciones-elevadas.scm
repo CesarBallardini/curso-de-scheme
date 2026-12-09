@@ -1,4 +1,4 @@
-; fuentes: CA-7.40, CA-5.23, ML-6.81
+; fuentes: CA-7.40, CA-5.23, ML-6.81, UCO13-P3-E12
 ;;; propuesto
 ; Las cuatro partes devuelven funciones. cuadrado y sucesor ya están
 ; escritas.
