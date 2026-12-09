@@ -3,8 +3,8 @@ prev:
   text: "5.8 Funcionales recursivos"
   link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-8
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "Capítulo 6 — Evaluación diferida y cálculo lambda"
+  link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/
 ---
 
 # 5.9 Búsqueda
