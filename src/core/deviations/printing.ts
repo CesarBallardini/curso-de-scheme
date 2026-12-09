@@ -15,6 +15,12 @@ export const PRINTING_RULES: readonly PrintingRule[] = [
     normalize: (written) => written.replace(/#<procedure[^>]*>/g, "#<procedure>"),
   },
   {
+    // Hoot writes a promise #<<promise>>, Racket #<promise>, forced or not.
+    // The student answers a promise with the word promesa.
+    name: "promise",
+    normalize: (written) => written.replace(/#<<promise>>|#<promise[^>]*>/g, "#<promise>"),
+  },
+  {
     // Racket reads without case and so marks a symbol with capitals: |ABC| is ABC.
     name: "symbol-bars",
     normalize: (written) => written.replace(/\|([A-Za-z0-9-]+)\|/g, "$1"),

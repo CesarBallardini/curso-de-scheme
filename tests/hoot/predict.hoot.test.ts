@@ -21,10 +21,14 @@ async function verdict(source: string, answer: string): Promise<unknown> {
 }
 
 describe("rows run by runner.wasm", () => {
-  it("gives values, procedures, no value, errors and runs that never end", async () => {
+  it("gives values, procedures, promises, no value, errors and runs that never end", async () => {
     expect(await outcome("(cons 1 '(2 3))")).toEqual({ kind: "value", written: "(1 2 3)" });
     expect(await outcome("car")).toEqual({ kind: "procedimiento" });
     expect(await outcome("(lambda (x) x)")).toEqual({ kind: "procedimiento" });
+    expect(await outcome("(delay (car '()))")).toEqual({ kind: "promesa" });
+    expect(await outcome("(let ((p (delay 1))) (force p) p)")).toEqual({ kind: "promesa" });
+    // A promise inside a value is part of the value, written as Hoot writes it.
+    expect(await outcome("(cons 1 (delay 2))")).toEqual({ kind: "value", written: "(1 . #<<promise>>)" });
     expect(await outcome("(define x 3)")).toEqual({ kind: "nada" });
     expect(await outcome("(car '())")).toMatchObject({ kind: "error" });
     expect(await outcome("(f 1)", "(define (f n) (f n))")).toEqual({ kind: "no-termina" });
@@ -48,6 +52,15 @@ describe("rows run by runner.wasm", () => {
     expect(await verdict("(list 1 2)", "'(1 2)")).toEqual({ correct: false, hint: HINTS.quote });
     expect(await verdict("(car '())", "'error")).toEqual({ correct: false, hint: HINTS.quotedWord });
     expect(await verdict("car", "procedimiento")).toEqual(right);
+    expect(await verdict("(delay 1)", "promesa")).toEqual(right);
+    expect(await verdict("(delay 1)", "procedimiento")).toEqual(wrong);
+    expect(await verdict("(force (delay 1))", "promesa")).toEqual(wrong);
+    expect(await verdict("(delay 1)", "#<promise>")).toEqual({ correct: false, hint: HINTS.promise });
+    // A promise inside a value has no answer: Hoot cannot read one back.
+    expect(await verdict("(cons 1 (delay 2))", "(1 . #<<promise>>)")).toEqual({
+      correct: false,
+      hint: HINTS.unreadable,
+    });
   });
 
   it("checks a file of tables the way the page answers it", async () => {
@@ -63,13 +76,16 @@ doble          ; ⇒ procedimiento
 roto           ; ⇒ error
 (sqrt 2)       ; ⇒ 1.4142135623730951
 (sqrt 2)       ; ⇒ 1.414214
+(define p (delay (doble base)))
+p              ; ⇒ promesa
+(force p)      ; ⇒ 16
 `,
       "f.scm",
     );
     if (tablas === null) throw new Error("no tables");
     expect(await checkPredictTables(scheme, tablas)).toEqual({
       problems: ["line 11: expected ⇒ 1.414214, obtained ⇒ 1.4142135623730951"],
-      questions: 6,
+      questions: 8,
     });
   });
 

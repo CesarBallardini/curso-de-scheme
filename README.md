@@ -225,8 +225,10 @@ perimetro           ; ⇒ error
 
 - **`predecir`:** una forma con `; ⇒ v` es una pregunta; sin `⇒`, un paso de la sesión. La fila
   se evalúa después del contexto y de los `define` anteriores. El estudiante escribe el valor como
-  lo escribe el intérprete, o `error`, `no-termina`, `procedimiento` o `nada`. «Ver el valor»
-  muestra el resultado; la fila deja de contar.
+  lo escribe el intérprete, o `error`, `no-termina`, `procedimiento`, `promesa` (el valor de un
+  `delay`) o `nada`. Un procedimiento o una promesa dentro de una lista no tiene respuesta: la fila
+  pregunta otra cosa, como `(primeros 3 f)` en lugar del flujo `f`. «Ver el valor» muestra el
+  resultado; la fila deja de contar.
 - **`clasificar`:** cada fila es un menú con las `opciones`; no se evalúa. Una cadena se muestra
   como texto.
 - **`escribir`:** el estudiante escribe una expresión cuyo valor tiene que ser el de la expresión

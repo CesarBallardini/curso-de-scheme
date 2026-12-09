@@ -80,6 +80,8 @@ export function observedText(observed: Observed): string {
       return observed.written;
     case "procedimiento":
       return "#<procedure>";
+    case "promesa":
+      return "#<promise>";
     case "nada":
       return "(no value)";
     case "error":

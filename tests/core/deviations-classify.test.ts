@@ -101,19 +101,23 @@ describe("the report's text", () => {
 });
 
 describe("observations", () => {
-  it("of a form: its value, a procedure, nothing, an error, no end, or not run", () => {
+  it("of a form: its value, a procedure, a promise, nothing, an error, no end, or not run", () => {
     const ok = {
       status: "ok",
       forms: [
         { values: ["1"], output: "" },
         { values: ["#<procedure:f>"], output: "" },
         { values: [], output: "" },
+        { values: ["#<<promise>>"], output: "" },
+        { values: ["#<promise>"], output: "" },
       ],
     } as const;
-    expect([0, 1, 2].map((i) => formObserved(ok, i))).toEqual([
+    expect([0, 1, 2, 3, 4].map((i) => formObserved(ok, i))).toEqual([
       { kind: "value", written: "1" },
       { kind: "procedimiento" },
       { kind: "nada" },
+      { kind: "promesa" },
+      { kind: "promesa" },
     ]);
     const failed = { status: "error", forms: [{ values: ["1"], output: "" }], output: "", message: "car" } as const;
     expect([0, 1, 2].map((i) => formObserved(failed, i))).toEqual([
@@ -145,6 +149,9 @@ describe("observations", () => {
     const test = (passed: boolean, obtained: string): Observed => ({ kind: "prueba", passed, obtained });
     expect(sameObserved(value("#<procedure:f>"), value("#<procedure>"))).toBe(true);
     expect(sameObserved(value("5"), value("5.0"))).toBe(false);
+    expect(sameObserved(value("(1 . #<<promise>>)"), value("(1 . #<promise>)"))).toBe(true);
+    expect(sameObserved({ kind: "promesa" }, { kind: "promesa" })).toBe(true);
+    expect(sameObserved({ kind: "promesa" }, { kind: "procedimiento" })).toBe(false);
     expect(sameObserved({ kind: "error", message: "a" }, { kind: "error", message: "b" })).toBe(true);
     expect(sameObserved({ kind: "error", message: "a" }, { kind: "nada" })).toBe(false);
     expect(sameObserved(test(false, "error: a"), test(false, "error: b"))).toBe(true);
@@ -159,6 +166,7 @@ describe("observations", () => {
     const all: Observed[] = [
       value("1"),
       { kind: "procedimiento" },
+      { kind: "promesa" },
       { kind: "nada" },
       { kind: "error", message: "m" },
       { kind: "no-termina" },
@@ -169,6 +177,7 @@ describe("observations", () => {
     expect(all.map(observedText)).toEqual([
       "1",
       "#<procedure>",
+      "#<promise>",
       "(no value)",
       "error",
       "no-termina",
@@ -176,6 +185,16 @@ describe("observations", () => {
       "fails with 3",
       "(not run)",
     ]);
-    expect(all.map(valueText)).toEqual(["1", "procedimiento", "nada", "error", "no-termina", "2", "3", "sin-correr"]);
+    expect(all.map(valueText)).toEqual([
+      "1",
+      "procedimiento",
+      "promesa",
+      "nada",
+      "error",
+      "no-termina",
+      "2",
+      "3",
+      "sin-correr",
+    ]);
   });
 });

@@ -5,6 +5,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { createRacketNodeEvaluator } from "../../src/adapters/racket-node/evaluator.ts";
 import { verifyExercise } from "../../src/application/verify-exercise.ts";
+import { formObserved, sameObserved } from "../../src/core/deviations/difference.ts";
 import type { Evaluation } from "../../src/core/results/evaluation.ts";
 import { parseTestRecords } from "../../src/core/results/test-record.ts";
 import { verificationLines } from "../../src/core/results/messages.ts";
@@ -90,6 +91,13 @@ describe("the student's Scheme", () => {
         { values: ["(#<void>)"], output: "" },
       ],
     });
+  });
+
+  it("writes a promise #<promise>, forced or not, which the comparison takes as Hoot's #<<promise>>", async () => {
+    const evaluation = await scheme.evaluate("(delay 1) (let ((p (delay 1))) (force p) p) (cons 1 (delay 2))");
+    expect(values(evaluation)).toEqual(["#<promise>", "#<promise>", "(1 . #<promise>)"]);
+    expect([0, 1].map((i) => formObserved(evaluation, i))).toEqual([{ kind: "promesa" }, { kind: "promesa" }]);
+    expect(sameObserved(formObserved(evaluation, 2), { kind: "value", written: "(1 . #<<promise>>)" })).toBe(true);
   });
 
   it("knows no Racket beyond R5RS", async () => {

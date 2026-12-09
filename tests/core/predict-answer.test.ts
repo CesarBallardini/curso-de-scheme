@@ -20,16 +20,22 @@ import { parseCourseExercise } from "../../src/core/predict/course-exercise.ts";
 const value = (written: string): Outcome => ({ kind: "value", written });
 
 describe("readAnswer", () => {
-  it("tells empty boxes, the four words, data and the unreadable apart", () => {
+  it("tells empty boxes, the five words, data and the unreadable apart", () => {
     expect(readAnswer("   ")).toEqual({ kind: "empty" });
     expect(readAnswer(" Error ")).toEqual({ kind: "word", word: "error" });
     expect(readAnswer("no-termina")).toEqual({ kind: "word", word: "no-termina" });
     expect(readAnswer("PROCEDIMIENTO")).toEqual({ kind: "word", word: "procedimiento" });
+    expect(readAnswer(" Promesa ")).toEqual({ kind: "word", word: "promesa" });
     expect(readAnswer("nada")).toEqual({ kind: "word", word: "nada" });
     expect(readAnswer(" (1 2) ")).toEqual({ kind: "datum", text: "(1 2)" });
     expect(readAnswer('"hola"')).toEqual({ kind: "datum", text: '"hola"' });
     expect(readAnswer("'error")).toEqual({ kind: "datum", text: "'error" });
     expect(readAnswer("#<procedure>")).toEqual({ kind: "unreadable", hint: HINTS.procedure });
+    expect(readAnswer("#<promise>")).toEqual({ kind: "unreadable", hint: HINTS.promise });
+    expect(readAnswer(" #<<promise>> ")).toEqual({ kind: "unreadable", hint: HINTS.promise });
+    expect(readAnswer("#<promesa>")).toEqual({ kind: "unreadable", hint: HINTS.procedure });
+    // A promise inside a list passes this reader; the evaluator cannot read it back (judge).
+    expect(readAnswer("(1 . #<promise>)")).toEqual({ kind: "datum", text: "(1 . #<promise>)" });
     expect(readAnswer("1 2")).toEqual({ kind: "unreadable", hint: HINTS.unreadable });
     expect(readAnswer("(1 2")).toEqual({ kind: "unreadable", hint: HINTS.unreadable });
   });
@@ -75,6 +81,15 @@ describe("rowRun", () => {
     expect(rowRun(ok(["#<procedure>", "1"]), 1)).toEqual({ kind: "outcome", outcome: value("#<procedure> 1") });
     expect(rowRun(ok([]), 1)).toEqual({ kind: "outcome", outcome: { kind: "nada" } });
     expect(rowRun({ status: "ok", forms: [] }, 0)).toEqual({ kind: "outcome", outcome: { kind: "nada" } });
+  });
+
+  it("reads a promise as Hoot and Racket write it, but not one inside a value", () => {
+    expect(rowRun(ok(["#<<promise>>"]), 1)).toEqual({ kind: "outcome", outcome: { kind: "promesa" } });
+    expect(rowRun(ok(["#<promise>"]), 1)).toEqual({ kind: "outcome", outcome: { kind: "promesa" } });
+    expect(rowRun(ok(["#<promise!1>"]), 1)).toEqual({ kind: "outcome", outcome: { kind: "promesa" } });
+    expect(rowRun(ok(["(1 . #<<promise>>)"]), 1)).toEqual({ kind: "outcome", outcome: value("(1 . #<<promise>>)") });
+    expect(rowRun(ok(["#<<promise>>", "1"]), 1)).toEqual({ kind: "outcome", outcome: value("#<<promise>> 1") });
+    expect(rowRun(ok(["#<promises>"]), 1)).toEqual({ kind: "outcome", outcome: value("#<promises>") });
   });
 
   it("tells the row's error from an earlier form's", () => {
@@ -123,6 +138,15 @@ describe("judge", () => {
       correct: false,
       hint: null,
     });
+    expect(judge({ kind: "word", word: "promesa" }, { kind: "promesa" }, null)).toEqual({ correct: true, exact: true });
+    expect(judge({ kind: "word", word: "procedimiento" }, { kind: "promesa" }, null)).toEqual({
+      correct: false,
+      hint: null,
+    });
+    expect(judge({ kind: "word", word: "promesa" }, { kind: "procedimiento" }, null)).toEqual({
+      correct: false,
+      hint: null,
+    });
   });
 
   it("judges an empty box as nothing and an unreadable one with its hint", () => {
@@ -151,6 +175,10 @@ describe("judge", () => {
       hint: HINTS.quote,
     });
     expect(judge({ kind: "datum", text: "'error" }, { kind: "error", message: "m" }, "(quote error)")).toEqual({
+      correct: false,
+      hint: HINTS.quotedWord,
+    });
+    expect(judge({ kind: "datum", text: "'promesa" }, { kind: "promesa" }, "(quote promesa)")).toEqual({
       correct: false,
       hint: HINTS.quotedWord,
     });
@@ -195,6 +223,7 @@ describe("outcomeText and expectedAnswer", () => {
     const outcomes: Outcome[] = [
       value("(1 2)"),
       { kind: "procedimiento" },
+      { kind: "promesa" },
       { kind: "nada" },
       { kind: "error", message: "car: boom" },
       { kind: "no-termina" },
@@ -202,11 +231,12 @@ describe("outcomeText and expectedAnswer", () => {
     expect(outcomes.map(outcomeText)).toEqual([
       "(1 2)",
       "un procedimiento (procedimiento)",
+      "una promesa (promesa)",
       "ningún valor (nada)",
       "error: car: boom",
       "no termina (no-termina)",
     ]);
-    expect(outcomes.map(expectedAnswer)).toEqual(["(1 2)", "procedimiento", "nada", "error", "no-termina"]);
+    expect(outcomes.map(expectedAnswer)).toEqual(["(1 2)", "procedimiento", "promesa", "nada", "error", "no-termina"]);
   });
 });
 
@@ -238,6 +268,7 @@ describe("sameValue", () => {
     expect(sameValue(value("(a b)"), value("(a b)"))).toBe(true);
     expect(sameValue(value("2"), value("2.0"))).toBe(false);
     expect(sameValue({ kind: "procedimiento" }, { kind: "procedimiento" })).toBe(false);
+    expect(sameValue({ kind: "promesa" }, { kind: "promesa" })).toBe(false);
     expect(sameValue(value("1"), { kind: "nada" })).toBe(false);
   });
 });

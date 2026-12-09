@@ -1,11 +1,14 @@
 // A row of «predecir el valor»: what the evaluator gave for the row (its
 // outcome), what the student wrote (the answer), and the verdict.
 //
-// The answer is the value as the interpreter writes it, or one of four words:
+// The answer is the value as the interpreter writes it, or one of five words:
 //   error          the evaluation raises an error
 //   no-termina     it runs past the time limit (or exhausts Hoot's stack)
 //   procedimiento  the value is a procedure (Hoot writes #<procedure>)
+//   promesa        the value is a promise, made by delay (Hoot writes #<<promise>>)
 //   nada           the form gives no value (a define, (if #f #f))
+// A procedure or a promise inside a list is not a word: no answer reads as
+// that value, so a row never asks for it (a stream is asked as (primeros n f)).
 // A value is compared as data: the evaluator writes the answer back (quoteForm)
 // and that text must equal the value's, as with equal?: 3 and 3.0 differ,
 // .5 and 0.5 do not. An inexact answer rounded to at least
@@ -15,7 +18,7 @@ import type { Evaluation } from "../results/evaluation.ts";
 import { errorText } from "../results/error-text.ts";
 import { readScheme } from "../sexp/reader.ts";
 
-export const WORDS = ["error", "no-termina", "procedimiento", "nada"] as const;
+export const WORDS = ["error", "no-termina", "procedimiento", "promesa", "nada"] as const;
 export type Word = (typeof WORDS)[number];
 
 export type Answer =
@@ -27,6 +30,7 @@ export type Answer =
 export type Outcome =
   | { readonly kind: "value"; readonly written: string }
   | { readonly kind: "procedimiento" }
+  | { readonly kind: "promesa" }
   | { readonly kind: "nada" }
   | { readonly kind: "error"; readonly message: string }
   | { readonly kind: "no-termina" };
@@ -39,13 +43,16 @@ export const MIN_SIGNIFICANT_DIGITS = 6;
 
 export const HINTS = {
   unreadable:
-    'No se entiende la respuesta: se escribe un solo valor, como 3, #t, "hola" o (1 2), o una de las palabras error, no-termina, procedimiento o nada.',
+    'No se entiende la respuesta: se escribe un solo valor, como 3, #t, "hola" o (1 2), o una de las palabras error, no-termina, procedimiento, promesa o nada.',
   procedure: "Un procedimiento se responde con la palabra procedimiento.",
+  promise: "Una promesa se responde con la palabra promesa.",
   quote: "Casi: el intérprete escribe el valor sin la comilla de adelante.",
-  quotedWord: "Las palabras error, no-termina, procedimiento y nada se escriben sin comilla.",
+  quotedWord: "Las palabras error, no-termina, procedimiento, promesa y nada se escriben sin comilla.",
 } as const;
 
 const PROCEDURE = "#<procedure";
+// Hoot writes a promise #<<promise>>, Racket #<promise>; an answer may copy either.
+const PROMISE = /^#<<?promise\b/;
 // Hoot traps when a recursion that is not a tail call outgrows the stack.
 const STACK_TRAP = "$grow-scm-stack";
 
@@ -54,6 +61,7 @@ export function readAnswer(text: string): Answer {
   if (trimmed === "") return { kind: "empty" };
   const word = WORDS.find((w) => w === trimmed.toLowerCase());
   if (word !== undefined) return { kind: "word", word };
+  if (PROMISE.test(trimmed)) return { kind: "unreadable", hint: HINTS.promise };
   if (trimmed.startsWith("#<")) return { kind: "unreadable", hint: HINTS.procedure };
   try {
     if (readScheme(trimmed).data.length === 1) return { kind: "datum", text: trimmed };
@@ -101,6 +109,7 @@ export function rowRun(evaluation: Evaluation, index: number): RowRun {
   if (values.length === 1 && values[0]?.startsWith(PROCEDURE) === true) {
     return { kind: "outcome", outcome: { kind: "procedimiento" } };
   }
+  if (values.length === 1 && PROMISE.test(values[0] ?? "")) return { kind: "outcome", outcome: { kind: "promesa" } };
   return { kind: "outcome", outcome: { kind: "value", written: values.join(" ") } };
 }
 
@@ -171,6 +180,8 @@ export function outcomeText(outcome: Outcome): string {
       return outcome.written;
     case "procedimiento":
       return "un procedimiento (procedimiento)";
+    case "promesa":
+      return "una promesa (promesa)";
     case "nada":
       return "ningún valor (nada)";
     case "error":

@@ -27,6 +27,7 @@ const SESSION: Session = {
     { source: "(define (doble n) (* 2 n))", definicion: true },
     { source: "doble", definicion: false },
     { source: "(let loop () (loop))", definicion: false },
+    { source: "(delay (+ base alto))", definicion: false },
   ],
 };
 
@@ -41,13 +42,14 @@ describe("runRow", () => {
     ]);
   });
 
-  it("gives the row's own error, a procedure, no value and a run that does not end", async () => {
+  it("gives the row's own error, a procedure, a promise, no value and a run that does not end", async () => {
     const scheme = new MiniScheme();
     expect(await runRow(scheme, SESSION, 3)).toEqual({
       kind: "outcome",
       outcome: { kind: "error", message: "variable no definida: roto" },
     });
     expect(await runRow(scheme, SESSION, 5)).toEqual({ kind: "outcome", outcome: { kind: "procedimiento" } });
+    expect(await runRow(scheme, SESSION, 7)).toEqual({ kind: "outcome", outcome: { kind: "promesa" } });
     expect(await runRow(scheme, SESSION, 0)).toEqual({ kind: "outcome", outcome: { kind: "nada" } });
     expect(await runRow(scheme, SESSION, 6, { timeoutMs: 10 })).toEqual({
       kind: "outcome",
@@ -68,7 +70,7 @@ describe("runRow", () => {
     const running = runRow(scheme, { contexto: "", rows: [{ source: "(let loop () (loop))", definicion: false }] }, 0);
     scheme.stop();
     expect(await running).toEqual({ kind: "interrupted", message: "Ejecución detenida." });
-    await expect(runRow(scheme, SESSION, 7)).rejects.toThrow("no row 7 in the session");
+    await expect(runRow(scheme, SESSION, 8)).rejects.toThrow("no row 8 in the session");
   });
 });
 
@@ -99,6 +101,18 @@ describe("judgeAnswer", () => {
   it("judges a word without running anything", async () => {
     const scheme = new MiniScheme();
     expect(await judgeAnswer(scheme, { kind: "nada" }, readAnswer("nada"))).toEqual({ correct: true, exact: true });
+    expect(await judgeAnswer(scheme, { kind: "promesa" }, readAnswer("promesa"))).toEqual({
+      correct: true,
+      exact: true,
+    });
+    expect(await judgeAnswer(scheme, { kind: "promesa" }, readAnswer("procedimiento"))).toEqual({
+      correct: false,
+      hint: null,
+    });
+    expect(await judgeAnswer(scheme, { kind: "promesa" }, readAnswer("#<promise>"))).toEqual({
+      correct: false,
+      hint: HINTS.promise,
+    });
     expect(scheme.sources).toEqual([]);
   });
 
@@ -114,14 +128,14 @@ describe("judgeAnswer", () => {
 describe("checkPredictTables", () => {
   it("passes when every value after ⇒ is what the page accepts", async () => {
     const file = tables(
-      ";;; contexto\n(define x 2)\n;;; predecir\n(define y 3)\n(+ x y) ; ⇒ 5\ny ; ⇒ 3\nz ; ⇒ error\n(define w 1) ; ⇒ nada\n",
+      ";;; contexto\n(define x 2)\n;;; predecir\n(define y 3)\n(+ x y) ; ⇒ 5\ny ; ⇒ 3\nz ; ⇒ error\n(define w 1) ; ⇒ nada\n(delay z) ; ⇒ promesa\n",
     );
-    expect(await checkPredictTables(new MiniScheme(), file)).toEqual({ problems: [], questions: 4 });
+    expect(await checkPredictTables(new MiniScheme(), file)).toEqual({ problems: [], questions: 5 });
   });
 
   it("reports a wrong value, a wrong word, a failing step and an answer nobody can write", async () => {
     const file = tables(
-      ";;; predecir\n(+ 1 1) ; ⇒ 3\n(car 1) ; ⇒ 1\n(define a (car 1))\n1 ; ⇒ #<procedure>\n(+ 1 1) ; ⇒ error\n(let loop () (loop)) ; ⇒ 1\n",
+      ";;; predecir\n(+ 1 1) ; ⇒ 3\n(car 1) ; ⇒ 1\n(define a (car 1))\n1 ; ⇒ #<procedure>\n(+ 1 1) ; ⇒ error\n(let loop () (loop)) ; ⇒ 1\n(delay 1) ; ⇒ procedimiento\n(delay 1) ; ⇒ #<promise>\n",
     );
     expect((await checkPredictTables(new MiniScheme(), file, { timeoutMs: 10 })).problems).toEqual([
       "line 3: expected ⇒ 3, obtained ⇒ 2",
@@ -130,6 +144,8 @@ describe("checkPredictTables", () => {
       "line 6: ⇒ #<procedure> is not an answer a student can write",
       "line 7: expected ⇒ error, obtained ⇒ 2",
       "line 8: expected ⇒ 1, obtained ⇒ no-termina",
+      "line 9: expected ⇒ procedimiento, obtained ⇒ promesa",
+      "line 10: ⇒ #<promise> is not an answer a student can write",
     ]);
   });
 
