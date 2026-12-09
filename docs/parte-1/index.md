@@ -11,7 +11,7 @@ Los capítulos 7 a 10 son cuatro proyectos integradores: se elige uno, que empie
 | [2](./capitulo-02-funciones-y-transparencia-referencial/) | Funciones y transparencia referencial | Escrito |
 | [3](./capitulo-03-secuencias-conjuntos-y-funciones-finitas/) | Secuencias, conjuntos y funciones finitas | Escrito |
 | [4](./capitulo-04-arboles-y-grafos/) | Árboles y grafos | Escrito |
-| [5](./capitulo-05-funciones-de-orden-superior/) | Funciones de orden superior | En preparación: secciones 5.1 a 5.8 |
+| [5](./capitulo-05-funciones-de-orden-superior/) | Funciones de orden superior | En preparación: secciones 5.1 a 5.9 |
 | 6 | Evaluación diferida y cálculo lambda | Pendiente |
 | 7 | Proyecto: rutas en un mapa | Pendiente |
 | 8 | Proyecto: una base de datos | Pendiente |

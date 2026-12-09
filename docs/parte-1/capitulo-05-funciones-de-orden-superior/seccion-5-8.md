@@ -3,8 +3,8 @@ prev:
   text: "5.7 Funciones constantes, construcción condicional y datos hechos de funciones"
   link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-7
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "5.9 Búsqueda"
+  link: /parte-1/capitulo-05-funciones-de-orden-superior/seccion-5-9
 ---
 
 # 5.8 Funcionales recursivos
