@@ -110,7 +110,9 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `(lista-no-vacia-de t)` | las listas de `t` con al menos un elemento (sección 3.4) |
 | `(par-de t u)` | los pares con un `t` en el `car` y un `u` en el `cdr` |
 | `(o-falso t)` | un valor de tipo `t`, o `#f` cuando no hay ninguno, como lo que devuelve `member` (sección 5.2) |
+| `(t o u)` | un valor de tipo `t` o uno de tipo `u`: `(corrida o atomo)` es un elemento de una codificación por corridas, una corrida o un átomo suelto (sección 3.5), y `((lista-de (lista-de cadena)) o simbolo)`, las líneas de un párrafo o el símbolo `imposible` cuando una palabra no entra en la línea (ejercicio 5-9-22) |
 | `(t -> u)` | los procedimientos que reciben un `t` y devuelven un `u` |
+| `(-> t)` | los procedimientos sin argumentos que devuelven un `t`, como el procedimiento de fracaso que recibe `reciproco` en el ejercicio 5-1-19 |
 | `(conjunto-de t)` | las listas sin repetidos que representan un conjunto de `t` (sección 3.8) |
 | `(conjunto-ordenado-de t)` | los conjuntos de `t` escritos en orden creciente (sección 3.8) |
 | `(tabla-de c v)` | las listas de pares `(clave . valor)`; si una clave se repite, vale el primer par (sección 3.9) |

@@ -2,10 +2,9 @@
 
 ## Próximo paso
 
-**Estado al 8/12/2026.** Capítulos 1 a 4 cerrados y en `main` (el 4 con su catálogo
-`capitulo-04.md`). Capítulo 5: la portada y la 5.1 «Funciones como valores» están en `main` (notas
-en `.progreso/seccion-5-1.md`), y también la 5.2 a la 5.8 (`2fa56d2`). La 5.9 «Búsqueda» está
-escrita y verificada en `feat/seccion-5-9`. Sigue el cierre del capítulo 5.
+**Estado al 8/12/2026.** Capítulos 1 a 5 cerrados (el 5 con su catálogo `capitulo-05.md`; sus
+secciones 5.1 a 5.9 en `main`, `69e9a72`, y su cierre verificado en `feat/cierre-capitulo-05`, notas
+`.progreso/cierre-capitulo-05.md`). Sigue el capítulo 6, desde la 6.1.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -17,9 +16,10 @@ escribiendo se lleva archivos a medio hacer. Orden, una tarea por vez, cada una 
 siguiente:
 
 1. 4.4, 4.5, 4.6 y 4.7; cierre del capítulo 4 (como `.progreso/cierre-capitulo-03.md`). Hecho.
-2. Capítulo 5: 5.1 a 5.9 (`borrador-capitulo-05.md`; 5.1 a 5.8 en `main`, la 5.9 escrita);
-   cierre, con la presentación de los proyectos al final del capítulo.
-3. Capítulo 6: 6.1 a 6.8 (`borrador-capitulo-06.md`); cierre.
+2. Capítulo 5: 5.1 a 5.9 y cierre, con la presentación de los proyectos (`capitulo-05.md`).
+   Hecho.
+3. Capítulo 6: 6.1 a 6.8 (`borrador-capitulo-06.md`), con sus herramientas antes de la 6.2,
+   la 6.4 y la 6.8; cierre.
 4. Capítulos 7 a 10, los proyectos: primero su plan y su catálogo (de «Capítulos 7 a 10» y de las
    filas «Fuera» que los catálogos mandan allí), después sus secciones, una etapa por sección.
 5. Cierre de la Parte I: portada, README, estado del plan.
@@ -27,28 +27,39 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: el cierre del capítulo 5, «Funciones de orden superior».** Si
-`.progreso/cierre-capitulo-05.md` existe y no termina en `Done`, retomarlo desde esa nota. Lo hace
-un solo agente con el pedido estándar `.progreso/pedido-cierre.md` (NN = 05), con notas en
-`.progreso/cierre-capitulo-05.md`, en la rama `feat/cierre-capitulo-05` (la crea el autor). Después,
-el capítulo 6, sección por sección, con `.progreso/pedido-seccion.md`.
+**Siguiente: la sección 6.1, «Orden de evaluación».** Si `.progreso/seccion-6-1.md` existe y no
+termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
+`.progreso/pedido-seccion.md` (N.M = 6.1, NN = 06), con notas en `.progreso/seccion-6-1.md`, en la
+rama `feat/seccion-6-1` (la crea el autor). La práctica tiene 7 ítems: sin tandas.
 
-Lo que el cierre necesita, sin buscar:
+Lo que la 6.1 necesita, sin buscar:
 
-- **Portada** (`docs/parte-1/capitulo-05-funciones-de-orden-superior/index.md`): `## Ejercicios`
-  (los ★ de 5.1 a 5.9 y la ruta sugerida de cada práctica), `## Resumen` y
-  `## Temas que se retoman`, como en los capítulos 3 y 4. Revisar «Tiempo estimado» con la lectura
-  real de cada sección (en sus notas `.progreso/seccion-5-{1..9}.md`; la 5.9 lleva unos 28 min
-  contra 25).
-- **`## Proyectos`** en la portada, además de lo del pedido estándar: los proyectos de los
-  capítulos 7 a 10, uno por párrafo, con lo que cada uno supone (tabla de «Capítulos 7 a 10» de
-  este plan) y la indicación de que el elegido empieza en la semana 5. La sección 5.9 ya los
-  presenta en «Los proyectos de los capítulos 7 a 10»: la portada resume y enlaza esa sección, sin
-  repetirla. Mientras los capítulos 7 a 10 no existan, sin enlaces a ellos.
-- **Notación:** `docs/notacion.md`, «Firmas», gana la firma `((lista-de (lista-de cadena)) o
-  simbolo)` de 5-9-22, al estilo de `(corrida o atomo)`, si su tabla no la cubre ya.
-- **Catálogo:** `borrador-capitulo-05.md` pasa a `capitulo-05.md`, como pide el pedido estándar.
-- **Disco:** C: tiene menos de 4 GB libres; no construir imágenes nuevas y borrar los temporales.
+- **Catálogo:** `catalogo-parte-1/borrador-capitulo-06.md`: «### El capítulo en una página»,
+  «### Presupuesto de la semana», «### 6.1 Orden de evaluación» (25 min de lectura; ★ 25 min) y
+  las filas de «## 6.1»: 3 ejemplos `texto` (`6-1-dos-ordenes`, `6-1-bot`,
+  `6-1-formas-especiales`), 2 ★ (`6-1-01`, `6-1-02`) y 7 de práctica (`6-1-03` a `6-1-09`).
+- **Portada del capítulo:** como primera sección, escribe
+  `docs/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/index.md` (introducción,
+  «Objetivos», «Tiempo estimado» con el presupuesto del borrador, `## Secciones`), como hizo la 5.1
+  con la del capítulo 5, y su fila en `docs/parte-1/index.md` («En preparación: sección 6.1»). El
+  `next` de la 5.9 pasa de `/notacion` a la portada del capítulo 6, y el `prev` de la portada a la
+  5.9, como entre 4.7 y el capítulo 5.
+- **Enfoque:** predecir antes de explicar; los ejemplos de las fuentes que imprimen o cuentan con
+  un contador devuelven la cuenta como valor. En el texto, un cálculo que no termina se escribe
+  $\bot$ (KaTeX); en las tablas, la respuesta es `no-termina`. Cada fila `no-termina` espera el
+  corte de 5 s: usar pocas. Recuadro Haskell / ML: ML evalúa por valor como Scheme; Haskell por
+  necesidad, así que un `si` común funciona y `&&` es una función de biblioteca.
+- **Herramientas:** la 6.1 no necesita ninguna nueva. Las que el capítulo pide más adelante
+  («Decisiones pendientes de confirmar», Capítulo 6) se construyen antes de la sección que las usa,
+  cada una en su rama: la palabra `promesa` antes de la 6.2; la comparación de términos salvo
+  renombre (`; comparar: alfa`) y la escritura de `λ` en la casilla antes de la 6.4; la
+  demostración guiada (`DG`, «Formatos pendientes de construir») antes de la 6.8.
+- **Lo que el capítulo 5 dejó fijado:** sus nombres (`mapeo`, `filtrar`, `plegar-derecha`,
+  `acumula`, `componer`…), las firmas `(-> a)`, `(o-falso t)` y `(t o u)` de `docs/notacion.md`,
+  y las promesas hacia el capítulo 6 que lista su portada en `## Temas que se retoman`.
+- **Promesas:** buscar «6.1», «sección 6.1» y «capítulo 6» en `docs/parte-1/` y `ejercicios/`, y
+  cumplir las que tocan a la 6.1 (1.9 anticipó `delay` y `force`; 2.2 y 2.6, el modelo de
+  sustitución).
 
 ## Marco
 
@@ -271,7 +282,20 @@ Recuadros Haskell / ML del capítulo: los de cada sección; las listas por compr
 las comprensiones infinitas. El final del capítulo presenta los proyectos 7 a 10 (último párrafo de
 `seccion-5-9.md` y una sección `## Proyectos` en `index.md`). Desde el capítulo 5, una solución de los
 capítulos 3 y 4 que se reescribe con orden superior cita el ítem del 5 que lo hace, en lugar de
-repetir la versión. Presupuesto: 4 h 05 de lectura y 13 ★ (3 h 15) más 4 h de práctica: 11 h 20.
+repetir la versión.
+
+**Presupuesto.** Lectura real de las secciones (al escribirlas): 5.1 30 min, 5.2 38, 5.3 30, 5.4 25,
+5.5 27, 5.6 33, 5.7 27, 5.8 23 y 5.9 28, 4 h 21 min en total (el plan preveía 4 h 05: la 5.2, la 5.5,
+la 5.6, la 5.7, la 5.8 y la 5.9 salieron un poco más largas). 13 ★ (3 h 15 min) y 4 h de
+práctica: unas 11 h 35, dentro de 11 h ± 1, más el comienzo del proyecto elegido. Las lecturas de
+5.1, 5.3 y 5.6, que sus notas no dan, se estimaron al cerrar el capítulo con las palabras de la página,
+a la tasa de las secciones que anotaron su lectura.
+
+**Cerrado el 8/12/2026.** 37 ejemplos y 261 ejercicios: 13 ★, en el texto de 5.1–5.9, y 248 de
+práctica, con 350 soluciones alternativas. Cada página de práctica abre con un recorrido sugerido de
+tres ejercicios para una hora; los nueve suman unas 9 h, más que la práctica de la semana, y la
+portada sugiere empezar por los de 5.3 a 5.6. La portada presenta los proyectos 7 a 10 en
+`## Proyectos`. El catálogo es `catalogo-parte-1/capitulo-05.md`, que `make catalogo` hace cumplir.
 
 ## Semana 6 — Capítulo 6: Evaluación diferida y cálculo lambda
 
@@ -727,6 +751,17 @@ cuyos catálogos ya se cerraron, están solo aquí.
       por datos propios; 5-9-25 generaliza 4-7-13 a n y bote b; los tamaños grandes (8×8, sudoku con
       muchas vacías, nonograma de 10×10, triángulo de 15) van en las soluciones, sin prueba; la
       prueba más lenta tarda 259 ms en Hoot; FA02 (5-9-08) se escribió desde la fila del banco.
+    - Cierre (8/12/2026): la lectura de 5.1, 5.3 y 5.6, que sus notas no dan, se estima por las
+      palabras de la página (30, 30 y 33 min), y la 5.2 toma 38 min de su rango de 35–40: la semana
+      queda en 4 h 21 de lectura y unas 11 h 35, más el comienzo del proyecto; los nueve recorridos
+      sugeridos de la práctica (una hora cada uno) suman unas 9 h, y la portada sugiere empezar por
+      los de 5.3 a 5.6, en las que se apoyan los proyectos; `## Proyectos` va entre `## Secciones` y
+      `## Ejercicios`, sin enlaces a los capítulos 7 a 10; las subsecciones «Lo que viene» de las
+      secciones quedan sin palabras clave del asistente, como los resúmenes; «Firmas» gana
+      `(t o u)` (con `(corrida o atomo)` y la firma de 5-9-22) y `(-> t)`, que la 5.1 había dejado
+      para el cierre; UCO13-P3-E12 (devolver |f(x) − g(x)|), que ninguna fila del borrador tenía,
+      se acredita en 5-5-16 (funciones elevadas), sin una parte propia; dos títulos de
+      `practica-5-5.md` recuperan la tilde («posición», 5-5-26 y 5-5-31).
 - **Capítulo 6:**
   - `promesa` es una quinta palabra de respuesta, como `procedimiento`; las filas piden
     `(primeros n f)`, nunca un flujo entero;
