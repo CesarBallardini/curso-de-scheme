@@ -3,8 +3,8 @@ prev:
   text: "6.1 Orden de evaluación"
   link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-1
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "6.3 Flujos y listas infinitas"
+  link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3
 ---
 
 # 6.2 Evaluación diferida

@@ -92,8 +92,9 @@ página aparte para cada sección.
 - [6.2 Evaluación diferida](./seccion-6-2.md): promesas con `delay` y `force`, que calculan solo
   cuando hace falta y una sola vez; los naturales definidos a partir de sí mismos, como lista
   infinita; Fibonacci, exponencial sin memoria y lineal con promesas.
-- 6.3 Flujos y listas infinitas (en preparación): un flujo como `(cons a (delay resto))`; los
-  naturales, Fibonacci y la criba de Eratóstenes; tomar los primeros n, transformar y filtrar.
+- [6.3 Flujos y listas infinitas](./seccion-6-3.md): un flujo como `(cons a (delay resto))`, con
+  sus selectores y `mapa-flujo`; un turnero sin números; la criba de Eratóstenes; flujos definidos
+  a partir de sí mismos, como los factoriales; una secuencia como función de la posición.
 - 6.4 Cálculo lambda: sintaxis (en preparación): términos; variables libres y ligadas; sustitución
   sin captura.
 - 6.5 Reducción y formas normales (en preparación): la regla β; redex; estrategias normal y

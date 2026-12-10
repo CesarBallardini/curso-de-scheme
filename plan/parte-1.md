@@ -3,8 +3,8 @@
 ## Próximo paso
 
 **Estado al 9/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada y la 6.1
-en `main` (`37efc88`). La palabra `promesa` está en `feat/predecir-promesa` (`908f206`), y la 6.2
-«Evaluación diferida» escrita y verificada sobre ella, sin commit. Sigue la 6.3.
+y la 6.2 en `main` (`d2f41e2`), con la palabra `promesa`. La 6.3 «Flujos y listas infinitas» está
+escrita y verificada en `feat/seccion-6-3`. Siguen las herramientas de términos, y después la 6.4.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -27,36 +27,34 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la sección 6.3, «Flujos y listas infinitas».** Si `.progreso/seccion-6-3.md` existe y
-no termina en `Done`, retomarla desde esa nota. La escribe un solo agente con el pedido estándar
-`.progreso/pedido-seccion.md` (N.M = 6.3, NN = 06), con notas en `.progreso/seccion-6-3.md`, en la
-rama `feat/seccion-6-3` (la crea el autor), y la práctica (39 ítems, `6-3-03` a `6-3-41`) en hasta
-cinco tandas. Después, antes de la 6.4, la comparación de términos salvo renombre
-(`; comparar: alfa`) y la escritura de `λ` en la casilla, en su rama.
+**Siguiente: comparar términos salvo renombre y escribir `λ`, antes de la 6.4.** Si
+`.progreso/herramienta-terminos.md` existe y no termina en `Done`, retomarla desde esa nota. La hace
+un solo agente, en la rama `feat/predecir-terminos` (la crea el autor). Después, la 6.4 «Cálculo
+lambda: sintaxis» con `.progreso/pedido-seccion.md` (N.M = 6.4, NN = 06).
 
-Lo que la 6.3 necesita, sin buscar:
+Lo que la herramienta necesita, sin buscar:
 
-- **Catálogo:** `catalogo-parte-1/borrador-capitulo-06.md`: «### 6.3 Flujos y listas infinitas»
-  (40 min de lectura; ★ 30 min) y las filas de «## 6.3»: 4 ejemplos `texto` (`6-3-flujos`,
-  `6-3-criba`, `6-3-implicitos`, `6-3-secuencias`), 2 ★ (`6-3-01`, `6-3-02`) y 39 de práctica.
-- **Nombres de los flujos** («Decisiones pendientes de confirmar», Capítulo 6): `cabeza`, `cola`,
-  `primeros`, `elemento`, `mapa-flujo`, `filtrar-flujo`, `sumar-flujos`, `iterado`. La 6.2 ya
-  definió localmente `cola`, `elemento`, `primeros`, `mapa-flujo` y `sumar-flujos`, y usó `car` por
-  `cabeza`: la 6.3 los presenta formalmente, con las mismas definiciones, y los proyectos 7 y 8 los
-  usan.
-- **Respuestas:** una fila cuyo valor es un flujo entero no se pregunta: se pregunta
-  `(primeros n f)` o `(cabeza f)`; `promesa` responde `(cola f)` sin forzar si hace falta. En los
-  ejemplos, una forma cuyo valor es una promesa va sin `; ⇒` (Hoot escribe `#<<promise>>`).
-- **Tiempo:** cada prueba termina holgada en los 5 s de Hoot; la aritmética exacta (series con
-  racionales) y los tamaños chicos lo aseguran. Sin filas `no-termina` para lo que solo tarda.
-- **Promesas de otras secciones:** la 6.2 dejó para la 6.3 las reinas que se detienen en la
-  primera solución (5.9 y la portada del capítulo 5) y el `takeWhile` perezoso
-  (`soluciones-5-4`); buscar además «6.3» y «sección 6.3» en `docs/parte-1/` y `ejercicios/`.
-- **Lo que 6.1 y 6.2 dejaron fijado:** sus notas, «Decisiones»; ⊥ en KaTeX en el texto y
-  `no-termina` en las tablas; el costo se muestra con cuentas derivadas del código, no con un
-  contador.
-- **Palabras clave:** las del capítulo 6 y `practica-1-1#como-se-responde` se regeneran en el
-  cierre del capítulo 6.
+- **La decisión** («Decisiones pendientes de confirmar», Capítulo 6, y el punto 3 de «Decisiones
+  para el autor» de `borrador-capitulo-06.md`): un término escrito como lista (`'(λ x (x y))`,
+  `'((λ x x) y)`, un símbolo) se compara con el esperado hasta el renombre de las variables
+  ligadas (α-equivalencia), con una marca por tabla, `; comparar: alfa`; y la casilla deja
+  escribir `λ` con un botón o convirtiendo `\`.
+- **Dónde:** la gramática de las tablas está en `src/core/predict/predict-file.ts`; la comparación
+  de respuestas, en `src/core/predict/answer.ts` (filas `predecir`) y en la de las filas
+  `escribir`; el componente del navegador, en `docs/.vitepress/theme/`; el chequeo de Node, en
+  `src/application/predict.ts`. La α-equivalencia es lógica de dominio pura: va en `src/core`,
+  sobre los datos que da el lector (`src/core/sexp/reader.ts`), sin Hoot; la sintaxis de los
+  términos es la del curso: `(λ x M)` con un solo parámetro, `(M N)`, un símbolo.
+- **Cuidado con `\`:** en Scheme, `#\a` es un carácter; la conversión de `\` a `λ` vale solo en
+  las casillas de las tablas marcadas como de términos, nunca en el editor de código. En el editor
+  de los ejercicios (CodeMirror), un botón o una tecla documentada, que el agente elige y anota.
+- **Pruebas:** unitarias de la α-equivalencia (captura, sombra, variables libres distintas, términos
+  mal formados), de la marca en `predict-file.ts`, de la tabla con Hoot, y un escenario BDD que
+  responde una fila con un término renombrado y otro que usa el botón `λ`.
+- **Documentación:** README.md (formato de las tablas, la marca nueva), y la página que explica
+  cómo se responde (`practica-1-1.md`, «Cómo se responde») solo si la marca la toca.
+- **Verificación:** `make typecheck`, `make lint`, `make test`, `make unit-racket`, `make bdd`,
+  `make check`; mutación incremental sobre el archivo nuevo de `src/core`.
 
 ## Marco
 
@@ -808,6 +806,25 @@ cuyos catálogos ya se cerraron, están solo aquí.
       texto; `si-diferido` (6-2-03) recibe también la condición envuelta, como la llamada por nombre
       de TSPL 12.7.5, a diferencia del `si-demorado` de la solución de 6-1-02; la metáfora del
       recuadro Haskell es un turnero; lectura de unos 30 min contra 25.
+    - 6.3: por pedido del autor, tres ejemplos más: `6-3-factoriales` (el flujo que se multiplica
+      por los naturales desde 1, con las fuentes de factoriales del ★ 6-3-02), `6-3-turnos` (un
+      turnero de guardias, sin números: `ciclo` y `emparejar-flujos`) y `6-3-ackermann` (un flujo de
+      filas); el ★ 6-3-02 cambia los factoriales por los dobles factoriales. Se agrega
+      `6-3-primera-solucion` (las reinas de 5.9 con un flujo de éxitos que termina en `'()`), para
+      cumplir la promesa de 5.9; con Ackermann va en «Para ir más lejos», fuera del tiempo de
+      lectura. `filtrar-flujo` no está en el texto: lo escribe 6-3-07, y el texto usa filtros
+      concretos (`de-fin-de-semana`, `sin-multiplos`) y una búsqueda concreta
+      (`dia-del-primer-domingo`), que 6-3-07 y el ★ 6-3-01 generalizan; la búsqueda general es
+      `primero-en-flujo` (no `primero-que-cumple`, que es de listas en 5-2-23); `primeros-mientras`
+      es el `takeWhile` prometido. Las combinaciones de flujos van en infinitivo con sufijo, como
+      `sumar-flujos`: `multiplicar-flujos`, `emparejar-flujos`, `filtrar-flujo`, `escalar-flujo`,
+      `combinar-flujos`, `intercalar-flujos`, `mezclar-flujos`. `primeros` (la de 6.2) calcula
+      `(cola s)` antes de llamarse con 0, y arma un par de más: `(primeros 2 s)` da error si la
+      posición 2 falla; el texto lo muestra. Las secuencias como funciones cuentan desde 0
+      (MacLennan, desde 1). El recuadro Haskell va al final de la página, uno solo. Las cuentas de
+      las reinas (904 llamadas a `segura?` contra 15 720) se contaron fuera del curso. Lectura de
+      unos 45 min contra 40, más unos 12 min optativos. Las firmas usan `(flujo-de t)` y
+      `(promesa-de t)`, a agregar en «Firmas» de `docs/notacion.md` al cerrar el capítulo.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.
