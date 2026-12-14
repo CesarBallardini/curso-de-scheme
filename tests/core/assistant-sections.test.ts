@@ -56,6 +56,9 @@ describe("readableHtml", () => {
           `<EjecutorScheme codigo="${code}" :id="1" />`,
       ),
     ).toBe("<div></div><pre><code>(&lt; 1 2)\n</code></pre>");
+    expect(readableHtml(`<EjecutorTerminos codigo="${encodeURIComponent("'(λ x x)")}" />`)).toBe(
+      "<pre><code>'(λ x x)</code></pre>",
+    );
   });
 });
 

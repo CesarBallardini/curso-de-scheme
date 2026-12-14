@@ -66,6 +66,14 @@ When("se reemplaza el código del bloque {int} por:", async (world: PlaywrightWo
   await world.page.keyboard.insertText(code.toString());
 });
 
+// Key by key at the end of the code, as the student types: a \ arrives as a
+// keystroke, and the editor's own key handling runs.
+When("se teclea {string} al final del bloque {int}", async (world: PlaywrightWorld, text: string, index: number) => {
+  await block(world, index).locator(".cm-content").click();
+  await world.page.keyboard.press("ControlOrMeta+End");
+  await world.page.keyboard.type(text);
+});
+
 When("se presiona {string} en el bloque {int}", async (world: PlaywrightWorld, button: string, index: number) => {
   await block(world, index).getByRole("button", { name: button, exact: true }).click();
 });

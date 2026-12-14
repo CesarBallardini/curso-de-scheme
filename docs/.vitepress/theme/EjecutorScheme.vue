@@ -2,8 +2,11 @@
 // A runnable Scheme block: an editor, the Ejecutar / Verificar / Detener /
 // Restaurar buttons and the results. It talks to Scheme only through the
 // evaluator port the theme provides; what the student reads comes from the
-// core's Spanish messages.
+// core's Spanish messages. A block built on it (EjecutorTerminos.vue) adds
+// buttons after Ejecutar through the `botones` slot, which can write into the
+// editor, and editor extensions through `extensiones`.
 
+import type { Extension } from "@codemirror/state";
 import { inject, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { verifyExercise } from "../../../src/application/verify-exercise.ts";
 import { evaluationLines, verificationLines, type Line } from "../../../src/core/results/messages.ts";
@@ -15,6 +18,13 @@ const props = defineProps<{
   codigo: string;
   /** The hidden tests, URI-encoded; only exercises have them. */
   pruebas?: string;
+  /** Loads extensions for the editor, on the client only, as the editor mounts. */
+  extensiones?: () => Promise<readonly Extension[]>;
+}>();
+
+defineSlots<{
+  /** Buttons after Ejecutar; `insertar` writes text over the editor's selection. */
+  botones?(props: { insertar: (text: string) => void; listo: boolean }): unknown;
 }>();
 
 const original = decodeURIComponent(props.codigo);
@@ -57,14 +67,18 @@ function detener(): void {
   evaluator?.stop();
 }
 
+function insertar(text: string): void {
+  editor.value?.insert(text);
+}
+
 function restaurar(): void {
   editor.value?.setCode(original);
   lines.value = [];
 }
 
 onMounted(async () => {
-  const { createEditor } = await import("./editor.ts");
-  if (host.value !== null) editor.value = createEditor(host.value, original, ejecutar);
+  const [{ createEditor }, extensions] = await Promise.all([import("./editor.ts"), props.extensiones?.() ?? []]);
+  if (host.value !== null) editor.value = createEditor(host.value, original, ejecutar, extensions);
 });
 
 onBeforeUnmount(() => {
@@ -78,6 +92,7 @@ onBeforeUnmount(() => {
     <div v-show="editor !== null" ref="host" class="ejecutor-editor" />
     <div class="ejecutor-botones">
       <button type="button" class="ejecutor-ejecutar" :disabled="running" @click="ejecutar">Ejecutar</button>
+      <slot name="botones" :insertar="insertar" :listo="editor !== null" />
       <button v-if="tests !== null" type="button" class="ejecutor-verificar" :disabled="running" @click="verificar">
         Verificar
       </button>

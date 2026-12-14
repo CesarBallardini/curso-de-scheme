@@ -83,6 +83,10 @@
   border-color: var(--vp-c-brand-1);
 }
 
+.ejecutor-botones .ejecutor-lambda {
+  font-family: var(--vp-font-family-mono);
+}
+
 .ejecutor-estado {
   color: var(--vp-c-text-2);
   font-size: 14px;
@@ -371,6 +375,7 @@ html .VPDoc.has-aside .content-container.content-container {
 }
 
 .predecir-comprobar,
+.predecir-lambda,
 .predecir-ver {
   display: inline-flex;
   align-items: center;
@@ -383,6 +388,13 @@ html .VPDoc.has-aside .content-container.content-container {
   cursor: pointer;
 }
 
+/* The λ button of a table of terms (; comparar: alfa or beta): a character, not an action. */
+.predecir-lambda {
+  border-color: var(--vp-c-divider);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+}
+
 .predecir-comprobar:disabled {
   border-color: var(--vp-c-divider);
   color: var(--vp-c-text-3);
@@ -392,6 +404,7 @@ html .VPDoc.has-aside .content-container.content-container {
 .predecir-entrada input:focus-visible,
 .predecir-respuesta select:focus-visible,
 .predecir-comprobar:focus-visible,
+.predecir-lambda:focus-visible,
 .predecir-ver:focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 2px;

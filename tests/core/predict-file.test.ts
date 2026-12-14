@@ -55,6 +55,7 @@ describe("parseCourseExercise", () => {
         {
           kind: "predecir",
           prosa: "Con base 8:",
+          comparar: null,
           rows: [
             {
               source: "base",
@@ -114,6 +115,7 @@ describe("parseCourseExercise", () => {
         {
           kind: "predecir",
           prosa: "",
+          comparar: null,
           rows: [
             {
               source: "(cond (> 2 5) 1 2)",
@@ -129,6 +131,7 @@ describe("parseCourseExercise", () => {
         {
           kind: "escribir",
           prosa: "Con car y cdr.",
+          comparar: null,
           rows: [
             {
               source: "(car (cdr '(a b)))",
@@ -211,6 +214,32 @@ describe("parseCourseExercise", () => {
     ],
     ["a row without option", ";;; clasificar\n; opciones: a, b\nx\n", "f.scm: line 4: a row of ;;; clasificar needs"],
     [
+      "a comparison in a classification",
+      ";;; clasificar\n; comparar: alfa\n; opciones: a, b\nx ; ⇒ a\n",
+      "f.scm: line 3: ; comparar: applies only to ;;; predecir and ;;; escribir",
+    ],
+    [
+      "a comparison after the first row",
+      ";;; predecir\n1 ; ⇒ 1\n; comparar: alfa\n2 ; ⇒ 2\n",
+      "f.scm: line 4: ; comparar: goes before the table's first row",
+    ],
+    [
+      "a comparison inside a prompt",
+      ";;; escribir\n; ? a\n; comparar: alfa\n'x\n",
+      "f.scm: line 4: ; comparar: goes before the table's first row",
+    ],
+    [
+      "an unknown comparison",
+      ";;; predecir\n; comparar: gamma\n1 ; ⇒ 1\n",
+      "f.scm: line 3: ; comparar: gamma: the comparisons are alfa, beta",
+    ],
+    ["an empty comparison", ";;; escribir\n; comparar:\n; ? a\n'x\n", "f.scm: line 3: ; comparar: : the comparisons"],
+    [
+      "two comparisons in a table",
+      ";;; predecir\n; comparar: alfa\n; comparar: beta\n1 ; ⇒ 1\n",
+      "f.scm: line 4: ; comparar: appears twice in the table",
+    ],
+    [
       "an unknown option",
       ";;; clasificar\n; opciones: a, b\nx ; ⇒ c\n",
       "f.scm: line 4: ⇒ c is not one of the options (a, b)",
@@ -282,6 +311,30 @@ describe("parseCourseExercise", () => {
     expect(file.tables[0]?.rows.map((r) => ["expected" in r ? r.expected : null, r.nota])).toEqual([
       ["1", "después"],
       ["2", ""],
+    ]);
+  });
+
+  it("reads the mark ; comparar: alfa or beta of a table, out of its text", () => {
+    const file = tables(
+      "; fuentes: X\n;;; predecir\n; Términos.\n; comparar: alfa\n'(λ x x) ; ⇒ (λ x x)\n" +
+        ";;; predecir\n'y ; ⇒ y\n" +
+        ";;; escribir\n;comparar:beta\n; Texto.\n; ? La identidad.\n'(λ x x)\n",
+    );
+    expect(file.tables).toMatchObject([
+      { kind: "predecir", prosa: "Términos.", comparar: "alfa" },
+      { kind: "predecir", prosa: "", comparar: null },
+      { kind: "escribir", prosa: "Texto.", comparar: "beta", rows: [{ pedido: "La identidad.", nota: "" }] },
+    ]);
+  });
+
+  it("takes as the mark only a comment that starts with comparar:, and a ; ? only in «escribir»", () => {
+    const file = tables(
+      "; fuentes: X\n;;; predecir\n; Para comparar: dos términos.\n'y ; ⇒ y\n" +
+        ";;; predecir\n; ? Una pregunta.\n; comparar: alfa\n'(λ x x) ; ⇒ (λ x x)\n",
+    );
+    expect(file.tables).toMatchObject([
+      { kind: "predecir", prosa: "Para comparar: dos términos.", comparar: null },
+      { kind: "predecir", prosa: "? Una pregunta.", comparar: "alfa" },
     ]);
   });
 });

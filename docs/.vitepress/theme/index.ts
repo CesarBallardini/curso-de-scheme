@@ -13,6 +13,7 @@ import { createHootWorkerEvaluator } from "../../../src/adapters/hoot-worker/eva
 import BotonesColumnas from "./BotonesColumnas.vue";
 import DiagramaMermaid from "./DiagramaMermaid.vue";
 import EjecutorScheme from "./EjecutorScheme.vue";
+import EjecutorTerminos from "./EjecutorTerminos.vue";
 import PredecirValor from "./PredecirValor.vue";
 import { evaluatorKey } from "./evaluator-key.ts";
 import PreguntarAlCurso from "./PreguntarAlCurso.vue";
@@ -27,6 +28,7 @@ const theme: Theme = {
   Layout: () => h(DefaultTheme.Layout, null, { "layout-bottom": () => [h(BotonesColumnas), h(PreguntarAlCurso)] }),
   enhanceApp({ app }) {
     app.component("EjecutorScheme", EjecutorScheme);
+    app.component("EjecutorTerminos", EjecutorTerminos);
     app.component("DiagramaMermaid", DiagramaMermaid);
     app.component("PredecirValor", PredecirValor);
     if (!import.meta.env.SSR) {

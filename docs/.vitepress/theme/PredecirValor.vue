@@ -6,13 +6,16 @@
 // student's expression and the one that answers, and compares their values.
 // A classification is checked when an option is chosen. The values never
 // travel in the page; the right options and the answers to write do, encoded
-// (src/core/predict/choices.ts).
+// (src/core/predict/choices.ts). A table marked `; comparar: alfa` or `beta`
+// compares lambda terms up to renaming or β-reduction, and its boxes write λ,
+// with a button or typing \ (only there: in Scheme code, #\a is a character).
 
 import { computed, inject, reactive } from "vue";
 import { judgeAnswer, PREDICT_TIMEOUT_MS, runAt, runRow, type RowResult } from "../../../src/application/predict.ts";
 import { countForms } from "../../../src/core/exercise/tests.ts";
-import { outcomeText, readAnswer, sameValue } from "../../../src/core/predict/answer.ts";
+import { compareValues, outcomeText, readAnswer } from "../../../src/core/predict/answer.ts";
 import { decodeChoices, decodeText } from "../../../src/core/predict/choices.ts";
+import type { Comparison } from "../../../src/core/predict/predict-file.ts";
 import type { PredictRowView, PredictView, TableView, WriteRowView } from "../../../src/core/predict/view.ts";
 import { evaluatorKey } from "./evaluator-key.ts";
 
@@ -87,7 +90,7 @@ function aviso(estado: Fila, r: RowResult): boolean {
   return true;
 }
 
-async function comprobar(f: PredictRowView): Promise<void> {
+async function comprobar(f: PredictRowView, comparar: Comparison | null): Promise<void> {
   const estado = fila(f.n);
   const answer = readAnswer(estado.respuesta);
   if (answer.kind === "empty" || estado.estado === "evaluando" || evaluator === null) return;
@@ -100,13 +103,15 @@ async function comprobar(f: PredictRowView): Promise<void> {
   estado.mensaje = "Evaluando…";
   const r = await resultado(f.paso);
   if (r === null || aviso(estado, r) || r.kind !== "outcome") return;
-  const verdict = await enCola(() => judgeAnswer(evaluator, r.outcome, answer, options));
+  const verdict = await enCola(() => judgeAnswer(evaluator, r.outcome, answer, options, comparar));
   if (verdict.correct) {
     estado.estado = "bien";
-    estado.mensaje =
-      verdict.exact || r.outcome.kind !== "value"
-        ? "✓ Correcto."
-        : `✓ Correcto, redondeado: el intérprete escribe ${r.outcome.written}.`;
+    if (verdict.exact || r.outcome.kind !== "value") estado.mensaje = "✓ Correcto.";
+    else if (verdict.upTo === "alfa") {
+      estado.mensaje = `✓ Correcto, salvo el nombre de las variables ligadas: el intérprete escribe ${r.outcome.written}.`;
+    } else if (verdict.upTo === "beta") {
+      estado.mensaje = `✓ Correcto: tiene la misma forma normal que ${r.outcome.written}, que escribe el intérprete.`;
+    } else estado.mensaje = `✓ Correcto, redondeado: el intérprete escribe ${r.outcome.written}.`;
   } else {
     estado.estado = "mal";
     estado.mensaje = verdict.hint === null ? "✗ No es eso." : `✗ No es eso. ${verdict.hint}`;
@@ -134,7 +139,7 @@ async function esperado(f: WriteRowView): Promise<RowResult | null> {
   return nuevo;
 }
 
-async function comprobarEscrita(f: WriteRowView): Promise<void> {
+async function comprobarEscrita(f: WriteRowView, comparar: Comparison | null): Promise<void> {
   const estado = fila(f.n);
   const codigo = estado.respuesta.trim();
   if (codigo === "" || estado.estado === "evaluando" || evaluator === null) return;
@@ -149,7 +154,8 @@ async function comprobarEscrita(f: WriteRowView): Promise<void> {
   if (pedido === null || aviso(estado, pedido) || pedido.kind !== "outcome") return;
   const propio = await enCola(() => runAt(evaluator, view.sesion, f.paso, codigo, options));
   if (aviso(estado, propio) || propio.kind !== "outcome") return;
-  if (sameValue(propio.outcome, pedido.outcome)) {
+  const match = compareValues(propio.outcome, pedido.outcome, comparar);
+  if (match.kind !== "different") {
     estado.estado = "bien";
     estado.mensaje = "✓ Correcto.";
   } else {
@@ -158,7 +164,34 @@ async function comprobarEscrita(f: WriteRowView): Promise<void> {
       propio.outcome.kind === "value"
         ? `✗ Da ${propio.outcome.written}: no es el valor pedido.`
         : `✗ No da el valor pedido: ${outcomeText(propio.outcome)}.`;
+    if (match.hint !== null) estado.mensaje += ` ${match.hint}`;
   }
+}
+
+// A box of a table of terms: \ writes λ. Both are one UTF-16 unit, so the
+// cursor stays where it was.
+function escrita(f: { n: number | null }, comparar: Comparison | null, event: Event): void {
+  const input = event.target;
+  if (comparar !== null && input instanceof HTMLInputElement && input.value.includes("\\")) {
+    const { selectionStart, selectionEnd } = input;
+    input.value = input.value.replaceAll("\\", "λ");
+    input.setSelectionRange(selectionStart, selectionEnd);
+    fila(f.n).respuesta = input.value;
+  }
+  editada(f);
+}
+
+// The λ button writes λ where the cursor is in its row's box (mousedown does
+// not take the focus from the box, so its selection stays).
+function escribirLambda(f: { n: number | null }, event: MouseEvent): void {
+  const boton = event.currentTarget;
+  const input = boton instanceof HTMLElement ? boton.parentElement?.querySelector("input") : null;
+  if (!(input instanceof HTMLInputElement)) return;
+  const start = input.selectionStart ?? input.value.length;
+  input.setRangeText("λ", start, input.selectionEnd ?? start, "end");
+  fila(f.n).respuesta = input.value;
+  input.focus();
+  editada(f);
 }
 
 function verRespuesta(f: WriteRowView): void {
@@ -228,16 +261,27 @@ function elegida(tabla: TableView & { tipo: "clasificar" }, indice: number, n: n
                     autocapitalize="off"
                     spellcheck="false"
                     :aria-label="`Respuesta ${f.n}`"
-                    @input="editada(f)"
-                    @keydown.enter.prevent="comprobar(f)"
+                    @input="escrita(f, tabla.comparar, $event)"
+                    @keydown.enter.prevent="comprobar(f, tabla.comparar)"
                   />
+                  <button
+                    v-if="tabla.comparar !== null"
+                    type="button"
+                    class="predecir-lambda"
+                    :aria-label="`Escribir λ en la respuesta ${f.n}`"
+                    title="Escribir λ (también con la tecla \)"
+                    @mousedown.prevent
+                    @click="escribirLambda(f, $event)"
+                  >
+                    λ
+                  </button>
                   <button
                     type="button"
                     class="predecir-comprobar"
                     :aria-label="`Comprobar la respuesta ${f.n}`"
                     title="Comprobar (Enter)"
                     :disabled="fila(f.n).respuesta.trim() === '' || fila(f.n).estado === 'evaluando'"
-                    @click="comprobar(f)"
+                    @click="comprobar(f, tabla.comparar)"
                   >
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                       <path
@@ -291,16 +335,27 @@ function elegida(tabla: TableView & { tipo: "clasificar" }, indice: number, n: n
                   spellcheck="false"
                   class="predecir-expresion"
                   :aria-label="`Respuesta ${f.n}`"
-                  @input="editada(f)"
-                  @keydown.enter.prevent="comprobarEscrita(f)"
+                  @input="escrita(f, tabla.comparar, $event)"
+                  @keydown.enter.prevent="comprobarEscrita(f, tabla.comparar)"
                 />
+                <button
+                  v-if="tabla.comparar !== null"
+                  type="button"
+                  class="predecir-lambda"
+                  :aria-label="`Escribir λ en la respuesta ${f.n}`"
+                  title="Escribir λ (también con la tecla \)"
+                  @mousedown.prevent
+                  @click="escribirLambda(f, $event)"
+                >
+                  λ
+                </button>
                 <button
                   type="button"
                   class="predecir-comprobar"
                   :aria-label="`Comprobar la respuesta ${f.n}`"
                   title="Comprobar (Enter)"
                   :disabled="fila(f.n).respuesta.trim() === '' || fila(f.n).estado === 'evaluando'"
-                  @click="comprobarEscrita(f)"
+                  @click="comprobarEscrita(f, tabla.comparar)"
                 >
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                     <path

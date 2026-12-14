@@ -4,7 +4,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { createHootNodeEvaluator } from "../../src/adapters/hoot-node/evaluator.ts";
 import { checkPredictTables, judgeAnswer, runAt, runRow } from "../../src/application/predict.ts";
-import { HINTS, readAnswer, sameValue, type Outcome } from "../../src/core/predict/answer.ts";
+import { compareValues, HINTS, readAnswer, type Outcome } from "../../src/core/predict/answer.ts";
 import { parseCourseExercise } from "../../src/core/predict/course-exercise.ts";
 
 const scheme = createHootNodeEvaluator();
@@ -97,8 +97,81 @@ p              ; ⇒ promesa
       return result.outcome;
     };
     const expected = await run("(cadddr l1)");
-    expect(sameValue(await run("(car (cdr (cdr (cdr l1))))"), expected)).toBe(true);
-    expect(sameValue(await run("(car (cdr (cdr l1)))"), expected)).toBe(false);
-    expect(sameValue(await run("(car (cdr (cdr (cdr (cdr l1)))))"), expected)).toBe(false);
+    expect(compareValues(await run("(car (cdr (cdr (cdr l1))))"), expected)).toEqual({ kind: "same" });
+    expect(compareValues(await run("(car (cdr (cdr l1)))"), expected)).toEqual({ kind: "different", hint: null });
+    expect(compareValues(await run("(car (cdr (cdr (cdr (cdr l1)))))"), expected)).toMatchObject({
+      kind: "different",
+    });
+  });
+});
+
+describe("tables of lambda terms, marked ; comparar: alfa or beta", () => {
+  // Hoot writes λ as it is, so a term written back is the term the student typed.
+  const TERMS = `; fuentes: X
+;;; contexto
+(define (aplicacion m n) (list m n))
+;;; predecir
+; comparar: alfa
+(list 'λ 'x (list 'x 'y))                    ; ⇒ (λ x (x y))
+(aplicacion '(λ x x) 'z)                     ; ⇒ ((λ x x) z)
+;;; escribir
+; comparar: beta
+; ? El numeral 2 de Church.
+'(λ f (λ x (f (f x))))
+`;
+
+  async function rows(): Promise<{ term: Outcome; app: Outcome; two: Outcome }> {
+    const session = { contexto: "(define (aplicacion m n) (list m n))\n", rows: [] };
+    const run = async (source: string): Promise<Outcome> => {
+      const result = await runAt(scheme, session, 0, source, { timeoutMs: 2000 });
+      if (result.kind !== "outcome") throw new Error(JSON.stringify(result));
+      return result.outcome;
+    };
+    return {
+      term: await run("(list 'λ 'x (list 'x 'y))"),
+      app: await run("(aplicacion '(λ x x) 'z)"),
+      two: await run("'(λ f (λ x (f (f x))))"),
+    };
+  }
+
+  it("passes make ejercicios, with the values exactly as Hoot writes them", async () => {
+    const { tablas } = parseCourseExercise(TERMS, "t.scm");
+    if (tablas === null) throw new Error("no tables");
+    expect(tablas.tables.map((t) => ("comparar" in t ? t.comparar : null))).toEqual(["alfa", "beta"]);
+    expect(await checkPredictTables(scheme, tablas)).toEqual({ problems: [], questions: 3 });
+  });
+
+  it("accepts a renamed term in the alfa table, through Hoot's writing of the answer", async () => {
+    const { term, app } = await rows();
+    expect(term).toEqual({ kind: "value", written: "(λ x (x y))" });
+    const renamed = await judgeAnswer(scheme, term, readAnswer("(λ z (z y))"), undefined, "alfa");
+    expect(renamed).toEqual({ correct: true, exact: false, upTo: "alfa" });
+    expect(await judgeAnswer(scheme, term, readAnswer("(λ y (y y))"), undefined, "alfa")).toEqual({
+      correct: false,
+      hint: null,
+    });
+    expect(await judgeAnswer(scheme, app, readAnswer("((λ w w) z)"), undefined, "alfa")).toMatchObject({
+      correct: true,
+    });
+    expect(await judgeAnswer(scheme, app, readAnswer("z"), undefined, "alfa")).toMatchObject({ correct: false });
+  });
+
+  it("accepts in the beta table an expression whose value has the same normal form", async () => {
+    const { two } = await rows();
+    const session = { contexto: "", rows: [] };
+    const run = async (source: string): Promise<Outcome> => {
+      const result = await runAt(scheme, session, 0, source, { timeoutMs: 2000 });
+      if (result.kind !== "outcome") throw new Error(JSON.stringify(result));
+      return result.outcome;
+    };
+    const succOne = await run("'((λ n (λ f (λ x (f ((n f) x))))) (λ g (λ y (g y))))");
+    expect(compareValues(succOne, two, "beta")).toEqual({ kind: "beta" });
+    expect(compareValues(succOne, two, "alfa")).toEqual({ kind: "different", hint: null });
+    expect(compareValues(await run("'(λ g (λ y (g (g y))))"), two, "beta")).toEqual({ kind: "alfa" });
+    expect(compareValues(await run("'(λ g (λ y (g y)))"), two, "beta")).toEqual({ kind: "different", hint: null });
+    expect(compareValues(await run("'((λ x (x x)) (λ x (x x)))"), two, "beta")).toEqual({
+      kind: "different",
+      hint: HINTS.noNormalForm,
+    });
   });
 });

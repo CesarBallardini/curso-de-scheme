@@ -4,7 +4,7 @@
 // answers of the «escribir» rows encoded.
 
 import { encodeChoices, encodeText } from "./choices.ts";
-import type { PredictFile } from "./predict-file.ts";
+import type { Comparison, PredictFile } from "./predict-file.ts";
 
 /** A row of the session the evaluator replays: see application/predict.ts. */
 export interface SessionRow {
@@ -46,7 +46,13 @@ export interface WriteRowView {
 }
 
 export type TableView =
-  | { readonly tipo: "predecir"; readonly prosa: string; readonly filas: readonly PredictRowView[] }
+  | {
+      readonly tipo: "predecir";
+      readonly prosa: string;
+      /** The table's `; comparar:` mark: terms compared up to alfa or beta, and boxes that write λ. */
+      readonly comparar: Comparison | null;
+      readonly filas: readonly PredictRowView[];
+    }
   | {
       readonly tipo: "clasificar";
       readonly prosa: string;
@@ -55,7 +61,12 @@ export type TableView =
       readonly clave: string;
       readonly filas: readonly ClassifyRowView[];
     }
-  | { readonly tipo: "escribir"; readonly prosa: string; readonly filas: readonly WriteRowView[] };
+  | {
+      readonly tipo: "escribir";
+      readonly prosa: string;
+      readonly comparar: Comparison | null;
+      readonly filas: readonly WriteRowView[];
+    };
 
 export interface PredictView {
   readonly enunciado: string;
@@ -89,6 +100,7 @@ export function predictView(file: PredictFile, highlight: (code: string) => stri
       return {
         tipo: "escribir",
         prosa: table.prosa,
+        comparar: table.comparar,
         filas: table.rows.map((row) => ({
           n: ++n,
           pedido: row.pedido,
@@ -100,6 +112,7 @@ export function predictView(file: PredictFile, highlight: (code: string) => stri
     return {
       tipo: "predecir",
       prosa: table.prosa,
+      comparar: table.comparar,
       filas: table.rows.map((row) => {
         rows.push({ source: row.source, definicion: row.definicion });
         return { n: row.expected === null ? null : ++n, paso: rows.length - 1, html: highlight(row.source) };

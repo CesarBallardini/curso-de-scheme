@@ -19,7 +19,8 @@ import {
   type Outcome,
   type Verdict,
 } from "../core/predict/answer.ts";
-import type { PredictFile } from "../core/predict/predict-file.ts";
+import { MAX_SIZE, MAX_STEPS, normalForm } from "../core/predict/beta.ts";
+import type { Comparison, PredictFile } from "../core/predict/predict-file.ts";
 import { predictView, type Session } from "../core/predict/view.ts";
 import { countForms } from "../core/exercise/tests.ts";
 import { interruptionMessage } from "../core/results/messages.ts";
@@ -74,16 +75,20 @@ export function runAt(
   return runRow(evaluator, { contexto: session.contexto, rows }, paso, options);
 }
 
-/** The verdict on an answer that is a word or a datum (readAnswer). */
+/**
+ * The verdict on an answer that is a word or a datum (readAnswer).
+ * @param comparar the `; comparar:` mark of the row's table, or null
+ */
 export async function judgeAnswer(
   evaluator: SchemeEvaluator,
   outcome: Outcome,
   answer: Answer,
   options?: EvaluateOptions,
+  comparar: Comparison | null = null,
 ): Promise<Verdict> {
   if (answer.kind !== "datum") return judge(answer, outcome, null);
   const written = writtenAnswer(await evaluator.evaluate(quoteForm(answer.text), options));
-  return judge(answer, outcome, written);
+  return judge(answer, outcome, written, comparar);
 }
 
 /**
@@ -91,6 +96,8 @@ export async function judgeAnswer(
  * runs, every step runs without error, and the value every question states
  * after ⇒ is exactly the answer the page accepts. Classifications are checked
  * when the file is read. The expression of an «escribir» row gives a value.
+ * In a table marked `; comparar: beta`, a value that is a lambda term reaches
+ * a normal form within the limits of beta.ts.
  */
 export async function checkPredictTables(
   evaluator: SchemeEvaluator,
@@ -98,7 +105,9 @@ export async function checkPredictTables(
   options: EvaluateOptions = { timeoutMs: PREDICT_TIMEOUT_MS },
 ): Promise<{ readonly problems: readonly string[]; readonly questions: number }> {
   const { sesion, preguntas, tablas } = predictView(file, (code) => code);
-  const rows = file.tables.flatMap((table) => (table.kind === "predecir" ? table.rows : []));
+  const rows = file.tables.flatMap((table) =>
+    table.kind === "predecir" ? table.rows.map((row) => ({ ...row, comparar: table.comparar })) : [],
+  );
   const problems: string[] = [];
   for (const [k, row] of rows.entries()) {
     const where = `line ${String(row.line)}`;
@@ -123,9 +132,13 @@ export async function checkPredictTables(
     if (!verdict.correct || !verdict.exact) {
       const obtained = outcome.kind === "error" ? outcomeText(outcome) : expectedAnswer(outcome);
       problems.push(`${where}: expected ⇒ ${row.expected}, obtained ⇒ ${obtained}`);
+    } else if (row.comparar === "beta") {
+      problems.push(...withoutNormalForm(where, outcome));
     }
   }
-  const writes = file.tables.flatMap((table) => (table.kind === "escribir" ? table.rows : []));
+  const writes = file.tables.flatMap((table) =>
+    table.kind === "escribir" ? table.rows.map((row) => ({ ...row, comparar: table.comparar })) : [],
+  );
   const views = tablas.flatMap((table) => (table.tipo === "escribir" ? table.filas : []));
   for (const [index, row] of writes.entries()) {
     const result = await runAt(evaluator, sesion, views[index]?.paso ?? 0, row.source, options);
@@ -135,7 +148,17 @@ export async function checkPredictTables(
     if (result.kind === "interrupted") problems.push(`${where}: ${result.message}`);
     else if (result.outcome.kind !== "value") {
       problems.push(`${where}: the answer of ;;; escribir gives no value to compare: ${outcomeText(result.outcome)}`);
+    } else if (row.comparar === "beta") {
+      problems.push(...withoutNormalForm(where, result.outcome));
     }
   }
   return { problems, questions: preguntas };
+}
+
+/** The problem of a value in a `; comparar: beta` table: a term with no normal form within the limits. */
+function withoutNormalForm(where: string, outcome: Outcome): string[] {
+  if (outcome.kind !== "value" || normalForm(outcome.written).kind !== "limit") return [];
+  return [
+    `${where}: ; comparar: beta: ${outcome.written} reaches no normal form within ${String(MAX_STEPS)} steps and ${String(MAX_SIZE)} nodes`,
+  ];
 }
