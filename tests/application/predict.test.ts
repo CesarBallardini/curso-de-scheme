@@ -116,6 +116,27 @@ describe("judgeAnswer", () => {
     expect(scheme.sources).toEqual([]);
   });
 
+  it("accepts a renamed term only when the table is marked ; comparar: alfa", async () => {
+    const scheme = new MiniScheme();
+    const term = { kind: "value", written: "(λ x (x y))" } as const;
+    expect(await judgeAnswer(scheme, term, readAnswer("(λ z (z y))"), undefined, "alfa")).toEqual({
+      correct: true,
+      exact: false,
+      upTo: "alfa",
+    });
+    expect(await judgeAnswer(scheme, term, readAnswer("(λ z (z y))"))).toEqual({ correct: false, hint: null });
+    expect(scheme.sources).toEqual(["(quote\n(λ z (z y))\n)", "(quote\n(λ z (z y))\n)"]);
+  });
+
+  it("accepts a term with the same normal form when the table is marked ; comparar: beta", async () => {
+    const term = { kind: "value", written: "(λ x (x y))" } as const;
+    expect(await judgeAnswer(new MiniScheme(), term, readAnswer("((λ a a) (λ z (z y)))"), undefined, "beta")).toEqual({
+      correct: true,
+      exact: false,
+      upTo: "beta",
+    });
+  });
+
   it("calls unreadable an answer the evaluator cannot read back", async () => {
     const scheme = new MiniScheme();
     expect(await judgeAnswer(scheme, twelve, { kind: "datum", text: "(1" })).toEqual({
@@ -147,6 +168,28 @@ describe("checkPredictTables", () => {
       "line 9: expected ⇒ procedimiento, obtained ⇒ promesa",
       "line 10: ⇒ #<promise> is not an answer a student can write",
     ]);
+  });
+
+  it("wants the value exactly as the interpreter writes it, also in a table marked ; comparar: alfa", async () => {
+    const file = tables(";;; predecir\n; comparar: alfa\n'(λ x x) ; ⇒ (λ x x)\n'(λ x x) ; ⇒ (λ y y)\n");
+    expect(await checkPredictTables(new MiniScheme(), file)).toEqual({
+      problems: ["line 5: expected ⇒ (λ y y), obtained ⇒ (λ x x)"],
+      questions: 2,
+    });
+  });
+
+  it("reports a term with no normal form in a table marked ; comparar: beta", async () => {
+    const omega = "((λ x (x x)) (λ x (x x)))";
+    const file = tables(
+      `;;; predecir\n; comparar: beta\n'(λ x x) ; ⇒ (λ x x)\n'${omega} ; ⇒ ${omega}\n'(a b c) ; ⇒ (a b c)\n` +
+        `;;; escribir\n; comparar: beta\n; ? Omega\n'${omega}\n; ? I\n'(λ x x)\n` +
+        `;;; predecir\n'${omega} ; ⇒ ${omega}\n`,
+    );
+    const limit = `; comparar: beta: ${omega} reaches no normal form within 1000 steps and 2000 nodes`;
+    expect(await checkPredictTables(new MiniScheme(), file)).toEqual({
+      problems: [`line 5: ${limit}`, `line 10: ${limit}`],
+      questions: 6,
+    });
   });
 
   it("stops at a failing context, and reports a stopped run", async () => {

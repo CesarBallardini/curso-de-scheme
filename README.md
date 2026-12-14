@@ -18,6 +18,10 @@ Cada ejemplo y cada ejercicio es un bloque editable que se ejecuta en el navegad
 compilado a WebAssembly con Guile Hoot y corre en la computadora del estudiante, sin servidor. El botón
 **Ejecutar** muestra el valor de cada forma, como el REPL; **Verificar** ejecuta las pruebas ocultas del
 ejercicio; **Detener** corta un programa que no termina; **Restaurar** devuelve el código original.
+En el editor, Ctrl+Intro ejecuta y Ctrl+\ (Cmd+\ en Mac) escribe `λ`, como en DrRacket. Un bloque
+cuyo código tiene `λ` (términos del cálculo lambda como datos) suma un botón `λ` junto a Ejecutar, y
+en su editor la tecla `\` escribe `λ`, salvo en un carácter (`#\a`), en una cadena y en un
+comentario: así se escribe con cualquier distribución de teclado, también las que piden AltGr.
 
 El curso se distribuye bajo la licencia MIT. Los libros que se citan conservan su propia licencia: se
 los cita y se sigue su enfoque, y no se los reproduce (ver `libros/README.md`).
@@ -68,7 +72,8 @@ make                # la lista de objetivos, con una línea cada uno
 ```text
 docs/                       el sitio (VitePress)
   .vitepress/config.mts     configuración: idioma, base, barra lateral, búsqueda, el plugin del curso
-  .vitepress/theme/         el tema: EjecutorScheme.vue (el bloque ejecutable), el editor CodeMirror,
+  .vitepress/theme/         el tema: EjecutorScheme.vue (el bloque ejecutable), EjecutorTerminos.vue
+                            (el mismo bloque con el botón λ, para el código con λ), el editor CodeMirror,
                             los botones «« »», el panel «Preguntar al curso», los diagramas de Mermaid
   public/hoot/              runner.wasm y los archivos de Hoot que sirve el sitio (make hoot)
   public/fuentes/juliamono/ la fuente del código, JuliaMono, y su licencia
@@ -172,7 +177,7 @@ El plugin del curso para markdown-it (`src/adapters/markdown-it/`) convierte el 
 
 | En el Markdown | En el sitio |
 |---|---|
-| un bloque `` ```scheme `` | un bloque ejecutable (Ejecutar, Detener, Restaurar) |
+| un bloque `` ```scheme `` | un bloque ejecutable (Ejecutar, Detener, Restaurar); si el código tiene `λ`, además el botón `λ` y `\` → `λ` en el editor |
 | `` ```scheme sin-ejecutar `` | código resaltado, sin ejecutar; puede mostrar `do`, `for-each`, `eval`, macros y nombres no definidos, como el esquema `(define (nombre parámetros) cuerpo)` |
 | un bloque `scheme` dentro de `::: contraejemplo` | código resaltado, sin ejecutar ni pasar por `make pureza` |
 | `` ```haskell ``, `` ```ocaml ``, … | código resaltado, como en VitePress |
@@ -236,6 +241,28 @@ perimetro           ; ⇒ error
   dice.
 - **`; contraejemplo`** antes de una fila: una trampa que las reglas de la Parte I prohíben a
   propósito; `make pureza` y `make parte-1` la saltean.
+- **`; comparar: alfa`** o **`; comparar: beta`**, antes de la primera fila de una tabla
+  `predecir` o `escribir` (no de `clasificar`), compara términos del cálculo lambda escritos como
+  datos (capítulo 6). Un término es `(λ x M)`, con un solo parámetro, una aplicación `(M N)` (con
+  más elementos se lee currificada, `((M N1) N2)`), un símbolo o un número, que es una constante
+  (nunca se liga ni se reduce). Solo `λ` liga, no `lambda`.
+  - `alfa`: la respuesta vale si es igual al valor salvo el nombre de las variables ligadas:
+    `(λ y y)` por `(λ x x)`, nunca `(λ y (λ y y))` por `(λ x (λ y x))`. Para pedir un término
+    exacto: el que queda después de un paso β, de una sustitución, de un renombre.
+  - `beta`: la respuesta vale si los dos términos llegan a formas normales β α-equivalentes, en
+    orden normal y con sustitución sin captura (un ligador que capturaría una variable libre se
+    renombra `y1`, `y2`, …). El trabajo está acotado: 1000 pasos de reducción y 2000 nodos
+    (`MAX_STEPS` y `MAX_SIZE` de `src/core/predict/beta.ts`); un término que llega al límite da ✗
+    con una pista, salvo que los dos sean α-equivalentes tal como están escritos. Para «escribir un
+    término que se comporte como…», donde vale cualquier término β-equivalente.
+  - Lo que no es un término (`(λ x)`, `(λ (x) x)`, una cadena) se compara como dato, con los
+    términos de adentro salvo α: nunca da un error. Bajo `alfa`, una lista de términos se compara
+    término por término; bajo `beta`, una lista que no empieza con `λ` es una aplicación.
+  - En las casillas de una tabla marcada, `\` se convierte en `λ` al teclearlo, y un botón `λ`
+    junto a cada casilla lo escribe en el cursor. En las demás tablas `\` queda como está (`#\a`).
+  - `make ejercicios` sigue pidiendo el `⇒` exacto, como lo escribe Hoot; en una tabla `beta`,
+    también avisa si un término esperado no llega a una forma normal dentro de los límites.
+  - η y δ no están: se agregan cuando una sección los necesite.
 - Los valores no viajan en la página; las opciones correctas y las expresiones de `escribir`, sí,
   codificadas. `make ejercicios` comprueba cada `⇒` con Hoot.
 

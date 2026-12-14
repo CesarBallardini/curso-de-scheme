@@ -24,6 +24,12 @@
 //   ; Comments after the form explain the row (solutions page only).
 //
 // A file holds one optional `contexto` and one or more tables, in any order.
+//
+// A `predecir` or `escribir` table whose text has the line `; comparar: alfa`
+// compares values as lambda terms, up to the names of their bound variables
+// (alpha.ts); with `; comparar: beta`, up to β-reduction: both reach normal
+// forms that are α-equivalent (beta.ts). The answer boxes of a marked table
+// write λ (with a button, or typing \).
 
 import { readScheme, SchemeReadError, type Comment, type Datum } from "../sexp/reader.ts";
 import { headName } from "../sexp/walk.ts";
@@ -67,14 +73,25 @@ export interface WriteRow {
 }
 
 export type PredictTable =
-  | { readonly kind: "predecir"; readonly prosa: string; readonly rows: readonly PredictRow[] }
+  | {
+      readonly kind: "predecir";
+      readonly prosa: string;
+      /** The table's `; comparar:` mark, or null when values are compared as written. */
+      readonly comparar: Comparison | null;
+      readonly rows: readonly PredictRow[];
+    }
   | {
       readonly kind: "clasificar";
       readonly prosa: string;
       readonly opciones: readonly string[];
       readonly rows: readonly ClassifyRow[];
     }
-  | { readonly kind: "escribir"; readonly prosa: string; readonly rows: readonly WriteRow[] };
+  | {
+      readonly kind: "escribir";
+      readonly prosa: string;
+      readonly comparar: Comparison | null;
+      readonly rows: readonly WriteRow[];
+    };
 
 export interface PredictFile {
   readonly enunciado: string;
@@ -90,6 +107,10 @@ export const PREDICT_MARKER = /^;;;\s*(contexto|predecir|clasificar|escribir)\s*
 const ARROW = /^⇒\s*(.*)$/;
 const OPCIONES = /^opciones:\s*(.*)$/;
 const PEDIDO = /^\?\s*(.*)$/;
+const COMPARAR = /^comparar:\s*(.*)$/;
+/** How a marked table compares lambda terms: up to renaming, or up to β-reduction. */
+export const COMPARISONS = ["alfa", "beta"] as const;
+export type Comparison = (typeof COMPARISONS)[number];
 const CONTRAEJEMPLO = "contraejemplo";
 /** Options travel as one letter each (choices.ts). */
 export const MAX_OPTIONS = 26;
@@ -216,10 +237,43 @@ function table(section: Section, label: string): PredictTable {
     };
   });
   if (rows.length === 0) throw new PredictFormatError(`${label}: ;;; ${section.name} has no rows`);
-  const lead = between(0, data[0]?.start ?? 0);
-  if (section.name === "escribir") return writeTable(lead, rows, label);
+  const all = between(0, data[0]?.start ?? 0);
+  const comparar = comparison(section, all, comments, label);
+  const lead = all.filter((c) => !COMPARAR.test(c.text));
+  if (section.name === "escribir") return writeTable(lead, comparar, rows, label);
   const marked = lead.filter((c) => !isMarker(c)).map((c) => c.text);
-  return section.name === "predecir" ? predictTable(marked, rows, label) : classifyTable(marked, rows, label);
+  return section.name === "predecir" ? predictTable(marked, comparar, rows, label) : classifyTable(marked, rows, label);
+}
+
+/**
+ * The table's `; comparar: alfa` or `; comparar: beta`, or null. The mark goes
+ * once in the table's text, before its first row (before the first `; ?`
+ * prompt of an «escribir» table), and only in a table whose answers are values.
+ */
+function comparison(
+  section: Section,
+  lead: readonly Comment[],
+  comments: readonly Comment[],
+  label: string,
+): Comparison | null {
+  const head = section.name === "escribir" ? splitAtPrompt(lead).head : lead;
+  const marks = comments.filter((c) => COMPARAR.test(c.text));
+  for (const mark of marks) {
+    const where = `${label}: line ${String(mark.line + section.start - 1)}`;
+    if (section.name === "clasificar") {
+      throw new PredictFormatError(`${where}: ; comparar: applies only to ;;; predecir and ;;; escribir`);
+    }
+    if (!head.includes(mark)) throw new PredictFormatError(`${where}: ; comparar: goes before the table's first row`);
+    if (mark !== marks[0]) throw new PredictFormatError(`${where}: ; comparar: appears twice in the table`);
+  }
+  if (marks[0] === undefined) return null;
+  const value = (COMPARAR.exec(marks[0].text)?.[1] ?? "").trim();
+  const found = COMPARISONS.find((c) => c === value);
+  if (found === undefined) {
+    const where = `${label}: line ${String(marks[0].line + section.start - 1)}`;
+    throw new PredictFormatError(`${where}: ; comparar: ${value}: the comparisons are ${COMPARISONS.join(", ")}`);
+  }
+  return found;
 }
 
 /** The value after `; ⇒` and the note after it, or null when the row has no ⇒. */
@@ -232,10 +286,16 @@ function arrow(row: Located, label: string): { expected: string; nota: string } 
   return { expected, nota: texts(after.slice(index + 1)) };
 }
 
-function predictTable(lead: readonly string[], rows: readonly Located[], label: string): PredictTable {
+function predictTable(
+  lead: readonly string[],
+  comparar: Comparison | null,
+  rows: readonly Located[],
+  label: string,
+): PredictTable {
   return {
     kind: "predecir",
     prosa: lead.join("\n").trim(),
+    comparar,
     rows: rows.map((row) => {
       const value = arrow(row, label);
       return {
@@ -304,10 +364,16 @@ function splitAtPrompt(comments: readonly Comment[]): { head: Comment[]; prompt:
     : { head: comments.slice(0, index), prompt: comments.slice(index) };
 }
 
-function writeTable(lead: readonly Comment[], rows: readonly Located[], label: string): PredictTable {
+function writeTable(
+  lead: readonly Comment[],
+  comparar: Comparison | null,
+  rows: readonly Located[],
+  label: string,
+): PredictTable {
   return {
     kind: "escribir",
     prosa: texts(splitAtPrompt(lead).head),
+    comparar,
     rows: rows.map((row) => {
       const where = `${label}: line ${String(row.line)}`;
       const { prompt } = splitAtPrompt(row.before);

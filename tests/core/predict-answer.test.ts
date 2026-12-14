@@ -9,7 +9,7 @@ import {
   readAnswer,
   roundedMatch,
   rowRun,
-  sameValue,
+  compareValues,
   writtenAnswer,
   type Outcome,
 } from "../../src/core/predict/answer.ts";
@@ -189,6 +189,69 @@ describe("judge", () => {
     expect(judge({ kind: "datum", text: "'b" }, value("a"), "(quote b)")).toEqual({ correct: false, hint: null });
     expect(judge({ kind: "datum", text: "'a" }, { kind: "nada" }, "(quote a)")).toEqual({ correct: false, hint: null });
   });
+
+  it("accepts a term renamed only in a table marked ; comparar: alfa", () => {
+    const answer = { kind: "datum", text: "(λ y (y z))" } as const;
+    expect(judge(answer, value("(λ x (x z))"), "(λ y (y z))", "alfa")).toEqual({
+      correct: true,
+      exact: false,
+      upTo: "alfa",
+    });
+    expect(judge(answer, value("(λ x (x z))"), "(λ y (y z))")).toEqual({ correct: false, hint: null });
+    expect(judge(answer, value("(λ y (y z))"), "(λ y (y z))", "alfa")).toEqual({ correct: true, exact: true });
+    expect(judge(answer, value("(λ x (x w))"), "(λ y (y z))", "alfa")).toEqual({ correct: false, hint: null });
+    expect(judge(answer, { kind: "nada" }, "(λ y (y z))", "alfa")).toEqual({ correct: false, hint: null });
+    expect(judge({ kind: "word", word: "nada" }, { kind: "nada" }, null, "alfa")).toEqual({
+      correct: true,
+      exact: true,
+    });
+    expect(judge({ kind: "datum", text: "3.142857" }, value("3.142857142857143"), "3.142857", "alfa")).toEqual({
+      correct: true,
+      exact: false,
+    });
+  });
+
+  it("accepts a term with the same normal form only in a table marked ; comparar: beta", () => {
+    const two = value("(λ f (λ x (f (f x))))");
+    const succOne = "((λ n (λ f (λ x (f ((n f) x))))) (λ g (λ y (g y))))";
+    const answer = { kind: "datum", text: succOne } as const;
+    expect(judge(answer, two, succOne, "beta")).toEqual({ correct: true, exact: false, upTo: "beta" });
+    expect(judge(answer, two, succOne, "alfa")).toEqual({ correct: false, hint: null });
+    expect(judge(answer, two, succOne)).toEqual({ correct: false, hint: null });
+    const renamed = { kind: "datum", text: "(λ g (λ y (g (g y))))" } as const;
+    expect(judge(renamed, two, renamed.text, "beta")).toEqual({ correct: true, exact: false, upTo: "alfa" });
+    expect(judge(answer, value("(λ f (λ x (f x)))"), succOne, "beta")).toEqual({ correct: false, hint: null });
+  });
+
+  it("hints at a term with no normal form under ; comparar: beta", () => {
+    const omega = "((λ x (x x)) (λ x (x x)))";
+    const answer = { kind: "datum", text: omega } as const;
+    expect(judge(answer, value("(λ x x)"), omega, "beta")).toEqual({ correct: false, hint: HINTS.noNormalForm });
+    expect(judge(answer, value("((λ a (a a)) (λ b (b b)))"), omega, "beta")).toEqual({
+      correct: true,
+      exact: false,
+      upTo: "alfa",
+    });
+    const identity = { kind: "datum", text: "(λ x x)" } as const;
+    expect(judge(identity, value(omega), "(λ x x)", "beta")).toEqual({ correct: false, hint: HINTS.valueNoNormalForm });
+    expect(HINTS.noNormalForm).toContain("1000 pasos");
+    expect(judge({ kind: "datum", text: "(a b c)" }, value("(a b c)"), "(a b c)", "beta")).toEqual({
+      correct: true,
+      exact: true,
+    });
+  });
+
+  it("hints at a quote in front of a renamed term", () => {
+    const answer = { kind: "datum", text: "'(λ y y)" } as const;
+    expect(judge(answer, value("(λ x x)"), "(quote (λ y y))", "alfa")).toEqual({ correct: false, hint: HINTS.quote });
+    expect(judge(answer, value("(λ x x)"), "(quote (λ y y))")).toEqual({ correct: false, hint: null });
+    expect(judge(answer, value("(λ x z)"), "(quote (λ y y))", "alfa")).toEqual({ correct: false, hint: null });
+    const redex = { kind: "datum", text: "'((λ y y) (λ z z))" } as const;
+    expect(judge(redex, value("(λ x x)"), "(quote ((λ y y) (λ z z)))", "beta")).toEqual({
+      correct: false,
+      hint: HINTS.quote,
+    });
+  });
 });
 
 describe("decimal and roundedMatch", () => {
@@ -262,14 +325,37 @@ describe("encodeText and decodeText", () => {
   });
 });
 
-describe("sameValue", () => {
-  it("is true only for two values written alike", () => {
-    const value = (written: string) => ({ kind: "value", written }) as const;
-    expect(sameValue(value("(a b)"), value("(a b)"))).toBe(true);
-    expect(sameValue(value("2"), value("2.0"))).toBe(false);
-    expect(sameValue({ kind: "procedimiento" }, { kind: "procedimiento" })).toBe(false);
-    expect(sameValue({ kind: "promesa" }, { kind: "promesa" })).toBe(false);
-    expect(sameValue(value("1"), { kind: "nada" })).toBe(false);
+describe("compareValues", () => {
+  const same = { kind: "same" } as const;
+  const different = { kind: "different", hint: null } as const;
+
+  it("matches only two values written alike", () => {
+    expect(compareValues(value("(a b)"), value("(a b)"))).toEqual(same);
+    expect(compareValues(value("2"), value("2.0"))).toEqual(different);
+    expect(compareValues({ kind: "procedimiento" }, { kind: "procedimiento" })).toEqual(different);
+    expect(compareValues({ kind: "promesa" }, { kind: "promesa" })).toEqual(different);
+    expect(compareValues(value("1"), { kind: "nada" })).toEqual(different);
+    expect(compareValues(value("(λ y y)"), value("(λ x x)"))).toEqual(different);
+  });
+
+  it("compares terms up to the names of bound variables in a table marked ; comparar: alfa", () => {
+    expect(compareValues(value("(λ y y)"), value("(λ x x)"), "alfa")).toEqual({ kind: "alfa" });
+    expect(compareValues(value("(λ y y)"), value("(λ x y)"), "alfa")).toEqual(different);
+    expect(compareValues(value("((λ y y) z)"), value("z"), "alfa")).toEqual(different);
+    expect(compareValues(value("(a b c)"), value("(a b c)"), "alfa")).toEqual(same);
+    expect(compareValues({ kind: "nada" }, value("(λ x x)"), "alfa")).toEqual(different);
+    expect(compareValues(value("(λ x x)"), { kind: "nada" }, "alfa")).toEqual(different);
+  });
+
+  it("compares terms by their normal forms in a table marked ; comparar: beta", () => {
+    expect(compareValues(value("((λ y y) z)"), value("z"), "beta")).toEqual({ kind: "beta" });
+    expect(compareValues(value("(λ y y)"), value("(λ x x)"), "beta")).toEqual({ kind: "alfa" });
+    expect(compareValues(value("((λ y y) w)"), value("z"), "beta")).toEqual(different);
+    expect(compareValues(value("((λ x (x x)) (λ x (x x)))"), value("z"), "beta")).toEqual({
+      kind: "different",
+      hint: HINTS.noNormalForm,
+    });
+    expect(compareValues({ kind: "nada" }, value("z"), "beta")).toEqual(different);
   });
 });
 
@@ -312,6 +398,7 @@ y ; ⇒ 3
         {
           tipo: "predecir",
           prosa: "",
+          comparar: null,
           filas: [
             { n: null, paso: 0, html: "<(define y 3)>" },
             { n: 1, paso: 1, html: "<(+ x y)>" },
@@ -327,10 +414,11 @@ y ; ⇒ 3
             { n: 3, texto: null, html: "<x>" },
           ],
         },
-        { tipo: "predecir", prosa: "", filas: [{ n: 4, paso: 2, html: "<y>" }] },
+        { tipo: "predecir", prosa: "", comparar: null, filas: [{ n: 4, paso: 2, html: "<y>" }] },
         {
           tipo: "escribir",
           prosa: "",
+          comparar: null,
           filas: [{ n: 5, pedido: "Lo mismo que y", paso: 3, clave: encodeText("(+ y 0)") }],
         },
       ],
@@ -338,6 +426,20 @@ y ; ⇒ 3
     });
     expect(JSON.stringify(view)).not.toContain("⇒");
     expect(JSON.stringify(view)).not.toContain("(+ y 0)");
+  });
+
+  it("tells the page how each table compares terms", () => {
+    const { tablas } = parseCourseExercise(
+      "; fuentes: X\n;;; predecir\n; comparar: alfa\n'(λ x x) ; ⇒ (λ x x)\n;;; escribir\n; comparar: beta\n; ? I\n'(λ x x)\n;;; predecir\n1 ; ⇒ 1\n",
+      "f.scm",
+    );
+    if (tablas === null) throw new Error("no tables");
+    const view = predictView(tablas, (code) => code);
+    expect(view.tablas.map((t) => [t.tipo, "comparar" in t ? t.comparar : undefined])).toEqual([
+      ["predecir", "alfa"],
+      ["escribir", "beta"],
+      ["predecir", null],
+    ]);
   });
 
   it("leaves the context out when there is none", () => {

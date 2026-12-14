@@ -57,6 +57,30 @@ When(
   },
 );
 
+// Key by key, so that a \ arrives as a keystroke, as when the student types it.
+When(
+  "se teclea {string} en la respuesta {int} del ejercicio {string}",
+  async (world: PlaywrightWorld, text: string, n: number, id: string) => {
+    await box(world, id, n).pressSequentially(text);
+  },
+);
+
+When(
+  "se presiona el botón λ de la respuesta {int} del ejercicio {string}",
+  async (world: PlaywrightWorld, n: number, id: string) => {
+    await exercise(world, id)
+      .getByRole("button", { name: `Escribir λ en la respuesta ${String(n)}`, exact: true })
+      .click();
+  },
+);
+
+Then(
+  "la respuesta {int} del ejercicio {string} contiene {string}",
+  async (world: PlaywrightWorld, n: number, id: string, text: string) => {
+    await expect.poll(() => box(world, id, n).inputValue()).toBe(text);
+  },
+);
+
 When(
   "se comprueba la respuesta {int} del ejercicio {string}",
   async (world: PlaywrightWorld, n: number, id: string) => {

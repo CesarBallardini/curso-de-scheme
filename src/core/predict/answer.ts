@@ -12,11 +12,17 @@
 // A value is compared as data: the evaluator writes the answer back (quoteForm)
 // and that text must equal the value's, as with equal?: 3 and 3.0 differ,
 // .5 and 0.5 do not. An inexact answer rounded to at least
-// MIN_SIGNIFICANT_DIGITS digits is accepted too.
+// MIN_SIGNIFICANT_DIGITS digits is accepted too. In a table marked
+// `; comparar: alfa`, so is a lambda term that differs from the value only in
+// the names of its bound variables (alpha.ts); in one marked `; comparar:
+// beta`, a term with the same normal form (beta.ts).
 
 import type { Evaluation } from "../results/evaluation.ts";
 import { errorText } from "../results/error-text.ts";
 import { readScheme } from "../sexp/reader.ts";
+import { alphaEquivalent } from "./alpha.ts";
+import { betaEquivalent, MAX_STEPS } from "./beta.ts";
+import type { Comparison } from "./predict-file.ts";
 
 export const WORDS = ["error", "no-termina", "procedimiento", "promesa", "nada"] as const;
 export type Word = (typeof WORDS)[number];
@@ -36,8 +42,20 @@ export type Outcome =
   | { readonly kind: "no-termina" };
 
 export type Verdict =
-  | { readonly correct: true; /** False when an inexact answer was accepted rounded. */ readonly exact: boolean }
+  | {
+      readonly correct: true;
+      /** False when an inexact answer was accepted rounded, or a term up to alfa or beta. */
+      readonly exact: boolean;
+      /** A term accepted up to renaming (alfa) or up to its normal form (beta), in a marked table. */
+      readonly upTo?: Comparison;
+    }
   | { readonly correct: false; readonly hint: string | null };
+
+/** How a written answer matches a written value: as written, up to alfa or beta, or not. */
+export type Match =
+  | { readonly kind: "same" }
+  | { readonly kind: Comparison }
+  | { readonly kind: "different"; readonly hint: string | null };
 
 export const MIN_SIGNIFICANT_DIGITS = 6;
 
@@ -48,6 +66,8 @@ export const HINTS = {
   promise: "Una promesa se responde con la palabra promesa.",
   quote: "Casi: el intérprete escribe el valor sin la comilla de adelante.",
   quotedWord: "Las palabras error, no-termina, procedimiento, promesa y nada se escriben sin comilla.",
+  noNormalForm: `El término no llega a una forma normal en ${String(MAX_STEPS)} pasos de reducción, o crece demasiado en el camino.`,
+  valueNoNormalForm: `El término pedido no llega a una forma normal en ${String(MAX_STEPS)} pasos de reducción: avisar al autor.`,
 } as const;
 
 const PROCEDURE = "#<procedure";
@@ -116,24 +136,63 @@ export function rowRun(evaluation: Evaluation, index: number): RowRun {
 /**
  * @param written the answer as the evaluator writes it (writtenAnswer), for a datum answer;
  *   null when it did not read
+ * @param comparar the `; comparar:` mark of the row's table, or null
  */
-export function judge(answer: Answer, outcome: Outcome, written: string | null): Verdict {
+export function judge(
+  answer: Answer,
+  outcome: Outcome,
+  written: string | null,
+  comparar: Comparison | null = null,
+): Verdict {
   if (answer.kind === "empty") return { correct: false, hint: null };
   if (answer.kind === "unreadable") return { correct: false, hint: answer.hint };
   if (answer.kind === "word") return answer.word === outcome.kind ? { correct: true, exact: true } : wrong(null);
   if (written === null) return wrong(HINTS.unreadable);
+  let hint: string | null = null;
   if (outcome.kind === "value") {
-    if (written === outcome.written) return { correct: true, exact: true };
+    const match = matchValues(written, outcome.written, comparar);
+    if (match.kind === "same") return { correct: true, exact: true };
     if (roundedMatch(answer.text, outcome.written)) return { correct: true, exact: false };
+    if (match.kind !== "different") return { correct: true, exact: false, upTo: match.kind };
+    hint = match.hint;
   }
   const unquoted = /^\(quote (.*)\)$/s.exec(written)?.[1];
   if (unquoted !== undefined && WORDS.some((w) => w === unquoted)) return wrong(HINTS.quotedWord);
-  if (unquoted !== undefined && outcome.kind === "value" && unquoted === outcome.written) return wrong(HINTS.quote);
-  return wrong(null);
+  if (
+    unquoted !== undefined &&
+    outcome.kind === "value" &&
+    matchValues(unquoted, outcome.written, comparar).kind !== "different"
+  ) {
+    return wrong(HINTS.quote);
+  }
+  return wrong(hint);
 }
 
 function wrong(hint: string | null): Verdict {
   return { correct: false, hint };
+}
+
+/**
+ * An answer and a value, both as the evaluator writes them, under the mark of
+ * their table: equal as written, or, in a marked table, as lambda terms up to
+ * alfa or beta. A term that does not reach a normal form under beta is
+ * different, with a hint, unless the two are α-equivalent as written.
+ */
+export function matchValues(answer: string, value: string, comparar: Comparison | null): Match {
+  if (answer === value) return { kind: "same" };
+  if (comparar === null) return { kind: "different", hint: null };
+  if (alphaEquivalent(answer, value)) return { kind: "alfa" };
+  if (comparar === "alfa") return { kind: "different", hint: null };
+  switch (betaEquivalent(answer, value)) {
+    case "same":
+      return { kind: "beta" };
+    case "answer-limit":
+      return { kind: "different", hint: HINTS.noNormalForm };
+    case "value-limit":
+      return { kind: "different", hint: HINTS.valueNoNormalForm };
+    case "different":
+      return { kind: "different", hint: null };
+  }
 }
 
 interface Decimal {
@@ -196,7 +255,12 @@ export function expectedAnswer(outcome: Outcome): string {
   return outcome.kind === "value" ? outcome.written : outcome.kind;
 }
 
-/** An «escribir» row: the student's expression gives the value the expected one gives. */
-export function sameValue(student: Outcome, expected: Outcome): boolean {
-  return student.kind === "value" && expected.kind === "value" && student.written === expected.written;
+/**
+ * An «escribir» row: whether the student's expression gives the value the
+ * expected one gives (matchValues). Only values compare: a procedure, a
+ * promise, an error or no value never matches.
+ */
+export function compareValues(student: Outcome, expected: Outcome, comparar: Comparison | null = null): Match {
+  if (student.kind !== "value" || expected.kind !== "value") return { kind: "different", hint: null };
+  return matchValues(student.written, expected.written, comparar);
 }

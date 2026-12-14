@@ -41,6 +41,11 @@ de la página.
   Además, toda ejecución se detiene sola a los cinco segundos.
 - **Restaurar** devuelve el bloque a su código original.
 
+En el editor, Ctrl+\ (Cmd+\ en Mac) escribe la letra λ, como en DrRacket: el capítulo 6 la usa
+para escribir como datos los términos del cálculo lambda. En un bloque cuyo código ya tiene λ hay
+además un botón λ junto a Ejecutar, y la tecla \ escribe λ, salvo en un carácter, en una cadena y
+en un comentario, donde queda como barra: así λ se escribe con cualquier teclado.
+
 Cada bloque es independiente: lo que se define en uno no existe en los demás. Se puede probar con
 el bloque siguiente, que define un nombre y lo usa.
 

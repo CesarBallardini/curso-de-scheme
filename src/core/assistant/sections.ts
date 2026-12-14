@@ -80,7 +80,7 @@ export function readableHtml(html: string): string {
     .replace(/<svg\b[\s\S]*?<\/svg>/g, "")
     .replace(/<DiagramaMermaid\b[^>]*\/>/g, "")
     .replace(
-      /<EjecutorScheme\s+codigo="([^"]*)"[^>]*\/>/g,
+      /<Ejecutor(?:Scheme|Terminos)\s+codigo="([^"]*)"[^>]*\/>/g,
       (_, code: string) => `<pre><code>${escapeHtml(decodeURIComponent(code))}</code></pre>`,
     );
 }

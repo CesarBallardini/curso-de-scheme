@@ -45,6 +45,11 @@ describe("editorTag", () => {
     );
     expect(editorTag({ codigo: "1" })).toBe('<EjecutorScheme codigo="1" />\n');
   });
+
+  it("gives a block whose code contains λ the block of lambda terms", () => {
+    expect(editorTag({ codigo: "'(λ x x)" })).toBe(`<EjecutorTerminos codigo="${encodeURIComponent("'(λ x x)")}" />\n`);
+    expect(editorTag({ codigo: "(lambda (x) x)" })).toBe('<EjecutorScheme codigo="(lambda%20(x)%20x)" />\n');
+  });
 });
 
 describe("the scheme fence", () => {

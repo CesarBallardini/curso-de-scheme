@@ -70,3 +70,32 @@ Característica: Predecir el valor, fila por fila
     Cuando se guarda una captura del ejercicio "1-1-01" en "predecir-telefono-claro"
     Y el navegador pasa al tema "oscuro"
     Y se guarda una captura del ejercicio "1-1-01" en "predecir-telefono-oscuro"
+
+  # Las tablas de términos (; comparar: alfa o beta) todavía no están en ninguna página: estos
+  # escenarios usan los ejercicios que prevé plan/catalogo-parte-1/borrador-capitulo-06.md (la
+  # ★ 6-4-03, sustituciones, y la 6-6-09, sumar numerales). Quien escriba la sección ajusta la
+  # fila, las respuestas y los mensajes a la tabla real, y quita @todo.
+  @todo
+  Escenario: Un término renombrado da ✓ en una tabla alfa, escrito con \
+    Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4"
+    Cuando se teclea "'(\ z (z y))" en la respuesta 1 del ejercicio "6-4-03"
+    Entonces la respuesta 1 del ejercicio "6-4-03" contiene "'(λ z (z y))"
+    Cuando se comprueba la respuesta 1 del ejercicio "6-4-03"
+    Entonces la fila 1 del ejercicio "6-4-03" dice "✓ Correcto."
+
+  @todo
+  Escenario: El botón λ escribe λ en la casilla de una tabla de términos
+    Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4"
+    Cuando se teclea "'(" en la respuesta 1 del ejercicio "6-4-03"
+    Y se presiona el botón λ de la respuesta 1 del ejercicio "6-4-03"
+    Y se teclea " w (w y))" en la respuesta 1 del ejercicio "6-4-03"
+    Entonces la respuesta 1 del ejercicio "6-4-03" contiene "'(λ w (w y))"
+    Cuando se presiona Enter en la respuesta 1 del ejercicio "6-4-03"
+    Entonces la fila 1 del ejercicio "6-4-03" dice "✓ Correcto."
+
+  @todo
+  Escenario: Un término β-equivalente da ✓ en una tabla beta
+    Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-6"
+    Cuando se escribe "'((λ n (λ f (λ x (f ((n f) x))))) (λ g (λ y (g y))))" en la respuesta 1 del ejercicio "6-6-09"
+    Y se presiona Enter en la respuesta 1 del ejercicio "6-6-09"
+    Entonces la fila 1 del ejercicio "6-6-09" dice "✓ Correcto."

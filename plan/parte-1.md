@@ -2,9 +2,9 @@
 
 ## Próximo paso
 
-**Estado al 9/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada y la 6.1
-y la 6.2 en `main` (`d2f41e2`), con la palabra `promesa`. La 6.3 «Flujos y listas infinitas» está
-escrita y verificada en `feat/seccion-6-3`. Siguen las herramientas de términos, y después la 6.4.
+**Estado al 14/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada y las
+secciones 6.1 a 6.3 en `main` (`656a25d`), con la palabra `promesa`. Las herramientas de términos
+están hechas en `feat/predecir-terminos`, a la espera del commit; después sigue la 6.4.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -27,34 +27,23 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: comparar términos salvo renombre y escribir `λ`, antes de la 6.4.** Si
-`.progreso/herramienta-terminos.md` existe y no termina en `Done`, retomarla desde esa nota. La hace
-un solo agente, en la rama `feat/predecir-terminos` (la crea el autor). Después, la 6.4 «Cálculo
-lambda: sintaxis» con `.progreso/pedido-seccion.md` (N.M = 6.4, NN = 06).
+**Siguiente: la 6.4 «Cálculo lambda: sintaxis»**, con `.progreso/pedido-seccion.md` (N.M = 6.4,
+NN = 06), en la rama `feat/seccion-6-4` (la crea el autor), cuando el autor haga el commit de la
+herramienta de términos o diga «go». El pedido agrega a la sección:
 
-Lo que la herramienta necesita, sin buscar:
+- sus tablas de términos usan `; comparar: alfa` (un término exacto: después de un paso, de una
+  sustitución, de un renombre) o `; comparar: beta` (cualquier término β-equivalente); la sintaxis
+  y los límites están en README.md, formato de las tablas;
+- `features/predecir.feature` tiene escenarios `@todo` escritos contra la ★ 6-4-03 (tabla
+  `escribir` de sustituciones, bajo `alfa`): el agente de la 6.4 ajusta sus filas y mensajes a la
+  tabla real y quita `@todo` (los de 6-6-09 los quita el de la 6.6).
 
-- **La decisión** («Decisiones pendientes de confirmar», Capítulo 6, y el punto 3 de «Decisiones
-  para el autor» de `borrador-capitulo-06.md`): un término escrito como lista (`'(λ x (x y))`,
-  `'((λ x x) y)`, un símbolo) se compara con el esperado hasta el renombre de las variables
-  ligadas (α-equivalencia), con una marca por tabla, `; comparar: alfa`; y la casilla deja
-  escribir `λ` con un botón o convirtiendo `\`.
-- **Dónde:** la gramática de las tablas está en `src/core/predict/predict-file.ts`; la comparación
-  de respuestas, en `src/core/predict/answer.ts` (filas `predecir`) y en la de las filas
-  `escribir`; el componente del navegador, en `docs/.vitepress/theme/`; el chequeo de Node, en
-  `src/application/predict.ts`. La α-equivalencia es lógica de dominio pura: va en `src/core`,
-  sobre los datos que da el lector (`src/core/sexp/reader.ts`), sin Hoot; la sintaxis de los
-  términos es la del curso: `(λ x M)` con un solo parámetro, `(M N)`, un símbolo.
-- **Cuidado con `\`:** en Scheme, `#\a` es un carácter; la conversión de `\` a `λ` vale solo en
-  las casillas de las tablas marcadas como de términos, nunca en el editor de código. En el editor
-  de los ejercicios (CodeMirror), un botón o una tecla documentada, que el agente elige y anota.
-- **Pruebas:** unitarias de la α-equivalencia (captura, sombra, variables libres distintas, términos
-  mal formados), de la marca en `predict-file.ts`, de la tabla con Hoot, y un escenario BDD que
-  responde una fila con un término renombrado y otro que usa el botón `λ`.
-- **Documentación:** README.md (formato de las tablas, la marca nueva), y la página que explica
-  cómo se responde (`practica-1-1.md`, «Cómo se responde») solo si la marca la toca.
-- **Verificación:** `make typecheck`, `make lint`, `make test`, `make unit-racket`, `make bdd`,
-  `make check`; mutación incremental sobre el archivo nuevo de `src/core`.
+**Herramienta de términos: hecha (14/12/2026), sin commit, en `feat/predecir-terminos`** (notas
+`.progreso/herramienta-terminos.md`, `Done`). Comparación salvo α y salvo forma normal β (orden
+normal, sustitución sin captura, 1000 pasos y 2000 nodos), el botón `λ` y `\` → `λ` en las
+casillas marcadas, Ctrl+\ en el editor. `make check` y `make bdd` pasan; mutación 93,9 % (96,4 %
+en las líneas cambiadas). Título del PR: `feat(predecir): compare lambda terms up to alpha and
+beta`. Valores por omisión en «Decisiones pendientes de confirmar», Capítulo 6.
 
 ## Marco
 
@@ -768,7 +757,28 @@ cuyos catálogos ya se cerraron, están solo aquí.
     `make ejercicios` rechaza esa fila; `make racket` escribe toda promesa `#<promise>` antes de
     comparar;
   - un término se compara con el esperado hasta el renombre de variables (α-equivalencia), con una
-    marca por tabla; la casilla escribe `λ` con un botón o convirtiendo `\`;
+    marca por tabla; la casilla escribe `λ` con un botón o convirtiendo `\`. **Hecha (10/12/2026,
+    ampliada con β por el autor, rama `feat/predecir-terminos`, notas
+    `.progreso/herramienta-terminos.md`):** `; comparar: alfa` (salvo renombre) y
+    `; comparar: beta` (formas normales β α-equivalentes, orden normal, sustitución sin captura con
+    nombres nuevos `y1`, `y2`, …), antes de la primera fila de una tabla `predecir` o `escribir`
+    (en `clasificar` es un error); límites de 1000 pasos y 2000 nodos (`MAX_STEPS`, `MAX_SIZE` de
+    `src/core/predict/beta.ts`), y un término que llega al límite da ✗ con pista, salvo que los dos
+    sean α-equivalentes tal como están escritos; los números son constantes; una lista de tres o
+    más elementos que no empieza con `λ` es una aplicación currificada; solo `λ` liga, no `lambda`;
+    lo que no es un término se compara como dato, nunca da error; `make ejercicios` sigue pidiendo
+    el `⇒` exacto y, en una tabla `beta`, avisa si un término esperado no llega a una forma normal;
+    `\` se convierte en las casillas de una tabla marcada, y el editor escribe `λ` con
+    Ctrl+\ (Cmd+\ en Mac), la tecla de DrRacket. **Ampliada (14/12/2026, pedido del autor):**
+    Ctrl+\ no llega con una distribución que pide AltGr para `\` (la latinoamericana en
+    Windows: CodeMirror ve Ctrl+Alt+`\`), así que un bloque cuyo código tiene `λ` es un
+    `EjecutorTerminos.vue`, construido sobre `EjecutorScheme.vue` (una ranura `botones` y una
+    prop `extensiones`): suma un botón `λ` junto a Ejecutar, y en su editor `\` escribe `λ`,
+    salvo en un carácter, en una cadena o en un comentario (`src/core/sexp/backslash.ts`); lo
+    pegado conserva sus barras; los demás bloques no cambian; η y δ quedan para cuando una sección los
+    necesite; los escenarios BDD de las tablas de términos esperan con `@todo` en
+    `features/predecir.feature` a la ★ 6-4-03 y a la 6-6-09: quien escriba esas secciones ajusta
+    filas y mensajes y quita `@todo`;
   - solo 2 ★ en 6.8 (30 min; la semana suma 15 ★ y 3 h 20), contra «a lo sumo una docena»; las otras
     47 demostraciones van a la práctica;
   - el evaluador `scheme-1` va al capítulo 9, no al 10 (evalúa por sustitución);
