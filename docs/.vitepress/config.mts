@@ -718,6 +718,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "6.6 Codificar datos",
+                link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6",
+                items: [
+                  {
+                    text: "Práctica 6.6",
+                    link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-6",
+                  },
+                  {
+                    text: "Soluciones 6.6",
+                    link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/soluciones-6-6",
+                  },
+                ],
+              },
             ],
           },
         ],

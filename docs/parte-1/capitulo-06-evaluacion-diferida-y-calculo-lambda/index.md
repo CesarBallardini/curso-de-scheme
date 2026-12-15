@@ -102,8 +102,9 @@ página aparte para cada sección.
 - [6.5 Reducción y formas normales](./seccion-6-5.md): la regla β, que es la regla de aplicación de
   la sección 2.6; redex y forma normal, y $\Omega$, que no la tiene; el orden normal y el aplicativo
   con términos; el grafo de reducción, la propiedad del diamante y el teorema de Church-Rosser.
-- 6.6 Codificar datos (en preparación): booleanos, pares y numerales de Church, como `lambda` de
-  Scheme y como términos.
+- [6.6 Codificar datos](./seccion-6-6.md): booleanos que eligen, pares hechos de funciones y
+  numerales de Church que repiten una función, como `lambda` de Scheme y como términos que se
+  reducen a mano; los naturales de MacLennan, con el predecesor como selector de un par.
 - 6.7 Recursión sin nombres (en preparación): una función que se recibe a sí misma; el combinador Y
   en el cálculo y su versión para Scheme.
 - 6.8 Prueba por inducción (en preparación): inducción sobre los naturales y sobre listas, para

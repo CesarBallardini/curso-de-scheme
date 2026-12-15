@@ -2,10 +2,10 @@
 
 ## Próximo paso
 
-**Estado al 14/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
-secciones 6.1 a 6.4, la herramienta de términos y los botones de las columnas en la barra de
-navegación en `main` (`26f37fc`); la 6.5 escrita y verificada en `feat/seccion-6-5`, a la espera
-del commit.
+**Estado al 15/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
+secciones 6.1 a 6.5, la herramienta de términos y los botones de las columnas en la barra de
+navegación en `main` (la 6.5 en `f489d12`); la 6.6 escrita y verificada en `feat/seccion-6-6`, a
+la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -38,19 +38,28 @@ del autor), como en
 llena mientras se ve), color de la barra, sin borde; con la columna oculta, `aria-pressed` y
 atenuado. Mismos anchos, misma memoria y mismo script de `config.mts`.
 
-**Hecho (15/12/2026), a la espera del commit: la 6.5** «Reducción y formas normales», en
+**Hecho (15/12/2026, `f489d12`): la 6.5** «Reducción y formas normales», en
 `feat/seccion-6-5`, notas `.progreso/seccion-6-5.md` (`Done`): 3 ejemplos, 8 ejercicios (3 ★ y 5
 de práctica, todos tablas), 5 diagramas Mermaid y 1 DOT. Escribe un paso como
 $M \to_\beta N$ y la igualdad como $M = N$ (la cátedra usa «=» para los dos), e imita el orden
 normal en Scheme con `(lambda () …)`, sin `delay`, para que se lea sin la 6.2.
 
-**Siguiente, después del commit de la 6.5: la 6.6** «Codificar datos», con
-`.progreso/pedido-seccion.md` (N.M = 6.6, NN = 06), en `feat/seccion-6-6` (la crea el autor desde
-`main`). La 6.4 fija la interfaz de términos (`variable?`, `abstraccion?`, `aplicacion?`,
-`parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`, `crea-variable`, `nombre-de-variable`,
-`crea-abstraccion`, `crea-aplicacion`, `termino?`) y `texto-del-termino`; la 6.5, la notación
-$\to_\beta$ y $=$ y el orden normal. El escenario `@todo` de 6-6-09 (`beta`) en
-`features/predecir.feature` lo ajusta y activa la 6.6.
+**Hecho (15/12/2026), a la espera del commit: la 6.6** «Codificar datos», en `feat/seccion-6-6`,
+notas `.progreso/seccion-6-6.md` (`Done`): 3 ejemplos, 17 ejercicios (1 ★ y 16 de práctica, en
+cinco tandas), 30 alternativas, sin diagramas; el escenario de 6-6-09 (`beta`) activo y pasando.
+Fija las conversiones `como-booleano`, `como-natural`, `como-numeral`, `como-lista` y
+`como-cadena`, los términos con nombre en $\mathsf{MAYÚSCULAS}$ (como la cátedra) y los naturales
+de MacLennan (`cero?`, `predecesor`, `natural-codificado`).
+
+**Siguiente, después del commit de la 6.6: la 6.7** «Recursión sin nombres», con
+`.progreso/pedido-seccion.md` (N.M = 6.7, NN = 06), en `feat/seccion-6-7` (la crea el autor desde
+`main`). Lo que fijan las anteriores: la 6.4, la interfaz de términos (`variable?`,
+`abstraccion?`, `aplicacion?`, `parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`,
+`crea-variable`, `nombre-de-variable`, `crea-abstraccion`, `crea-aplicacion`, `termino?`) y
+`texto-del-termino`; la 6.5, la notación $\to_\beta$ y $=$ y el orden normal imitado con
+`(lambda () …)`; la 6.6, los numerales de Church, los booleanos codificados y los nombres en
+$\mathsf{MAYÚSCULAS}$. El paso que no termina es una fila `no-termina` (plan de la 6.7 en
+`borrador-capitulo-06.md`).
 
 ## Marco
 
@@ -886,6 +895,32 @@ cuyos catálogos ya se cerraron, están solo aquí.
       escribe el par de 6.6 en el enunciado, λs.((s a) b); se agrega un recuadro Haskell (orden
       normal sin reducir bajo λ, evaluación por necesidad; ML aplicativo), que el plan no pedía; sin
       tandas (cinco de práctica); ruta sugerida, 6-5-06; lectura de unos 35 min.
+    - 6.6: las conversiones a Scheme se llaman `como-booleano`, `como-natural`, `como-numeral`,
+      `como-lista`, `como-cadena`… (el catálogo decía `a-booleano`, `a-natural`, `desde-natural`,
+      `a-lista`, que se leen como órdenes, y `lista-de` chocaría con la firma); las codificaciones
+      son `lambda` de un solo parámetro, currificadas como los términos, y la de dos parámetros de
+      SICP va aparte (`crea-par`, `primera-componente`, `segunda-componente`); nombres `verdadero`,
+      `falso`, `si`, `no`, `y`, `o`, `par`, `izquierda`, `derecha` (los de MacLennan; la cátedra dice
+      CONS, PRIMERO y RESTO, y el texto lo cita), `cero`, `uno`, `dos`, `tres`, `sucesor`, `suma`; en
+      el texto, los términos con nombre van en mayúsculas sin serifa (`\mathsf{SUMA}`), como en la
+      cátedra; los naturales de MacLennan (6-6-04 y siguientes) usan los mismos nombres que los de
+      Church, con `cero?`, `predecesor` y `natural-codificado`, y el texto los presenta solo en
+      prosa, para no resolver 6-6-04; las listas codificadas son `lista-vacia`, `vacia?`,
+      `con-primero`, `primero`, `resto`; tipos de firma nuevos, a agregar en «Firmas» de
+      `docs/notacion.md` al cerrar el capítulo: `booleano-codificado`, `(par-codificado-de a b)`,
+      `numeral`, `natural-codificado`, `(lista-codificada-de a)`, `binario-codificado`,
+      `cadena-codificada`, `entero-codificado`, `racional-codificado`, `arbol-de-tres-variantes`,
+      `(par-por-mensajes-de a b)`, `(lista-por-mensajes-de a)`; 6-6-09 tiene la tabla `beta` primero
+      (su fila 1, el DOS como SUCESOR del UNO, es la del escenario de `features/predecir.feature`,
+      sin `@todo`) y los pasos y las formas normales bajo `alfa`; 6-6-12 no pide la suma (ya está en
+      el ejemplo 6-6-numerales); 6-6-10 trunca la resta en cero; 6-6-11 llama `resto-de-division`
+      al resto (por `resto` de las listas); 6-6-14 pide las dos comparaciones y deja fuera la resta,
+      el producto y la división binarios; 6-6-15 usa `verdadero` como signo negativo y normaliza el
+      cero; 6-6-17 (ROJ-P7, adaptación libre) no simplifica las fracciones; ROJ-P6 queda acreditado
+      en 6-6-15 aunque su idea se discute en 6-6-17; 6-6-07 agrega una parte B
+      (`lista-por-mensajes`); 6-6-16 codifica los caracteres con naturales de MacLennan; la
+      conmutatividad de la suma se cita como 6-8-35; sin diagramas (una tabla con cada codificación);
+      la práctica en cinco tandas; ruta sugerida 6-6-02 y 6-6-07; lectura de unos 27 min contra 25.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.

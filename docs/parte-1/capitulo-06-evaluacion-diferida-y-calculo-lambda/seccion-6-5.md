@@ -3,8 +3,8 @@ prev:
   text: "6.4 Cálculo lambda: sintaxis"
   link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "6.6 Codificar datos"
+  link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6
 ---
 
 # 6.5 Reducción y formas normales

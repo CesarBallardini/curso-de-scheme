@@ -72,10 +72,10 @@ Característica: Predecir el valor, fila por fila
     Y se guarda una captura del ejercicio "1-1-01" en "predecir-telefono-oscuro"
 
   # Las tablas de términos (; comparar: alfa o beta). La ★ 6-4-03 está en el texto de la sección
-  # 6.4: su primera fila pide [y/x] λz.(z x), que da (λ z (z y)), y la tabla compara salvo α. El
-  # escenario de la 6-6-09 (sumar numerales, bajo beta) usa el ejercicio que prevé
-  # plan/catalogo-parte-1/borrador-capitulo-06.md: quien escriba la 6.6 ajusta la fila, las
-  # respuestas y los mensajes a la tabla real, y quita @todo.
+  # 6.4: su primera fila pide [y/x] λz.(z x), que da (λ z (z y)), y la tabla compara salvo α. La
+  # primera fila de 6-6-09 (práctica de la 6.6, bajo beta) pide el DOS como el SUCESOR del UNO:
+  # la respuesta escribe el UNO con otras variables, λg.λy.(g y), y vale porque llega a la misma
+  # forma normal.
   Escenario: Un término renombrado da ✓ en una tabla alfa, escrito con \
     Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4"
     Cuando se teclea "'(\ u (u y))" en la respuesta 1 del ejercicio "6-4-03"
@@ -92,7 +92,6 @@ Característica: Predecir el valor, fila por fila
     Cuando se presiona Enter en la respuesta 1 del ejercicio "6-4-03"
     Entonces la fila 1 del ejercicio "6-4-03" dice "✓ Correcto."
 
-  @todo
   Escenario: Un término β-equivalente da ✓ en una tabla beta
     Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-6"
     Cuando se escribe "'((λ n (λ f (λ x (f ((n f) x))))) (λ g (λ y (g y))))" en la respuesta 1 del ejercicio "6-6-09"
