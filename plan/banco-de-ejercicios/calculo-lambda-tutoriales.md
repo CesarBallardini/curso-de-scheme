@@ -551,9 +551,9 @@ es dar las páginas impresas (58–68) que el libro electrónico perdió.
 - [cursos-anteriores.md](../cursos-anteriores.md) registra el grafo de reducción como un hueco
   («ninguna fuente lo trae»): Barendregt y Barendsen lo traen (BB-4.20, BB-ej-4.2, BB-ej-4.10).
 - Ningún problema de L-99 corresponde a estas fuentes, así que [l-99.md](../l-99.md) no cambia.
-- No existe todavía `plan/catalogo-parte-1/capitulo-06.md` (solo `borrador-capitulo-06.md`): cuando
-  se cree, tiene que asignar las filas de este banco ubicadas en el capítulo 6, y los de los capítulos
-  2 y 5 las suyas.
+- `plan/catalogo-parte-1/capitulo-06.md` (antes `borrador-capitulo-06.md`) asigna las filas de este
+  banco ubicadas en el capítulo 6, y los de los capítulos 2 y 5, las suyas; `make catalogo` lo
+  comprueba.
 
 ## 6. Cifras
 

@@ -126,6 +126,19 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `nodo` | los nodos de un grafo; en el curso, símbolos, que se comparan con `eq?` (sección 4.7) |
 | `grafo` | una lista de adyacencia: una fila `(nodo vecino …)` por nodo; es `(tabla-de nodo (lista-de nodo))` (sección 4.7) |
 | `arbol-de-pares` | un átomo, o un par cuyo `car` y cuyo `cdr` son árboles de pares; admite pares con punto (sección 4.5) |
+| `(promesa-de t)` | las promesas que arma `delay` y que, forzadas, dan un `t` (sección 6.2) |
+| `(secuencia-de t)` | un par con el largo y la función que da el elemento de cada posición, desde 0; el largo puede ser infinito (ejercicios 6-2-05 y 6-3-11) |
+| `(flujo-de t)` | los flujos de `t`: un par cuyo `car` es un `t` y cuyo `cdr` es una promesa de otro flujo de `t` (sección 6.3) |
+| `(arbol-infinito-de t)` | los árboles sin hojas cuya raíz es un `t` y cuyos dos hijos son promesas de árboles infinitos (ejercicio 6-3-39) |
+| `termino` | un término del cálculo lambda escrito como lista: un símbolo, una abstracción `(λ x M)` o una aplicación `(M N)` (sección 6.4) |
+| `termino-sin-nombres` | un término con índices de De Bruijn: cada abstracción `(λ M)` pierde su parámetro, y cada variable ligada es un natural (ejercicio 6-4-20) |
+| `booleano-codificado` | `verdadero` y `falso` escritos como funciones que eligen entre dos valores (sección 6.6) |
+| `(par-codificado-de a b)` | los pares hechos de funciones, con un `a` a la izquierda y un `b` a la derecha (sección 6.6) |
+| `numeral` | los numerales de Church: el natural n es la función que repite otra n veces (sección 6.6) |
+| `natural-codificado` | los naturales de MacLennan: un par codificado con un booleano codificado que dice si es el cero, y el predecesor (sección 6.6 y ejercicio 6-6-04) |
+| `(lista-codificada-de a)` | las listas hechas de pares y booleanos codificados, con elementos de tipo `a` (ejercicio 6-6-08) |
+| `arbol-de-tres-variantes`, `binario-codificado`, `entero-codificado`, `cadena-codificada`, `racional-codificado` | otros datos codificados con pares y booleanos codificados, uno por ejercicio de la práctica de la sección 6.6 (6-6-13 a 6-6-17) |
+| `(par-por-mensajes-de a b)`, `(lista-por-mensajes-de a)` | un par, o una lista, hechos de procedimientos que reciben un mensaje y responden con una componente (ejercicio 6-6-07) |
 | `punto`, `empleado`, `figura`, … | los registros y los tipos con variantes que define cada programa, con el nombre de su etiqueta o del tipo (sección 4.1) |
 
 Una letra minúscula, como `t` o `a`, está en lugar de cualquier tipo: `(lista-de a) -> natural`

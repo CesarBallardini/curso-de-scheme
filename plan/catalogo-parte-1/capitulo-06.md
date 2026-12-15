@@ -1,75 +1,98 @@
-# Catálogo del capítulo 6 — Evaluación diferida y cálculo lambda (borrador)
+# Catálogo del capítulo 6 — Evaluación diferida y cálculo lambda
 
-Este archivo revisa el plan de secciones del capítulo 6 y decide, para cada ítem fuente del
-capítulo, en qué ítem del curso se convierte. Es la entrada de quienes escriben los ejemplos y
-ejercicios de cada sección. Lleva el prefijo `borrador-` para que `make catalogo` no lo haga cumplir
-hasta que el capítulo esté escrito; después se renombra a `capitulo-06.md`.
+Este archivo decide, para cada ítem fuente del capítulo 6, en qué ítem del curso se convierte, y
+`make catalogo` lo hace cumplir contra los archivos y las páginas.
 
-**Fuentes.** Las filas de `plan/banco-de-ejercicios/*.md` con ubicación en el capítulo 6 (ocho
-inventarios: `fixnum-days.md` y `ejercicios-resueltos.md` no tienen ninguna), y el material de FRSF
-citado en [cursos-anteriores.md](../cursos-anteriores.md), secciones 4 y 9 (ids `FRSF-…`, que
-`make catalogo` no exige). [L-99](../l-99.md) no asigna ningún problema a este capítulo, y la tabla
-«Fuera» del capítulo 1 no manda nada aquí. Los ids son los de cada inventario: los de 6.001 van sin
-el prefijo `MIT-` que usa `cursos-anteriores.md`.
+**Fuentes.** Las filas de `plan/banco-de-ejercicios/*.md` con ubicación en el capítulo 6 (los
+inventarios de los libros y los cursos, y los bancos nuevos: `calculo-lambda-tutoriales`,
+`michaelson`, `felleisen-flatt-pllc`, `articulos-enfoque` y `drawing-programs`; `fixnum-days.md` y
+`ejercicios-resueltos.md` no tienen ninguna), las filas que otros capítulos mandan aquí y el
+material de FRSF citado en [cursos-anteriores.md](../cursos-anteriores.md), secciones 4 y 9 (ids
+`FRSF-…`, que `make catalogo` no exige). [L-99](../l-99.md) no asigna ningún problema a este
+capítulo, y la tabla «Fuera» del capítulo 1 no manda nada aquí. Los ids son los de cada inventario:
+los de 6.001 van sin el prefijo `MIT-` que usa `cursos-anteriores.md`.
 
-Las filas que nombran el capítulo 6 solo como destino secundario (`FRBA-S2/M4a`, `FRBA-S4`,
-`FRBA08-G3-1.13`, `UVA-P1-1`, `TYS-4.4-ej3`, `FT96-PS9-T1`, `L19-ej7`, `L21-ej7`, `V-7B`,
-`6037-L7`, `HtDP2e-mp-28.3`, `P2-EC`, `FRBA-P2019 Thanos`, `FRBA-P2025 Perruna`, `CHI-T11-3/4`,
-`FRBA-P (resto)`, `UNAM-P4/P6/P7`) se catalogan en su capítulo principal; aquí, cuando sirven, se
-citan en las notas con «véase».
+**Lo que el estudiante ya sabe.** Del capítulo 1, `lambda`, `define`, la letra `λ` y el carácter
+`#\λ`, y `delay` y `force`, que la sección 1.9 anticipó; del capítulo 2, el modelo de sustitución
+de la sección 2.6, del que salen el orden de evaluación (6.1) y la regla β (6.5); de los capítulos 3
+a 5, las funciones cuyas propiedades demuestra la sección 6.8, citadas por los nombres del curso
+(`largo`, `concatenada`, `reversa`, `mapeo`, `filtrar`, `plegar-derecha`…). Las secciones 6.4 a 6.7
+suponen solo el capítulo 1 y la sección 2.6: sus ★ se resuelven a mano, con tablas, o con `lambda`
+aplicadas, nunca escribiendo funciones recursivas sobre términos; los ejercicios de práctica que sí
+las escriben dicen en la nota qué suponen («supone 4.5»).
 
 **Roles.**
 
-- `texto`: ejemplo trabajado en `seccion-6-M.md`, explicado a fondo (qué calcula, cada forma nueva,
-  una traza o una reducción paso a paso, variaciones). Archivo `ejemplos/capitulo-06/6-M-<nombre>.scm`,
-  con `; ⇒ v` después de cada forma.
-- `★`: ejercicio del recorrido mínimo de la semana, en `seccion-6-M.md` (los capítulos 2 a 6
+- `texto`: ejemplo trabajado en la página de su sección (`seccion-6-M.md`), explicado a fondo (qué
+  calcula, cada forma nueva, una traza o una reducción paso a paso, variaciones). Archivo
+  `ejemplos/capitulo-06/6-M-<nombre>.scm`, con `; ⇒ v` después de cada forma.
+- `★`: ejercicio del recorrido mínimo de la semana, en la página de su sección (los capítulos 2 a 6
   conservan los ★ en el texto).
 - `práctica`: ejercicio de la página `practica-6-M.md`, ordenado por dificultad.
 
+El archivo `ejemplos/capitulo-06/6-7-perezoso.rkt`, que la sección 6.7 muestra en el recuadro «Esto
+no es R5RS: Racket con `#lang lazy`», no es un ítem del catálogo: no es R5RS, y lo prueba
+`make unit-racket`.
+
 **Ids y archivos.** Los ejemplos se llaman `6-M-<nombre>`; los ejercicios, `6-M-KK` (dos dígitos),
 primero los ★ y después la práctica de dificultad (1) a (3), con archivo
-`ejercicios/capitulo-06/6-M-KK-<nombre>.scm`. Nombres en castellano, kebab-case y ASCII.
+`ejercicios/capitulo-06/6-M-KK-<nombre>.scm`. Nombres en castellano, kebab-case y ASCII. Un archivo
+conserva el nombre que le dio el catálogo aunque el código use los nombres del curso
+(`6-8-01-longitud-de-concatenar.scm` demuestra una propiedad de `largo` y `concatenada`).
 
-**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero; «—» marca un
-ítem propio, sin fuente. Una fila agrupada de un inventario (`MK-ED-1..9`, `C311-a2`, `6037-rec7`…)
-puede repartirse en varios ítems; las `notas` dicen qué parte toma cada uno. Las `notas` dicen
-también la adaptación (versión pura, de Haskell, Python o notación matemática a R5RS, datos
-propios), lo que el ítem supone de otros capítulos y el **formato de respuesta**:
+**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero, y coincide
+con la cabecera `; fuentes:` del archivo; «—» marca un ítem propio, sin fuente. Una fila agrupada
+de un inventario (`MK-ED-1..9`, `C311-a2`, `6037-rec7`…) puede repartirse en varios ítems, y
+también en la tabla «Fuera»; las `notas` dicen qué parte toma cada uno. Las `notas` también dicen la
+adaptación (versión pura, de Haskell, Python o notación matemática a R5RS, datos propios), lo que
+el ítem supone de otros capítulos y el formato de respuesta:
 
-- `F1`: escribir una definición; Verificar corre las pruebas ocultas. Es el formato por omisión.
-- `predecir`, `clasificar`, `escribir`: las tablas de filas con corrección inmediata
-  (`;;; predecir`, `;;; clasificar`, `;;; escribir`; ver `.progreso/predecir-inmediato.md` y la
-  decisión «Predecir el valor con interacción inmediata» de `plan/parte-1.md`). Nunca
-  `(define respuesta-N …)`. Una respuesta de `predecir` es el valor como lo escribe el intérprete o
-  una de las palabras `error`, `no-termina`, `procedimiento`, `promesa` y `nada` (`promesa`, para
-  el valor de un `delay`, está hecha desde el 9/12/2026; ver «Decisiones para el autor»).
-- **Términos como respuesta** (Formatos 4 y 5 de `cursos-anteriores.md`, sección 3): una fila
-  `escribir` cuya respuesta es la lista del término, `'(λ x (x y))`. La comparación es textual, así
-  que el enunciado fija el nombre nuevo cuando un paso pide renombrar («la primera letra libre de
-  `u v w`»). Las preguntas sobre un término (¿forma normal?, ¿libre o ligada?, ¿qué regla?) son filas
+- `F1`: escribir una definición, con pruebas ocultas y Verificar. Es el formato por omisión.
+- `predecir`, `clasificar`, `escribir`: las tablas de filas con corrección inmediata. Una
+  respuesta de `predecir` es el valor como lo escribe el intérprete o una de las palabras `error`,
+  `no-termina`, `procedimiento`, `promesa` (el valor de un `delay`; un flujo se pregunta con
+  `primeros`, `cabeza` o `elemento`, nunca entero) y `nada`.
+- **Términos como respuesta**: una fila `predecir` o `escribir` cuya respuesta es la lista del
+  término, como `(λ x (x y))`. Con `; comparar: alfa` se compara salvo renombre de las variables
+  ligadas; con `; comparar: beta`, por las formas normales β, en orden normal y con un tope de pasos.
+  Las preguntas sobre un término (¿forma normal?, ¿libre o ligada?, ¿qué regla?) son filas
   `clasificar`.
+- `DG`: **demostración guiada**, el formato de las pruebas por inducción de 6.8. Un contexto con las
+  definiciones y unos testigos; una tabla `clasificar` de las partes de la prueba (caso base,
+  hipótesis inductiva, lo que prueba el paso, conclusión), opcional; una tabla `clasificar` por
+  parte, con una igualdad `"A = B"` por fila y el menú «definición de f» (una opción por función),
+  «hipótesis inductiva», «propiedad ya probada», «aritmética» y «no vale», con al menos un paso falso
+  o circular; filas `escribir` con los huecos, sobre los testigos, y una fila `predecir` final que
+  compara los dos lados en muchos casos, que no es una demostración.
 - `F7` (encontrar el error), `F10` (dar un ejemplo de dato que cumpla un predicado), `F15` (dos
-  representaciones, las mismas pruebas), `F16` (restricción de forma: Verificar mira el código),
-  como en la sección 3 de `cursos-anteriores.md`.
-- `DG`: **demostración guiada**, el formato de las pruebas por inducción de 6.8 (ver «Cómo se
-  verifica una demostración» en el plan de 6.8).
+  representaciones, las mismas pruebas), `F16` (restricción de forma), como en la sección 3 de
+  `cursos-anteriores.md`.
 
-**Movidos.** Dentro del capítulo, un ítem pasa a la sección donde está lo que pide: la nota lo dice.
-Fuera del capítulo, lo que es una etapa de un proyecto (el reductor del capítulo 9, la base de datos
-del 8, el evaluador del 10) va a la tabla «Fuera del capítulo 6».
+Un archivo puede mezclar el trío de código (`propuesto`, `solucion`, `pruebas`) con tablas: el
+ejercicio conserva su id.
 
-**Conteos.** 624 ids fuente del extracto (todos de los inventarios; ninguno de L-99), todos en filas del
-catálogo; además, 31 ids que llegan de otros capítulos y 31 ids FRSF. 186 ítems del curso: 24 ejemplos
-`texto`, 15 ★ y 147 de práctica. La tabla «Fuera» tiene 9 filas con 28 ids: 17 van a los proyectos del
-capítulo 9 (reductor), 7 al 8 (base de datos) y 1 al 10 (evaluador); 2 al capítulo 3 y 1 a la Parte III. Una
-sola fila agrupada se reparte entre dos ítems a propósito: `MK-ED-1..9` (6-3-01 y 6-3-20).
+**Movidos.** Dentro del capítulo, un ítem está en la sección donde se presenta lo que pide: la nota
+lo dice. Fuera del capítulo, lo que es una etapa de un proyecto (el reductor del capítulo 9, la base
+de datos del 8, el evaluador del 10) está en la tabla «Fuera del capítulo 6».
 
-**Fuentes de los bancos nuevos.** Los 241 ids de `calculo-lambda-tutoriales`, `michaelson`, `felleisen-flatt-pllc`, `articulos-enfoque` y `drawing-programs` con ubicación en el capítulo 6 (más los que otros capítulos mandan aquí) llegaron después de escribir este catálogo. Se acreditan, por afinidad temática, en la columna `fuentes` del ítem de la misma sección (la nota del ítem lo dice); los que pedían un ejercicio sin afín ocupan 8 filas nuevas de práctica (`6-1-09`, `6-3-41`, `6-5-08`, `6-6-17`, `6-7-08`, `6-8-50`, `6-8-51`, `6-8-52`). Quien escriba la sección revisa cada acreditación: si el detalle de una fuente no cabe en el ítem, se agrega al reescribir las notas. Casi todos son demostraciones (6.8) y ejercicios de cálculo lambda (6.4 a 6.7), que se funden con los ítems afines.
+**Conteos.** 193 ítems del curso: 30 ejemplos `texto`, 15 ★ y 148 de práctica, con 111 soluciones
+alternativas. Las filas acreditan 625 ids fuente distintos, además de 31 de FRSF; entre ellos están
+todos los ids con ubicación en el capítulo 6, como comprueba `make catalogo`. La tabla «Fuera» tiene
+9 filas con 28 ids: 17 van al proyecto del capítulo 9 (el reductor), 7 al 8 (la base de datos) y 1
+al 10 (el evaluador); 2 al capítulo 3 y 1 a la Parte III. Una sola fila agrupada se reparte entre
+dos ítems a propósito: `MK-ED-1..9` (6-3-01 y 6-3-20).
+
+**Fuentes de los bancos nuevos.** Los 241 ids de `calculo-lambda-tutoriales`, `michaelson`,
+`felleisen-flatt-pllc`, `articulos-enfoque` y `drawing-programs` con ubicación en el capítulo 6 (más
+los que otros capítulos mandan aquí) llegaron después del primer plan del capítulo. Se acreditan,
+por afinidad temática, en la columna `fuentes` del ítem de la misma sección, y la nota del ítem lo
+dice; los que pedían un ejercicio sin afín ocupan 8 filas de práctica (`6-1-09`, `6-3-41`, `6-5-08`,
+`6-6-17`, `6-7-08`, `6-8-50`, `6-8-51`, `6-8-52`). Casi todos son demostraciones (6.8) y ejercicios
+de cálculo lambda (6.4 a 6.7).
 
 | Sección | texto | ★ | práctica | ids fuente |
 |---|---|---|---|---|
-| 6.1 Orden de evaluación | 3 | 2 | 7 | 50 |
+| 6.1 Orden de evaluación | 3 | 2 | 7 | 51 |
 | 6.2 Evaluación diferida | 3 | 1 | 4 | 24 |
 | 6.3 Flujos y listas infinitas | 8 | 2 | 39 | 120 |
 | 6.4 Cálculo lambda: sintaxis | 4 | 3 | 19 | 75 |
@@ -79,250 +102,34 @@ sola fila agrupada se reparte entre dos ítems a propósito: `MK-ED-1..9` (6-3-0
 | 6.8 Prueba por inducción | 2 | 2 | 50 | 127 |
 | **Total** | **30** | **15** | **148** | |
 
-La columna «ids fuente» cuenta los ids distintos de las filas de cada sección, sin los FRSF. Las horas
-de la semana no cambian: los ítems nuevos son práctica optativa.
+La columna «ids fuente» cuenta los ids distintos de las filas de cada sección, sin los FRSF; un id
+que dos secciones usan cuenta en las dos.
 
-## Plan de secciones
+**Notas «Escrito».** La nota de cada ítem empieza por lo que el plan pedía y sigue, desde
+«Escrito (fecha)» o «Agregado (fecha)», con lo que se escribió: nombres de las funciones, datos,
+tablas, alternativas y desvíos. Si las dos partes difieren, vale la segunda. Los títulos de la
+columna `título` son los de la página.
 
-### El capítulo en una página
-
-- **Qué cubre.** Los temas del programa de Paradigmas de UTN que el resto de la Parte I no trata
-  ([utn-paradigmas-programa.md](../utn-paradigmas-programa.md)): orden de evaluación, evaluación
-  diferida y listas infinitas (FRBA, FRC, FRRo), cálculo lambda con regla β, estrategias, forma
-  normal, redex y grafo de reducción (Unidad 6 de FRSF, y San Francisco), y prueba por inducción
-  (FRBA).
-- **Dos mitades.** 6.1–6.3 siguen en Scheme y se apoyan en los capítulos 3 a 5. 6.4–6.7 se leen
-  solas: su texto y sus ★ suponen solo el capítulo 1 y el modelo de sustitución de 2.6, porque FRSF
-  dicta el cálculo lambda (Unidad 6) antes que Scheme (Unidad 7) y una cursada que siga ese orden
-  las lee en la segunda semana. Por eso los ★ de 6.4–6.7 se resuelven con tablas de filas (términos
-  escritos como listas, preguntas de clasificación) o con `lambda` aplicadas, nunca escribiendo
-  funciones recursivas sobre términos. Los ejercicios de práctica que sí las escriben dicen en la
-  nota qué suponen («supone 4.5»). 6.8 vuelve a Scheme y prueba propiedades de las funciones de los
-  capítulos 3 a 5.
-- **El proyecto del capítulo 9.** El reductor (leer la notación de la cátedra, variables libres y
-  ligadas como función, lista de redex, sustitución sin captura con símbolo fresco, un paso β,
-  forma normal con tope, grafo de reducción) no se escribe aquí. 6.4–6.7 enseñan el cálculo a mano
-  y manipulaciones chicas de términos; las filas de los bancos que son etapas del reductor van a
-  «Fuera». Verificar comprueba las tablas de términos de 6.4–6.7 con una copia de la solución del
-  reductor, oculta, como dice `plan/parte-1.md`.
-- **Notación.** El texto usa la de la cátedra con KaTeX: $\lambda x.M$, $(M\,N)$, $[N/x]M$,
-  $\to_\beta$, y ⊥ ($\bot$) para un cálculo que no termina. En Scheme, el código escribe siempre
-  `lambda`, y los términos son datos: `'(λ x M)` y `'(M N)`. La notación de MacLennan se menciona
-  una vez, en 6.4.
-- **Formas.** `delay` y `force` (anticipadas en 1.9), flujos como `(cons a (delay resto))`, sin
-  macros ni `cons-stream`. Nada nuevo de sintaxis: el capítulo 1 ya mostró `λ` y `#\λ`.
-
-### Presupuesto de la semana
-
-| Sección | Lectura | ★ | Práctica sugerida | Total |
-|---|---|---|---|---|
-| 6.1 Orden de evaluación | 25 min | 25 min (2) | 25 min | 1 h 15 |
-| 6.2 Evaluación diferida | 25 min | 15 min (1) | 20 min | 1 h |
-| 6.3 Flujos y listas infinitas | 40 min | 30 min (2) | 40 min | 1 h 50 |
-| 6.4 Cálculo lambda: sintaxis | 30 min | 30 min (3) | 25 min | 1 h 25 |
-| 6.5 Reducción y formas normales | 35 min | 35 min (3) | 35 min | 1 h 45 |
-| 6.6 Codificar datos | 25 min | 20 min (1) | 30 min | 1 h 15 |
-| 6.7 Recursión sin nombres | 25 min | 15 min (1) | 20 min | 1 h |
-| 6.8 Prueba por inducción | 35 min | 30 min (2) | 45 min | 1 h 50 |
-| **Total** | **4 h** | **3 h 20 (15)** | **4 h** | **11 h 20** |
-
-- Los 15 ★ son más cortos que los de los capítulos 3 a 5: ocho son tablas de filas que se
-  responden en 10 a 15 minutos.
-- La «práctica sugerida» es una selección de unas 4 h, que `index.md` lista en `## Ejercicios`
-  bajo «Para seguir»: 6-1-04, 6-2-02, 6-3-06, 6-3-07, 6-3-13, 6-4-05, 6-4-11, 6-5-06, 6-6-02,
-  6-6-07, 6-7-02, 6-8-09, 6-8-08. El resto de la práctica queda para quien quiera más, como en los
-  otros capítulos.
-- El proyecto integrador empieza en la semana 5 (decisión «Semana 6» de `plan/parte-1.md`): la
-  semana 6 no lo carga entero.
-
-### 6.1 Orden de evaluación (1 h 15)
-
-- **Contenido.** La regla de los operandos del modelo de sustitución (2.6) admite dos órdenes:
-  aplicativo (por valor: primero los argumentos) y normal (por nombre: primero el cuerpo). Con
-  expresiones puras, si los dos terminan, dan el mismo valor (vuelve 2.2); cambian cuánto trabajo
-  se hace y si se termina. ⊥ es el «valor» de un cálculo que no termina: una función es estricta si
-  $f(\bot) = \bot$. Funciones parciales y totales. `if`, `cond`, `and` y `or` no son procedimientos:
-  son indulgentes (no estrictas) en algunos argumentos, y por eso son formas especiales.
-- **Ejemplos `texto`.** `6-1-dos-ordenes` (la misma llamada trazada en los dos órdenes, contando
-  evaluaciones), `6-1-bot` (una búsqueda que a veces no termina: ⊥ y la palabra `no-termina` de las
-  tablas), `6-1-formas-especiales` (estricto frente a indulgente).
-- **★.** 6-1-01 (predecir en cada orden; incluye la opción múltiple de FRSF sobre la estrategia de
-  Scheme) y 6-1-02 (un `si` escrito como procedimiento).
-- **Enfoque.** Predecir antes de explicar (*The Little Schemer*, 4.2 de su banco): cada ejemplo
-  abre con dos o tres filas para predecir. Los ejemplos que en las fuentes imprimen o usan un
-  contador pasan a contar evaluaciones como valor devuelto. ⊥ se escribe solo en el texto; en las
-  tablas, la respuesta es `no-termina` (5 s en el navegador).
-- **Recuadro «La misma idea en Haskell / ML».** ML evalúa por valor, como Scheme: sus `if`,
-  `andalso` y `orelse` son formas especiales. Haskell evalúa por necesidad: un `si` definido como
-  función común funciona, y `&&` es una función de la biblioteca. Aquí va la evaluación estricta de
-  ML que pide el plan.
-- **Diagramas.** Un DOT del árbol de `(cuadrado (+ 3 4))` con las dos trazas al lado (o una tabla de
-  dos columnas); un Mermaid de flujo: procedimiento (evaluar todo, aplicar) frente a `if` (evaluar la
-  condición, elegir una rama).
-
-### 6.2 Evaluación diferida (1 h)
-
-- **Contenido.** `delay` arma una promesa sin evaluar; `force` la cumple y guarda el valor, así que
-  se evalúa a lo sumo una vez. Un procedimiento sin argumentos, `(lambda () e)`, también demora,
-  pero recalcula cada vez: la diferencia se ve en el costo, no en el valor. Datos definidos por
-  recursión (los naturales como 0 seguido de los sucesores de sí mismos): con evaluación ansiosa, su
-  primer elemento es ⊥.
-- **Ejemplos `texto`.** `6-2-promesas`, `6-2-naturales-perezosos`, `6-2-una-sola-vez`.
-- **★.** 6-2-01 (diferir la lista entera o cada elemento).
-- **Enfoque.** Las formas no son nuevas (1.9): la sección explica para qué sirven. La memoria de la
-  promesa necesita una asignación por dentro, que la Parte II muestra; aquí se observa por el costo
-  (un Fibonacci sobre una lista infinita: exponencial con procedimientos sin argumentos, lineal con
-  promesas).
-- **Recuadro «La misma idea en Haskell / ML».** Haskell es perezoso por omisión: toda expresión es
-  una promesa, y `head`, `take` y `sum` sobre una lista infinita constante muestran qué termina y
-  qué no (de `FRBA-M4c`, con una metáfora propia). ML es estricto y demora a mano con `fn () => e`.
-- **Diagramas.** `dot cajas` de un par cuya cola es una promesa (una caja con borde punteado), antes
-  y después de forzarla.
-
-### 6.3 Flujos y listas infinitas (1 h 50)
-
-- **Contenido.** Un flujo es un par cuya cola es una promesa: `(cons a (delay resto))`, con
-  selectores propios (`cabeza`, `cola`, `primeros`, `elemento`) y sin caso base. Flujos de unos y de
-  naturales; `mapa-flujo` y `filtrar-flujo`; la criba de Eratóstenes; flujos definidos a partir de
-  sí mismos (los naturales sumando unos). Otra representación de una secuencia infinita: una función
-  de los naturales (MacLennan 7.4), sin compartir lo ya calculado.
-- **Ejemplos `texto`.** `6-3-flujos`, `6-3-criba`, `6-3-implicitos`, `6-3-secuencias`.
-  `6-3-flujos` incluye `mapa-flujo`; la criba usa un filtro propio, `sin-multiplos`, que el
-  ejercicio 6-3-07 generaliza en `filtrar-flujo`.
-- **★.** 6-3-01 (iterar y buscar en un flujo) y 6-3-02 (Fibonacci y factoriales definidos a partir
-  de sí mismos): los «primeros n primos de un flujo» del plan quedan en el ejemplo de la criba.
-- **Enfoque.** Cada flujo nuevo se prueba con `(primeros n f)`, que es una lista: las tablas nunca
-  piden el valor de un flujo entero (se escribe con una promesa ilegible). Los ejercicios de la
-  práctica usan aritmética exacta (series de potencias con racionales). Supone 3.2–3.5 y 5.1–5.6.
-- **Recuadro «La misma idea en Haskell / ML».** `take 10 [1..]`, `iterate`, `cycle` y la lista de
-  Fibonacci con `zipWith`; listas por comprensión (`[x*x | x <- [1..20], odd x]` y los primos de
-  una comprensión infinita), con ejemplos propios inspirados en `UNAM-P5-H`.
-- **Diagramas.** `dot cajas` de `unos` después de forzar la cola (el par apunta a sí mismo); un
-  Mermaid de la criba como una cadena de filtros.
-
-### 6.4 Cálculo lambda: sintaxis (1 h 25)
-
-- **Contenido.** Gramática de la cátedra: variable, abstracción $\lambda x.M$, aplicación $(M\,N)$
-  siempre entre paréntesis; qué es y qué no es un término; aplicación y abstracción funcional.
-  Ligaduras: sitio de ligadura, alcance, apariciones libres y ligadas (primero en notaciones
-  conocidas: $\sum$, $\int$, $\{x \mid \dots\}$). Sustitución $[N/x]M$ con las seis reglas de la
-  cátedra; captura y renombre α. Varios parámetros por currificación; `let` como abstracción
-  aplicada. Los términos como listas `(λ x M)` y `(M N)`, y su escritura en la notación de la
-  cátedra.
-- **Ejemplos `texto`.** `6-4-terminos`, `6-4-ligaduras`, `6-4-sustitucion`, `6-4-azucar`.
-- **★.** 6-4-01 (¿es un término?, y su forma de lista), 6-4-02 (libres y ligadas, en tabla),
-  6-4-03 (sustituciones con las seis reglas). Preparan el Ej. 2 de los parciales de FRSF.
-- **Enfoque.** Todo se hace primero a mano, en la notación de la cátedra, y después se escribe como
-  lista. El ejemplo `6-4-terminos` muestra la función que escribe una lista en la notación de la
-  cátedra (recursión por casos, legible con el capítulo 1); leer la notación de la cátedra es la
-  primera etapa del capítulo 9. La práctica tiene un bloque «Programas como datos» (construir
-  `lambda`, `or` y `cond` como listas), que supone 1.4 y 4.5.
-- **Recuadro «La misma idea en Haskell / ML».** `\x -> e` y `fn x => e`; todas las funciones de
-  Haskell están currificadas; `let` y `where` (de `ML-8-ej10`).
-- **Diagramas.** DOT del árbol de un término, con una flecha punteada de cada aparición ligada a su
-  λ; el mismo árbol después de una sustitución que captura y de la que renombra.
-
-### 6.5 Reducción y formas normales (1 h 45)
-
-- **Contenido.** Regla β: $(\lambda x.M\;N) \to_\beta [N/x]M$, el «reemplazar el argumento nominal
-  por el argumento efectivo» de la cátedra; es la regla de aplicación del modelo de sustitución de
-  2.6. Redex; forma normal; términos sin forma normal ($\Omega$). Estrategias: orden normal (el redex
-  de más afuera a la izquierda) y orden aplicativo (el de más adentro a la izquierda); un término
-  que llega a forma normal en un orden y no en el otro. Existencia y unicidad de la forma normal:
-  propiedad del diamante y teorema de Church-Rosser, sin demostración; el orden normal encuentra la
-  forma normal si existe. Grafo de reducción.
-- **Ejemplos `texto`.** `6-5-regla-beta`, `6-5-estrategias`, `6-5-church-rosser`.
-- **★.** 6-5-01 (redex y forma normal), 6-5-02 (forma normal paso a paso, con la estrategia: el Ej.
-  2c de los parciales), 6-5-03 (opción múltiple como el Ej. 1 de los parciales).
-- **Enfoque.** Cada reducción se escribe un paso por renglón, con el redex elegido y la regla. El
-  grafo de reducción, que la Unidad 6 de FRSF nombra y ninguna fuente trae, es material propio
-  (6-5-06).
-- **Diagramas.** Mermaid con etiquetas KaTeX: el grafo de reducción de un término chico (nodos con
-  los términos, aristas $\to_\beta$), el diamante de Church-Rosser, y $\Omega$ como un nodo con un
-  lazo.
-
-### 6.6 Codificar datos (1 h 15)
-
-- **Contenido.** En el cálculo puro no hay booleanos, pares ni números: se codifican con funciones.
-  Booleanos como funciones que eligen, `si`, `no`, `y`; pares; numerales de Church como «repetir n
-  veces». Cada codificación se escribe dos veces: como `lambda` de Scheme (que se ejecuta y se
-  convierte a un valor de Scheme para probarla) y como término (que se reduce a mano).
-- **Ejemplos `texto`.** `6-6-booleanos`, `6-6-pares`, `6-6-numerales`.
-- **★.** 6-6-01 (los repetidores: cero, uno, sucesor y las conversiones).
-- **Enfoque.** El `si` codificado, en Scheme, evalúa sus dos ramas (orden aplicativo, 6.1): para
-  recursiones sobre números codificados, las ramas se demoran con `(lambda () …)`. Lo usan los
-  ejercicios de resta, producto y cociente. El material de FRSF (`FRSF-lambda-extra`) está marcado
-  por la cátedra como fuera de examen: la sección lo dice.
-- **Recuadro «La misma idea en Haskell / ML».** Un numeral de Church tiene tipo
-  `(a -> a) -> a -> a`; en Haskell y ML los datos se declaran (`data Bool = False | True`) en lugar
-  de codificarse.
-- **Diagramas.** Ninguno: una tabla con cada codificación en Scheme y como término.
-
-### 6.7 Recursión sin nombres (1 h)
-
-- **Contenido.** Sin `define`, una función no puede llamarse a sí misma. Se arma el largo de una
-  lista para listas de hasta 0, 1 y 2 elementos, se abstrae la fábrica, se la aplica a sí misma, y se
-  llega al combinador. En el cálculo lambda, Y funciona con orden normal; en Scheme (orden aplicativo)
-  su expansión no termina, y la versión que corre demora la autoaplicación con una `lambda` (expansión
-  η): es el combinador que suele llamarse Z.
-- **Ejemplos `texto`.** `6-7-largo-sin-nombre`, `6-7-combinador-y`.
-- **★.** 6-7-01 (una suma recursiva sin `define`, pasándose a sí misma).
-- **Enfoque.** El de *The Little Schemer* (4.8 de su banco): cada paso es una transformación chica
-  de un programa que funciona, en Scheme, y el término en notación de la cátedra recién al final. El
-  paso que no termina es una fila con respuesta `no-termina`, nunca un bloque que haya que detener a
-  mano.
-- **Recuadro «La misma idea en Haskell / ML».** `\x -> x x` no tiene tipo en Haskell ni en ML: la
-  recursión viene de `let rec` (ML) o de las definiciones recursivas (Haskell, donde `fix` se define
-  recursivamente).
-- **Diagramas.** Un Mermaid de la cadena de transformaciones (largo₀, largo₁, fábrica, autoaplicación,
-  Z).
-
-### 6.8 Prueba por inducción (1 h 50)
-
-- **Contenido.** Inducción sobre los naturales (caso base, hipótesis inductiva, paso, conclusión) y
-  estructural sobre listas, a partir de las ecuaciones de cada definición. La hipótesis inductiva es
-  el «pensar en una capa» del diseño en cuatro pasos (1-8-suma-hasta): la prueba justifica la
-  confianza en la llamada recursiva. Una prueba también exige que la función termine. Prueba frente
-  a prueba de casos: probar en muchas entradas no demuestra.
-- **Ejemplos `texto`.** `6-8-naturales` (el factorial, con la fila de fichas de dominó de FRBA que
-  ya usa 1-8-factorial) y `6-8-listas` (`longitud` y `map`).
-- **★.** 6-8-01 (la longitud de una concatenación) y 6-8-02 (la suma de las potencias de 2). La
-  decisión «Semana 6» de `plan/parte-1.md` permite hasta una docena de ★ en 6.8; con 30 minutos
-  para los ★ de la sección, entran dos. Las otras 47 demostraciones van a la práctica.
-- **Cómo se verifica una demostración (propuesta).** Una `DG` es un archivo de tablas:
-  1. `;;; contexto`: las definiciones que se usan (`concatenar`, `longitud`…) y unos testigos
-     (listas o números concretos, elegidos para que los errores comunes den otro valor).
-  2. `;;; clasificar`: una fila por paso de la prueba, escrito como igualdad
-     (`"(longitud (concatenar (cons x r) b)) = (longitud (cons x (concatenar r b)))"`), y un menú de
-     justificaciones fijo para el capítulo: «definición de f», «hipótesis inductiva», «caso base»,
-     «propiedad ya probada», «aritmética», «no vale». La última sirve para las pruebas que se traban
-     (CA-2.3) y para los pasos falsos sembrados.
-  3. `;;; escribir`: los huecos de la prueba (el lado derecho después de aplicar la hipótesis, el
-     enunciado del caso base). El navegador evalúa la expresión del estudiante sobre los testigos y
-     la compara con la de la solución.
-  4. Una fila `predecir` final, «¿qué da comprobar la propiedad en 200 listas al azar?», con
-     `aleatorio` y una semilla fija: la respuesta es `#t`, la CI comprueba así que la propiedad es
-     verdadera, y la solución explica por qué ese `#t` no es una demostración.
-
-  La solución trae la prueba completa, escrita. **Motivo:** las tres opciones del pedido se
-  combinan sin herramientas nuevas, porque las filas ya existen. Clasificar los pasos comprueba el
-  razonamiento, no solo el resultado; los huecos obligan a escribir los términos; la fila final
-  separa probar de demostrar y es la prueba de la CI. Probar solo en muchas entradas (la tercera
-  opción sola) no mira nada de lo que el estudiante escribe, y una prueba con huecos sin las
-  justificaciones se completa copiando la definición.
-- **Enfoque.** El de *Concrete Abstractions* (4.2 de su banco): recursión e inducción juntas, con
-  datos propios. MacLennan da las propiedades; el curso toma las que tocan funciones de los
-  capítulos 3 a 5 y agrupa las series largas (las siete partes de `iguales?`) en un solo ítem.
-- **Recuadro «La misma idea en Haskell / ML».** En Haskell la prueba se escribe sobre las
-  ecuaciones con patrones (`length [] = 0`, `length (x:xs) = 1 + length xs`): el razonamiento
-  ecuacional de los libros de Bird y de Hutton.
-- **Diagramas.** Un Mermaid de la fila de fichas: caso base, paso, conclusión.
+**Plan, horas y decisiones.** El contenido de cada sección y las horas de la semana están en la
+portada del capítulo (`docs/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/index.md`) y
+en `plan/parte-1.md` (Semana 6): 4 h 30 min de lectura, 15 ★ (3 h 20 min) y 4 h de práctica, unas
+11 h 50 en total. Los nombres que fija el capítulo (los flujos `cabeza`, `cola`, `primeros`,
+`elemento`, `mapa-flujo`, `filtrar-flujo`, `sumar-flujos`, `iterado`; la interfaz de los términos
+`variable?`, `abstraccion?`, `aplicacion?`, `parametro-de`, `cuerpo-de`, `operador-de`,
+`operando-de`, `crea-variable`, `crea-abstraccion`, `crea-aplicacion`, `termino?` y
+`texto-del-termino`; las codificaciones `verdadero`, `falso`, `si`, `par`, `izquierda`, `derecha`,
+`sucesor`, `suma` y las conversiones `como-…`; los combinadores `i`, `k`, `s`, `b`, `c`, `w`,
+`omega`, `z`…) están en el texto de cada sección, y los tipos nuevos de las firmas, en «Firmas» de
+`docs/notacion.md`. Las decisiones del autor y los valores por omisión están en `plan/parte-1.md`
+(«Decisiones» y «Decisiones pendientes de confirmar», Capítulo 6). Los cambios de ubicación que este
+catálogo pidió a los bancos ya están aplicados; su registro está en
+`.progreso/respaldo/cambios-ubicacion-bancos.txt`.
 
 ## 6.1 Orden de evaluación
 
 | id | rol | título | fuentes | archivo | dif. | notas |
 |---|---|---|---|---|---|---|
-| 6-1-dos-ordenes | texto | Aplicativo y normal, paso a paso | L21-ej1, L21-ej2, L21-ej3, TFP-ej-correcursion, CBN-2-ejemplo, PLLC-10.1, MIC-ej-listas-y-evaluacion | ejemplos/capitulo-06/6-1-dos-ordenes.scm | 1 | La definición de los dos órdenes (L21-ej1) y una llamada cuyo argumento se usa dos veces, trazada en orden aplicativo (L21-ej2) y en orden normal (L21-ej3) con las reglas numeradas de 2.6. Las fuentes imprimen al evaluar el argumento: aquí se cuenta cuántas veces se evalúa, como un valor que devuelve una versión instrumentada. Véase `FRBA-S4` (catalogado en el capítulo 2). Se acreditan además, por afinidad, de los bancos nuevos: TFP-ej-correcursion, CBN-2-ejemplo, PLLC-10.1, MIC-ej-listas-y-evaluacion. Escrito (9/12/2026): `cuadrado` y `primero`; la llamada `(cuadrado (primero (+ 2 3) (* 4 6)))` trazada en los dos órdenes, una forma por paso (en la página, una tabla de dos columnas en lugar del DOT); la cuenta, pura, con procedimientos sin argumentos que devuelven `(valor . 1)`: `cuadrado-por-valor` y `-por-nombre` dan `(25 . 1)` y `(25 . 2)`, `primero-por-valor` y `-por-nombre`, `(5 . 2)` y `(5 . 1)`. El texto nombra la evaluación por necesidad (Haskell) y la remite a 6.2. |
+| 6-1-dos-ordenes | texto | Aplicativo y normal, paso a paso | L21-ej1, L21-ej2, L21-ej3, TFP-ej-correcursion, CBN-2-ejemplo, PLLC-10.1, MIC-ej-listas-y-evaluacion, CBN-1-nombre-valor | ejemplos/capitulo-06/6-1-dos-ordenes.scm | 1 | La definición de los dos órdenes (L21-ej1) y una llamada cuyo argumento se usa dos veces, trazada en orden aplicativo (L21-ej2) y en orden normal (L21-ej3) con las reglas numeradas de 2.6. Las fuentes imprimen al evaluar el argumento: aquí se cuenta cuántas veces se evalúa, como un valor que devuelve una versión instrumentada. Véase `FRBA-S4` (catalogado en el capítulo 2). Se acreditan además, por afinidad, de los bancos nuevos: TFP-ej-correcursion, CBN-2-ejemplo, PLLC-10.1, MIC-ej-listas-y-evaluacion. Escrito (9/12/2026): `cuadrado` y `primero`; la llamada `(cuadrado (primero (+ 2 3) (* 4 6)))` trazada en los dos órdenes, una forma por paso (en la página, una tabla de dos columnas en lugar del DOT); la cuenta, pura, con procedimientos sin argumentos que devuelven `(valor . 1)`: `cuadrado-por-valor` y `-por-nombre` dan `(25 . 1)` y `(25 . 2)`, `primero-por-valor` y `-por-nombre`, `(5 . 2)` y `(5 . 1)`. El texto nombra la evaluación por necesidad (Haskell) y la remite a 6.2. Cierre (15/12/2026): CBN-1-nombre-valor (por nombre, por valor y por necesidad), que ninguna fila tenía, se acredita aquí. |
 | 6-1-bot | texto | ⊥: un cálculo que no termina | TLS-looking, TFP-ej-mcd | ejemplos/capitulo-06/6-1-bot.scm | 2 | Una búsqueda que sigue la lista como un mapa (cada número dice la posición del próximo elemento a mirar), con datos propios: termina con unas listas y no con otras. Presenta ⊥ ($\bot$), la función parcial, la recursión «no natural» y la palabra `no-termina` de las tablas; el bloque que no termina va como fila `predecir`, no como bloque para Ejecutar. Se acreditan además, por afinidad, de los bancos nuevos: TFP-ej-mcd. Escrito (9/12/2026): `buscado?` y `sigue-buscando` con `k-esimo` de 1.8; `mapa` = `(6 2 4 oro 5 7 3)`; el caso que no termina, `(3 oro 4 1)`, va en el texto como bloque ejecutable que se corta con Detener (como 1.8), no en el archivo; un error frente a ⊥ (`(9 oro)`); `mcd` (TFP-ej-mcd) como recursión no natural que termina. |
 | 6-1-formas-especiales | texto | Estrictas e indulgentes | ML-12-ej1, TFP-ej-estricta, TFP-ej-conjuncion-bottom, BB-4.22, TAPL-5.1-estrategias, TAPL-5.3-semantica, CBN-4-equivalencia | ejemplos/capitulo-06/6-1-formas-especiales.scm | 1 | Paso por valor y por nombre; una función estricta cumple $f(\bot)=\bot$; `if`, `cond`, `and` y `or` son indulgentes en las ramas que no eligen, y por eso son formas especiales. Retoma el cortocircuito de 1-6-veracidad. Lleva el recuadro Haskell/ML de la sección (ML estricto, Haskell perezoso). Se acreditan además, por afinidad, de los bancos nuevos: TFP-ej-estricta, TFP-ej-conjuncion-bottom, BB-4.22, TAPL-5.1-estrategias, TAPL-5.3-semantica, CBN-4-equivalencia. Escrito (9/12/2026): errores (`(/ 1 0)`, `(car '())`) en lugar de ⊥ para poder ejecutar; `y` de 2.5 frente a `and`, `or`, `if` y `cond`; `empieza-con?` y `empieza-con-y?` (la búsqueda protegida de MacLennan). En el texto: la tabla de MacLennan de los órdenes, la tabla de `and` con ⊥ (TFP-ej-conjuncion-bottom; la conjunción paralela), un Mermaid procedimiento frente a `if`, y el recuadro Haskell/ML. |
 | 6-1-01 | ★ | Predecir en cada orden | 61A-MT1-2.P3, UA-P02-E4b, CS3-sp94-mt1-P3, ML-1.3, ML-6.102, FT96-PS1-E3, FT97-PS1-T, FRSF-mc-3, PLLC-ej-llamada-por-valor, MIC-ej-orden-aplicativo-8 | ejercicios/capitulo-06/6-1-01-predecir-en-cada-orden.scm | 1 | Tabla `predecir` en Scheme (orden aplicativo: valor, `error` o `no-termina`) y tabla `clasificar` para el orden normal, con opciones por tabla (los valores posibles, `error`, `⊥`). Casos: un procedimiento que ignora su argumento aplicado a un cálculo infinito y a una división por cero (SICP 1.5), la constante 1 aplicada a 1/0 (ML-1.3 y ML-6.102 son el mismo caso). De FT96-PS1-E3 y FT97-PS1-T, la mitad de SICP 1.5; su mitad 1.6 está en 6-1-02. De FRSF-mc-3, una fila `clasificar`: ¿qué estrategia usa Scheme? Se acreditan además, por afinidad, de los bancos nuevos: PLLC-ej-llamada-por-valor, MIC-ej-orden-aplicativo-8. Escrito (9/12/2026): contexto `eterna` (1.8), `prueba` y `constante` (5.7); `predecir` de 8 filas (una `no-termina`, y la trampa `((constante 1) eterna)` ⇒ 1); `clasificar` del orden normal con opciones `0, 1, 7, error, ⊥ (no termina)` (6 filas); `clasificar` de FRSF-mc-3 como cuatro frases aplicativo/normal. |
@@ -365,7 +172,7 @@ de la semana no cambian: los ítems nuevos son práctica optativa.
 | 6-3-03 | práctica | Leer flujos | MITP-ps9-T1, FT98-PS5-T2, FT98-PS5-T1, 61A-L11.2 | ejercicios/capitulo-06/6-3-03-leer-flujos.scm | 1 | Tabla `predecir` con `(primeros 5 f)` de flujos dados (MITP-ps9-T1, FT98-PS5-T2). FT98-PS5-T1 (SICP 3.51) imprime al recorrer: versión pura, un elemento que da error muestra qué se evalúa y qué no. 61A-L11.2: el resto del resto de un flujo cuya cola es una lista común da `error`. Escrito (9/12/2026): tabla predecir de 17 filas sobre seis flujos (triples e impares definidos a partir de sí mismos, luces cíclico, cuenta-atras y repartos con mapa-flujo, corto con una lista común en la cola). MITP-ps9-T1 y FT98-PS5-T2: primeros 5 de flujos dados; FT98-PS5-T1 (SICP 3.51) puro: repartos tiene 60/0 en la posición 4, y las filas muestran qué pares arman elemento y primeros (primeros n arma el par n); la memoria de la promesa queda en prosa (remite a 6-2-una-sola-vez). 61A-L11.2: (cola (cola corto)) y (primeros 2 corto) dan error en Hoot y en Racket (force de una lista); la solución dice que R5RS define force solo para promesas y que R7RS permite devolver el objeto. |
 | 6-3-04 | práctica | Unos, naturales y múltiplos | ST98-PS8-T2, MITP-ps9-L1, FT98-PS5-L1, PY-fa19-disc11.naturals, PY-fa19-hw09.multiples-of-three | ejercicios/capitulo-06/6-3-04-unos-y-naturales.scm | 1 | F1: los naturales desde n, los enteros pares, las potencias de 2 y los múltiplos de 3 con `mapa-flujo` sobre los naturales. Las cinco fuentes piden los mismos flujos básicos; ST98-PS8-T2 trae dos ejercicios. Véase `FRSF-varios-ej3` (catalogado en el capítulo 1): las mismas potencias, sin el límite. Escrito (9/12/2026): F1 en dos partes: A naturales-desde; B pares (desde 2, como en 6-3-implicitos), potencias-de-2 y multiplos-de-3 (desde 3) con mapa-flujo sobre los naturales. Alternativas generadores y a-partir-de-si-mismos; 10 pruebas. Las cinco fuentes piden los mismos flujos básicos; unos queda en el ejemplo 6-3-flujos (no se pide). |
 | 6-3-05 | práctica | Desazucarar los flujos | ML-7.66, ML-7.67 | ejercicios/capitulo-06/6-3-05-desazucarar.scm | 1 | ML-7.66 es el estilo del curso: dada una definición con `cons-stream` de SICP (bloque `sin-ejecutar`, porque es una macro), tabla `clasificar` con opciones A, B, C: cuál `(cons a (delay b))` es la equivalente. ML-7.67: tabla `clasificar` de frases sobre por qué `mapa-flujo` no tiene caso base. Escrito (9/12/2026): stream-map de SICP con cons-stream en un bloque sin-ejecutar del enunciado, y tres traducciones A (delay del par entero), B (la correcta) y C (sin delay). Dos tablas clasificar: 7 frases con opciones A, B, C (ML-7.66, con por qué cons-stream es forma especial y Haskell) y 6 frases cierta/falsa sobre por qué mapa-flujo no tiene caso base (ML-7.67, con el caso '() de los flujos que terminan de 6-3-primera-solucion). |
-| 6-3-06 | práctica | map, escalar y combinar | PY-fa19-disc11.map-stream, PY-fa17-hw11.scale-stream, PY-fa19-disc11.combine-with, 61A-H11.1a, ML-7.30 | ejercicios/capitulo-06/6-3-06-map-escalar-combinar.scm | 1 | F1: `escalar-flujo`, `combinar-flujos` con un operador (y `sumar-flujos` como caso), `emparejar` (ML-7.30) y, en una parte B de dificultad 2, `mapa-flujos` sobre varios flujos a la vez (61A-H11.1a, SICP 3.50). `mapa-flujo` ya está en 6-3-flujos y se repite en el bloque. Escrito (9/12/2026): F1: A escalar-flujo (con mapa-flujo), combinar-flujos f a b, y con ella sumar-flujos y emparejar-flujos (ML-7.30: emparejar es combinar con cons; el ejemplo 6-3-turnos la escribe con recursión); B (dif. 2) mapa-flujos variádica con apply (61A-H11.1a, SICP 3.50). Alternativas recursivas (let con nombre en mapa-flujos) y desde-mapa-flujos (todas como casos de la variádica); 14 pruebas, tres de pereza. La traspuesta de ML-7.30 se cita (es 6-3-12). |
+| 6-3-06 | práctica | Map, escalar y combinar | PY-fa19-disc11.map-stream, PY-fa17-hw11.scale-stream, PY-fa19-disc11.combine-with, 61A-H11.1a, ML-7.30 | ejercicios/capitulo-06/6-3-06-map-escalar-combinar.scm | 1 | F1: `escalar-flujo`, `combinar-flujos` con un operador (y `sumar-flujos` como caso), `emparejar` (ML-7.30) y, en una parte B de dificultad 2, `mapa-flujos` sobre varios flujos a la vez (61A-H11.1a, SICP 3.50). `mapa-flujo` ya está en 6-3-flujos y se repite en el bloque. Escrito (9/12/2026): F1: A escalar-flujo (con mapa-flujo), combinar-flujos f a b, y con ella sumar-flujos y emparejar-flujos (ML-7.30: emparejar es combinar con cons; el ejemplo 6-3-turnos la escribe con recursión); B (dif. 2) mapa-flujos variádica con apply (61A-H11.1a, SICP 3.50). Alternativas recursivas (let con nombre en mapa-flujos) y desde-mapa-flujos (todas como casos de la variádica); 14 pruebas, tres de pereza. La traspuesta de ML-7.30 se cita (es 6-3-12). |
 | 6-3-07 | práctica | Filtrar un flujo | ML-7.71, L21-ej18 | ejercicios/capitulo-06/6-3-07-filtrar-flujo.scm | 1 | F1: `filtrar-flujo`, que generaliza el `sin-multiplos` de la criba. Tabla `predecir` de L21-ej18: un filtro sobre un flujo con un elemento que da error después del primero que cumple, para ver que no se construye todo. La traza paso a paso va en la solución. Escrito (9/12/2026): F1 filtrar-flujo (ML-7.71), que generaliza de-fin-de-semana (6-3-turnos) y sin-multiplos (6-3-criba): el enunciado lo dice y la solución reescribe los dos con filtrar-flujo. Tabla predecir de 8 filas (L21-ej18) con sin-multiplos del texto en el contexto (no la solución) sobre un flujo cíclico con 1/0 después de los primeros: qué colas fuerzan armar y saltar, con la traza paso a paso en la solución, y el segundo impar desde un millón (el segundo primo de SICP 3.5.1). Que un filtro sin elementos que cumplan no termina va en prosa con ⊥, sin fila. Alternativa desde-el-que-cumple; 7 pruebas, dos de pereza. |
 | 6-3-08 | práctica | Un tramo de un flujo | PY-fa19-disc11.slice | ejercicios/capitulo-06/6-3-08-tramo.scm | 1 | F1: la lista de los elementos entre dos posiciones (la idea de L-99 P18, sobre un flujo). Escrito (9/12/2026): F1 tramo-de-flujo s desde hasta (lista de las posiciones desde <= k < hasta, desde 0), con el tramo vacío cuando desde = hasta; se llama tramo-de-flujo porque tramo es la de listas de 3-3-14 (L-99 P18, desde 1 con las dos puntas). Solución: tramo de la cola con las posiciones corridas, y primeros cuando desde es 0. Alternativas con-elemento (map sobre las posiciones) y sin-par-de-mas (no arma el par hasta); 8 pruebas, una de pereza un par después del tramo. |
 | 6-3-09 | práctica | Collatz como flujo | 61A-L11.4a, 61A-L11.4b | ejercicios/capitulo-06/6-3-09-collatz.scm | 1 | F1: el flujo de la sucesión desde n, que sigue en 4, 2, 1, 4, … (61A-L11.4a), y el largo hasta el primer 1 (61A-L11.4b). La pregunta de si siempre llega a 1 es la de 6-1-08 (TLS-C). Escrito (9/12/2026): F1 flujo-de-collatz (61A-L11.4a; sigue en 4, 2, 1 después de 1) y largo-de-collatz (61A-L11.4b; los números hasta el primer 1, incluidos), con paso-de-collatz del ejemplo 5-7-construccion-condicional en el bloque. Cumple la promesa de soluciones-6-1.md (la 6.3 vuelve a Collatz con el flujo): la solución separa el flujo, que siempre se genera, de la búsqueda del 1, que es la pregunta abierta de 6-1-08 (TLS-C). Se llama flujo-de-collatz porque sucesion-de-collatz es la lista de 5-8-07. Alternativa con-iterado-y-primeros-mientras; 8 pruebas. |
@@ -417,7 +224,7 @@ de la semana no cambian: los ítems nuevos son práctica optativa.
 | 6-4-05 | práctica | A qué λ apunta cada nombre | HtDP2e-ej-511, ML-8.25 | ejercicios/capitulo-06/6-4-05-a-que-lambda-apunta.scm | 1 | Las flechas de HtDP2e-ej-511 como tabla `clasificar`: para cada aparición numerada, la λ que la liga («λ₁», «λ₂», «λ₃», «libre»). ML-8.25: lo mismo en `let` anidados de Scheme. Escrito (14/12/2026): tabla `clasificar` de 7 filas con opciones «λ₁, λ₂, λ₃, libre» sobre dos términos propios con λ numeradas, λ₁x.λ₂y.(λ₃x.(x y) (x z)) y λ₁f.(λ₂x.λ₃f.(f x) (f x)), una aparición marcada entre corchetes por fila (HtDP2e-ej-511: la λ de adentro tapa a la de afuera; el mismo nombre ligado a λ distintas y libre); tabla `clasificar` de 5 filas con opciones «el lambda, el let de afuera, el let de adentro, global» sobre una `lambda` con dos `let` anidados (ML-8.25: la expresión de un nombre del `let` está afuera de su alcance). La solución dibuja los dos árboles en DOT con flechas de trazos de cada aparición a su λ y las libres con borde grueso, y un bloque ejecutable que da `(3 30 global)`. |
 | 6-4-06 | práctica | Constructores, selectores y predicados de términos | HtDP2e-ej-512, C311-a2-5 | ejercicios/capitulo-06/6-4-06-selectores-de-terminos.scm | 1 | F1: `variable?`, `abstraccion?`, `aplicacion?`, sus selectores y constructores (HtDP2e-ej-512), y `termino?`, que reconoce las listas bien formadas (C311-a2-5, con `cond` en lugar de `match`). Supone 4.1 y 4.5. Escrito (14/12/2026): código, tres partes (A–C). Fija la interfaz de los términos: `variable?` (símbolo distinto de `λ`), `abstraccion?` y `parametro-de` (de 1-9-05, ya escritas en el `propuesto`), `aplicacion?` (lista de dos cuyo primero no es `λ`), `nombre-de-variable`, `cuerpo-de`, `operador-de`, `operando-de`, `crea-variable`, `crea-abstraccion`, `crea-aplicacion` (HtDP2e-ej-512) y `termino?` a cualquier profundidad, con `cond` sobre la interfaz (C311-a2-5, que usa `match`; su `(lambda (lambda) lambda)` va a la solución). `crea-variable` y `nombre-de-variable` se agregan para que 6-4-07 pase las mismas pruebas (`nombre-de` ya existe con otro sentido en 4-2-11). Pruebas: 20 por la interfaz, compartidas con 6-4-07, y 18 de esta representación (los términos y no términos del ★ 6-4-01 como listas). 1 alternativa (`una-expresion`), 38 pruebas. |
 | 6-4-07 | práctica | Otra representación de los términos | HtDP2e-ej-513 | ejercicios/capitulo-06/6-4-07-otra-representacion.scm | 1 | F15: los mismos constructores y selectores sobre listas etiquetadas (`(var x)`, `(abs x M)`, `(apl M N)`) en lugar de los registros de HtDP; las pruebas de 6-4-06 corren contra las dos. Supone 4.1. Escrito (14/12/2026): código, F15: la interfaz de 6-4-06 (con `crea-variable` y `nombre-de-variable`) sobre las variantes etiquetadas de la 4.1, `(var x)`, `(abs x m)` con `x` un símbolo, `(apl m n)`, en lugar de las estructuras de HtDP2e-ej-513 (citado en la solución). El enunciado retoma 4.1. Las 20 pruebas «por la interfaz» de 6-4-06, copiadas sin cambios, y 12 de esta representación. `termino?` cambia una línea (el parámetro es un símbolo, no una variable); la alternativa `la-misma-termino` la escribe idéntica para las dos con `(variable? (crea-variable (parametro-de t)))`, y `con-case` despacha por etiqueta como la 4.1. 2 alternativas, 32 pruebas. |
-| 6-4-08 | práctica | ¿Aparece? Todas las variables | C311-a2-6, C311-a2-7, C311-a2-8, C311-a2 | ejercicios/capitulo-06/6-4-08-variables-que-aparecen.scm | 1 | F1: `aparece?` (C311-a2-6), la lista de todas las variables (C311-a2-7) y sin repetidos (C311-a2-8). Del grupo C311-a2, la parte de variables; las libres y ligadas como función (C311-a2-9 a 12 y 16) van al capítulo 9, y la parte de recursión tiene sus propios ids en los capítulos 3 y 5. Supone 3.8 y 4.5. Escrito (14/12/2026): código, tres partes (A–C): `aparece?` (C311-a2-6), `variables-de` (todas las apariciones, de izquierda a derecha, con repetidos; C311-a2-7) y `variables-distintas` (sin repetidos, por primera aparición; C311-a2-8). El sitio de ligadura no es una aparición en ninguna de las tres (como la fuente, «a formal parameter does not count», y el ★ 6-4-02); el enunciado lo dice. El orden, libre en la fuente, se fija. El `propuesto` trae la parte necesaria de la interfaz de 6-4-06 y `sin-repetidos` de 3-8-01. Las libres y ligadas como función (C311-a2-9 a 12 y 16) quedan para el capítulo 9 (la solución lo dice). 2 alternativas (`con-union`, la que pide C311-a2-8; `desde-variables-de`, con `memq`), 16 pruebas. |
+| 6-4-08 | práctica | Aparece y todas las variables | C311-a2-6, C311-a2-7, C311-a2-8, C311-a2 | ejercicios/capitulo-06/6-4-08-variables-que-aparecen.scm | 1 | F1: `aparece?` (C311-a2-6), la lista de todas las variables (C311-a2-7) y sin repetidos (C311-a2-8). Del grupo C311-a2, la parte de variables; las libres y ligadas como función (C311-a2-9 a 12 y 16) van al capítulo 9, y la parte de recursión tiene sus propios ids en los capítulos 3 y 5. Supone 3.8 y 4.5. Escrito (14/12/2026): código, tres partes (A–C): `aparece?` (C311-a2-6), `variables-de` (todas las apariciones, de izquierda a derecha, con repetidos; C311-a2-7) y `variables-distintas` (sin repetidos, por primera aparición; C311-a2-8). El sitio de ligadura no es una aparición en ninguna de las tres (como la fuente, «a formal parameter does not count», y el ★ 6-4-02); el enunciado lo dice. El orden, libre en la fuente, se fija. El `propuesto` trae la parte necesaria de la interfaz de 6-4-06 y `sin-repetidos` de 3-8-01. Las libres y ligadas como función (C311-a2-9 a 12 y 16) quedan para el capítulo 9 (la solución lo dice). 2 alternativas (`con-union`, la que pide C311-a2-8; `desde-variables-de`, con `memq`), 16 pruebas. |
 | 6-4-09 | práctica | Un término con x libre y ligada | HtDP2e-ej-514 | ejercicios/capitulo-06/6-4-09-libre-y-ligada.scm | 1 | F10: definir tres términos distintos donde `x` aparece libre y ligada a la vez. Las pruebas usan la copia oculta de las funciones de libres y ligadas del capítulo 9. Escrito (14/12/2026): código, F10: definir `termino-1`, `termino-2` y `termino-3`, tres términos distintos con `x` libre y ligada (HtDP2e-ej-514, que pide un solo término y probar la detección; aquí tres, y la detección la hacen las pruebas). Como el reductor del capítulo 9 no existe, cada prueba escribe adentro, con `letrec`, la función que necesita: `termino?` (la de 6-4-06, sin la interfaz), libre o ligada (con `aparece?`). Tres pruebas por término y tres de `equal?` entre ellos. La solución tiene el DOT del árbol de `(λ y (x (λ x (y x))))`. 1 alternativa (`los-mas-chicos`), 12 pruebas. |
 | 6-4-10 | práctica | La lambda currificada como dato | PY-fa19-disc11.make-lambda, PY-sp22-hw07.curry-cook | ejercicios/capitulo-06/6-4-10-lambda-currificada.scm | 1 | F1: construir como lista una `lambda` a partir de parámetros y cuerpo (PY-fa19-disc11.make-lambda) y su versión currificada, una `lambda` por parámetro (PY-sp22-hw07.curry-cook). Del Python de CS61A a Scheme. Supone 1.4 (cuasicita) y 3.x. Escrito (14/12/2026): F1, `lambda-con-parametros` (make-lambda, que en la fuente es una macro de un cuerpo sin parámetros: aquí parámetros y cuerpo) y `lambda-currificada` (curry-cook; sin parámetros devuelve el cuerpo solo, la fuente termina en un parámetro y falla con la lista vacía), con cuasicita; 8 pruebas con `equal?`; alternativas `con-list` y `de-adentro-hacia-afuera` (acumulador sobre la lista invertida, 3.7). La solución explica por qué el parámetro va entre paréntesis (`(lambda x …)` es otra cosa en Scheme) y remite a 6-4-azucar y 6-4-17. Supone 1.4 y 3.4. |
 | 6-4-11 | práctica | ¿Cambia el significado? | ML-8.2 | ejercicios/capitulo-06/6-4-11-cambia-el-significado.scm | 2 | Tabla `clasificar` («no cambia», «cambia») para renombres indicados en expresiones matemáticas y en términos. La razón, en la solución. Escrito (14/12/2026): tabla `clasificar` de 12 filas («no cambia», «cambia»): ocho renombres en matemática con datos propios ({p \| p < q}, ∑ i·k, la integral de t² entre 0 y x, la derivada d/dx (x²·y), cuyo x también es libre, ∀x ∃y (y > x)) y cuatro en términos con los casos sutiles del pedido (renombrar a un nombre ligado más adentro, con captura y sin ella; un renombre que no toca la λ de adentro; renombrar solo algunas apariciones). La razón de cada fila en su nota, y en la solución los tres modos de romper las flechas y un bloque de Scheme con la captura (`((b a) (b b))`). Del ejercicio de MacLennan, la idea y los tipos de expresión; la definición de sinh quedó fuera (la cubre la fila de la derivada). |
@@ -430,7 +237,7 @@ de la semana no cambian: los ítems nuevos son práctica optativa.
 | 6-4-18 | práctica | Todo let a lambda | PY-sp23-proj04.opt | ejercicios/capitulo-06/6-4-18-todo-let-a-lambda.scm | 3 | F1: reescribir cada `let`, anidado en cualquier lugar, como aplicación de `lambda` (SICP 4.6). Es la versión recursiva de 1-8-41, que lo hace solo en el nivel de arriba. Supone 4.5 y 5.1. Escrito (14/12/2026): F1, `sin-let` (SICP 4.6): cada `let`, también en las expresiones de las variables y en el cuerpo, a aplicación de `lambda`; `(quote …)` no se toca; `lambda`, `if` y toda otra lista se recorren elemento por elemento; sin `let` con nombre (necesita `letrec`, SICP 4.8) y ninguna variable llamada `let` o `quote`. El enunciado dice que generaliza `let->lambda` de 1-8-41. Alternativas `con-la-de-1-8-41` (quita los `let` de las partes y llama a `let->lambda` sin cambios) y `cuasicita` (con `,@`). 11 pruebas. Los auxiliares `zip` y `check-special` de la fuente quedan en la solución (`map car`/`map cadr`). Supone 4.5 y 5.1. |
 | 6-4-19 | práctica | Variables libres de un minilenguaje | CHI-C1-2 | ejercicios/capitulo-06/6-4-19-libres-de-un-minilenguaje.scm | 3 | F1: las variables libres de expresiones con `+`, `if` y `let` de una variable, y después de varias con `map`. No es la etapa del capítulo 9: el lenguaje es otro (`let` e `if`, no términos lambda). Supone 3.8, 4.5 y 5.1. Escrito (14/12/2026): F1, `libres-de-expresion` sobre números, variables, `(+ e1 e2)`, `(if e1 e2 e3)` y `let` de una variable (A, en la solución) y de varias con `map` (B, la que prueba Verificar); conjunto en orden de primera aparición libre; `let` liga como en Scheme (no `let*`); `+` e `if` no son variables. El bloque trae `pertenece?` (3.2) y `diferencia` (3-8-05); la solución escribe `union-al-final` y `union-de-todos` y muestra que la `union` de 3.8 da otro orden. Alternativa `con-ligadas` (apariciones libres con la lista de ligadas y `sin-repetidos` de 3-9-frecuencias). 14 pruebas. El enunciado dice que no es la etapa del capítulo 9. Supone 3.8, 4.5 y 5.1. |
 | 6-4-20 | práctica | Direcciones léxicas e índices de De Bruijn | C311-a3-1, HtDP2e-ej-517 | ejercicios/capitulo-06/6-4-20-de-bruijn.scm | 3 | F1: reemplazar cada variable ligada por la cantidad de λ entre ella y la suya, con un acumulador de las variables ligadas (C311-a3-1); las libres quedan con su nombre. HtDP2e-ej-517 pide lo mismo. Supone 4.5. Escrito (14/12/2026): F1, `en-indices-de-bruijn` (índices desde 0; la λ pierde su parámetro: `(λ x (λ y (x y)))` ⇒ `(λ (λ (1 0)))`; libres con su nombre), con un acumulador de las ligadas, la más cercana primero (`en-indices-con-ligadas`, `indice-de-ligadura`); el bloque trae la interfaz de 6-4-06. Alternativa `con-niveles` (tabla de niveles con `assq`, distancia por resta). 12 pruebas. La solución discute desde 0 o desde 1 y la forma con parámetro (dirección léxica de C311) frente a la de De Bruijn; la versión que falla agrega al final y da niveles. HtDP2e-ej-517 es el mismo pedido. Supone 4.5. |
-| 6-4-21 | práctica | ¿Alfa-equivalentes? | C311-F15-a2-D2 | ejercicios/capitulo-06/6-4-21-alfa-equivalentes.scm | 3 | F1: dos términos son α-equivalentes si tienen los mismos índices de De Bruijn (usa 6-4-20). Es la comparación con que Verificar corrige los términos; escribirla no adelanta el capítulo 9. Escrito (14/12/2026): F1, `alfa-equivalentes?`: A con `en-indices-de-bruijn` de 6-4-20 (el bloque la trae, con la interfaz de 6-4-06): `equal?` de los dos términos sin nombres; B en el enunciado, sin índices, como alternativa `con-pares` (lista de pares de ligadas, la más cercana primero; `misma-variable?`, `equivalentes-con-pares?`). 16 pruebas (captura, libre frente a ligada en los dos sentidos, sombra). La solución dice que es la comparación de las tablas `; comparar: alfa` y que escribirla no adelanta el capítulo 9; la versión que falla omite mirar el lado derecho del par. Supone 4.5. |
+| 6-4-21 | práctica | Alfa-equivalentes | C311-F15-a2-D2 | ejercicios/capitulo-06/6-4-21-alfa-equivalentes.scm | 3 | F1: dos términos son α-equivalentes si tienen los mismos índices de De Bruijn (usa 6-4-20). Es la comparación con que Verificar corrige los términos; escribirla no adelanta el capítulo 9. Escrito (14/12/2026): F1, `alfa-equivalentes?`: A con `en-indices-de-bruijn` de 6-4-20 (el bloque la trae, con la interfaz de 6-4-06): `equal?` de los dos términos sin nombres; B en el enunciado, sin índices, como alternativa `con-pares` (lista de pares de ligadas, la más cercana primero; `misma-variable?`, `equivalentes-con-pares?`). 16 pruebas (captura, libre frente a ligada en los dos sentidos, sombra). La solución dice que es la comparación de las tablas `; comparar: alfa` y que escribirla no adelanta el capítulo 9; la versión que falla omite mirar el lado derecho del par. Supone 4.5. |
 | 6-4-22 | práctica | Ligadas con nombres únicos | 61A-H8.X | ejercicios/capitulo-06/6-4-22-nombres-unicos.scm | 3 | F1: renombrar las variables ligadas de una `lambda` citada para que todas sean distintas. La fuente usa un contador con estado: aquí el contador se pasa y se devuelve con el resultado. La pregunta del marco global único va a la solución. Supone 4.5. Escrito (14/12/2026): F1 sobre un Scheme chico como dato (números, variables, `lambda` con lista de parámetros y un cuerpo, llamadas; sin `let` ni `quote`): A, `(renombrada e renombres n)` ⇒ `(expresion . siguiente-n)` (el contador con estado de la fuente se pasa y se devuelve, como `aleatorio`), con la tabla `renombres` de la 3.9 y `assq`; B, `(con-nombres-unicos e)`, ligadas renombradas `v1`, `v2`, … en el orden de aparición de los parámetros (el bloque trae `nombre-nuevo`; se supone que la expresión no usa esos nombres, y la solución explica la captura si los usa). Alternativa `contando-parametros` (cuenta los parámetros de las partes anteriores en lugar de devolver el número). 12 pruebas (5 de `renombrada`, 7 de `con-nombres-unicos`). La pregunta del marco global único va a la solución (falla con recursión y con procedimientos que devuelven procedimientos). Supone 3.9 y 4.5. |
 
 ## 6.5 Reducción y formas normales
@@ -445,7 +252,7 @@ de la semana no cambian: los ítems nuevos son práctica optativa.
 | 6-5-03 | ★ | Opción múltiple: regla β, redex y forma normal | FRSF-mc-1, FRSF-mc-4, FRSF-mc-8, FRSF-mc-9, FRSF-mc-11, FRSF-parcial-2C2022-ej1a, FRSF-parcial-2C2022-ej1b, FRSF-parcial-2C2022-ej1c, FRSF-parcial-2C2022-ej1e, FRSF-parcial-1C2015-ej1.1, FRSF-parcial-1C2015-ej1.2, FRSF-parcial-1C2015-ej1.3 | ejercicios/capitulo-06/6-5-03-opcion-multiple.scm | 1 | Tabla `clasificar` con opciones por fila agrupadas en tablas (A–D, o «verdadero»/«falso»), como el Ej. 1 de los parciales. Preguntas propias que cubren lo que preguntan las de la cátedra. Escrito (15/12/2026): clasificar 9 filas A–D y 6 verdadera/falsa, con notas que justifican cada opción. |
 | 6-5-04 | práctica | Aplicar una abstracción a su variable | ML-6.14, ML-8.18 | ejercicios/capitulo-06/6-5-04-abstraccion-a-su-variable.scm | 2 | Tabla `escribir` con las reducciones: $(\lambda x.M\;x) \to_\beta M$ (ML-6.14, la regla de cancelación) y la aplicación de una abstracción sobre un par de parámetros (ML-8.18, con los pares de 6-6-pares escritos en el enunciado). La prueba general, en la solución. Escrito (15/12/2026): escribir bajo `alfa` 5 pasos (λx.M x) y 3 formas normales de funciones de un par λp.(p λx.λy.M) aplicadas a λs.((s a) b); la demostración general por casos, en la solución. |
 | 6-5-05 | práctica | ¿Son convertibles? | ML-9.3, BB-2.7, PLLC-4.2 | ejercicios/capitulo-06/6-5-05-convertibles.scm | 2 | Tabla `clasificar` («convertibles», «no») para pares de términos, y `escribir` con un término al que llegan los dos cuando lo son. Se acreditan además, por afinidad, de los bancos nuevos: BB-2.7, PLLC-4.2. Escrito (15/12/2026): clasificar 8 pares (con la trampa de la captura y dos formas normales distintas) y escribir bajo `alfa` 3 formas normales comunes (con `beta`, copiar uno de los términos valdría). |
-| 6-5-06 | práctica | El grafo de reducción | —, BB-ej-4.2, BB-ej-4.10 | ejercicios/capitulo-06/6-5-06-grafo-de-reduccion.scm | 2 | Propio: la Unidad 6 de FRSF nombra el grafo de reducción y ninguna fuente lo trae (`cursos-anteriores.md`, sección 8). Tabla `escribir`: los sucesores de cada nodo, como lista de términos en el orden de sus redex de izquierda a derecha; tabla `clasificar`: ¿hay un camino infinito?, ¿cuántas formas normales?, ¿qué camino sigue cada estrategia? La solución dibuja el grafo en Mermaid con KaTeX. Se acreditan además, por afinidad, de los bancos nuevos: BB-ej-4.2, BB-ej-4.10. Escrito (15/12/2026): T0 = ((λx.x λy.(y b)) (λz.z a)), seis nodos; escribir bajo `alfa` 5 listas de sucesores; clasificar 5 (qué estrategia da cada flecha, con una que no da ninguna), 5 sí/no (T0 y (λx.a Ω)) y 4 formas de grafo (BB-ej-4.2: un solo camino, rombo, lazo, lazo y salida). Mermaid del grafo en la solución. El archivo dice `; fuentes: BB-ej-4.2, BB-ej-4.10`, sin «—». |
+| 6-5-06 | práctica | El grafo de reducción | BB-ej-4.2, BB-ej-4.10 | ejercicios/capitulo-06/6-5-06-grafo-de-reduccion.scm | 2 | Propio: la Unidad 6 de FRSF nombra el grafo de reducción y ninguna fuente lo trae (`cursos-anteriores.md`, sección 8). Tabla `escribir`: los sucesores de cada nodo, como lista de términos en el orden de sus redex de izquierda a derecha; tabla `clasificar`: ¿hay un camino infinito?, ¿cuántas formas normales?, ¿qué camino sigue cada estrategia? La solución dibuja el grafo en Mermaid con KaTeX. Se acreditan además, por afinidad, de los bancos nuevos: BB-ej-4.2, BB-ej-4.10. Escrito (15/12/2026): T0 = ((λx.x λy.(y b)) (λz.z a)), seis nodos; escribir bajo `alfa` 5 listas de sucesores; clasificar 5 (qué estrategia da cada flecha, con una que no da ninguna), 5 sí/no (T0 y (λx.a Ω)) y 4 formas de grafo (BB-ej-4.2: un solo camino, rombo, lazo, lazo y salida). Mermaid del grafo en la solución. El archivo dice `; fuentes: BB-ej-4.2, BB-ej-4.10`, sin «—». |
 | 6-5-07 | práctica | El árbol que da 28 | CA-10.13 | ejercicios/capitulo-06/6-5-07-el-arbol-que-da-28.scm | 3 | El ejemplo de 6-5-regla-beta seguido hasta el final: tabla `escribir` con algunos de los árboles intermedios (como expresiones de Scheme) y con su cantidad. La fuente lo pide en pareja: la solución lo sugiere como actividad de laboratorio. Escrito (15/12/2026): escribir sin marca: 13, 10 y 7 nodos y las expresiones intermedias citadas, más el reemplazo ingenuo; predecir 2 (otra expresión con la misma forma: 30 y 18). DOT del árbol de E en la solución; los 19 árboles de CA (de su intérprete) quedan como actividad de laboratorio. |
 | 6-5-08 | práctica | Combinadores por ecuaciones | BB-ej-2.8, BB-ej-2.9 | ejercicios/capitulo-06/6-5-08-combinadores-ecuaciones.scm | 1 | De un banco nuevo (ejercicio). BB-ej-2.8: Escribir combinadores que cumplan dos ecuaciones dadas (reordenan y repiten sus argumentos). BB-ej-2.9: Hallar términos cerrados que cumplan dos ecuaciones simples con I. La adaptación (versión pura, datos propios) la decide quien escriba la sección. Escrito (15/12/2026): escribir bajo `beta` 6 combinadores (F, G, H = C, D = autoaplicación, J y K con I escrita entera). |
 
@@ -455,7 +262,7 @@ de la semana no cambian: los ítems nuevos son práctica optativa.
 |---|---|---|---|---|---|---|
 | 6-6-booleanos | texto | Verdadero y falso como funciones que eligen | ML-8-ej7, FRSF-lambda-extra, ROJ-3-booleanos, ROJ-3.1-conectivos, BB-2.10, BB-3.1, TAPL-5.2-booleanos, TAPL-5.2.6, PLLC-ej-relaciones-y-clausuras, PLLC-1.2, PLLC-ej-booleanos, MIC-ej-condicional, MIC-ej-not, MIC-ej-and, MIC-ej-lambda-en-scheme | ejemplos/capitulo-06/6-6-booleanos.scm | 1 | `verdadero`, `falso`, `si`, `no` e `y` como `lambda` currificadas de Scheme, con `a-booleano` para probarlas, y como términos reducidos paso a paso (ML-8-ej7; las propiedades se prueban por reducción). En Scheme, `si` evalúa sus dos ramas (6.1): para una rama que no termina, se demoran con `(lambda () …)`. El material de la cátedra (`FRSF-lambda-extra`) está fuera de examen: la sección lo dice. Se acreditan además, por afinidad, de los bancos nuevos: ROJ-3-booleanos, ROJ-3.1-conectivos, BB-2.10, BB-3.1, TAPL-5.2-booleanos, TAPL-5.2.6, PLLC-ej-relaciones-y-clausuras, PLLC-1.2, PLLC-ej-booleanos, MIC-ej-condicional, MIC-ej-not, MIC-ej-and, MIC-ej-lambda-en-scheme. Escrito (15/12/2026): `verdadero`, `falso`, `como-booleano` (el catálogo decía `a-booleano`), `si`, `no` e `y` como `lambda` de un parámetro; la tabla de verdad de `y` con dos `map`; los términos como datos; `si` con una rama que da error y con las ramas demoradas en `lambda` sin parámetros. El texto reduce (NO VERDADERO) y ((Y FALSO) q) con KaTeX, y dice que el material de la cátedra está fuera de examen. |
 | 6-6-pares | texto | Pares hechos de funciones | ML-8-ej8, 61A-L4.6c, ROJ-3.3-predecesor, TAPL-5.2-pares, SICP-ej-pares-procedurales, PLLC-ej-pares, MIC-ej-seleccionar-primero, MIC-ej-seleccionar-segundo, MIC-ej-hacer-par, MIC-2.4 | ejemplos/capitulo-06/6-6-pares.scm | 1 | `par`, `izquierda` y `derecha` como términos (ML-8-ej8) y como `lambda` de Scheme: el `cons` de SICP 2.4 que devuelve un procedimiento (61A-L4.6c). Las funciones de dos argumentos sin currificar, sobre pares. Vuelve 1-7-sumador. Se acreditan además, por afinidad, de los bancos nuevos: ROJ-3.3-predecesor, TAPL-5.2-pares, SICP-ej-pares-procedurales, PLLC-ej-pares, MIC-ej-seleccionar-primero, MIC-ej-seleccionar-segundo, MIC-ej-hacer-par, MIC-2.4. Escrito (15/12/2026): `par`, `izquierda` y `derecha` (λa.λb.λs.((s a) b), el par de 6-5-04), pares anidados, `suma-de-cuadrados` sobre un par, un selector cualquiera, los términos, y la versión de dos parámetros de SICP (`crea-par`, `primera-componente`, `segunda-componente`). El texto reduce (IZQUIERDA ((PAR M) N)) a M en orden normal; la segunda ley queda para 6-6-03. |
-| 6-6-numerales | texto | Numerales de Church: repetir n veces | —, BB-3.15, TAPL-5.2-representacion, PLLC-4.8, PLLC-14.4, MIC-ej-repeticion-y-recursion | ejemplos/capitulo-06/6-6-numerales.scm | 2 | Propio. `dos` y `tres` aplican una función dos y tres veces; aplicados a `1+` y a 0 dan un número de Scheme; la suma como composición de repeticiones; `dos` como término. No resuelve el ★ 6-6-01 (cero, uno, sucesor, conversiones). Se acreditan además, por afinidad, de los bancos nuevos: BB-3.15, TAPL-5.2-representacion, PLLC-4.8, PLLC-14.4, MIC-ej-repeticion-y-recursion. Escrito (15/12/2026): `dos` y `tres` aplicados a varias funciones, contados con la que suma uno desde 0, `suma` y `cinco`, y los términos de DOS y SUMA. El texto reduce ((SUMA UNO) DOS) y, después del ★, da CERO, SUCESOR y ES-CERO?; no resuelve el ★. |
+| 6-6-numerales | texto | Numerales de Church: repetir n veces | BB-3.15, TAPL-5.2-representacion, PLLC-4.8, PLLC-14.4, MIC-ej-repeticion-y-recursion | ejemplos/capitulo-06/6-6-numerales.scm | 2 | Propio. `dos` y `tres` aplican una función dos y tres veces; aplicados a `1+` y a 0 dan un número de Scheme; la suma como composición de repeticiones; `dos` como término. No resuelve el ★ 6-6-01 (cero, uno, sucesor, conversiones). Se acreditan además, por afinidad, de los bancos nuevos: BB-3.15, TAPL-5.2-representacion, PLLC-4.8, PLLC-14.4, MIC-ej-repeticion-y-recursion. Escrito (15/12/2026): `dos` y `tres` aplicados a varias funciones, contados con la que suma uno desde 0, `suma` y `cinco`, y los términos de DOS y SUMA. El texto reduce ((SUMA UNO) DOS) y, después del ★, da CERO, SUCESOR y ES-CERO?; no resuelve el ★. |
 | 6-6-01 | ★ | Repetidores | CS2500-S23-Lab8-14, CS2500-S23-Lab8-15, CS2500-S23-Lab8-16, CS2500-S23-Lab8-17, ROJ-2-sucesor, BB-3.14, TAPL-5.2.2, TAPL-5.2-enriquecer, TAPL-5.2.10, PLLC-4.6, PLLC-4.10 | ejercicios/capitulo-06/6-6-01-repetidores.scm | 2 | F1: `cero` y `uno` (aplicar la función cero y una vez; Lab8-14), `a-natural` (cuántas veces aplica; Lab8-15), `sucesor` (Lab8-16) y `desde-natural` por recursión sobre n (Lab8-17). Las pruebas comparan con `a-natural`. Solo `lambda` y la recursión de 1.8. Se acreditan además, por afinidad, de los bancos nuevos: ROJ-2-sucesor, BB-3.14, TAPL-5.2.2, TAPL-5.2-enriquecer, TAPL-5.2.10, PLLC-4.6, PLLC-4.10. Escrito (15/12/2026): F1 `cero`, `uno`, `como-natural`, `sucesor` y `como-numeral` (el catálogo decía `a-natural` y `desde-natural`); `dos` en el propuesto. 12 pruebas. Alternativas `aplica-primero` (el sucesor que aplica f antes), `con-acumulador` y `sin-sucesor`. |
 | 6-6-02 | práctica | Disyunción e igualdad de booleanos | ML-8.11, ML-8.12, ML-8.13, TAPL-5.2.1, PLLC-4.4, MIC-2.3, MIC-ej-or, MIC-3.1, MIC-3.2, MIC-3.3 | ejercicios/capitulo-06/6-6-02-disyuncion-e-igualdad.scm | 1 | F1: `o` (ML-8.11) e `igual-booleano` (ML-8.12) en Scheme, probados con `a-booleano` en las cuatro combinaciones. Tabla `escribir`: la reducción de una fila de cada tabla de verdad como término; las demás propiedades (ML-8.13), en la solución. Se acreditan además, por afinidad, de los bancos nuevos: TAPL-5.2.1, PLLC-4.4, MIC-2.3, MIC-ej-or, MIC-3.1, MIC-3.2, MIC-3.3. Escrito (15/12/2026): mixto. F1 `o` (ML-8.11, la de los nombres comunes) y `booleanos-iguales?` (ML-8.12; nombre paralelo a `pares-iguales?` de 6-6-03, porque `iguales?` ya existe en los capítulos 3 y 4), currificadas, probadas con `como-booleano` en las cuatro combinaciones; el propuesto trae `verdadero`, `falso`, `como-booleano`, `no` e `y`. 11 pruebas. Alternativas `de-morgan` (la disyunción por De Morgan y la igualdad por la ecuación del contrato de MacLennan) y `elige-p` (`((p p) q)`). Tablas: `escribir` `alfa` con los 4 pasos de ((O FALSO) VERDADERO) en orden normal (ML-8.11: «reducir (or false true)»); `escribir` `alfa` con la forma normal de dos filas de la igualdad; `escribir` `beta` con De Morgan (la disyunción de FALSO y VERDADERO solo con NO e Y) y la igualdad como «los dos verdaderos o los dos falsos» (MIC-3.2, MIC-3.3). ML-8.13 en la solución: (O VERDADERO) q con una variable; x ∧ falso, la doble negación y De Morgan por casos, porque con una variable la reducción se detiene. La implicación (MIC-3.1) aparece como el intento fallido `((p q) verdadero)`. |
 | 6-6-03 | práctica | La derecha de un par | ML-8.14, ML-8.15, ML-8.19, PLLC-4.5 | ejercicios/capitulo-06/6-6-03-derecha-de-un-par.scm | 1 | Tabla `escribir`: los pasos de la reducción de la derecha de un par a su segunda componente (ML-8.14). F1: `pares-iguales?` a partir de igualdades de las componentes (ML-8.15). ML-8.19: dos definiciones de una operación sobre pares que coinciden, con una fila `predecir` por caso. Se acreditan además, por afinidad, de los bancos nuevos: PLLC-4.5. Escrito (15/12/2026): mixto. Tabla `escribir` `alfa` con los 6 pasos de (DERECHA ((PAR m) n)) en orden normal hasta n (ML-8.14, PLLC-4.5: la segunda ley, que el texto deja al ejercicio; m y n en lugar de a y b, que son los parámetros de PAR). Tabla `predecir` (ML-8.19) de 7 filas sobre dos definiciones de una función de un par (`diferencia-con-selectores` y `diferencia-con-un-selector`) y dos de una de tres componentes en un par anidado (`total-con-selectores`, a la manera de la ecuación 8.9 de MacLennan, y `total-con-un-selector`, a la de su figura 8.4), con un par hecho a mano y un dato que no es un par (`error`); la demostración de que coinciden en los pares, en la solución. F1 `pares-iguales?` (ML-8.15), currificada: las dos igualdades de las componentes primero y después los dos pares, `(a -> (a -> booleano-codificado)) -> ((b -> (b -> booleano-codificado)) -> ((par-codificado-de a b) -> ((par-codificado-de a b) -> booleano-codificado)))`, para que `((pares-iguales? igual) igual)` sea a su vez una igualdad de pares (pares de pares). El propuesto trae booleanos, `y`, `par`, `izquierda`, `derecha` y `numeros-iguales?`. 8 pruebas. Alternativas `la-izquierda-elige` (la conjunción escrita en el lugar) y `con-selectores` (cada par recibe un selector). |
@@ -494,18 +301,18 @@ de la semana no cambian: los ítems nuevos son práctica optativa.
 
 ## 6.8 Prueba por inducción
 
-Todos los ejercicios de esta sección usan el formato `DG` (demostración guiada; ver el plan de
-6.8), salvo donde la nota dice otra cosa. «Supone» nombra la sección donde se definen las funciones
+Todos los ejercicios de esta sección usan el formato `DG` (demostración guiada; ver «Columnas»,
+arriba), salvo donde la nota dice otra cosa. «Supone» nombra la sección donde se definen las funciones
 de la prueba; el `;;; contexto` las repite.
 
 | id | rol | título | fuentes | archivo | dif. | notas |
 |---|---|---|---|---|---|---|
-| 6-8-naturales | texto | La fila de fichas: el factorial | L3-ej8, CA-2.2, CA-ej-cuadrado-por-induccion, PRE-4.2, TFP-ej-sin-bottom, PLLC-ej-induccion-estructural, MIC-ej-origenes | ejemplos/capitulo-06/6-8-naturales.scm | 2 | Escrito (15/12/2026): `factorial` de 1.8 demostrado con cada paso comprobado en n = 6 (caso base, definición, hipótesis, aritmética), `cuadrado-por-sumas` (CA) con su paso en n = 7, `vale-hasta?` (los naturales de 0 a n) y k² + k + 41 de Euler (primo hasta 39, no en 40) con `primo?` de 2-5-02. El texto da el principio con la fila de fichas (Mermaid) y la fila del cine, para qué argumentos vale, que la demostración incluye que termina, ⊥ y e − e (TFP), la inducción desde otro número (3-10-23) y la completa (TAPL-2.4), y la historia (MIC). Supone 1.8 y 2.7. Los naturales como gramática (0, o el sucesor de un natural: PRE-4.2) dan a la vez la plantilla de la recursión y el esquema de la prueba. El factorial calcula n! (L3-ej8, CA-2.2: para qué argumentos vale), con caso base, hipótesis inductiva, paso y conclusión. Un cuadrado que suma 2n − 1 al anterior (CA-ej-cuadrado-por-induccion): la prueba usa que `+` y `-` funcionan y necesita que la función termine. La fila de fichas de dominó de FRBA (acreditada en 1-8-factorial) y el «pensar en una capa» de 1-8-suma-hasta. Mermaid de la fila de fichas. Se acreditan además, por afinidad, de los bancos nuevos: TFP-ej-sin-bottom, PLLC-ej-induccion-estructural, MIC-ej-origenes. |
-| 6-8-listas | texto | Inducción sobre listas: longitud y map | L13-ej1, ML-2.26, ML-6.17 | ejemplos/capitulo-06/6-8-listas.scm | 2 | Escrito (15/12/2026): `largo` cuenta los elementos, `(largo (mapeo f l))` = `(largo l)` con cada renglón del paso comprobado (x = 3, r = (1 4)), `mapeo` correcta, y `mapeo-por-plegado` (con `plegar-derecha` de 5.6), que cumple las mismas dos ecuaciones (ML-6.17); `numeros-al-azar` de 3.7 y `listas-al-azar` (200 listas al azar, los dos lados iguales). Recuadro Haskell en el texto. Usa `largo` y `mapeo`, los nombres del curso. La `longitud` recursiva cuenta los elementos (ML-2.26), y `map` es correcta (L13-ej1): la lista vacía y el `cons` como los dos casos de la prueba. ML-6.17 (el prototipo de `map` cumple su arquetipo) es la misma prueba con las ecuaciones de 5.1 como especificación. Una fila `predecir` final ilustra el formato `DG`: probar en muchas listas no es demostrar. Lleva el recuadro Haskell (ecuaciones con patrones). |
+| 6-8-naturales | texto | Inducción sobre los naturales | L3-ej8, CA-2.2, CA-ej-cuadrado-por-induccion, PRE-4.2, TFP-ej-sin-bottom, PLLC-ej-induccion-estructural, MIC-ej-origenes | ejemplos/capitulo-06/6-8-naturales.scm | 2 | Escrito (15/12/2026): `factorial` de 1.8 demostrado con cada paso comprobado en n = 6 (caso base, definición, hipótesis, aritmética), `cuadrado-por-sumas` (CA) con su paso en n = 7, `vale-hasta?` (los naturales de 0 a n) y k² + k + 41 de Euler (primo hasta 39, no en 40) con `primo?` de 2-5-02. El texto da el principio con la fila de fichas (Mermaid) y la fila del cine, para qué argumentos vale, que la demostración incluye que termina, ⊥ y e − e (TFP), la inducción desde otro número (3-10-23) y la completa (TAPL-2.4), y la historia (MIC). Supone 1.8 y 2.7. Los naturales como gramática (0, o el sucesor de un natural: PRE-4.2) dan a la vez la plantilla de la recursión y el esquema de la prueba. El factorial calcula n! (L3-ej8, CA-2.2: para qué argumentos vale), con caso base, hipótesis inductiva, paso y conclusión. Un cuadrado que suma 2n − 1 al anterior (CA-ej-cuadrado-por-induccion): la prueba usa que `+` y `-` funcionan y necesita que la función termine. La fila de fichas de dominó de FRBA (acreditada en 1-8-factorial) y el «pensar en una capa» de 1-8-suma-hasta. Mermaid de la fila de fichas. Se acreditan además, por afinidad, de los bancos nuevos: TFP-ej-sin-bottom, PLLC-ej-induccion-estructural, MIC-ej-origenes. |
+| 6-8-listas | texto | Inducción sobre listas: largo y mapeo | L13-ej1, ML-2.26, ML-6.17 | ejemplos/capitulo-06/6-8-listas.scm | 2 | Escrito (15/12/2026): `largo` cuenta los elementos, `(largo (mapeo f l))` = `(largo l)` con cada renglón del paso comprobado (x = 3, r = (1 4)), `mapeo` correcta, y `mapeo-por-plegado` (con `plegar-derecha` de 5.6), que cumple las mismas dos ecuaciones (ML-6.17); `numeros-al-azar` de 3.7 y `listas-al-azar` (200 listas al azar, los dos lados iguales). Recuadro Haskell en el texto. Usa `largo` y `mapeo`, los nombres del curso. La `longitud` recursiva cuenta los elementos (ML-2.26), y `map` es correcta (L13-ej1): la lista vacía y el `cons` como los dos casos de la prueba. ML-6.17 (el prototipo de `map` cumple su arquetipo) es la misma prueba con las ecuaciones de 5.1 como especificación. Una fila `predecir` final ilustra el formato `DG`: probar en muchas listas no es demostrar. Lleva el recuadro Haskell (ecuaciones con patrones). |
 | 6-8-01 | ★ | La longitud de una concatenación | ML-3.16 | ejercicios/capitulo-06/6-8-01-longitud-de-concatenar.scm | 2 | Escrito (15/12/2026): DG con `largo` y `concatenada` (nombres del curso): tabla de las partes (caso base, hipótesis, lo que prueba el paso, conclusión), caso base (3 pasos y uno «no vale»), paso (5 pasos y uno «no vale»), tres filas `escribir` sobre los testigos x, r, b (la de ML-3.16 con `list-ref`) y la fila final con 200 pares de listas al azar. El «ejercicio tipo» del plan: `(longitud (concatenar a b))` = `(+ (longitud a) (longitud b))`, por inducción sobre `a`. De ML-3.16, además, dónde quedan los elementos (una fila `escribir` con `list-ref` sobre testigos). Supone 3.3–3.4. |
 | 6-8-02 | ★ | La suma de las potencias de 2 | L3-ej7, TAPL-2.4-induccion, TAPL-3.3-induccion | ejercicios/capitulo-06/6-8-02-potencias-de-2.scm | 2 | Escrito (15/12/2026): DG sobre `suma-de-potencias-de-2`: caso base (2 pasos), paso (4 pasos y dos «no vale»: 2ⁿ + 2ⁿ = 2²ⁿ y el paso circular), dos filas `escribir` con n = 5 y la fila final con `vale-hasta?` hasta 100. $\sum_{i=0}^{n} 2^i = 2^{n+1} - 1$ para la función recursiva que la suma, por inducción sobre n. Solo supone 1.8. Se acreditan además, por afinidad, de los bancos nuevos: TAPL-2.4-induccion, TAPL-3.3-induccion. |
 | 6-8-03 | práctica | Contar lo que se construye | CA-7.39, CA-7.43, ML-2.27 | ejercicios/capitulo-06/6-8-03-contar-lo-construido.scm | 1 | Escrito (15/12/2026): DG. `copias` del ejemplo 3-6-repetida y `largo` de 3.1, exactas; `copias-de-a-dos` (nueva, CA-7.43: dos copias por vuelta). A (CA-7.39): `(largo (copias x n)) = n`, tabla de partes (4) y tabla de caso base y paso (7 filas, 1 «no vale»). B (CA-7.43): `(copias-de-a-dos x n) = (copias x (* 2 n))`, que dice largo y elementos a la vez (10 filas, 2 «no vale»: una x perdida y el paso circular). C (ML-2.27): `clasificar` verdadera/falsa de 7 frases (lista finita, flujo, lista circular, par impropio). `escribir` ×3 con x = eco, n = 3; `predecir` final con `vale-hasta?` hasta 100 para A y B. Una función que arma una lista de n sietes tiene largo n (CA-7.39), y una que arma 2n diecisietes (CA-7.43), con datos propios. ML-2.27: tabla `clasificar` de por qué una cantidad finita de `cdr` llega a la lista vacía en una lista finita. Supone 1.8 y 3.6. |
-| 6-8-04 | práctica | Dos funciones que repiten un paso | CA-2.18, CA-2.19 | ejercicios/capitulo-06/6-8-04-repetir-un-paso.scm | 1 | Escrito (15/12/2026): DG. A (CA-2.18): `doble-por-sumas` calcula 2n (6 filas, 1 «no vale»). B (CA-2.19, dif. 2 dentro del ítem): `cuadrado-iterado-de-2` calcula 2^(2^n) (7 filas, 1 «no vale»: sumar exponentes). C (promesa de la sección 2.6, l. 274): `suma-por-sucesor` calcula a + b (lema, 8 filas, 1 «no vale») y `producto-por-sumas` calcula a · b con el lema como «propiedad ya probada» (8 filas, 1 «no vale»); `sucesor`, `predecesor`, `suma-por-sucesor` y `producto-por-sumas` exactas del ejemplo 2-6-producto-por-sumas. `escribir` ×3 (n = 3, a = 5, b = 3); `predecir` final ×4 con `vale-hasta?` (A hasta 100, B hasta 10, la suma en pares hasta 30, el producto hasta 12). Una función que suma 2 en cada paso calcula 2n (CA-2.18) y una que eleva al cuadrado en cada paso calcula 2 elevado a 2ⁿ (CA-2.19, dificultad 2 dentro del ítem). Solo supone 1.8. |
+| 6-8-04 | práctica | Funciones que repiten un paso | CA-2.18, CA-2.19 | ejercicios/capitulo-06/6-8-04-repetir-un-paso.scm | 1 | Escrito (15/12/2026): DG. A (CA-2.18): `doble-por-sumas` calcula 2n (6 filas, 1 «no vale»). B (CA-2.19, dif. 2 dentro del ítem): `cuadrado-iterado-de-2` calcula 2^(2^n) (7 filas, 1 «no vale»: sumar exponentes). C (promesa de la sección 2.6, l. 274): `suma-por-sucesor` calcula a + b (lema, 8 filas, 1 «no vale») y `producto-por-sumas` calcula a · b con el lema como «propiedad ya probada» (8 filas, 1 «no vale»); `sucesor`, `predecesor`, `suma-por-sucesor` y `producto-por-sumas` exactas del ejemplo 2-6-producto-por-sumas. `escribir` ×3 (n = 3, a = 5, b = 3); `predecir` final ×4 con `vale-hasta?` (A hasta 100, B hasta 10, la suma en pares hasta 30, el producto hasta 12). Una función que suma 2 en cada paso calcula 2n (CA-2.18) y una que eleva al cuadrado en cada paso calcula 2 elevado a 2ⁿ (CA-2.19, dificultad 2 dentro del ítem). Solo supone 1.8. |
 | 6-8-05 | práctica | Conjuntos: el vacío y agregar | ML-4.30, ML-4.31, ML-4.32, ML-4.21 | ejercicios/capitulo-06/6-8-05-vacio-y-agregar.scm | 1 | Escrito (15/12/2026): DG. `pertenece?`, `conjunto-vacio` y `agregado` exactos del ejemplo 3-8-conjuntos; `conjunto-de-elementos` (nueva: el `finset<-seqn` de MacLennan, reducción con `agregado`; no `conjunto-de-lista`, que en 5.7 es un predicado). A (ML-4.31 y ML-4.30, por casos del if de `agregado`, 7 filas, 1 «no vale»); B (ML-4.32, por casos y no por inducción: con `agregado` de 3.8 la recursión está en `pertenece?`; la solución lo explica; 7 filas, 1 «no vale»); C (ML-4.21, inducción sobre la lista, B como «propiedad ya probada», 7 filas, 2 «no vale»). Opción «definición de null?»; «aritmética» incluye las cuentas con booleanos. `escribir` ×3 con listas; `predecir` final ×3 sobre 200 listas al azar reducidas a 0–4 (con repetidos). Sobre los conjuntos como listas sin repetidos de 3.8: agregar nunca da el vacío (ML-4.30), nada pertenece al vacío (ML-4.31), la pertenencia a un conjunto con un elemento agregado (ML-4.32, por inducción) y la conversión de lista a conjunto conserva la pertenencia (ML-4.21). Supone 3.8. |
 | 6-8-06 | práctica | Componer es asociativo | ML-6.45, ML-6.62, ML-6.63 | ejercicios/capitulo-06/6-8-06-componer-asociativo.scm | 1 | Escrito (15/12/2026): DG sin inducción (igualdad de funciones: los dos lados aplicados a un `a` cualquiera). `componer` y `construccion` exactas del ejemplo 5-5-a-nivel-de-funciones (componer de dos argumentos, sin currificar; construcción variádica que devuelve una lista). A (ML-6.45) asociatividad (6 filas, 2 «no vale»: orden invertido y conmutatividad); B (ML-6.62) construcción después de h (6 filas, 1 «no vale»); C (ML-6.63) `car` y `cadr` (izquierda y derecha de MacLennan) recuperan f y g (5 filas, 1 «no vale»: el cdr). Testigos f, g, h y a = 2; `escribir` ×3; `predecir` final ×3 con `map` sobre 40 números al azar y las 125 ternas de cinco funciones. Razonamiento ecuacional, sin inducción: `componer` es asociativa (ML-6.45); componer una construcción con g distribuye g en cada componente (ML-6.62); izquierda y derecha recuperan las componentes de una construcción (ML-6.63). La «construcción» de MacLennan es la de 5.5. La fila `predecir` final compara funciones en muchos argumentos. Supone 5.5. |
 | 6-8-07 | práctica | Leyes de la concatenación de lenguajes | ML-7.10, ML-7.11 | ejercicios/capitulo-06/6-8-07-concatenar-lenguajes.scm | 2 | Escrito (15/12/2026): DG. Lenguajes finitos como listas de cadenas sin repetidos; `lenguaje-concatenado` (nombre nuevo, por su valor; une con `union` para no repetir) y `prefijadas` (nueva, con `mapeo`); `mapeo` de 5.1 y `pertenece?`, `union`, `subconjunto?`, `conjuntos-iguales?` del ejemplo 3-8-interseccion, exactas. A (ML-7.11): `(lenguaje-concatenado s '(""))` es `s`, igualdad de listas porque s no tiene repetidos (10 filas, 2 «no vale»). B (ML-7.10): distribuye sobre la unión, igualdad de conjuntos; el lema de anteponer y la asociatividad y conmutatividad de la unión (6-8-37) como «propiedad ya probada» (9 filas, 1 «no vale»: conmutar); el lema, demostrado en la solución. `escribir` ×3; `predecir` final ×2 sobre 40 ternas de lenguajes al azar (`como-lenguaje`, restos módulo 12), comparadas con `conjuntos-iguales?`. Lenguajes finitos como listas de cadenas: la concatenación distribuye sobre la unión (ML-7.10) y el lenguaje de la cadena vacía es neutro (ML-7.11). Supone 3.8 y 5.1. |
@@ -529,7 +336,7 @@ de la prueba; el `;;; contexto` las repite.
 | 6-8-25 | práctica | Agregar, quitar y diferencia | ML-4.2, ML-4.10, ML-4.11, ML-4.12, ML-4.13 | ejercicios/capitulo-06/6-8-25-agregar-quitar-diferencia.scm | 2 | Escrito (15/12/2026): DG solo tablas, razonamiento ecuacional sin inducción nueva, sobre el prototipo de 3-8-16 (`pertenece?`, `agregado`, `union`, `interseccion`, `diferencia`, `subconjunto?`, `cardinal`, exactos) y `conjuntos-iguales?` del ejemplo 3-8-interseccion. Las leyes de la pertenencia de cada operación (`(pertenece? y (union a b)) = (or …)`, etc.) son «propiedad ya probada (ejercicios 6-8-05 y 6-8-26)»; «aritmética» incluye las leyes de los booleanos (decisión). Tablas: ML-4.2 por casos del `if` de `agregado` (5 filas, 1 «no vale»); ML-4.10, las ocho leyes y tres falsas, `clasificar` vale / no vale (11 filas); ML-4.10 d, De Morgan, por pertenencia (7, 1); ML-4.11 (6, 1); ML-4.12 con sus dos casos (7, 1). ML-4.13: demostración escrita en la solución y fila final. `escribir` ×3 (ley de pertenencia, `cardinal`, intersección); `predecir` final: 3 filas sobre 100 ternas de conjuntos al azar con elementos 0 a 9. Supone 3.8. Leyes de los conjuntos de 3.8 por razonamiento ecuacional: el vacío nunca es igual a agregar (ML-4.2), ocho propiedades de la diferencia (ML-4.10), agregar y unir conmutan (ML-4.11), la intersección con un conjunto agrandado (ML-4.12), agregar después de quitar (ML-4.13). Los conjuntos se comparan como conjuntos (sin orden) en las filas. Supone 3.8. |
 | 6-8-26 | práctica | El prototipo de conjuntos cumple su contrato | ML-4-ej5, ML-4.33, ML-4.34, ML-4.35, ML-4.36 | ejercicios/capitulo-06/6-8-26-prototipo-de-conjuntos.scm | 2 | Escrito (15/12/2026): DG solo tablas, sobre el prototipo de 3-8-16 (exacto). El enunciado muestra el modelo, la pertenencia a la unión del prototipo (con `agregado`, cuya ley es de 6-8-05), por inducción sobre a (ML-4-ej5). Tablas: cardinal (ML-4.33, 8 filas, 1 «no vale»; sin inducción, por las ramas de `agregado` y las ecuaciones de `length`); intersección (ML-4.34: caso base y el paso con el primero en b, 9 filas, 1; el caso de MacLennan, en la solución); diferencia (ML-4.35, base y dos casos, 9 filas, 1); subconjunto (ML-4.36, 6 filas, 1; el lema «x en s y s incluido en t ⇒ x en t» como «propiedad ya probada», demostrado en la solución). `escribir` ×3; `predecir` final: los cinco contratos en 100 pares × 10 valores de y. Supone 3.8. ML-4-ej5 (la prueba para la unión, por inducción sobre la longitud) es el modelo, que el enunciado muestra; se prueban el cardinal (ML-4.33), el caso que falta de la intersección (ML-4.34), la diferencia (ML-4.35) y el subconjunto (ML-4.36). Supone 3.8. |
 | 6-8-27 | práctica | Leyes de las tablas | ML-4.70, ML-4.72, ML-4.73, ML-4.78 | ejercicios/capitulo-06/6-8-27-leyes-de-las-tablas.scm | 2 | Escrito (15/12/2026): DG solo tablas, sobre `valor-de`, `extendida`, `sin-clave`, `sobrescrita` y `dominio` del ejemplo 3-9-actualizar y `restringida-a` de 3-9-28 (exactas); la igualdad de tablas es como funciones (`valor-de` en cada clave) salvo donde dice «como listas». Tablas: ML-4.70 a y b, `(valor-de z (sobrescrita x y f) d) = (if (equal? x z) y (valor-de z f d))`, por inducción sobre f con dos casos (12 filas, 1 «no vale»); ML-4.72 b, sobrescribir dos veces, como listas, por inducción (10, 1); ML-4.72 a, extender con claves distintas conmuta, sin inducción (5, 1); ML-4.70 c–h, ML-4.73 y ML-4.78 como `clasificar` vale / no vale (12 filas, 3 «no vale»). `escribir` ×3; `predecir` final: las tres leyes en 100 tablas al azar × 10 claves. Supone 3.9. Sobre las funciones finitas de 3.9: cuatro leyes de sobrescribir, aplicar y restringir (ML-4.70); extender conmuta con claves distintas y sobrescribir dos veces deja la última (ML-4.72); las leyes sobre tablas literales (ML-4.73, ML-4.78). Supone 3.9. |
-| 6-8-28 | práctica | Rango e inversa de una tabla | ML-4.75, ML-4.86 | ejercicios/capitulo-06/6-8-28-rango-e-inversa.scm | 2 | Escrito (15/12/2026): DG solo tablas. `recorrido` y `valores` de 3-9-28 (el rango de MacLennan), `compuesta` e `invertidos` de 3-9-29 (exactas), con `valor-de`, `dominio`, `pertenece?`, `sin-todos`, `sin-repetidos`. Tablas: ML-4.75, `(valores (list (cons x1 y1) … (cons xn yn))) = (list y1 … yn)` por inducción sobre n y el recorrido como `(sin-repetidos (list y1 … yn))` (8 filas, 2 «no vale»); ML-4.86 a, `(invertidos (invertidos f)) = f` como listas, por inducción (7, 2: uno circular); el lema `(pertenece? (cons c a) (invertidos t)) = (pertenece? (cons a c) t)` (8, 1); ML-4.86 b como `clasificar` verdadera / falsa (5 filas), con la demostración de la composición por pares en la solución (tablas inyectivas; la pregunta de MacLennan sobre el recorrido de g fuera del dominio de f: la ley sigue valiendo). `escribir` ×3; `predecir` final con 100 pares de tablas inyectivas al azar. Supone 3.9. El rango de una tabla literal es el conjunto de sus valores (ML-4.75); invertir dos veces da la original y la inversa de una composición (ML-4.86, con tablas inyectivas). Supone 3.9. |
+| 6-8-28 | práctica | Recorrido e inversa de una tabla | ML-4.75, ML-4.86 | ejercicios/capitulo-06/6-8-28-rango-e-inversa.scm | 2 | Escrito (15/12/2026): DG solo tablas. `recorrido` y `valores` de 3-9-28 (el rango de MacLennan), `compuesta` e `invertidos` de 3-9-29 (exactas), con `valor-de`, `dominio`, `pertenece?`, `sin-todos`, `sin-repetidos`. Tablas: ML-4.75, `(valores (list (cons x1 y1) … (cons xn yn))) = (list y1 … yn)` por inducción sobre n y el recorrido como `(sin-repetidos (list y1 … yn))` (8 filas, 2 «no vale»); ML-4.86 a, `(invertidos (invertidos f)) = f` como listas, por inducción (7, 2: uno circular); el lema `(pertenece? (cons c a) (invertidos t)) = (pertenece? (cons a c) t)` (8, 1); ML-4.86 b como `clasificar` verdadera / falsa (5 filas), con la demostración de la composición por pares en la solución (tablas inyectivas; la pregunta de MacLennan sobre el recorrido de g fuera del dominio de f: la ley sigue valiendo). `escribir` ×3; `predecir` final con 100 pares de tablas inyectivas al azar. Supone 3.9. El rango de una tabla literal es el conjunto de sus valores (ML-4.75); invertir dos veces da la original y la inversa de una composición (ML-4.86, con tablas inyectivas). Supone 3.9. |
 | 6-8-29 | práctica | Leyes de map | ML-6.12, ML-6.13, ML-6.56 | ejercicios/capitulo-06/6-8-29-leyes-de-map.scm | 2 | Escrito (15/12/2026): DG solo tablas. `mapeo` (5.1, exacta como en 6-8-listas), `largo`, `concatenada` y `componer` (5.5), exactas; testigos `doble` y `sucesor`. Tablas: ML-6.12, `(null? (mapeo f l)) = (null? l)` sin inducción (5 filas, 1 «no vale»; el largo de `mapeo` lo demostró el texto); ML-6.12, `(mapeo f (concatenada s t)) = (concatenada (mapeo f s) (mapeo f t))` por inducción sobre s (9, 1); ML-6.56, la ley de la composición **`(mapeo f (mapeo g l)) = (mapeo (componer f g) l)`**, por inducción sobre l (8, 1: `(componer g f)`), con su uso para optimizar en la solución; ML-6.13 como `clasificar` de cuándo termina cada lado en orden aplicativo (6 filas: `car`, `cdr` y `list-ref` de `mapeo` frente a `f` del elemento) y una `predecir` con `doce-sobre` y un 0 (4 filas, 2 `error`); la identidad con `indsubst`, en la solución (remite a 6-8-11). `escribir` ×3; `predecir` final: 200 pares y 200 listas. Cumple las promesas de 5-5-14 y 5-5-19. Supone 5.1 y 5.5. `map` sobre la vacía, la longitud y la concatenación (ML-6.12); dónde está definido cada lado de cuatro identidades (ML-6.13, tabla `clasificar`); mapear dos veces es mapear la composición, y para qué sirve al optimizar (ML-6.56). Supone 5.1 y 5.5. |
 | 6-8-30 | práctica | Un lema de filtrar | ML-6.39 | ejercicios/capitulo-06/6-8-30-lema-de-filtrar.scm | 2 | Escrito (15/12/2026): DG solo tablas. `filtrar` (5.4, exacta), `concatenada`, `pertenece?`, `tomar-mientras` y `descartar-mientras` (5-4-14, exactas). Tablas: `(filtrar p (concatenada s t)) = (concatenada (filtrar p s) (filtrar p t))` por inducción sobre s con dos casos (12 filas, 1 «no vale»; la ley de la nota del catálogo); `(concatenada (tomar-mientras p l) (descartar-mientras p l)) = l` por inducción (10, 1; promesa de 5-4-14); `(pertenece? y (filtrar p l)) = (and (p y) (pertenece? y l))` por inducción (11, 1), que junta los tres lemas de MacLennan, con el tercero, «no se pierde ninguno» (ML-6.39, que es ese lema y no la distribución sobre la concatenación; promesa de 5-4-18). `escribir` ×3; `predecir` final: las tres leyes en 200 pares. Supone 5.4. `filtrar` distribuye sobre la concatenación. Supone 5.4. |
 | 6-8-31 | práctica | Construcción y producto directo | ML-6.64, ML-6.72, ML-6.73, ML-6.74 | ejercicios/capitulo-06/6-8-31-construccion-y-producto.scm | 2 | Escrito (15/12/2026): DG solo tablas, por ecuaciones, sin inducción; dos funciones son iguales si dan lo mismo con cada argumento. Definiciones (exactas, para 6-8-42): el empleado de 4-1-registros / 4-1-40, `(crea-empleado nombre apellido tarifa horas)` = `(list 'empleado nombre apellido tarifa horas)` con `empleado-nombre` (`cadr`), `empleado-apellido` (`caddr`), `empleado-tarifa` (`cadddr`), `empleado-horas` (`(car (cddddr e))`); `componer` y `construccion` (`(define (construccion . fs) (lambda (x) (map (lambda (f) (f x)) fs)))`) de 5.5; `producto-directo` = `(construccion (componer f car) (componer g cadr))`, `par-diagonal` = `(list x x)` y `construccion-de-dos` = `(componer (producto-directo f g) par-diagonal)`, de 5-5-17 (un par es una lista de dos). Tablas: selección (7 filas, 1 «no vale»; promesa de 4-1-40); reconstrucción y la forma de MacLennan con `construccion` de los selectores (5, 1; solo para valores armados con el constructor); ML-6.72, con la ecuación del producto directo `((producto-directo f g) (list u v)) = (list (f u) (g v))` como lema (10, 1; promesa de soluciones-5-5, 5-5-17); ML-6.73 con la ecuación `((construccion-de-dos f g) x) = (list (f x) (g x))` (10, 1); ML-6.74 como `clasificar` de cuándo termina cada lado (4 filas) y una `predecir` con un par `(-3 cuatro)` (2 filas, 1 `error`). Las identidades c–f de ML-6.64 (con left y right de pares anidados) quedan fuera: dependen de la representación de MacLennan. `escribir` ×3; `predecir` final: 200 empleados y 200 pares. Supone 4.1 y 5.5. Para un tipo producto (4.1), identidades entre constructores, selectores y construcción (ML-6.64); cómo se componen dos productos directos (ML-6.72) y un producto directo con una construcción (ML-6.73); izquierda y derecha con el producto directo y dónde un lado está definido y el otro no (ML-6.74). Supone 4.1 y 5.5. |
@@ -569,97 +376,11 @@ de la prueba; el `;;; contexto` las repite.
 | CS017-F07-Proy-Bignum, CS017-F17-Proy-Bignum | Enteros de tamaño arbitrario como listas de dígitos: suma, producto y costo. No es un tema del capítulo 6, y el banco ya propone la práctica larga del capítulo 3 | capítulo 3 (práctica larga de 3.4–3.7) |
 | C311-a1-22 | Un quine: comprobar que el valor de un programa es su propio texto pide `eval`, que la Parte I excluye | Parte III (con el evaluador de SICP, capítulo 4) |
 
-## Correcciones a los bancos
+## Filas de otros capítulos con una parte en el 6
 
-Aplicadas el 2 de diciembre de 2026: las ubicaciones de los bancos coinciden hoy con este catálogo
-(registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`). `make catalogo` lee la ubicación desde el principio de
-la celda (`I 6`, `I-6`), así que las filas «I-6.9» cuentan como capítulo 6 hasta que se corrijan.
+Estas filas tienen el capítulo 6 como ubicación secundaria en los bancos. Las cataloga su capítulo
+principal; aquí, cuando sirven, se citan en las notas con «véase».
 
-- **`htdp-indiana.md`.**
-  - `HtDP2e-ej-403`, `-405`, `-406`, `-408`, `-409`, `-410`, `-411`: «I-6.9» → «I-8» (proyecto
-    de la base de datos).
-  - `CS017-F07-Proy-Bignum`, `CS017-F17-Proy-Bignum`: «I-6.9» → «I-3.x» (lo decide el borrador
-    del capítulo 3).
-  - `C311-a2-9` a `-12`, `C311-a2-16`, `HtDP2e-mp-33.1`, `HtDP2e-ej-515`, `HtDP2e-ej-516`:
-    «I-6.4» → «I-9».
-  - `C311-a1-22`: «I-6.7 — opcional» → «III».
-- **`maclennan.md`.**
-  - `ML-11-ej1` y `ML-11.2`: «I 6.9» → «I 9»; `ML-10.17`: «I 6.4» → «I 9».
-  - «Qué tomar», capítulo 6: la sustitución sin captura (`ML-10.15`, `ML-10.17`, ★★★) pasa a
-    `ML-10.15` en 6.4 y `ML-10.17` en el capítulo 9; «Para 6.9» → «Para el capítulo 9».
-  - «Cifras», filas por sección: «I 6.4» 17 → 16, «I 6.9» 2 → 0, y una fila «I 9» con 3.
-  - `ML-7.78` y `ML-7.79`: su efecto dice «puro (órdenes como lista)», pero dependen del ejecutor
-    de `ML-7-ej12`, que está en la Parte II. Conviene anotar que el ejercicio del curso trae un
-    ejecutor puro en el enunciado (6-3-26).
-- **`mit-6001.md`.** `P5-CE9`: «I 6.4 (y III macros)» → «I 9 (y III macros)».
-- **`berkeley-cs61a-cs3.md`.** `61A-L6.1c`, `61A-L6.1d`, `61A-H6.5`, `61A-H6.6`,
-  `61A-MT2-2.P5`: «I 6.5» → «I 9».
-- **`tspl4.md`.** `TSPL-12.7-ej1`: «I 6.9 (versión pura)» → «I 10 (versión pura)».
-  `TSPL-12.7.5`: «I 6.1» → «I 6.2» (movido: procedimientos sin argumentos, junto a las promesas).
-- **`cursos-en-castellano.md`.** Ubicaciones dobles resueltas: `UNAM-P5-L` «I-6.1 / I-6.2» →
-  «I-6.2»; `FRBA-M4c` «I-6.2 / 6.3» → «I-6.2»; `FRC-U4-b` «I-6.4 / 6.5» → «I-6.5».
-- **`little-schemer.md`.** La sección 4.2 todavía describe los ejercicios de «predecir el valor» con
-  `respuesta-N`: pasar a las filas `;;; predecir` (decisión del 1/12/2026). En «Qué tomar», capítulo
-  6, `TLS-eternity` figura para 6.1, pero su ubicación es 1.8 (`1-8-sin-caso-base`): basta decir
-  que 6-1-bot y 6-7-largo-sin-nombre lo retoman.
-- **Duplicados anotados de más.** `TLS-C` figura como duplicado de `61A-L11.4a` y `C311-a1-21`: son
-  ejercicios relacionados (la totalidad de Collatz frente a su flujo), no el mismo; el catálogo los
-  separa (6-1-08 y 6-3-09).
-
-## Cambios propuestos al plan
-
-Para `plan/parte-1.md`, «Semana 6 — Capítulo 6»; aplicados el 2 de diciembre de 2026 (las decisiones
-abiertas figuran como valores por omisión en «Decisiones pendientes de confirmar»).
-
-1. **Tabla de secciones.**
-   - 6.3: agregar «una secuencia infinita como función de los naturales (sin compartir lo
-     calculado)».
-   - 6.4: la función que el curso da en 6.4 escribe términos en la notación de la cátedra; leer esa
-     notación es la primera etapa del capítulo 9. La decisión «Notación lambda» dice que «una
-     función las traduce de ida y de vuelta»: precisar que la vuelta (el lector) es del capítulo 9
-     y que Verificar usa la copia oculta.
-   - 6.5: el grafo de reducción es un ejercicio propio (6-5-06), porque ninguna fuente lo trae.
-   - 6.6: agregar los naturales de MacLennan (cero, sucesor, predecesor), además de los de Church.
-   - 6.7: «El combinador Y (★★★)» → «Y en el cálculo (orden normal) y Z en Scheme (expansión η);
-     el ★ es una suma que se recibe a sí misma, de dificultad 2».
-   - 6.8: agregar que las propiedades son de funciones de los capítulos 3 a 5 (listas, conjuntos,
-     tablas, orden superior) y de flujos.
-2. **Lectura independiente de 6.4–6.7.** Agregar al párrafo que ya existe: su texto y sus ★ se
-   resuelven a mano o con tablas de filas; la práctica que escribe funciones sobre términos dice qué
-   supone (4.5, 5.x).
-3. **Decisión «Semana 6».** «A lo sumo una docena son ★» → «dos son ★ (30 minutos); las otras 47
-   demostraciones van a la práctica», con la cuenta de este borrador: 15 ★ en la semana, 3 h 20.
-4. **Recuadros Haskell / ML, por sección:** 6.1 la evaluación estricta de ML (y el `si` como
-   función en Haskell); 6.2 la evaluación perezosa por omisión de Haskell; 6.3 `take 10 [1..]`,
-   `iterate`, `zipWith` y listas por comprensión; 6.4 `\x -> e`, currificación, `let` y `where`;
-   6.6 el tipo de un numeral de Church y `data`; 6.7 por qué `\x -> x x` no tipa, y `let rec`;
-   6.8 razonamiento ecuacional sobre ecuaciones con patrones. El plan nombra hoy solo los de 6.1–6.3
-   y `let rec`.
-5. **Nueva decisión: formato `DG`** para las demostraciones (plan de 6.8 de este borrador).
-6. **Proyectos.** Capítulo 9: una etapa optativa final, un evaluador por sustitución con primitivas
-   (las filas de `scheme-1` de «Fuera»). Capítulo 10: la etapa optativa con `lambda` y clausuras
-   toma `TSPL-12.7-ej1` en versión pura.
-
-## Decisiones para el autor
-
-1. **Cómo se verifica una demostración.** Se propone el formato `DG` (contexto, `clasificar` de
-   las justificaciones con «no vale», `escribir` de los huecos sobre testigos, y una fila `predecir`
-   que prueba la propiedad en muchas entradas). No pide herramientas nuevas.
-2. **Una promesa como respuesta.** `.progreso/predecir-inmediato.md` dejó la decisión para este
-   capítulo. Se propone una quinta palabra, `promesa`, como `procedimiento`; las filas no piden
-   nunca el valor de un flujo entero, sino `(primeros n f)`. Sin esa palabra, 61A-L11.1 (en 6-2-02)
-   pierde su primera fila.
-3. **Términos como respuesta.** Las filas `escribir` comparan el texto escrito, así que un término
-   α-equivalente al esperado se marca ✗; hoy el enunciado fija los nombres nuevos. Dos mejoras para
-   decidir: una marca por tabla (`; comparar: alfa`) que compare salvo renombre con la copia del
-   reductor, y cómo se escribe `λ` en la casilla (un botón «λ», o `\` que se convierte en `λ`).
-4. **Solo dos ★ en 6.8**, contra «a lo sumo una docena» del plan: la semana no tiene más tiempo.
-5. **`scheme-1` al capítulo 9 o al 10.** Se propone el 9, porque evalúa por sustitución; el 10
-   evalúa con entornos.
-6. **Bignum** al capítulo 3 y el **quine** a la Parte III: confirmar.
-7. **Fibonacci sin memoria.** 6-2-una-sola-vez muestra la diferencia de costo en el texto y no
-   con una fila `no-termina`, porque el cálculo termina (después de los 5 s): ¿se acepta, o se agrega
-   una palabra para «tarda demasiado»?
-8. **Nombres de los flujos.** Se proponen `cabeza`, `cola`, `primeros`, `elemento`, `mapa-flujo`,
-   `filtrar-flujo`, `sumar-flujos`, `iterado`: confirmar antes de escribir 6.3, porque los proyectos
-   7 y 8 los usan.
+`FRBA-S2/M4a`, `FRBA-S4`, `FRBA08-G3-1.13`, `UVA-P1-1`, `TYS-4.4-ej3`, `FT96-PS9-T1`, `L19-ej7`,
+`L21-ej7`, `V-7B`, `6037-L7`, `HtDP2e-mp-28.3`, `P2-EC`, `FRBA-P2019 Thanos`, `FRBA-P2025 Perruna`,
+`CHI-T11-3/4`, `FRBA-P (resto)`, `UNAM-P4/P6/P7`.
