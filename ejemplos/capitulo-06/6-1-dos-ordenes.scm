@@ -1,4 +1,4 @@
-; fuentes: L21-ej1, L21-ej2, L21-ej3, TFP-ej-correcursion, CBN-2-ejemplo, PLLC-10.1, MIC-ej-listas-y-evaluacion
+; fuentes: L21-ej1, L21-ej2, L21-ej3, TFP-ej-correcursion, CBN-2-ejemplo, PLLC-10.1, MIC-ej-listas-y-evaluacion, CBN-1-nombre-valor
 ; La misma llamada en los dos órdenes del modelo de sustitución.
 (define (cuadrado x)
   (* x x))

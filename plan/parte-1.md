@@ -2,10 +2,10 @@
 
 ## Próximo paso
 
-**Estado al 15/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
-secciones 6.1 a 6.7, la herramienta de términos y los botones de las columnas en la barra de
-navegación en `main` (la 6.7 en `13a69e1`), y `make pr-check` (`bf1f607`); la 6.8 escrita y
-verificada en `feat/seccion-6-8`, a la espera del commit.
+**Estado al 15/12/2026.** Capítulos 1 a 5 cerrados y en `main`; el capítulo 6 entero en `main`
+(la 6.8 en `070651a`), con la herramienta de términos, los botones de las columnas en la barra de
+navegación y `make pr-check` (`bf1f607`); su cierre escrito y verificado en
+`feat/cierre-capitulo-06`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -19,8 +19,8 @@ siguiente:
 1. 4.4, 4.5, 4.6 y 4.7; cierre del capítulo 4 (como `.progreso/cierre-capitulo-03.md`). Hecho.
 2. Capítulo 5: 5.1 a 5.9 y cierre, con la presentación de los proyectos (`capitulo-05.md`).
    Hecho.
-3. Capítulo 6: 6.1 a 6.8 (`borrador-capitulo-06.md`), con sus herramientas antes de la 6.2,
-   la 6.4 y la 6.8; cierre.
+3. Capítulo 6: 6.1 a 6.8, con sus herramientas antes de la 6.2, la 6.4 y la 6.8; cierre
+   (`capitulo-06.md`). Hecho.
 4. Capítulos 7 a 10, los proyectos: primero su plan y su catálogo (de «Capítulos 7 a 10» y de las
    filas «Fuera» que los catálogos mandan allí), después sus secciones, una etapa por sección.
 5. Cierre de la Parte I: portada, README, estado del plan.
@@ -53,7 +53,7 @@ de MacLennan (`cero?`, `predecesor`, `natural-codificado`).
 
 **Hecho (15/12/2026, `13a69e1`): la 6.7** «Recursión sin nombres», en
 `feat/seccion-6-7`, notas `.progreso/seccion-6-7.md` (`Done`): 4 ejemplos más
-`6-7-perezoso.rkt`, 9 ejercicios (1 ★ y 8 de práctica), 13 alternativas, 1 Mermaid. Ampliada a
+`6-7-perezoso.rkt`, 9 ejercicios (1 ★ y 8 de práctica), 10 alternativas, 1 Mermaid. Ampliada a
 pedido del autor: todos los combinadores con nombre (I, K, KI, S, B, C, W, ω, Ω, Y, Θ, Z) con su
 tabla, `6-7-combinadores` y 6-7-09; el orden normal en R5RS demorando argumentos
 (`6-7-orden-normal`); el recuadro «Esto no es R5RS: Racket con `#lang lazy`», que muestra
@@ -71,7 +71,7 @@ cada merge; `make pr-check` corre sus pasos antes del pull request (`lint`, `typ
 paralelo después de `pre-commit-branch`: 7 min 25 s en la computadora del autor, contra 18 min en
 serie. Texto y Sitio siguen corriendo en cada pull request.
 
-**Hecho (15/12/2026), a la espera del commit: la 6.8** «Prueba por inducción», en
+**Hecho (15/12/2026, `070651a`): la 6.8** «Prueba por inducción», en
 `feat/seccion-6-8`, notas `.progreso/seccion-6-8.md` (`Done`): 2 ejemplos, 52 ejercicios (2 ★ y
 50 de práctica, en cinco tandas), todos demostraciones guiadas (`DG`) armadas con las filas que ya
 existen, sin herramienta nueva; 1 Mermaid y 1 DOT. Una `DG` trae un contexto con testigos, una
@@ -81,14 +81,25 @@ que usa lo que se quiere demostrar), huecos `escribir` y una fila `predecir` fin
 la propiedad en muchas entradas. Lectura, unos 35 min. Nombres locales nuevos y valores por
 omisión en «Decisiones pendientes de confirmar», Capítulo 6.
 
-**Siguiente, después del commit de la 6.8: el cierre del capítulo 6**, con
-`.progreso/pedido-cierre.md`, en `feat/cierre-capitulo-06` (la crea el autor desde `main`). Además
-de lo de siempre (`## Ejercicios`, `## Resumen`, `## Temas que se retoman`, renombrar
-`borrador-capitulo-06.md` a `capitulo-06.md`, las palabras clave del asistente), «Temas que se
-retoman» nombra lo que pidió el autor en la 6.7: la fábrica autoaplicada y Y → el reductor del
-capítulo 9; el orden normal demorado y `#lang lazy` → el intérprete perezoso de la Parte III
-(SICP 4.2); los combinadores → la Parte IV. Y los tipos de las firmas nuevas del capítulo van a
-`docs/notacion.md`.
+**Hecho (15/12/2026), a la espera del commit: el cierre del capítulo 6**, en
+`feat/cierre-capitulo-06`, notas `.progreso/cierre-capitulo-06.md` (`Done`): portada con
+`## Ejercicios` (15 ★ y las ocho rutas de práctica), `## Resumen` y `## Temas que se retoman`
+(con lo que pidió el autor en la 6.7: Y → el reductor del capítulo 9; el orden normal demorado y
+`#lang lazy` → el intérprete perezoso de la Parte III; los combinadores → la Parte IV); 13 tipos
+nuevos en «Firmas» de `docs/notacion.md`; el catálogo cerrado, `capitulo-06.md` (193 filas, 625
+fuentes más 31 de FRSF), que `make catalogo` ya exige; las palabras clave del asistente (0 de 630
+secciones sin claves). El capítulo: 30 ejemplos y 163 ejercicios (15 ★, 148 de práctica), 111
+alternativas; unas 11 h 50 en la semana (4 h 30 de lectura, 3 h 20 de ★, 4 h de práctica), contra
+11 h 20 planeadas. `CBN-1-nombre-valor`, que ninguna fila acreditaba, quedó en `6-1-dos-ordenes`.
+
+**Siguiente, después del commit del cierre: el plan y el catálogo de los capítulos 7 a 10** (el
+paso 4 de la lista), en `docs/plan-capitulos-7-a-10` (la crea el autor desde `main`). Un
+borrador por capítulo, `plan/catalogo-parte-1/borrador-capitulo-0N.md` para 7, 8 y 9 y
+`borrador-capitulo-10.md`, como los de los capítulos 5 y 6: el plan de secciones (una etapa del
+proyecto por sección, cada una con sus pruebas de **Verificar**) y una fila por cada fuente. Las
+fuentes son la tabla de «Capítulos 7 a 10», `plan/cursos-anteriores.md` sección 5, y las filas
+«Fuera» de los catálogos 1 a 6 que mandan a `I 7`–`I 10`. Después, las secciones de cada
+proyecto, una etapa por sección.
 
 ## Marco
 
@@ -358,6 +369,22 @@ Recuadros "La misma idea en Haskell / ML" de este capítulo: 6.1 la evaluación 
 Ejercicios tipo: decidir el valor de expresiones bajo cada orden de evaluación; los primeros n primos
 de un flujo infinito; reducir términos paso a paso; sumar y multiplicar numerales de Church; probar
 `(longitud (concatenar a b)) = (+ (longitud a) (longitud b))` por inducción.
+
+**Presupuesto.** Lectura real de las secciones (al escribirlas): 6.1 28 min, 6.2 30, 6.3 45 (más
+unos 12 min optativos de «Para ir más lejos»), 6.4 32, 6.5 35, 6.6 27, 6.7 38 y 6.8 35: 4 h 30 en
+total (el plan preveía 4 h: casi todas salieron un poco más largas, y la 6.7 creció con los
+combinadores que pidió el autor). 15 ★ (3 h 20 min) y 4 h de práctica: unas 11 h 50, dentro de
+11 h ± 1.
+
+**Cerrado el 15/12/2026.** 30 ejemplos (más `ejemplos/capitulo-06/6-7-perezoso.rkt`, Racket con
+`#lang lazy`, fuera de R5RS) y 163 ejercicios: 15 ★, en el texto de 6.1–6.8, y 148 de práctica,
+con 111 soluciones alternativas. Cada página de práctica abre con un recorrido sugerido de uno a
+tres ejercicios, de 20 a 45 minutos; los ocho suman unas 4 h, la práctica de la semana. La portada
+lleva `## Ejercicios`, `## Resumen` y `## Temas que se retoman` (con los destinos que pidió el
+autor: la fábrica autoaplicada y Y al reductor del capítulo 9, el orden normal demorado y
+`#lang lazy` al intérprete perezoso de la Parte III, los combinadores a la Parte IV). Los tipos
+nuevos de las firmas están en «Firmas» de `docs/notacion.md`. El catálogo es
+`catalogo-parte-1/capitulo-06.md`, que `make catalogo` hace cumplir.
 
 ## Capítulos 7 a 10 — Proyectos integradores
 
@@ -979,6 +1006,18 @@ cuyos catálogos ya se cerraron, están solo aquí.
       cumple en el texto se reparten en la práctica (6-8-04 `producto-por-sumas`, 6-8-09 4-1-43 y
       3-10-29, 6-8-14 `mezcla`, 6-8-18 3-10-21, 6-8-30 5-4-14 y 5-4-18, 6-8-31 4-1-40, 6-8-35
       2-7-11, 6-8-38 las tres definiciones de subconjunto de 3.8).
+    - Cierre (15/12/2026): la lectura de la semana es la que anotó cada sección (4 h 30, más 12 min
+      optativos en la 6.3), y la semana queda en unas 11 h 50; los ocho recorridos sugeridos de la
+      práctica suman unas 4 h y la portada los lista todos; las subsecciones «Lo que viene» y las
+      que solo listan o resumen de la portada quedan sin palabras clave del asistente, como en el
+      capítulo 5; «Firmas» gana los tipos que dejaron las secciones para el cierre
+      (`(promesa-de t)`, `(flujo-de t)`, `termino`, `booleano-codificado`,
+      `(par-codificado-de a b)`, `numeral` y los demás codificados) y dos que usaron sin anotarlos
+      (`(secuencia-de t)`, de 6-2-05 y 6-3-11, y `(arbol-infinito-de t)`, de 6-3-39);
+      CBN-1-nombre-valor (los cálculos por nombre, por valor y por necesidad), que ninguna fila del
+      borrador tenía, se acredita en el ejemplo 6-1-dos-ordenes; «Temas que se retoman» solo nombra
+      destinos con respaldo en el plan o en los bancos, y las macros higiénicas sin ubicarlas, porque
+      su lugar sigue abierto.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.

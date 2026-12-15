@@ -37,28 +37,28 @@
       ]
     },
     "#como-se-usan-los-bloques-de-codigo": {
-      "hash": "06e92878fd977f",
+      "hash": "097b4ebb4710c6",
       "words": [
+        "ejecutar código en el navegador",
         "botón ejecutar",
         "botón verificar",
-        "botón detener",
-        "botón restaurar",
-        "correr código en el navegador",
-        "sin instalar nada",
-        "ctrl+intro",
-        "atajo de teclado",
         "pruebas ocultas",
+        "detener una ejecución",
         "programa que no termina",
-        "se colgó",
-        "cinco segundos",
-        "bloque independiente",
-        "string-length",
-        "define"
+        "restaurar el código original",
+        "atajo de teclado",
+        "ctrl+intro",
+        "escribir la letra λ",
+        "ctrl+\\",
+        "bloque editable",
+        "sin instalar nada",
+        "cada bloque es independiente",
+        "repl"
       ],
       "questions": [
         "¿cómo ejecuto el código de un ejemplo?",
-        "¿cómo freno un programa que no termina?",
-        "¿por qué no existe en un bloque lo que definí en otro?"
+        "¿cómo escribo la letra λ en el editor?",
+        "¿qué hace el botón verificar?"
       ]
     },
     "#organizacion": {
@@ -267,29 +267,28 @@
       "questions": ["¿qué significa theta de n?", "¿qué pasa con los pasos de cada orden cuando el dato se duplica?"]
     },
     "notacion.html#firmas": {
-      "hash": "04b91517633e9b",
+      "hash": "13a8511bf8c147",
       "words": [
-        "firma de una función",
-        "tipo de dato que recibe y devuelve",
+        "tipos de las firmas",
+        "qué significa firma",
         "signature",
-        "type signature",
-        "comentario firma",
+        "tipo de dato de una función",
         "lista-de",
-        "natural-positivo",
+        "par-de",
         "o-falso",
-        "tipos genéricos",
-        "letra en lugar de cualquier tipo",
-        "polimorfismo",
-        "tipo de una función",
-        "tabla-de",
-        "arbol-de",
-        "un tipo o el otro",
-        "procedimiento sin argumentos"
+        "promesa-de",
+        "secuencia-de",
+        "flujo",
+        "término lambda",
+        "booleano-codificado",
+        "numeral",
+        "par-codificado-de",
+        "tabla-de"
       ],
       "questions": [
-        "¿cómo se escribe la firma de un procedimiento?",
-        "¿qué significa (lista-de a) -> natural?",
-        "¿qué tipos se usan en las firmas del curso?"
+        "¿qué significa (lista-de t) en una firma?",
+        "¿qué tipos se usan en los comentarios de firma?",
+        "¿cómo se escribe la firma de una promesa, un flujo o un término lambda?"
       ]
     },
     "notacion.html#valores": {
@@ -306,24 +305,27 @@
       "questions": ["¿qué significa e ⇒ v?", "¿cómo se escribe el valor de una expresión en el curso?"]
     },
     "parte-1/": {
-      "hash": "00a91d315b987b",
+      "hash": "16b68e8d98c32a",
       "words": [
         "programación funcional pura",
         "paradigma funcional",
         "funciones puras",
-        "temario de la parte i",
-        "plan de la materia",
-        "capítulos y semanas",
+        "transparencia referencial",
+        "recursión",
+        "funciones de orden superior",
+        "evaluación diferida",
+        "cálculo lambda",
+        "demostraciones por inducción",
         "proyectos integradores",
-        "cronograma",
-        "functional programming",
-        "qué capítulos hay",
-        "proyecto final"
+        "elegir un proyecto",
+        "lista de capítulos",
+        "plan de la cursada",
+        "functional programming"
       ],
       "questions": [
-        "¿qué temas tiene la parte i del curso?",
-        "¿cuántas semanas dura cada capítulo?",
-        "¿cuáles son los proyectos para elegir?"
+        "¿qué temas cubre la parte i?",
+        "¿cuántas semanas dura la parte i?",
+        "¿cuándo empieza el proyecto integrador?"
       ]
     },
     "parte-1/#reglas-de-la-parte-i": {
@@ -426,26 +428,28 @@
       "questions": ["¿dónde están los ejercicios de la sección 1.1?", "¿qué ejercicios no tengo que saltear?"]
     },
     "parte-1/capitulo-01-arranque-rapido/practica-1-1.html#como-se-responde": {
-      "hash": "1cd465878ba982",
+      "hash": "0629c8fb02f98b",
       "words": [
         "predecir el valor",
-        "tabla de predicciones",
-        "cómo escribir la respuesta",
-        "respuesta error",
+        "cómo responder una tabla",
+        "qué escribir en la casilla",
+        "procedimiento",
+        "promesa",
+        "error",
         "no-termina",
         "nada",
-        "procedimiento",
         "ver el valor",
-        "cadena con comillas",
-        "símbolo sin comilla",
-        "contador de respuestas correctas",
+        "respuesta correcta o incorrecta",
+        "contador de respuestas",
         "clasificar una forma",
-        "escribir una expresión"
+        "escribir una expresión",
+        "#t #f",
+        "símbolo sin comilla"
       ],
       "questions": [
-        "¿cómo respondo un ejercicio de predecir el valor?",
+        "¿cómo se responde un ejercicio de predecir el valor?",
         "¿qué escribo si la expresión da error o no termina?",
-        "¿qué contesto para un define?"
+        "¿qué pongo si el valor es un procedimiento o una promesa?"
       ]
     },
     "parte-1/capitulo-01-arranque-rapido/practica-1-1.html#como-se-resuelve": {
@@ -10486,6 +10490,1769 @@
         "¿qué proyectos hay para elegir en la parte i?",
         "¿qué necesito saber antes de empezar un proyecto?",
         "¿cuándo empiezo el proyecto?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/": {
+      "hash": "118a5e398019c7",
+      "words": [
+        "evaluación diferida",
+        "evaluación perezosa",
+        "lazy evaluation",
+        "listas infinitas",
+        "flujos",
+        "streams",
+        "cálculo lambda",
+        "lambda calculus",
+        "orden de evaluación",
+        "delay",
+        "force",
+        "regla beta",
+        "formas normales",
+        "combinador y",
+        "demostrar por inducción"
+      ],
+      "questions": [
+        "¿qué es el cálculo lambda?",
+        "¿cómo se hace una lista infinita en scheme?",
+        "¿qué pasa si los argumentos se calculan después?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/#ejercicios": {
+      "hash": "0ed145f011ef5c",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/#objetivos-del-capitulo": {
+      "hash": "1f5ea581fe6c9b",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/#resumen": {
+      "hash": "0a39d39bb1d9c1",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/#secciones": {
+      "hash": "017e51345c6345",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/#temas-que-se-retoman": {
+      "hash": "06a9d1606afb6b",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-1.html": {
+      "hash": "101d4bde04df92",
+      "words": [
+        "ejercicios de orden de evaluación",
+        "práctica orden aplicativo y normal",
+        "forma especial o procedimiento",
+        "contar multiplicaciones",
+        "no-termina en las tablas",
+        "estricto o indulgente",
+        "ejercicios con ⊥"
+      ],
+      "questions": ["¿dónde practico el orden de evaluación?", "¿qué respondo en una tabla si el cálculo no termina?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-1.html#dificultad-1": {
+      "hash": "1f3d72d579c818",
+      "words": [
+        "estricto o indulgente en otros lenguajes",
+        "evaluación de operandos según el lenguaje",
+        "semántica estricta",
+        "semántica indulgente",
+        "strict vs lazy",
+        "cortocircuito en otros lenguajes",
+        "depende de la implementación"
+      ],
+      "questions": [
+        "¿cómo evalúan los operandos otros lenguajes?",
+        "¿qué ventajas tiene la semántica estricta o la indulgente?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-1.html#dificultad-2": {
+      "hash": "062a49b74f421b",
+      "words": [
+        "forma especial o procedimiento",
+        "descubrir si algo es forma especial",
+        "contar multiplicaciones en cada orden",
+        "conjunción como procedimiento",
+        "comparar dos listas",
+        "iguales?",
+        "detenerse en la primera diferencia",
+        "listas de largos distintos",
+        "azar con semilla",
+        "aleatorio",
+        "random",
+        "orden de los operandos",
+        "derecha a izquierda"
+      ],
+      "questions": [
+        "¿cómo sé si una construcción es una forma especial?",
+        "¿cuántas multiplicaciones hace una llamada en orden normal?",
+        "¿importa el orden en que se calculan los operandos?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-2.html": {
+      "hash": "1a75c00037f9de",
+      "words": [
+        "ejercicios de promesas",
+        "práctica delay y force",
+        "responder promesa en la tabla",
+        "#<<promise>>",
+        "#<promise>",
+        "evaluación diferida ejercicios",
+        "lista con promesas"
+      ],
+      "questions": ["¿dónde practico delay y force?", "¿qué respondo cuando el valor es una promesa?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-2.html#dificultad-1": {
+      "hash": "01e219ca74b274",
+      "words": [
+        "predecir con promesas",
+        "unos lista infinita",
+        "force",
+        "delay",
+        "cdr que es promesa",
+        "promesa o error"
+      ],
+      "questions": ["¿qué valor da forzar la cola de unos?", "¿cuándo una expresión con promesas da error?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-2.html#dificultad-2": {
+      "hash": "0f7f14b6b22246",
+      "words": [
+        "llamada por nombre",
+        "call by name",
+        "simular if con procedimientos",
+        "lambda sin argumentos",
+        "thunk",
+        "si-diferido",
+        "y-diferido",
+        "factorial-diferido",
+        "fibonacci sin memoria exponencial",
+        "contar sumas",
+        "secuencia como par largo y función",
+        "mapa-secuencia",
+        "aplicar tarde",
+        "división por cero"
+      ],
+      "questions": [
+        "¿cómo simulo la llamada por nombre en scheme?",
+        "¿por qué el fibonacci sin memoria hace tantas sumas?",
+        "¿cómo hago un map que no aplique la función al construir?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-3.html": {
+      "hash": "17119b06413f13",
+      "words": [
+        "ejercicios de flujos",
+        "práctica listas infinitas",
+        "ejercicios de streams",
+        "recorrido sugerido",
+        "cabeza",
+        "cola",
+        "primeros",
+        "elemento",
+        "mapa-flujo",
+        "responder promesa"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios de flujos y listas infinitas?",
+        "¿cómo se pregunta por un flujo en las tablas?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-3.html#dificultad-1": {
+      "hash": "1f82eefe4595ba",
+      "words": [
+        "predecir valores de flujos",
+        "flujo definido a partir de sí mismo",
+        "flujo de pares",
+        "potencias de 2",
+        "múltiplos de 3",
+        "naturales-desde",
+        "cons-stream",
+        "stream-map",
+        "desazucarar",
+        "traducir flujos de sicp",
+        "mapa-flujo",
+        "delay",
+        "force"
+      ],
+      "questions": [
+        "¿cómo escribo cons-stream de sicp sin macros?",
+        "¿cómo defino el flujo de los pares o de las potencias de 2?",
+        "¿qué devuelve primeros con un flujo?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-3.html#dificultad-2": {
+      "hash": "191f1c8946d2cc",
+      "words": [
+        "secuencia como función de la posición",
+        "secuencia infinita",
+        "flujo de cuadrados",
+        "flujo de potencias",
+        "factoriales",
+        "cuadrados sin multiplicar",
+        "tres representaciones de una secuencia",
+        "secuencia-infinita",
+        "sumar-flujos",
+        "mapa-flujo",
+        "infinito"
+      ],
+      "questions": [
+        "¿cómo represento una secuencia infinita como función?",
+        "¿cómo armo el flujo de las potencias de x?",
+        "¿qué diferencia hay entre un flujo y una función de la posición?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-3.html#dificultad-3": {
+      "hash": "19862f0f5823c8",
+      "words": [
+        "flujo que puede terminar",
+        "flujo vacío",
+        "flujo finito",
+        "contrato y leyes de un flujo",
+        "convertir lista en flujo",
+        "convertir flujo en lista",
+        "lista que se contiene a sí misma",
+        "flujo-vacio?",
+        "crea-flujo",
+        "flujo-de-lista",
+        "lista-de-flujo",
+        "mapa-flujo",
+        "force"
+      ],
+      "questions": [
+        "¿cómo hago un flujo que termina?",
+        "¿cómo paso de una lista a un flujo y de vuelta?",
+        "¿puede una lista contenerse a sí misma?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-4.html": {
+      "hash": "065be897e1dca0",
+      "words": [
+        "ejercicios de cálculo lambda",
+        "práctica de términos lambda",
+        "escribir λ",
+        "botón λ",
+        "tecla barra invertida",
+        "término como lista citada",
+        "renombre de variable ligada",
+        "recorrido sugerido"
+      ],
+      "questions": ["¿cómo escribo la letra λ en las casillas?", "¿dónde practico la sintaxis del cálculo lambda?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-4.html#dificultad-1": {
+      "hash": "0d50465d88dc1c",
+      "words": [
+        "traducir scheme a término lambda",
+        "pregunta de parcial",
+        "qué λ liga cada variable",
+        "flechas de ligadura",
+        "interfaz de términos",
+        "constructores y selectores de términos",
+        "término bien formado",
+        "variable?",
+        "abstraccion?",
+        "aplicacion?",
+        "crea-abstraccion",
+        "termino?"
+      ],
+      "questions": [
+        "¿cómo paso una expresión de scheme a término lambda?",
+        "¿cómo reconozco un término bien formado en scheme?",
+        "¿qué λ liga esta variable?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-4.html#dificultad-2": {
+      "hash": "048f2c89d0d7ed",
+      "words": [
+        "renombrar cambia el significado",
+        "abstracción aplicada a otra abstracción",
+        "sustituir una abstracción",
+        "expandir or",
+        "or como let e if",
+        "switch a cond",
+        "traducir programas como datos",
+        "expansion-de-or",
+        "let",
+        "if",
+        "cond",
+        "switch"
+      ],
+      "questions": [
+        "¿cambia el significado si renombro una variable?",
+        "¿cómo escribo or con let e if?",
+        "¿cómo traduzco un switch a cond?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-4.html#dificultad-3": {
+      "hash": "1bfbf3d60db9cc",
+      "words": [
+        "cuasicita anidada",
+        "quasiquote dentro de quasiquote",
+        "programa que arma programas",
+        "generar código como dato",
+        "llamada currificada",
+        "aplicar de a un argumento",
+        "currificar llamadas",
+        "quasiquote",
+        "unquote",
+        "coma",
+        "expansion-de-or",
+        "llamada-currificada"
+      ],
+      "questions": [
+        "¿qué pasa con una cuasicita dentro de otra?",
+        "¿cómo convierto (f a b c) en (((f a) b) c)?",
+        "¿cómo armo una definición como lista con quasiquote?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-5.html": {
+      "hash": "1867d7711e47ed",
+      "words": [
+        "ejercicios de reducción",
+        "práctica de beta reducción",
+        "ejercicios de forma normal",
+        "escribir λ",
+        "botón λ",
+        "resolver a mano",
+        "recorrido sugerido",
+        "grafo de reducción"
+      ],
+      "questions": ["¿dónde practico la reducción beta?", "¿cómo escribo un término como respuesta?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-5.html#dificultad-1": {
+      "hash": "10a37d13c55173",
+      "words": [
+        "combinador",
+        "término cerrado",
+        "combinador por ecuación",
+        "identidad",
+        "combinador k",
+        "combinador i",
+        "λx.λy.x",
+        "encontrar un término que cumpla"
+      ],
+      "questions": ["¿cómo encuentro un combinador que cumpla una ecuación?", "¿qué es el combinador k?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-5.html#dificultad-2": {
+      "hash": "095a28c694cfec",
+      "words": [
+        "aplicar una abstracción a su variable",
+        "términos convertibles",
+        "beta equivalencia",
+        "igualdad de términos",
+        "grafo de reducción",
+        "sucesores de un nodo",
+        "qué estrategia da cada flecha",
+        "par codificado",
+        "omega",
+        "forma normal común"
+      ],
+      "questions": [
+        "¿cuándo dos términos lambda son convertibles?",
+        "¿cómo dibujo el grafo de reducción de un término?",
+        "¿qué da (λx.m x) en un paso?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-5.html#dificultad-3": {
+      "hash": "01215fa0dad9aa",
+      "words": [
+        "árbol de una expresión",
+        "contar nodos",
+        "modelo de sustitución hasta el final",
+        "expresiones intermedias",
+        "reemplazo ingenuo",
+        "lambda anidada con el mismo parámetro",
+        "trabajo en pareja"
+      ],
+      "questions": [
+        "¿cómo sigo paso a paso una lambda dentro de otra con el mismo parámetro?",
+        "¿qué pasa si reemplazo también la x de la lambda de adentro?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-6.html": {
+      "hash": "0bcfa0b3f6b3b4",
+      "words": [
+        "ejercicios de codificación",
+        "práctica numerales de church",
+        "disyunción de booleanos",
+        "igualdad de booleanos",
+        "par que responde mensajes",
+        "como-booleano",
+        "como-natural",
+        "convertir a valores de scheme",
+        "demorar ramas del si",
+        "escribir λ"
+      ],
+      "questions": [
+        "¿dónde practico codificar datos con funciones?",
+        "¿cómo pruebo un booleano o un numeral codificado en scheme?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-6.html#dificultad-1": {
+      "hash": "17c0ac085d5f39",
+      "words": [
+        "o con booleanos de church",
+        "disyunción codificada",
+        "igualdad de booleanos",
+        "tabla de verdad en lambda",
+        "verdadero y falso como funciones",
+        "booleanos de church",
+        "church booleans",
+        "reducir paso a paso en orden normal",
+        "par codificado derecha",
+        "booleanos-iguales?",
+        "como-booleano",
+        "letra λ en la casilla"
+      ],
+      "questions": [
+        "¿cómo escribo el o lógico con booleanos codificados como funciones?",
+        "¿cómo reduzco (o falso verdadero) en cálculo lambda paso a paso?",
+        "¿cómo saco la derecha de un par codificado en lambda?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-6.html#dificultad-2": {
+      "hash": "0a3ba5e5628b38",
+      "words": [
+        "leyes de los pares en lambda",
+        "contrato de car y cdr",
+        "par codificado con funciones",
+        "función sin currificar con un par",
+        "conjunción de una terna",
+        "tuplas en cálculo lambda",
+        "church pairs",
+        "par que responde mensajes",
+        "message passing",
+        "y-de-un-par",
+        "o-de-un-par",
+        "izquierda",
+        "derecha",
+        "convertibles"
+      ],
+      "questions": [
+        "¿la codificación de pares en lambda cumple las leyes de car y cdr?",
+        "¿cómo recibe una función dos argumentos dentro de un par codificado?",
+        "¿cómo hago un par que responde a mensajes con símbolos?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-6.html#dificultad-3": {
+      "hash": "148e56e30811d3",
+      "words": [
+        "multiplicar numerales de church",
+        "potencia de numerales",
+        "predecesor de church",
+        "resta de numerales",
+        "aritmética en cálculo lambda",
+        "church numerals",
+        "numerales de church",
+        "contar con pares anterior actual",
+        "producto",
+        "potencia",
+        "predecesor",
+        "como-natural",
+        "sucesor"
+      ],
+      "questions": [
+        "¿cómo multiplico numerales de church?",
+        "¿cómo se calcula el predecesor de un numeral de church?",
+        "¿cómo resto numerales de church en scheme?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-7.html": {
+      "hash": "0a065ee9396235",
+      "words": [
+        "ejercicios de recursión sin nombres",
+        "ejercicios combinador y",
+        "práctica combinador z",
+        "escribir λ con barra invertida",
+        "botón λ",
+        "fila que no termina",
+        "no-termina",
+        "término con la misma forma normal"
+      ],
+      "questions": ["¿dónde hay ejercicios del combinador y?", "¿cómo escribo la letra λ en una tabla?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-7.html#dificultad-2": {
+      "hash": "14a4ad3d9b2627",
+      "words": [
+        "predecir autoaplicación",
+        "let rec a término",
+        "declaración recursiva a lambda",
+        "factorial de 3 con y",
+        "reducción de y f paso a paso",
+        "identidad del punto fijo",
+        "igualdad de listas codificadas",
+        "listas-iguales?",
+        "recursión con z",
+        "no-termina",
+        "combinador-y",
+        "eternidad"
+      ],
+      "questions": [
+        "¿cómo convierto let rec en un término con el combinador y?",
+        "¿cómo reduzco el factorial de 3 con y paso a paso?",
+        "¿cómo comparo listas codificadas usando el combinador z?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-7.html#dificultad-3": {
+      "hash": "1eed963fe1a778",
+      "words": [
+        "factorial sin define",
+        "map sin nombre",
+        "map anónimo",
+        "una sola expresión sin letrec",
+        "recursión mutua sin nombres",
+        "par e impar sin define",
+        "procedimiento que se recibe a sí mismo",
+        "mapeo-anonimo",
+        "predicados-de-paridad",
+        "even? odd? sin usar",
+        "mutual recursion"
+      ],
+      "questions": [
+        "¿cómo calculo el factorial de 10 sin define ni letrec?",
+        "¿cómo escribo map sin que se nombre a sí misma?",
+        "¿cómo hago recursión mutua par? e impar? sin nombres?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-8.html": {
+      "hash": "1efae9fe5e8873",
+      "words": [
+        "ejercicios de inducción",
+        "ejercicios de demostraciones",
+        "práctica prueba por inducción",
+        "demostraciones guiadas",
+        "elegir justificación o no vale",
+        "testigos",
+        "concatenar neutro y asociativa",
+        "iguales? especificación"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios de demostración por inducción?",
+        "¿cómo se resuelven los ejercicios de demostraciones guiadas?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-8.html#dificultad-1": {
+      "hash": "0205806ede8d04",
+      "words": [
+        "largo de copias",
+        "por qué cdr llega a la lista vacía",
+        "doble por sumas",
+        "producto por sumas",
+        "suma por sucesor",
+        "cuadrado iterado",
+        "pertenece a conjunto agregado",
+        "componer es asociativo",
+        "copias",
+        "agregado",
+        "pertenece?",
+        "conjunto-de-elementos"
+      ],
+      "questions": [
+        "¿cómo demuestro que (largo (copias x n)) es n?",
+        "¿cómo demuestro por inducción que producto-por-sumas multiplica?",
+        "¿cómo demuestro propiedades de pertenencia a un conjunto?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-8.html#dificultad-2": {
+      "hash": "1ec2a4b631bdde",
+      "words": [
+        "concatenación asociativa",
+        "lista vacía neutra",
+        "append asociativo",
+        "concatenación de lenguajes",
+        "distributiva sobre la unión",
+        "iguales? equivale a equal?",
+        "cantidad de cons de concatenar",
+        "concatenada",
+        "iguales?",
+        "lenguaje-concatenado",
+        "union",
+        "pertenece"
+      ],
+      "questions": [
+        "¿cómo demuestro que append es asociativo?",
+        "¿cómo demuestro que iguales? da lo mismo que equal?",
+        "¿cuántos cons hace concatenar dos listas?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-8.html#dificultad-3": {
+      "hash": "0012e115c78cf5",
+      "words": [
+        "fold left y fold right",
+        "plegar izquierda con reversa",
+        "leyes de unión e intersección",
+        "retículo de conjuntos",
+        "conmutativa asociativa distributiva",
+        "cardinal de la unión",
+        "subconjunto y diferencia",
+        "mínimo de un conjunto",
+        "plegar-izquierda",
+        "plegar-derecha",
+        "con-ultimo",
+        "subconjunto?",
+        "conjuntos-iguales?"
+      ],
+      "questions": [
+        "¿cómo demuestro que foldl es foldr sobre la lista invertida?",
+        "¿cómo demuestro las leyes de unión e intersección de conjuntos?",
+        "¿cómo demuestro que el cardinal de la unión más la intersección es la suma?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-1.html": {
+      "hash": "07bf7d1cc39679",
+      "words": [
+        "cuándo se calculan los argumentos",
+        "orden aplicativo",
+        "orden normal",
+        "paso por valor",
+        "paso por nombre",
+        "call by value",
+        "call by name",
+        "evaluation order",
+        "modelo de sustitución",
+        "cálculo que no termina",
+        "⊥ fondo",
+        "formas especiales",
+        "por qué if no es un procedimiento"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre orden aplicativo y orden normal?",
+        "¿en qué orden evalúa scheme los argumentos?",
+        "¿por qué if y and no pueden ser procedimientos?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-1.html#dos-ordenes-para-la-misma-regla": {
+      "hash": "066f567ecc84f6",
+      "words": [
+        "orden aplicativo",
+        "orden normal",
+        "paso por valor",
+        "paso por nombre",
+        "call by value",
+        "call by name",
+        "argumentos de adentro hacia afuera",
+        "calcular un argumento dos veces",
+        "contar evaluaciones",
+        "traza de la evaluación",
+        "argumento sin calcular",
+        "procedimiento sin argumentos",
+        "cuadrado",
+        "primero"
+      ],
+      "questions": [
+        "¿cuántas veces se calcula un argumento en orden normal?",
+        "¿dan el mismo valor el orden aplicativo y el normal?",
+        "¿cómo se escribe la traza de una llamada en cada orden?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-1.html#estrictas-e-indulgentes": {
+      "hash": "0af90ae35cc617",
+      "words": [
+        "función estricta",
+        "función indulgente",
+        "no estricta",
+        "strict",
+        "non-strict",
+        "formas especiales",
+        "por qué if no es un procedimiento",
+        "evaluación en cortocircuito",
+        "short-circuit",
+        "and",
+        "or",
+        "if",
+        "cond",
+        "división por cero",
+        "(/ 1 0)"
+      ],
+      "questions": [
+        "¿qué es una función estricta?",
+        "¿por qué and no evalúa el segundo operando?",
+        "¿por qué if, cond, and y or son formas especiales?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-1.html#lo-que-viene": {
+      "hash": "03d615f6bbe9a3",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-1.html#un-calculo-que-no-termina": {
+      "hash": "10f8b0f58f8e2f",
+      "words": [
+        "programa que no termina",
+        "bucle infinito",
+        "recursión infinita",
+        "⊥ fondo",
+        "bottom",
+        "no-termina",
+        "función parcial",
+        "recursión que no es natural",
+        "buscar siguiendo la lista como un mapa",
+        "k-esimo",
+        "mcd",
+        "terminación",
+        "remainder",
+        "car de la lista vacía"
+      ],
+      "questions": [
+        "¿qué valor tiene un cálculo que no termina?",
+        "¿qué significa el símbolo ⊥?",
+        "¿cómo sé si una recursión termina?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-2.html": {
+      "hash": "1499733b8e6c61",
+      "words": [
+        "evaluación perezosa",
+        "lazy evaluation",
+        "evaluación por necesidad",
+        "call by need",
+        "demorar un cálculo",
+        "promesa",
+        "delay",
+        "force",
+        "calcular una sola vez",
+        "memoización",
+        "lista infinita",
+        "datos definidos a partir de sí mismos",
+        "evaluación ansiosa",
+        "eager evaluation"
+      ],
+      "questions": [
+        "¿para qué sirven delay y force?",
+        "¿qué es la evaluación perezosa?",
+        "¿cómo se define una lista que se usa a sí misma?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-2.html#datos-definidos-a-partir-de-si-mismos": {
+      "hash": "06c5362ba61477",
+      "words": [
+        "lista infinita",
+        "naturales infinitos",
+        "dato recursivo",
+        "definición recursiva de un dato",
+        "datos definidos a partir de sí mismos",
+        "evaluación perezosa",
+        "evaluación ansiosa",
+        "lazy vs eager",
+        "mapa-flujo",
+        "primeros",
+        "cola",
+        "sucesor",
+        "delay",
+        "force",
+        "map sobre lista infinita"
+      ],
+      "questions": [
+        "¿cómo se define la lista de todos los naturales?",
+        "¿puede una lista usarse en su propia definición?",
+        "¿por qué con evaluación ansiosa la definición no termina?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-2.html#lo-que-viene": {
+      "hash": "0d8cba5a136213",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-2.html#promesas": {
+      "hash": "19e91ce4762f9b",
+      "words": [
+        "guardar un cálculo para después",
+        "promesa",
+        "promise",
+        "delay",
+        "force",
+        "delay es forma especial",
+        "calcular una sola vez",
+        "valor guardado",
+        "#<<promise>>",
+        "#<promise>",
+        "lista que se contiene a sí misma",
+        "lambda sin argumentos",
+        "thunk",
+        "number->string",
+        "string-length"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre delay y force?",
+        "¿por qué delay tiene que ser una forma especial?",
+        "¿qué muestra el intérprete cuando el valor es una promesa?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-2.html#una-promesa-se-cumple-una-vez": {
+      "hash": "00b4f2a6a84b4a",
+      "words": [
+        "promesa se calcula una vez",
+        "memoización",
+        "memoization",
+        "llamada por necesidad",
+        "call by need",
+        "no repetir cálculos",
+        "fibonacci como lista infinita",
+        "fibonacci exponencial",
+        "fibonacci lineal",
+        "lambda sin argumentos vs delay",
+        "sumar-flujos",
+        "elemento",
+        "compartir un valor",
+        "force"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre demorar con lambda y con delay?",
+        "¿por qué el fibonacci con promesas es más rápido?",
+        "¿cuántas veces se calcula una promesa?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html": {
+      "hash": "1eccb5509aedee",
+      "words": [
+        "listas infinitas",
+        "flujo",
+        "stream",
+        "lazy list",
+        "lista perezosa",
+        "par con la cola demorada",
+        "(cons a (delay resto))",
+        "sin caso base",
+        "múltiplos de 3 infinitos",
+        "primeros elementos de una lista infinita",
+        "delay",
+        "force",
+        "sicp 3.5"
+      ],
+      "questions": [
+        "¿qué es un flujo?",
+        "¿cómo hago una lista que no termina?",
+        "¿cómo pido los primeros cinco elementos sin calcular los demás?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#flujos-definidos-a-partir-de-si-mismos": {
+      "hash": "07afa832981a03",
+      "words": [
+        "flujo que se usa a sí mismo",
+        "definición implícita de flujos",
+        "sumar-flujos",
+        "sumar dos flujos",
+        "naturales como suma de unos",
+        "potencias de 2",
+        "pares infinitos",
+        "doses",
+        "enteros sin tope",
+        "implicit streams",
+        "delay"
+      ],
+      "questions": [
+        "¿cómo defino las potencias de 2 como flujo?",
+        "¿cómo sumo dos flujos elemento a elemento?",
+        "¿por qué funciona un flujo definido a partir de sí mismo?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#hasta-la-primera-solucion": {
+      "hash": "111237102ce462",
+      "words": [
+        "solo la primera solución",
+        "ocho reinas perezosas",
+        "n reinas",
+        "lista de éxitos como flujo",
+        "búsqueda perezosa",
+        "flujo que puede terminar",
+        "flujo-de-lista",
+        "concatenado-diferido",
+        "mapeo-aplanado-flujo",
+        "flatmap perezoso",
+        "colocaciones-perezosas",
+        "reinas-perezosas"
+      ],
+      "questions": [
+        "¿cómo calculo solo la primera solución de las reinas?",
+        "¿cómo hago un mapeo aplanado sobre flujos?",
+        "¿cómo evito construir todas las soluciones?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#la-criba-de-eratostenes": {
+      "hash": "050191e5b8b8bd",
+      "words": [
+        "criba de eratóstenes",
+        "sieve of eratosthenes",
+        "números primos infinitos",
+        "flujo de primos",
+        "tachar múltiplos",
+        "sin-multiplos",
+        "criba",
+        "primeros-mientras",
+        "take-while",
+        "primo?",
+        "remainder",
+        "centésimo primo",
+        "list-ref"
+      ],
+      "questions": [
+        "¿cómo calculo todos los números primos?",
+        "¿cómo se escribe la criba de eratóstenes con flujos?",
+        "¿cómo tomo elementos de un flujo mientras cumplan una condición?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#la-funcion-de-ackermann-fila-por-fila": {
+      "hash": "0a651d88e1b264",
+      "words": [
+        "función de ackermann",
+        "ackermann",
+        "flujo de flujos",
+        "evitar repetir cálculos",
+        "fila calculada a partir de la anterior",
+        "recursión que crece muy rápido",
+        "lista infinita de listas infinitas",
+        "fila-siguiente",
+        "mapa-flujo",
+        "naturales-desde",
+        "elemento",
+        "delay",
+        "force"
+      ],
+      "questions": [
+        "¿cómo calculo la función de ackermann sin repetir llamadas?",
+        "¿cómo armo un flujo cuyos elementos son flujos?",
+        "¿por qué ackermann hace tantas llamadas?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#lo-que-viene": {
+      "hash": "0aa1289380a204",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#los-factoriales": {
+      "hash": "06368c4fe84805",
+      "words": [
+        "flujo de factoriales",
+        "factorial infinito",
+        "multiplicar-flujos",
+        "multiplicar dos flujos",
+        "factoriales a partir de sí mismos",
+        "no repetir multiplicaciones",
+        "contar multiplicaciones",
+        "naturales-desde",
+        "factorial recursivo"
+      ],
+      "questions": [
+        "¿cómo se escriben los factoriales como flujo?",
+        "¿por qué el flujo de factoriales hace menos multiplicaciones?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#para-ir-mas-lejos": {
+      "hash": "191effd8773bdf",
+      "words": [
+        "ejemplos optativos de flujos",
+        "lectura opcional",
+        "más sobre flujos",
+        "flujos avanzados",
+        "ocho reinas con flujos",
+        "primera solución con flujos"
+      ],
+      "questions": ["¿qué ejemplos optativos tiene la sección de flujos?"]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#un-par-con-la-cola-demorada": {
+      "hash": "1191ed7b9ab4dd",
+      "words": [
+        "selectores de flujos",
+        "cabeza",
+        "cola",
+        "primeros",
+        "elemento",
+        "mapa-flujo",
+        "naturales-desde",
+        "unos",
+        "map sobre un flujo",
+        "lista que se contiene a sí misma",
+        "elemento en la posición n",
+        "stream-car",
+        "stream-cdr",
+        "delay",
+        "force"
+      ],
+      "questions": [
+        "¿cómo tomo los primeros n elementos de un flujo?",
+        "¿por qué (define unos (cons 1 unos)) da error?",
+        "¿cómo aplico una función a cada elemento de un flujo?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#un-turnero-sin-numeros": {
+      "hash": "182b0afd83e1a7",
+      "words": [
+        "turnos de guardia",
+        "repetir una lista sin fin",
+        "ciclo",
+        "lista circular",
+        "cycle",
+        "emparejar-flujos",
+        "zip",
+        "filtrar un flujo",
+        "de-fin-de-semana",
+        "buscar en un flujo",
+        "flujo de pares",
+        "let con nombre",
+        "memq"
+      ],
+      "questions": [
+        "¿cómo repito los elementos de una lista para siempre?",
+        "¿cómo emparejo dos flujos posición por posición?",
+        "¿cómo filtro un flujo infinito?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3.html#una-secuencia-como-funcion-de-la-posicion": {
+      "hash": "02f7dbb87cc65f",
+      "words": [
+        "secuencia como función",
+        "función de la posición",
+        "sucesión infinita sin guardarla",
+        "enumerar una sucesión",
+        "primeros-de-secuencia",
+        "resto-de-secuencia",
+        "antepuesta",
+        "mapa-de-secuencia",
+        "composición",
+        "primo-en",
+        "acceso directo a la posición n",
+        "no comparte lo calculado"
+      ],
+      "questions": [
+        "¿cómo represento una sucesión infinita con una función?",
+        "¿qué diferencia hay entre un flujo y una función de la posición?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4.html": {
+      "hash": "1cba7769a3fc92",
+      "words": [
+        "cálculo lambda",
+        "lambda calculus",
+        "alonzo church",
+        "funciones sin nombre",
+        "función anónima",
+        "teoría de funciones",
+        "qué se puede calcular",
+        "término",
+        "variable libre",
+        "variable ligada",
+        "sustitución",
+        "lambda"
+      ],
+      "questions": [
+        "¿qué es el cálculo lambda?",
+        "¿de dónde viene la lambda de scheme?",
+        "¿qué relación hay entre el cálculo lambda y los lenguajes funcionales?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4.html#la-captura": {
+      "hash": "0dc1afeebe276e",
+      "words": [
+        "captura de variables",
+        "variable capturada",
+        "choque de nombres",
+        "renombre alfa",
+        "conversión alfa",
+        "alpha conversion",
+        "α",
+        "sustitución que evita captura",
+        "capture-avoiding substitution",
+        "alcance léxico",
+        "expandir or con lambda"
+      ],
+      "questions": [
+        "¿qué es la captura de una variable?",
+        "¿por qué hay que renombrar antes de sustituir?",
+        "¿qué es la conversión alfa?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4.html#libres-y-ligadas": {
+      "hash": "16ae10951e5749",
+      "words": [
+        "variable libre",
+        "variable ligada",
+        "free variable",
+        "bound variable",
+        "alcance",
+        "scope",
+        "sitio de ligadura",
+        "término cerrado",
+        "combinador",
+        "sombra de variables",
+        "renombrar variable ligada",
+        "sumatoria"
+      ],
+      "questions": [
+        "¿cuándo una variable está libre en un término lambda?",
+        "¿qué es un combinador?",
+        "¿a qué λ pertenece una variable?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4.html#lo-que-viene": {
+      "hash": "19de14a14d7641",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4.html#sustituir-sin-capturar": {
+      "hash": "1339bac249e3ec",
+      "words": [
+        "sustitución",
+        "substitution",
+        "[n/x]m",
+        "reemplazar una variable",
+        "seis reglas de sustitución",
+        "nombre nuevo",
+        "regla de aplicación",
+        "modelo de sustitución",
+        "sustitución paso a paso",
+        "parámetro por argumento"
+      ],
+      "questions": [
+        "¿cómo se hace una sustitución en el cálculo lambda?",
+        "¿qué significa [n/x]m?",
+        "¿cuáles son las reglas de la sustitución?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4.html#tres-clases-de-terminos": {
+      "hash": "108fb9231358a8",
+      "words": [
+        "sintaxis del cálculo lambda",
+        "gramática de términos",
+        "variable abstracción aplicación",
+        "término lambda",
+        "λ",
+        "lambda term",
+        "árbol de un término",
+        "operador y operando",
+        "paréntesis de la aplicación",
+        "abreviaturas",
+        "término como lista",
+        "'(λ x x)"
+      ],
+      "questions": [
+        "¿qué es un término del cálculo lambda?",
+        "¿cómo escribo un término lambda en scheme?",
+        "¿por qué (x y z) no es un término?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4.html#varios-parametros-y-let": {
+      "hash": "124f571112a699",
+      "words": [
+        "varios parámetros",
+        "currificación",
+        "currying",
+        "función que devuelve una función",
+        "haskell curry",
+        "schönfinkel",
+        "let como lambda",
+        "let es una abstracción aplicada",
+        "aplicar de a un argumento",
+        "let",
+        "lambda",
+        "donde de la matemática"
+      ],
+      "questions": [
+        "¿cómo escribo una función de dos argumentos en el cálculo lambda?",
+        "¿cómo se traduce un let a lambda?",
+        "¿qué es currificar?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-5.html": {
+      "hash": "111653d47404e8",
+      "words": [
+        "reducción",
+        "reducir términos lambda",
+        "calcular con el cálculo lambda",
+        "regla beta",
+        "forma normal",
+        "estrategia de reducción",
+        "orden normal",
+        "orden aplicativo",
+        "β",
+        "beta reduction",
+        "el orden no cambia el resultado"
+      ],
+      "questions": [
+        "¿cómo se calcula en el cálculo lambda?",
+        "¿qué es reducir un término lambda?",
+        "¿el orden de reducción cambia el resultado?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-5.html#estrategias-de-reduccion": {
+      "hash": "01216aaa70fcda",
+      "words": [
+        "orden normal",
+        "orden aplicativo",
+        "normal order",
+        "applicative order",
+        "redex de más afuera a la izquierda",
+        "redex de más adentro",
+        "qué redex reducir primero",
+        "función constante con omega",
+        "imitar el orden normal",
+        "lambda sin parámetros",
+        "call by name",
+        "call by value"
+      ],
+      "questions": [
+        "¿cuál es la diferencia entre orden normal y orden aplicativo?",
+        "¿qué redex se reduce primero?",
+        "¿por qué un orden termina y el otro no?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-5.html#la-regla-β": {
+      "hash": "0c3d53dcbb7c11",
+      "words": [
+        "regla beta",
+        "beta reducción",
+        "β",
+        "→β",
+        "aplicar una abstracción",
+        "argumento en lugar del parámetro",
+        "argumento nominal y efectivo",
+        "modelo de sustitución",
+        "un paso de reducción",
+        "constantes numéricas",
+        "reemplazo ingenuo",
+        "lambda"
+      ],
+      "questions": [
+        "¿qué es la regla beta?",
+        "¿cómo se reduce una aplicación de una lambda?",
+        "¿qué diferencia hay entre la flecha y el igual en el cálculo lambda?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-5.html#lo-que-viene": {
+      "hash": "160e1f9cf31467",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-5.html#redex-y-forma-normal": {
+      "hash": "04c516d0e81d1d",
+      "words": [
+        "redex",
+        "reducible expression",
+        "forma normal",
+        "normal form",
+        "término sin redex",
+        "omega",
+        "ω",
+        "autoaplicación",
+        "(x x)",
+        "reducción que no termina",
+        "término sin forma normal",
+        "⊥",
+        "detener"
+      ],
+      "questions": [
+        "¿qué es un redex?",
+        "¿cuándo un término está en forma normal?",
+        "¿todo término lambda tiene forma normal?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-5.html#una-sola-forma-normal": {
+      "hash": "1946ca97e8e8e1",
+      "words": [
+        "church-rosser",
+        "teorema de church-rosser",
+        "confluencia",
+        "propiedad del diamante",
+        "forma normal única",
+        "grafo de reducción",
+        "teorema de normalización",
+        "↠",
+        "consistencia del cálculo",
+        "reescritura",
+        "el orden no cambia el valor"
+      ],
+      "questions": [
+        "¿la forma normal es única?",
+        "¿qué dice el teorema de church-rosser?",
+        "¿qué es el grafo de reducción de un término?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6.html": {
+      "hash": "10b8325c27f98e",
+      "words": [
+        "codificación de church",
+        "church encoding",
+        "datos hechos de funciones",
+        "representar datos con lambdas",
+        "booleanos con funciones",
+        "pares con funciones",
+        "números con funciones",
+        "el cálculo lambda alcanza",
+        "dato definido por su uso"
+      ],
+      "questions": [
+        "¿cómo hay datos si el cálculo lambda solo tiene funciones?",
+        "¿se pueden representar booleanos y números con lambdas?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6.html#booleanos-que-eligen": {
+      "hash": "1ecd1a8e1b3836",
+      "words": [
+        "booleanos de church",
+        "verdadero y falso como funciones",
+        "true false lambda",
+        "if con funciones",
+        "si entonces si no",
+        "negación codificada",
+        "conjunción codificada",
+        "not and en cálculo lambda",
+        "tabla de verdad por reducción",
+        "demostrar reduciendo",
+        "λx.λy.x"
+      ],
+      "questions": [
+        "¿cómo se escribe verdadero y falso en el cálculo lambda?",
+        "¿cómo se hace un if sin if?",
+        "¿cómo demuestro que not cumple su tabla de verdad?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6.html#las-codificaciones-en-una-tabla": {
+      "hash": "047d3417bbf146",
+      "words": [
+        "tabla de codificaciones",
+        "true false not and cons",
+        "sucesor",
+        "suma",
+        "cero",
+        "tipo de un numeral de church",
+        "(a -> a) -> a -> a",
+        "data en haskell",
+        "datatype en ml",
+        "tipos declarados",
+        "codificación en haskell"
+      ],
+      "questions": [
+        "¿qué término corresponde a cada dato codificado?",
+        "¿qué tipo tiene un numeral de church en haskell?",
+        "¿por qué haskell y ml no necesitan codificar datos?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6.html#lo-que-viene": {
+      "hash": "0ffa7eb40e5f38",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6.html#numeros-que-repiten": {
+      "hash": "0a488b0aa41e9f",
+      "words": [
+        "numerales de church",
+        "church numerals",
+        "número como repetición",
+        "aplicar f n veces",
+        "sumar numerales",
+        "suma de church",
+        "convertir numeral a número",
+        "repetida",
+        "contar aplicaciones",
+        "string-append",
+        "λf.λx.(f (f x))"
+      ],
+      "questions": [
+        "¿cómo se representa un número en el cálculo lambda?",
+        "¿cómo sumo dos numerales de church?",
+        "¿cómo sé qué número es un numeral de church?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6.html#otra-manera-de-contar": {
+      "hash": "0a5ec6bfbc97d7",
+      "words": [
+        "naturales con pares",
+        "naturales de maclennan",
+        "cero y sucesor",
+        "predecesor",
+        "es cero",
+        "recursión con naturales codificados",
+        "si que calcula las dos ramas",
+        "demorar ramas",
+        "lambda sin parámetros",
+        "recursión que no termina"
+      ],
+      "questions": [
+        "¿cómo se calcula el predecesor de un número codificado?",
+        "¿por qué no termina mi recursión con el si codificado?",
+        "¿hay otra codificación de los naturales además de church?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6.html#pares-hechos-de-funciones": {
+      "hash": "111396d4aac814",
+      "words": [
+        "par como función",
+        "pares de church",
+        "cons car cdr con lambdas",
+        "pares procedurales",
+        "par izquierda derecha",
+        "selector como booleano",
+        "leyes del par",
+        "cons primero resto",
+        "pair left right",
+        "par",
+        "izquierda",
+        "derecha"
+      ],
+      "questions": [
+        "¿cómo hago un par solo con funciones?",
+        "¿cómo saco la primera componente de un par codificado?",
+        "¿cómo demuestro las leyes del par reduciendo?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html": {
+      "hash": "1542e39b21c357",
+      "words": [
+        "recursión sin define",
+        "función que se llama sin nombre",
+        "recursión anónima",
+        "anonymous recursion",
+        "combinador y",
+        "combinador z",
+        "punto fijo",
+        "fixed point combinator",
+        "y combinator",
+        "autoaplicación",
+        "the little schemer capítulo 9",
+        "función que se recibe a sí misma"
+      ],
+      "questions": [
+        "¿cómo se hace recursión en el cálculo lambda si no hay nombres?",
+        "¿qué es el combinador y?",
+        "¿puede una función llamarse a sí misma sin tener nombre?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html#de-la-autoaplicacion-al-combinador": {
+      "hash": "078ec0ef03b735",
+      "words": [
+        "sacar la autoaplicación afuera",
+        "no termina en orden aplicativo",
+        "demorar con una lambda",
+        "expansión eta",
+        "reducción eta",
+        "eta expansion",
+        "η",
+        "(lambda (x) ((fabrica fabrica) x))",
+        "combinador y paso a paso",
+        "derivar el combinador y",
+        "bucle infinito al definir",
+        "no-termina"
+      ],
+      "questions": [
+        "¿por qué scheme no termina al sacar (fabrica fabrica) como argumento?",
+        "¿qué es la expansión eta y para qué sirve en scheme?",
+        "¿cómo se llega al combinador y desde largo?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html#el-combinador-y": {
+      "hash": "0644940b30d855",
+      "words": [
+        "combinador de punto fijo",
+        "y combinator",
+        "punto fijo de una función",
+        "(y f) = (f (y f))",
+        "haskell curry",
+        "factorial con y",
+        "funcional del factorial",
+        "let rec",
+        "combinador z",
+        "y no termina en orden aplicativo",
+        "versión de y para scheme",
+        "fixed point",
+        "z combinator"
+      ],
+      "questions": [
+        "¿qué es el combinador y y por qué da recursión?",
+        "¿por qué el combinador y no termina en scheme?",
+        "¿cómo se calcula el factorial con el combinador y en orden normal?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html#lo-que-viene": {
+      "hash": "012a4edd6f81a3",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html#los-combinadores-con-nombre": {
+      "hash": "002344b1e61f35",
+      "words": [
+        "combinadores ski",
+        "identidad i",
+        "constante k",
+        "combinador s",
+        "composición b",
+        "intercambiar argumentos c",
+        "duplicar argumento w",
+        "autoaplicación ω",
+        "ki falso",
+        "términos cerrados",
+        "lógica combinatoria",
+        "combinatory logic",
+        "schönfinkel",
+        "flip",
+        "compose"
+      ],
+      "questions": [
+        "¿qué son los combinadores s, k e i?",
+        "¿qué hacen los combinadores b, c y w?",
+        "¿cómo se arma la composición solo con s y k?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html#un-nombre-que-no-se-puede-reemplazar": {
+      "hash": "1346c8fc2a3938",
+      "words": [
+        "definición recursiva no es abreviatura",
+        "reemplazar un nombre por su definición",
+        "término infinito",
+        "nombre que se usa a sí mismo",
+        "largo de una lista recursivo",
+        "abreviaturas en cálculo lambda",
+        "define recursivo",
+        "largo",
+        "null?",
+        "cdr"
+      ],
+      "questions": [
+        "¿por qué no puedo reemplazar una función recursiva por su lambda?",
+        "¿por qué el cálculo lambda no tiene recursión por nombre?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html#una-torre-de-largos": {
+      "hash": "14c1640c69f8d3",
+      "words": [
+        "largo sin define",
+        "función que no termina nunca",
+        "eternidad",
+        "fábrica de largo",
+        "función que se pasa a sí misma",
+        "autoaplicación (f f)",
+        "largo-hasta-0",
+        "largo-hasta-1",
+        "fabrica-de-largo",
+        "largo-sin-nombre",
+        "omega",
+        "self-application",
+        "the little schemer"
+      ],
+      "questions": [
+        "¿cómo escribo largo de una lista sin que la función se nombre a sí misma?",
+        "¿qué es eternidad y para qué sirve?",
+        "¿cómo una función se pasa a sí misma como argumento para recursar?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7.html#y-θ-y-ω-con-el-orden-normal-imitado": {
+      "hash": "1ef881a978bd29",
+      "words": [
+        "imitar orden normal en scheme",
+        "argumento demorado",
+        "lambda sin parámetros",
+        "thunk",
+        "y-demorado",
+        "theta-demorado",
+        "combinador theta de turing",
+        "θ",
+        "ω",
+        "omega que no termina",
+        "y con promesas",
+        "delay",
+        "force",
+        "z",
+        "factorial con y en scheme"
+      ],
+      "questions": [
+        "¿cómo hago correr el combinador y en scheme sin que se cuelgue?",
+        "¿cómo se usa delay y force con el combinador y?",
+        "¿qué es el combinador theta?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html": {
+      "hash": "1578c180b27f20",
+      "words": [
+        "demostrar que una función recursiva es correcta",
+        "inducción matemática",
+        "inducción estructural",
+        "proof by induction",
+        "probar para todos los naturales",
+        "fichas de dominó",
+        "pensar en una capa",
+        "demostración vs pruebas",
+        "inducción sobre listas",
+        "concrete abstractions",
+        "largo",
+        "mapeo",
+        "factorial"
+      ],
+      "questions": [
+        "¿cómo demuestro que mi función recursiva funciona para todos los casos?",
+        "¿qué es la inducción estructural sobre listas?",
+        "¿por qué no alcanza con probar casos?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#cuando-la-demostracion-se-traba": {
+      "hash": "0306e586facb78",
+      "words": [
+        "la demostración no sale",
+        "generalizar el enunciado",
+        "demostrar algo más fuerte",
+        "inducción con acumulador",
+        "invariante",
+        "propiedad falsa",
+        "hipótesis demasiado débil",
+        "cota más ajustada",
+        "producto-por-factorial",
+        "strengthen the induction hypothesis"
+      ],
+      "questions": [
+        "¿qué hago si la demostración por inducción se traba?",
+        "¿cómo demuestro una función con acumulador por inducción?",
+        "¿por qué a veces conviene demostrar una propiedad más general?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#el-principio-de-induccion": {
+      "hash": "058dc510b171c2",
+      "words": [
+        "caso base",
+        "paso inductivo",
+        "hipótesis inductiva",
+        "principio de inducción",
+        "p(n-1) implica p(n)",
+        "de n a n+1",
+        "naturales como 0 o sucesor",
+        "demostración con forma de la función",
+        "induction hypothesis",
+        "base case",
+        "inductive step"
+      ],
+      "questions": [
+        "¿qué es la hipótesis inductiva?",
+        "¿cómo se arma una demostración por inducción con caso base y paso?",
+        "¿por qué la inducción prueba la propiedad para todos los naturales?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#induccion-sobre-listas": {
+      "hash": "15c2e2350bf487",
+      "words": [
+        "inducción estructural",
+        "structural induction",
+        "inducción sobre listas",
+        "caso lista vacía y cons",
+        "mapeo conserva el largo",
+        "cadena de igualdades",
+        "razonamiento ecuacional",
+        "largo",
+        "mapeo",
+        "plegar-derecha",
+        "cons",
+        "flujos no entran"
+      ],
+      "questions": [
+        "¿cómo se demuestra una propiedad para todas las listas?",
+        "¿cómo demuestro que map no cambia el largo de la lista?",
+        "¿la inducción sobre listas vale para flujos infinitos?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#la-induccion-puede-empezar-en-otro-numero": {
+      "hash": "007773bf672bc0",
+      "words": [
+        "caso base distinto de cero",
+        "inducción desde 5",
+        "inducción completa",
+        "inducción fuerte",
+        "strong induction",
+        "función que baja de a dos",
+        "función que divide a la mitad",
+        "2^n mayor que n^2",
+        "potencia-rapida",
+        "todos los menores que n"
+      ],
+      "questions": [
+        "¿puede la inducción empezar en un número distinto de 0?",
+        "¿qué es la inducción completa o fuerte?",
+        "¿cómo demuestro una función que se llama con n - 2 o con la mitad?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#las-demostraciones-guiadas": {
+      "hash": "19a5e104febbd8",
+      "words": [
+        "cómo se hace una demostración guiada",
+        "elegir la justificación de cada igualdad",
+        "no vale",
+        "testigos",
+        "propiedad ya probada",
+        "definición, hipótesis o aritmética",
+        "suma de potencias de 2",
+        "2^(n+1) - 1",
+        "fórmula cerrada",
+        "tabla de pasos de una demostración"
+      ],
+      "questions": [
+        "¿cómo se resuelven las demostraciones guiadas con tablas?",
+        "¿qué son los testigos en una demostración?",
+        "¿cómo demuestro que la suma de potencias de 2 es 2^(n+1) - 1?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#lo-que-viene": {
+      "hash": "1eb43b7b454d2d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#otras-estructuras": {
+      "hash": "0fe6d15e64544e",
+      "words": [
+        "inducción sobre árboles",
+        "inducción sobre términos lambda",
+        "inducción sobre dos listas",
+        "igualdad de flujos por posición",
+        "medida que decrece",
+        "demostrar que una función termina",
+        "terminación",
+        "razonamiento ecuacional en haskell",
+        "equational reasoning",
+        "largo de una concatenación",
+        "length ++",
+        "mezcla"
+      ],
+      "questions": [
+        "¿cómo se hace inducción sobre árboles binarios?",
+        "¿cómo demuestro que una función recursiva termina?",
+        "¿cómo se razona con ecuaciones en haskell?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#probar-no-es-demostrar": {
+      "hash": "02834d475c2aed",
+      "words": [
+        "tests no demuestran",
+        "diferencia entre probar y demostrar",
+        "casos finitos vs infinitos",
+        "polinomio de euler primos",
+        "k^2 + k + 41",
+        "1681",
+        "verificar no garantiza",
+        "testing vs proof",
+        "contraejemplo tras muchos casos",
+        "vale-hasta?"
+      ],
+      "questions": [
+        "¿por qué pasar todas las pruebas no demuestra que la función es correcta?",
+        "¿qué diferencia hay entre probar casos y demostrar?"
+      ]
+    },
+    "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8.html#una-demostracion-sobre-los-naturales": {
+      "hash": "1201f5cb77503c",
+      "words": [
+        "demostrar el factorial por inducción",
+        "inducción sobre n",
+        "cuadrado con sumas de impares",
+        "probar una propiedad hasta n",
+        "muchos casos no son demostración",
+        "hipótesis inductiva en la llamada recursiva",
+        "factorial",
+        "cuadrado-por-sumas",
+        "vale-hasta?",
+        "n!",
+        "induction on naturals"
+      ],
+      "questions": [
+        "¿cómo demuestro por inducción que factorial calcula n!?",
+        "¿cómo compruebo una propiedad para todos los naturales hasta n?",
+        "¿cómo se usa la hipótesis inductiva en la rama recursiva del if?"
       ]
     }
   }
