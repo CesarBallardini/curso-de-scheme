@@ -65,7 +65,7 @@ PORT ?= 5173
 .PHONY: help node-modules install format lint typecheck unit unit-hoot unit-racket ejemplos ejercicios test pureza parte-1 catalogo racket \
         bdd navegador hoot hoot-check docs docs-serve docs-preview libros libro-maclennan libro-simply-scheme \
         libro-tspl4 libro-htdp libro-little-schemer libro-concrete-abstractions libro-articulos libro-sicp libro-drawing-programs libro-michaelson libro-felleisen-flatt-pllc \
-        libro-rojas-lambda libro-barendregt-barendsen libro-call-by-need libro-tapl libro-tapl-5-2-scan libro-plai coverage mutation mutation-incremental bench bench-baseline check clean clean-all \
+        libro-rojas-lambda libro-barendregt-barendsen libro-call-by-need libro-tapl libro-tapl-5-2-scan libro-plai coverage mutation mutation-incremental bench bench-baseline check pre-commit-branch pr-check clean clean-all \
         asistente asistente-claves asistente-evaluar
 
 help: ## List the available targets
@@ -260,6 +260,22 @@ libro-tapl-5-2-scan: ## Pierce, TAPL section 5.2, from a scan with OCR (same con
 # runtime's hashes and the site last. The browser features (make bdd) are
 # left out: they take two minutes more, and CI runs them in the site workflow.
 check: lint typecheck test unit-racket pureza parte-1 catalogo racket hoot-check docs ## Everything that has to be green before a commit
+
+## --- Before a pull request -------------------------------------------------
+
+# No CI workflow runs pre-commit: pre-commit-branch runs it over every file
+# the branch changes against PR_BASE (committed, staged, unstaged or new;
+# deleted files left out). PR_BASE=origin/main compares against the remote's
+# main instead of the local one.
+PR_BASE ?= main
+
+pre-commit-branch: ## pre-commit over the files the branch changes against PR_BASE (default main)
+	@files="$$( { git diff --name-only --diff-filter=d "$$(git merge-base $(PR_BASE) HEAD)"; \
+	  git ls-files --others --exclude-standard; } | sort -u )"; \
+	if [ -z "$$files" ]; then echo "pre-commit-branch: no file changes against $(PR_BASE)"; \
+	else $(UV) pre-commit run --files $$files; fi
+
+pr-check: pre-commit-branch test docs ## Before a pull request: pre-commit-branch, test and docs
 
 ## --- Cleaning --------------------------------------------------------------
 
