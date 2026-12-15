@@ -3,8 +3,8 @@ prev:
   text: "6.2 Evaluación diferida"
   link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-2
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "6.4 Cálculo lambda: sintaxis"
+  link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4
 ---
 
 # 6.3 Flujos y listas infinitas

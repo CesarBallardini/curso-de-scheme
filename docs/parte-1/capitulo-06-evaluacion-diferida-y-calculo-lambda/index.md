@@ -95,8 +95,10 @@ página aparte para cada sección.
 - [6.3 Flujos y listas infinitas](./seccion-6-3.md): un flujo como `(cons a (delay resto))`, con
   sus selectores y `mapa-flujo`; un turnero sin números; la criba de Eratóstenes; flujos definidos
   a partir de sí mismos, como los factoriales; una secuencia como función de la posición.
-- 6.4 Cálculo lambda: sintaxis (en preparación): términos; variables libres y ligadas; sustitución
-  sin captura.
+- [6.4 Cálculo lambda: sintaxis](./seccion-6-4.md): variables, abstracciones y aplicaciones, en la
+  notación de la cátedra y como listas de Scheme; variables libres y ligadas; la sustitución con
+  las seis reglas, la captura y el renombre α; varios parámetros por currificación, y `let` como
+  abstracción aplicada.
 - 6.5 Reducción y formas normales (en preparación): la regla β; redex; estrategias normal y
   aplicativa; forma normal y Church-Rosser; el grafo de reducción.
 - 6.6 Codificar datos (en preparación): booleanos, pares y numerales de Church, como `lambda` de
