@@ -275,7 +275,10 @@ pre-commit-branch: ## pre-commit over the files the branch changes against PR_BA
 	if [ -z "$$files" ]; then echo "pre-commit-branch: no file changes against $(PR_BASE)"; \
 	else $(UV) pre-commit run --files $$files; fi
 
-pr-check: pre-commit-branch test docs ## Before a pull request: pre-commit-branch, test and docs
+# The Ejemplos workflow runs on main only, so pr-check runs its steps (lint,
+# typecheck, coverage in place of unit, unit-hoot, ejemplos, ejercicios,
+# unit-racket, racket) before a pull request, plus pre-commit-branch and docs.
+pr-check: pre-commit-branch lint typecheck coverage unit-hoot ejemplos ejercicios unit-racket racket docs ## Before a pull request: pre-commit-branch, the steps of the Ejemplos workflow (main only) and docs
 
 ## --- Cleaning --------------------------------------------------------------
 

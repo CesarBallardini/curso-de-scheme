@@ -7,12 +7,14 @@
 #
 # Every step is a make target: Node, Vitest and Hoot run in the Docker images
 # the Makefile pins, exactly as on a developer's machine.
+#
+# It runs on main only, after each merge, and on demand: a pull request does
+# not start it. Before opening one, make pr-check runs the same steps.
 name: Ejemplos
 
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
