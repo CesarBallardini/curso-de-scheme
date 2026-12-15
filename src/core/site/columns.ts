@@ -1,4 +1,4 @@
-// The two buttons that hide and show the side columns: the course's sidebar
+// The two buttons of the nav bar that hide and show the side columns: the course's sidebar
 // on the left and the page's outline on the right, so the text can use the
 // whole width of the window. The choice is kept per column and applies to
 // every page; a class on <html> is what the stylesheet reads.
@@ -32,6 +32,13 @@ export const COLUMNS: readonly Column[] = [
   },
 ];
 
+/** The column on a side. */
+export function columnOn(side: ColumnSide): Column {
+  const column = COLUMNS.find((c) => c.side === side);
+  if (column === undefined) throw new Error(`No column on the side ${side}`);
+  return column;
+}
+
 const HIDDEN = "oculta";
 const SHOWN = "visible";
 
@@ -48,11 +55,6 @@ export function isHidden(value: string | null): boolean {
 /** What the button says it does: hide the column while it is shown, show it while it is hidden. */
 export function buttonLabel(column: Column, hidden: boolean): string {
   return hidden ? column.showLabel : column.hideLabel;
-}
-
-/** The arrow points to the edge the column goes to when it hides, and away from it to bring it back. */
-export function buttonArrow(column: Column, hidden: boolean): "«" | "»" {
-  return (column.side === "izquierda") === hidden ? "»" : "«";
 }
 
 /**

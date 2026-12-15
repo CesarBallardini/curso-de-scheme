@@ -10,7 +10,7 @@ import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import { h } from "vue";
 import { createHootWorkerEvaluator } from "../../../src/adapters/hoot-worker/evaluator.ts";
-import BotonesColumnas from "./BotonesColumnas.vue";
+import BotonColumna from "./BotonColumna.vue";
 import DiagramaMermaid from "./DiagramaMermaid.vue";
 import EjecutorScheme from "./EjecutorScheme.vue";
 import EjecutorTerminos from "./EjecutorTerminos.vue";
@@ -24,8 +24,14 @@ import "./asistente.css";
 const theme: Theme = {
   extends: DefaultTheme,
   // The Layout outlives page changes: the buttons and the assistant's
-  // conversation stay while the student moves through the course.
-  Layout: () => h(DefaultTheme.Layout, null, { "layout-bottom": () => [h(BotonesColumnas), h(PreguntarAlCurso)] }),
+  // conversation stay while the student moves through the course. Each column
+  // button sits at the end of the nav bar nearest its column.
+  Layout: () =>
+    h(DefaultTheme.Layout, null, {
+      "nav-bar-content-before": () => h(BotonColumna, { lado: "izquierda" }),
+      "nav-bar-content-after": () => h(BotonColumna, { lado: "derecha" }),
+      "layout-bottom": () => h(PreguntarAlCurso),
+    }),
   enhanceApp({ app }) {
     app.component("EjecutorScheme", EjecutorScheme);
     app.component("EjecutorTerminos", EjecutorTerminos);

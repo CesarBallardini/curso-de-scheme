@@ -26,7 +26,7 @@ export default defineConfig({
     "Programación funcional con Scheme, para Paradigmas de Programación (UTN). Cada ejemplo se ejecuta en el navegador.",
   base: "/curso-de-scheme/",
   lastUpdated: false,
-  // The «« »» buttons' classes, on <html> before the first paint.
+  // The column buttons' classes, on <html> before the first paint.
   head: [["script", {}, earlyColumnsScript()]],
   markdown: {
     // VitePress types its renderer with its own copy of the markdown-it types.
