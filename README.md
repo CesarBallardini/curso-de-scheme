@@ -584,6 +584,8 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | `make asistente-evaluar s=DIR` | el acierto de la búsqueda del asistente sobre un conjunto de preguntas a ciegas |
 | `make libros` | regenera los libros de referencia (`libros/README.md`) |
 | `make check` | `lint`, `typecheck`, `test`, `unit-racket`, `pureza`, `parte-1`, `catalogo`, `racket`, `hoot-check` y `docs` |
+| `make pre-commit-branch` | los hooks de pre-commit sobre cada archivo que la rama cambia respecto de `main` (`PR_BASE=origin/main` compara con el remoto), con commit o sin él; ningún flujo de CI corre pre-commit |
+| `make pr-check` | antes de abrir un pull request: `pre-commit-branch`, `test` y `docs` |
 | `make clean`, `make clean-all` | borra lo generado; también `node_modules`, `.venv` y `reports/` |
 
 ## Verificación
