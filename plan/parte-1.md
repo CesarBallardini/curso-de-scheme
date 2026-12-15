@@ -3,9 +3,9 @@
 ## Próximo paso
 
 **Estado al 14/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
-secciones 6.1 a 6.4 y la herramienta de términos en `main` (la 6.4 en `673402f`); los botones de
-las columnas, ya en la barra de navegación, verificados en `feat/botones-columnas-en-la-barra`, a
-la espera del commit.
+secciones 6.1 a 6.4, la herramienta de términos y los botones de las columnas en la barra de
+navegación en `main` (`26f37fc`); la 6.5 escrita y verificada en `feat/seccion-6-5`, a la espera
+del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -28,8 +28,8 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Hecho (14/12/2026), a la espera del commit: los botones de las columnas en la barra de
-navegación** (pedido del autor), en `feat/botones-columnas-en-la-barra`, como en
+**Hecho (14/12/2026, `26f37fc`): los botones de las columnas en la barra de navegación** (pedido
+del autor), como en
 `power-grid-topology-optimization-course`. `BotonColumna.vue` (uno por lado) reemplaza a
 `BotonesColumnas.vue`: el izquierdo va en la ranura `nav-bar-content-before` de
 `DefaultTheme.Layout`, al principio del contenido de la barra, junto al borde de la barra lateral
@@ -38,12 +38,19 @@ navegación** (pedido del autor), en `feat/botones-columnas-en-la-barra`, como e
 llena mientras se ve), color de la barra, sin borde; con la columna oculta, `aria-pressed` y
 atenuado. Mismos anchos, misma memoria y mismo script de `config.mts`.
 
-**Siguiente: la 6.5** «Reducción y formas normales», con `.progreso/pedido-seccion.md` (N.M = 6.5,
-NN = 06), en `feat/seccion-6-5`. La 6.4 fija la interfaz de términos (`variable?`,
-`abstraccion?`, `aplicacion?`, `parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`,
-`crea-variable`, `nombre-de-variable`, `crea-abstraccion`, `crea-aplicacion`, `termino?`) y
-`texto-del-termino`; las seis reglas de la sustitución de FRSF se citan por número. El escenario
-`@todo` de 6-6-09 (`beta`) en `features/predecir.feature` lo ajusta y activa la 6.6.
+**Hecho (15/12/2026), a la espera del commit: la 6.5** «Reducción y formas normales», en
+`feat/seccion-6-5`, notas `.progreso/seccion-6-5.md` (`Done`): 3 ejemplos, 8 ejercicios (3 ★ y 5
+de práctica, todos tablas), 5 diagramas Mermaid y 1 DOT. Escribe un paso como
+$M \to_\beta N$ y la igualdad como $M = N$ (la cátedra usa «=» para los dos), e imita el orden
+normal en Scheme con `(lambda () …)`, sin `delay`, para que se lea sin la 6.2.
+
+**Siguiente, después del commit de la 6.5: la 6.6** «Codificar datos», con
+`.progreso/pedido-seccion.md` (N.M = 6.6, NN = 06), en `feat/seccion-6-6` (la crea el autor desde
+`main`). La 6.4 fija la interfaz de términos (`variable?`, `abstraccion?`, `aplicacion?`,
+`parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`, `crea-variable`, `nombre-de-variable`,
+`crea-abstraccion`, `crea-aplicacion`, `termino?`) y `texto-del-termino`; la 6.5, la notación
+$\to_\beta$ y $=$ y el orden normal. El escenario `@todo` de 6-6-09 (`beta`) en
+`features/predecir.feature` lo ajusta y activa la 6.6.
 
 ## Marco
 
@@ -863,6 +870,22 @@ cuyos catálogos ya se cerraron, están solo aquí.
       primera aparición libre; los índices de De Bruijn cuentan desde 0 y la λ pierde su parámetro
       (tipo de firma `termino-sin-nombres`); `con-nombres-unicos` renombra con `v1`, `v2`, … y
       supone 3.9.
+    - 6.5: el texto escribe un paso como $M \to_\beta N$ y la igualdad como $M = N$ (la cátedra usa
+      «=» para los dos); los números son constantes y `(+ x 5)` abrevia `((+ x) 5)`, como en las
+      tablas; el redex de más afuera a la izquierda es el de la λ más a la izquierda, como dice la
+      cátedra, y el aplicativo reduce el de más adentro a la izquierda; Ω y la función constante
+      aplicada a Ω van como bloques del texto, con Detener, y no como filas `no-termina`; el orden
+      normal se imita en Scheme con una `lambda` sin parámetros, no con `delay`, para que la sección
+      se lea sin 6.2; el ejemplo de *Concrete Abstractions* que da 28 usa 12 y 4 (también dan 28) y
+      conserva el nombre del archivo 6-5-07; en 6-5-07 la «cantidad» son los nodos del árbol de
+      cada expresión (13, 10, 7), no los 19 árboles del intérprete de CA, que quedan como actividad;
+      6-5-06 lleva `; fuentes: BB-ej-4.2, BB-ej-4.10` sin el «—» de la fila, y sus términos se
+      eligieron para que ningún par de nodos sea α-equivalente; 6-5-08 va bajo `; comparar: beta`
+      (una respuesta que cumple la ecuación solo por η daría ✗, y la solución lo dice); 6-5-04 y
+      6-5-05 piden formas normales bajo `alfa` (con `beta`, copiar el término dado valdría); 6-5-04
+      escribe el par de 6.6 en el enunciado, λs.((s a) b); se agrega un recuadro Haskell (orden
+      normal sin reducir bajo λ, evaluación por necesidad; ML aplicativo), que el plan no pedía; sin
+      tandas (cinco de práctica); ruta sugerida, 6-5-06; lectura de unos 35 min.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.

@@ -3,8 +3,8 @@ prev:
   text: "6.3 Flujos y listas infinitas"
   link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-3
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "6.5 Reducción y formas normales"
+  link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-5
 ---
 
 # 6.4 Cálculo lambda: sintaxis
