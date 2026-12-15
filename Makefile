@@ -278,7 +278,13 @@ pre-commit-branch: ## pre-commit over the files the branch changes against PR_BA
 # The Ejemplos workflow runs on main only, so pr-check runs its steps (lint,
 # typecheck, coverage in place of unit, unit-hoot, ejemplos, ejercicios,
 # unit-racket, racket) before a pull request, plus pre-commit-branch and docs.
-pr-check: pre-commit-branch lint typecheck coverage unit-hoot ejemplos ejercicios unit-racket racket docs ## Before a pull request: pre-commit-branch, the steps of the Ejemplos workflow (main only) and docs
+# pre-commit-branch goes first; the rest are independent and run in parallel,
+# since ejercicios, unit-racket and racket take about four minutes each, in
+# one process. --output-sync prints each target's output whole, as it ends.
+PR_CHECK_TARGETS := lint typecheck coverage unit-hoot ejemplos ejercicios unit-racket racket docs
+
+pr-check: pre-commit-branch ## Before a pull request: pre-commit-branch, then in parallel the steps of the Ejemplos workflow (main only) and docs
+	@$(MAKE) --no-print-directory -j --output-sync=target $(PR_CHECK_TARGETS)
 
 ## --- Cleaning --------------------------------------------------------------
 
