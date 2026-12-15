@@ -3,9 +3,9 @@
 ## Próximo paso
 
 **Estado al 15/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
-secciones 6.1 a 6.6, la herramienta de términos y los botones de las columnas en la barra de
-navegación en `main` (la 6.6 en `98857c0`); la 6.7 escrita y verificada en `feat/seccion-6-7`,
-a la espera del commit.
+secciones 6.1 a 6.7, la herramienta de términos y los botones de las columnas en la barra de
+navegación en `main` (la 6.7 en `13a69e1`), y `make pr-check` (`bf1f607`); la 6.8 escrita y
+verificada en `feat/seccion-6-8`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -51,7 +51,7 @@ Fija las conversiones `como-booleano`, `como-natural`, `como-numeral`, `como-lis
 `como-cadena`, los términos con nombre en $\mathsf{MAYÚSCULAS}$ (como la cátedra) y los naturales
 de MacLennan (`cero?`, `predecesor`, `natural-codificado`).
 
-**Hecho (15/12/2026), a la espera del commit: la 6.7** «Recursión sin nombres», en
+**Hecho (15/12/2026, `13a69e1`): la 6.7** «Recursión sin nombres», en
 `feat/seccion-6-7`, notas `.progreso/seccion-6-7.md` (`Done`): 4 ejemplos más
 `6-7-perezoso.rkt`, 9 ejercicios (1 ★ y 8 de práctica), 13 alternativas, 1 Mermaid. Ampliada a
 pedido del autor: todos los combinadores con nombre (I, K, KI, S, B, C, W, ω, Ω, Y, Θ, Z) con su
@@ -63,16 +63,32 @@ unos 38 min. Para «Temas que se retoman», al cierre: la fábrica autoaplicada 
 del capítulo 9; el orden normal demorado y `#lang lazy` → el intérprete perezoso de la Parte III
 (SICP 4.2); los combinadores → la Parte IV.
 
-**También hecho, a la espera de su propio PR: `make pr-check`** (`pre-commit-branch`, `test`,
-`docs`) y `make pre-commit-branch` (pre-commit sobre los archivos que cambia la rama), en el
-`Makefile` y el README, sin commit en `feat/seccion-6-7`; el commit de la 6.7 los deja afuera y
-van en `feat/pr-check`.
+**Hecho (15/12/2026, `bf1f607`, pedido del autor): `make pr-check`** y
+`make pre-commit-branch` (pre-commit sobre los archivos que cambia la rama, con commit o sin él).
+El flujo Ejemplos (`ejemplos.yml`) ya no corre en los pull requests, solo en `main` después de
+cada merge; `make pr-check` corre sus pasos antes del pull request (`lint`, `typecheck`,
+`coverage`, `unit-hoot`, `ejemplos`, `ejercicios`, `unit-racket`, `racket`) y `docs`, en
+paralelo después de `pre-commit-branch`: 7 min 25 s en la computadora del autor, contra 18 min en
+serie. Texto y Sitio siguen corriendo en cada pull request.
 
-**Siguiente, después del commit de la 6.7: la 6.8** «Prueba por inducción», con
-`.progreso/pedido-seccion.md` (N.M = 6.8, NN = 06), en `feat/seccion-6-8` (la crea el autor desde
-`main`). Sus demostraciones guiadas (`DG`) se arman con las filas que ya existen, sin herramienta
-nueva, como propone su plan en `borrador-capitulo-06.md`. Después, el cierre del capítulo 6
-(`.progreso/pedido-cierre.md`).
+**Hecho (15/12/2026), a la espera del commit: la 6.8** «Prueba por inducción», en
+`feat/seccion-6-8`, notas `.progreso/seccion-6-8.md` (`Done`): 2 ejemplos, 52 ejercicios (2 ★ y
+50 de práctica, en cinco tandas), todos demostraciones guiadas (`DG`) armadas con las filas que ya
+existen, sin herramienta nueva; 1 Mermaid y 1 DOT. Una `DG` trae un contexto con testigos, una
+tabla `clasificar` por parte de la prueba (menú: la definición de cada función, «hipótesis
+inductiva», «propiedad ya probada», «aritmética», «no vale»; «no vale» marca un paso falso o uno
+que usa lo que se quiere demostrar), huecos `escribir` y una fila `predecir` final que comprueba
+la propiedad en muchas entradas. Lectura, unos 35 min. Nombres locales nuevos y valores por
+omisión en «Decisiones pendientes de confirmar», Capítulo 6.
+
+**Siguiente, después del commit de la 6.8: el cierre del capítulo 6**, con
+`.progreso/pedido-cierre.md`, en `feat/cierre-capitulo-06` (la crea el autor desde `main`). Además
+de lo de siempre (`## Ejercicios`, `## Resumen`, `## Temas que se retoman`, renombrar
+`borrador-capitulo-06.md` a `capitulo-06.md`, las palabras clave del asistente), «Temas que se
+retoman» nombra lo que pidió el autor en la 6.7: la fábrica autoaplicada y Y → el reductor del
+capítulo 9; el orden normal demorado y `#lang lazy` → el intérprete perezoso de la Parte III
+(SICP 4.2); los combinadores → la Parte IV. Y los tipos de las firmas nuevas del capítulo van a
+`docs/notacion.md`.
 
 ## Marco
 
@@ -946,6 +962,23 @@ cuyos catálogos ya se cerraron, están solo aquí.
       un bloque `racket` estático y el archivo probado `ejemplos/capitulo-06/6-7-perezoso.rkt`
       (prueba de `make unit-racket`); «Lo que viene» apunta al reductor del capítulo 9 y al
       intérprete perezoso de la Parte III (SICP 4.2).
+    - 6.8: el código usa los nombres del curso (`largo`, `concatenada`, `mapeo`), no los del
+      catálogo (`longitud`, `concatenar`, `map`); los archivos conservan el nombre del catálogo. El
+      formato de demostración guiada (`DG`) queda así: el contexto trae las definiciones copiadas y
+      unos testigos, más `vale-hasta?` o `listas-al-azar` solo definidas; una tabla `clasificar`
+      opcional de las partes (caso base, hipótesis inductiva, lo que prueba el paso, conclusión);
+      una tabla `clasificar` por parte con una igualdad `"A = B"` por fila y el menú fijo
+      «definición de f» (una opción por función), «hipótesis inductiva», «propiedad ya probada»,
+      «aritmética», «no vale», con al menos un paso falso o circular sembrado; «caso base», que el
+      plan ponía en el menú, va en la tabla de partes, porque ningún paso se justifica con él;
+      filas `escribir` de huecos sobre los testigos, y una fila `predecir` final que compara los dos
+      lados en muchos casos (las listas al azar se generan en filas `define` de esa tabla, no en el
+      contexto, que se evalúa antes de cada fila). En el texto, las demostraciones con código y
+      matemática van en KaTeX con `\texttt`, y las que son solo código, en bloques
+      `scheme sin-ejecutar` con `= … ; justificación`, como en la 2.7. Las promesas que la 6.8 no
+      cumple en el texto se reparten en la práctica (6-8-04 `producto-por-sumas`, 6-8-09 4-1-43 y
+      3-10-29, 6-8-14 `mezcla`, 6-8-18 3-10-21, 6-8-30 5-4-14 y 5-4-18, 6-8-31 4-1-40, 6-8-35
+      2-7-11, 6-8-38 las tres definiciones de subconjunto de 3.8).
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.
