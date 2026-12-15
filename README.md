@@ -585,7 +585,7 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | `make libros` | regenera los libros de referencia (`libros/README.md`) |
 | `make check` | `lint`, `typecheck`, `test`, `unit-racket`, `pureza`, `parte-1`, `catalogo`, `racket`, `hoot-check` y `docs` |
 | `make pre-commit-branch` | los hooks de pre-commit sobre cada archivo que la rama cambia respecto de `main` (`PR_BASE=origin/main` compara con el remoto), con commit o sin él; ningún flujo de CI corre pre-commit |
-| `make pr-check` | antes de abrir un pull request: `pre-commit-branch`, `test` y `docs` |
+| `make pr-check` | antes de abrir un pull request: `pre-commit-branch`, los pasos del flujo Ejemplos (`lint`, `typecheck`, `coverage`, `unit-hoot`, `ejemplos`, `ejercicios`, `unit-racket`, `racket`), que corre solo en `main`, y `docs` |
 | `make clean`, `make clean-all` | borra lo generado; también `node_modules`, `.venv` y `reports/` |
 
 ## Verificación
@@ -635,6 +635,7 @@ La integración continua usa los mismos objetivos:
 Los hooks que instala `make install` impiden los commits directos en `main`, exigen mensajes con formato
 Conventional Commits y, al hacer push, verifican que la rama se llame `<tipo>/<descripcion>` con los
 mismos tipos (`docs`, `feat`, `fix`…). ESLint, Prettier y markdownlint no son hooks, porque no hay Node
-en la computadora y levantar un contenedor en cada commit costaría decenas de segundos: los ejecuta
-`make lint`, y CI los exige. El título del pull request debe respetar el formato de Conventional
+en la computadora y levantar un contenedor en cada commit costaría decenas de segundos: los ejecutan
+`make lint` y `make pr-check` antes de cada pull request, y CI los exige en `main` después de cada
+merge. El título del pull request debe respetar el formato de Conventional
 Commits, porque en un squash merge se convierte en el mensaje del commit.

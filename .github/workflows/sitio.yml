@@ -1,8 +1,9 @@
 # Builds the site, runs the browser features against it (Ejecutar, Verificar,
 # Detener, Restaurar, the solutions page) in Chromium, and publishes it to
-# GitHub Pages from main. The examples and the text are checked in their own
-# workflows (ejemplos.yml, texto.yml); a pull request has to pass them before
-# it reaches main, where this one publishes.
+# GitHub Pages from main. The text is checked in texto.yml, which a pull
+# request has to pass before it reaches main, where this one publishes. The
+# examples are checked in ejemplos.yml, which runs on main only: make pr-check
+# runs its steps before a pull request is opened.
 #
 # Requires Settings > Pages > Source = "GitHub Actions".
 name: Sitio
