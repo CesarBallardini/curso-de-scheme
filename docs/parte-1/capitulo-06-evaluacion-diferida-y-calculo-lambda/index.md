@@ -105,8 +105,10 @@ página aparte para cada sección.
 - [6.6 Codificar datos](./seccion-6-6.md): booleanos que eligen, pares hechos de funciones y
   numerales de Church que repiten una función, como `lambda` de Scheme y como términos que se
   reducen a mano; los naturales de MacLennan, con el predecesor como selector de un par.
-- 6.7 Recursión sin nombres (en preparación): una función que se recibe a sí misma; el combinador Y
-  en el cálculo y su versión para Scheme.
+- [6.7 Recursión sin nombres](./seccion-6-7.md): el largo sin `define`, con una fábrica que se
+  recibe a sí misma; la expansión η y el combinador Z, que corre en Scheme; el combinador Y y el
+  punto fijo de un funcional; los combinadores con nombre (I, K, S, B, C, W, ω, Ω, Y, Θ), y el orden
+  normal imitado en Scheme.
 - 6.8 Prueba por inducción (en preparación): inducción sobre los naturales y sobre listas, para
   demostrar propiedades de las funciones de los capítulos 3 a 5.
 
