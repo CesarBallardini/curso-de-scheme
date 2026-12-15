@@ -74,7 +74,7 @@ docs/                       el sitio (VitePress)
   .vitepress/config.mts     configuración: idioma, base, barra lateral, búsqueda, el plugin del curso
   .vitepress/theme/         el tema: EjecutorScheme.vue (el bloque ejecutable), EjecutorTerminos.vue
                             (el mismo bloque con el botón λ, para el código con λ), el editor CodeMirror,
-                            los botones «« »», el panel «Preguntar al curso», los diagramas de Mermaid
+                            los botones de las columnas, el panel «Preguntar al curso», los diagramas de Mermaid
   public/hoot/              runner.wasm y los archivos de Hoot que sirve el sitio (make hoot)
   public/fuentes/juliamono/ la fuente del código, JuliaMono, y su licencia
   parte-1/capitulo-NN-*/    index.md (la portada del capítulo) y, por sección, seccion-N-M.md (el
@@ -309,9 +309,12 @@ de la página, en modo claro y en modo oscuro.
 
 ## Funciones del sitio
 
-- **Botones «« »»**: ocultan y muestran la barra lateral (desde 960 px de ancho) y el índice de la
-  página (desde 1280 px), para que el texto use todo el ancho. La elección se recuerda en el navegador
-  y vale para todas las páginas (`BotonesColumnas.vue`, `src/core/site/columns.ts`).
+- **Botones de las columnas**: dos botones de la barra de navegación, uno al principio de su
+  contenido, junto a la barra lateral, y otro al final, ocultan y muestran la barra lateral (desde
+  960 px de ancho) y el índice de la página (desde 1280 px), para que el texto use todo el ancho.
+  Su ícono es una ventana con la franja de la columna, llena mientras se ve; mientras la columna está
+  oculta, el botón queda presionado y más tenue. La elección se recuerda en el navegador y vale para
+  todas las páginas (`BotonColumna.vue`, `src/core/site/columns.ts`).
 - **Búsqueda**: la búsqueda local de VitePress lee el castellano sin tildes ni mayúsculas, no indexa
   las palabras vacías ni las páginas `soluciones*.md` (ni una página con `search: false`), y muestra
   los resultados en el orden de la barra lateral. VitePress no tiene una opción para ese orden: un
@@ -599,7 +602,7 @@ minutos y corre en CI con cada pull request.
 | `make catalogo` | cada ejercicio del catálogo existe y está en una página; cada ítem de las fuentes está en el catálogo o en la tabla «fuera» |
 | `make hoot-check` | el runtime publicado es el que se compiló de las fuentes fijadas |
 | `make docs` | el sitio se construye: sin enlaces rotos ni identificadores de ejercicio desconocidos |
-| `make bdd` | Ejecutar, Verificar, Detener, Restaurar, la página de soluciones, los botones «« »», la búsqueda, el asistente, los diagramas y la fuente funcionan en Chromium |
+| `make bdd` | Ejecutar, Verificar, Detener, Restaurar, la página de soluciones, los botones de las columnas, la búsqueda, el asistente, los diagramas y la fuente funcionan en Chromium |
 
 Además, fuera de `make check`:
 

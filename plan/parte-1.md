@@ -3,8 +3,9 @@
 ## Próximo paso
 
 **Estado al 14/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
-secciones 6.1 a 6.3 y la herramienta de términos en `main` (`d81dee9`); la 6.4 escrita y
-verificada en `feat/seccion-6-4`, a la espera del commit.
+secciones 6.1 a 6.4 y la herramienta de términos en `main` (la 6.4 en `673402f`); los botones de
+las columnas, ya en la barra de navegación, verificados en `feat/botones-columnas-en-la-barra`, a
+la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -27,16 +28,17 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente, después del commit de la 6.4: los botones «« »» en la barra de navegación** (pedido
-del autor, 14/12/2026), en la rama `feat/botones-columnas-en-la-barra` (la crea el autor desde
-`main`), como en `power-grid-topology-optimization-course` (`docs/javascripts/sidebar-toggle.js`
-y `docs/stylesheets/sidebar-toggle.css` allí): ranuras `nav-bar-title-before` y
-`nav-bar-content-after` de `DefaultTheme.Layout`, sin tocar VitePress; ícono SVG propio (un marco
-con la franja del lado que oculta), color de la barra, sin borde, atenuado con el panel oculto;
-mismos anchos (960 y 1280 px), misma memoria y mismo script de `config.mts`;
-`features/columnas.feature` mira `aria-pressed` en vez de « ».
+**Hecho (14/12/2026), a la espera del commit: los botones de las columnas en la barra de
+navegación** (pedido del autor), en `feat/botones-columnas-en-la-barra`, como en
+`power-grid-topology-optimization-course`. `BotonColumna.vue` (uno por lado) reemplaza a
+`BotonesColumnas.vue`: el izquierdo va en la ranura `nav-bar-content-before` de
+`DefaultTheme.Layout`, al principio del contenido de la barra, junto al borde de la barra lateral
+(la ranura `nav-bar-title-before` lo pondría dentro del enlace del título); el derecho, en
+`nav-bar-content-after`, al final. Ícono SVG propio (una ventana con la franja de su columna,
+llena mientras se ve), color de la barra, sin borde; con la columna oculta, `aria-pressed` y
+atenuado. Mismos anchos, misma memoria y mismo script de `config.mts`.
 
-**Después: la 6.5** «Reducción y formas normales», con `.progreso/pedido-seccion.md` (N.M = 6.5,
+**Siguiente: la 6.5** «Reducción y formas normales», con `.progreso/pedido-seccion.md` (N.M = 6.5,
 NN = 06), en `feat/seccion-6-5`. La 6.4 fija la interfaz de términos (`variable?`,
 `abstraccion?`, `aplicacion?`, `parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`,
 `crea-variable`, `nombre-de-variable`, `crea-abstraccion`, `crea-aplicacion`, `termino?`) y

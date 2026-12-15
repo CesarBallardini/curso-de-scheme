@@ -1,4 +1,4 @@
-// Steps of the site's features: the «« »» buttons, the search box, the
+// Steps of the site's features: the column buttons, the search box, the
 // assistant, the diagrams and the course's font. Pages may have no runnable
 // block, so these steps wait for the page itself, not for an editor.
 
@@ -94,8 +94,18 @@ Then("no se ve el índice de la página", async (world: PlaywrightWorld) => {
   await expect.poll(() => world.page.locator(OUTLINE).isVisible()).toBe(false);
 });
 
-Then("el botón {string} muestra {string}", async (world: PlaywrightWorld, name: string, text: string) => {
-  expect((await world.page.getByRole("button", { name, exact: true }).innerText()).trim()).toBe(text);
+Then("el botón {string} está en la barra de navegación", async (world: PlaywrightWorld, name: string) => {
+  await expect
+    .poll(() => world.page.locator(".VPNavBar").getByRole("button", { name, exact: true }).isVisible())
+    .toBe(true);
+});
+
+Then("el botón {string} está presionado", async (world: PlaywrightWorld, name: string) => {
+  expect(await world.page.getByRole("button", { name, exact: true }).getAttribute("aria-pressed")).toBe("true");
+});
+
+Then("el botón {string} no está presionado", async (world: PlaywrightWorld, name: string) => {
+  expect(await world.page.getByRole("button", { name, exact: true }).getAttribute("aria-pressed")).toBe("false");
 });
 
 Then("el texto ocupa más de {int} píxeles de ancho", async (world: PlaywrightWorld, width: number) => {

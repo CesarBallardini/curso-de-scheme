@@ -158,41 +158,42 @@
   background: var(--vp-c-red-soft);
 }
 
-/* The «« »» buttons (BotonesColumnas.vue) and the width a hidden column gives
-   to the text. The left column exists from 960px on (below, VitePress turns it
-   into a menu) and the right one from 1280px on; each button only shows while
-   its column could. The classes on <html> are set by the buttons and, before
-   the first paint, by the head script of config.mts. */
+/* The column buttons of the nav bar (BotonColumna.vue) and the width a hidden
+   column gives to the text. The left column exists from 960px on (below,
+   VitePress turns it into a menu) and the right one from 1280px on; each
+   button only shows while its column could. The classes on <html> are set by
+   the buttons and, before the first paint, by the head script of config.mts. */
 
 .boton-columna {
   display: none;
-  position: fixed;
-  top: calc(var(--vp-nav-height) + 8px);
-  z-index: calc(var(--vp-z-index-sidebar) + 1);
-  width: 24px;
-  height: 24px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 4px;
-  background: var(--vp-c-bg);
+  border: 0;
+  border-radius: 6px;
+  background: none;
   color: var(--vp-c-text-2);
-  font-size: 16px;
-  line-height: 1;
   cursor: pointer;
+  transition:
+    color 0.25s,
+    opacity 0.25s;
 }
 
 .boton-columna:hover,
 .boton-columna:focus-visible {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
 }
 
-.boton-columna--izquierda {
-  left: 8px;
+/* While the column is hidden, its strip is empty and the button dims. */
+.boton-columna[aria-pressed="true"] {
+  opacity: 0.6;
 }
 
-.boton-columna--derecha {
-  right: 8px;
+.boton-columna[aria-pressed="true"] .boton-columna-franja {
+  fill: none;
 }
 
 :root {
@@ -202,7 +203,7 @@
 
 @media (min-width: 960px) {
   .boton-columna--izquierda {
-    display: block;
+    display: flex;
   }
 
   html.columna-izquierda-oculta {
@@ -228,7 +229,7 @@
 
 @media (min-width: 1280px) {
   .boton-columna--derecha {
-    display: block;
+    display: flex;
   }
 
   html.columna-derecha-oculta {

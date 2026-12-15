@@ -13,13 +13,14 @@ import { inCourseOrder } from "../../src/core/search/course-order.ts";
 import { isSearchable } from "../../src/core/search/searchable.ts";
 import { indexTerm, queryTerm } from "../../src/core/search/terms.ts";
 import {
-  buttonArrow,
   buttonLabel,
+  columnOn,
   COLUMNS,
   earlyColumnsScript,
   isHidden,
   stored,
   type Column,
+  type ColumnSide,
 } from "../../src/core/site/columns.ts";
 import { pageKey, placeOf, servedPage, sidebarOrder, type SidebarConfig } from "../../src/core/site/pages.ts";
 
@@ -156,14 +157,17 @@ describe("the column buttons", () => {
     expect(isHidden(null)).toBe(false);
   });
 
-  it("say what they do and point where the column goes", () => {
+  it("say what they do", () => {
     expect(buttonLabel(left, false)).toBe("Ocultar el índice del curso");
     expect(buttonLabel(left, true)).toBe("Mostrar el índice del curso");
     expect(buttonLabel(right, false)).toBe("Ocultar el índice de la página");
-    expect(buttonArrow(left, false)).toBe("«");
-    expect(buttonArrow(left, true)).toBe("»");
-    expect(buttonArrow(right, false)).toBe("»");
-    expect(buttonArrow(right, true)).toBe("«");
+    expect(buttonLabel(right, true)).toBe("Mostrar el índice de la página");
+  });
+
+  it("find the column on each side", () => {
+    expect(columnOn("izquierda")).toBe(left);
+    expect(columnOn("derecha")).toBe(right);
+    expect(() => columnOn("arriba" as ColumnSide)).toThrow("No column on the side arriba");
   });
 
   it("set the classes before the first paint, and survive a storage that throws", () => {
@@ -174,6 +178,7 @@ describe("the column buttons", () => {
       return classes;
     };
     expect(run((key) => (key === "curso-columna-derecha" ? "oculta" : null))).toEqual(["columna-derecha-oculta"]);
+    expect(run((key) => (key === "curso-columna-izquierda" ? "oculta" : null))).toEqual(["columna-izquierda-oculta"]);
     expect(run(() => "oculta")).toEqual(["columna-izquierda-oculta", "columna-derecha-oculta"]);
     expect(run(() => "visible")).toEqual([]);
     expect(
