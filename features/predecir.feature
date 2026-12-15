@@ -71,19 +71,18 @@ Característica: Predecir el valor, fila por fila
     Y el navegador pasa al tema "oscuro"
     Y se guarda una captura del ejercicio "1-1-01" en "predecir-telefono-oscuro"
 
-  # Las tablas de términos (; comparar: alfa o beta) todavía no están en ninguna página: estos
-  # escenarios usan los ejercicios que prevé plan/catalogo-parte-1/borrador-capitulo-06.md (la
-  # ★ 6-4-03, sustituciones, y la 6-6-09, sumar numerales). Quien escriba la sección ajusta la
-  # fila, las respuestas y los mensajes a la tabla real, y quita @todo.
-  @todo
+  # Las tablas de términos (; comparar: alfa o beta). La ★ 6-4-03 está en el texto de la sección
+  # 6.4: su primera fila pide [y/x] λz.(z x), que da (λ z (z y)), y la tabla compara salvo α. El
+  # escenario de la 6-6-09 (sumar numerales, bajo beta) usa el ejercicio que prevé
+  # plan/catalogo-parte-1/borrador-capitulo-06.md: quien escriba la 6.6 ajusta la fila, las
+  # respuestas y los mensajes a la tabla real, y quita @todo.
   Escenario: Un término renombrado da ✓ en una tabla alfa, escrito con \
     Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4"
-    Cuando se teclea "'(\ z (z y))" en la respuesta 1 del ejercicio "6-4-03"
-    Entonces la respuesta 1 del ejercicio "6-4-03" contiene "'(λ z (z y))"
+    Cuando se teclea "'(\ u (u y))" en la respuesta 1 del ejercicio "6-4-03"
+    Entonces la respuesta 1 del ejercicio "6-4-03" contiene "'(λ u (u y))"
     Cuando se comprueba la respuesta 1 del ejercicio "6-4-03"
     Entonces la fila 1 del ejercicio "6-4-03" dice "✓ Correcto."
 
-  @todo
   Escenario: El botón λ escribe λ en la casilla de una tabla de términos
     Dado que se abre la práctica "parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-4"
     Cuando se teclea "'(" en la respuesta 1 del ejercicio "6-4-03"

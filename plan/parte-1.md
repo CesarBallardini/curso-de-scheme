@@ -2,9 +2,9 @@
 
 ## Próximo paso
 
-**Estado al 14/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada y las
-secciones 6.1 a 6.3 en `main` (`656a25d`), con la palabra `promesa`. Las herramientas de términos
-están hechas en `feat/predecir-terminos`, a la espera del commit; después sigue la 6.4.
+**Estado al 14/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
+secciones 6.1 a 6.3 y la herramienta de términos en `main` (`d81dee9`); la 6.4 escrita y
+verificada en `feat/seccion-6-4`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -27,23 +27,21 @@ siguiente:
 Para retomar tras un corte: la primera nota `.progreso/<tarea>.md` de esa lista que no termine en
 `Done` dice por dónde seguir; `.progreso/parte-1.md` registra cada lanzamiento.
 
-**Siguiente: la 6.4 «Cálculo lambda: sintaxis»**, con `.progreso/pedido-seccion.md` (N.M = 6.4,
-NN = 06), en la rama `feat/seccion-6-4` (la crea el autor), cuando el autor haga el commit de la
-herramienta de términos o diga «go». El pedido agrega a la sección:
+**Siguiente, después del commit de la 6.4: los botones «« »» en la barra de navegación** (pedido
+del autor, 14/12/2026), en la rama `feat/botones-columnas-en-la-barra` (la crea el autor desde
+`main`), como en `power-grid-topology-optimization-course` (`docs/javascripts/sidebar-toggle.js`
+y `docs/stylesheets/sidebar-toggle.css` allí): ranuras `nav-bar-title-before` y
+`nav-bar-content-after` de `DefaultTheme.Layout`, sin tocar VitePress; ícono SVG propio (un marco
+con la franja del lado que oculta), color de la barra, sin borde, atenuado con el panel oculto;
+mismos anchos (960 y 1280 px), misma memoria y mismo script de `config.mts`;
+`features/columnas.feature` mira `aria-pressed` en vez de « ».
 
-- sus tablas de términos usan `; comparar: alfa` (un término exacto: después de un paso, de una
-  sustitución, de un renombre) o `; comparar: beta` (cualquier término β-equivalente); la sintaxis
-  y los límites están en README.md, formato de las tablas;
-- `features/predecir.feature` tiene escenarios `@todo` escritos contra la ★ 6-4-03 (tabla
-  `escribir` de sustituciones, bajo `alfa`): el agente de la 6.4 ajusta sus filas y mensajes a la
-  tabla real y quita `@todo` (los de 6-6-09 los quita el de la 6.6).
-
-**Herramienta de términos: hecha (14/12/2026), sin commit, en `feat/predecir-terminos`** (notas
-`.progreso/herramienta-terminos.md`, `Done`). Comparación salvo α y salvo forma normal β (orden
-normal, sustitución sin captura, 1000 pasos y 2000 nodos), el botón `λ` y `\` → `λ` en las
-casillas marcadas, Ctrl+\ en el editor. `make check` y `make bdd` pasan; mutación 93,9 % (96,4 %
-en las líneas cambiadas). Título del PR: `feat(predecir): compare lambda terms up to alpha and
-beta`. Valores por omisión en «Decisiones pendientes de confirmar», Capítulo 6.
+**Después: la 6.5** «Reducción y formas normales», con `.progreso/pedido-seccion.md` (N.M = 6.5,
+NN = 06), en `feat/seccion-6-5`. La 6.4 fija la interfaz de términos (`variable?`,
+`abstraccion?`, `aplicacion?`, `parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`,
+`crea-variable`, `nombre-de-variable`, `crea-abstraccion`, `crea-aplicacion`, `termino?`) y
+`texto-del-termino`; las seis reglas de la sustitución de FRSF se citan por número. El escenario
+`@todo` de 6-6-09 (`beta`) en `features/predecir.feature` lo ajusta y activa la 6.6.
 
 ## Marco
 
@@ -835,6 +833,34 @@ cuyos catálogos ya se cerraron, están solo aquí.
       las reinas (904 llamadas a `segura?` contra 15 720) se contaron fuera del curso. Lectura de
       unos 45 min contra 40, más unos 12 min optativos. Las firmas usan `(flujo-de t)` y
       `(promesa-de t)`, a agregar en «Firmas» de `docs/notacion.md` al cerrar el capítulo.
+    - 6.4: la función que escribe un término en la notación de la cátedra se llama
+      `texto-del-termino` (el catálogo decía `a-catedra`, con «catedra» sin tilde y en forma de
+      orden); la interfaz de los términos, que fija 6-4-06, sigue a `abstraccion?` y `parametro-de`
+      de 1-9-05: `variable?`, `aplicacion?`, `cuerpo-de`, `operador-de`, `operando-de`,
+      `crea-abstraccion`, `crea-aplicacion`, `termino?`; ningún símbolo de un término lleva
+      mayúsculas (R5RS no las distingue, y Racket lee `N` como `n`), así que los términos genéricos
+      del texto van solo en KaTeX; en el árbol de un término la aplicación es un nodo `@`; la tabla de
+      notaciones conocidas usa ∀ en lugar de la derivada; el ejemplo `6-4-sustitucion` comprueba la
+      sustitución y la captura con `lambda` de Scheme, cuyos valores difieren (`(afuera 1)` frente a
+      `(1 1)`), y muestra los términos como datos; las tablas de términos de los ★ van bajo
+      `; comparar: alfa`; las variables libres se piden en orden alfabético, con los signos (`+`,
+      `*`) primero; la promesa de la sección 3.7 («la sección 6.4 lo explica», el acumulador
+      perezoso de Haskell) apunta a un tema de 6.2, y se cumple en el recuadro Haskell de 6.4, que
+      remite a 6.2; las firmas usan el tipo `termino`, a agregar en «Firmas» de `docs/notacion.md`
+      al cerrar el capítulo; la práctica se escribe en cinco tandas paralelas; lectura de unos 32
+      min contra 30. De las tandas: la interfaz de 6-4-06 suma `crea-variable` y
+      `nombre-de-variable`, para que 6-4-07 (listas etiquetadas `(var x)`, `(abs x m)`, `(apl m n)`)
+      pase las mismas 20 pruebas; en 6-4-08 el sitio de ligadura no cuenta como aparición (como la
+      fuente C311); 6-4-04 tiene menú A–D sin «Ninguna»; en 6-4-11 la derivada se responde
+      «cambia»; 6-4-12 agrega la pregunta original de ML-10.16 (una sustitución dentro de otra);
+      la or expandida usa la variable `v` (`expansion-de-or`, en lugar de `armar-or`), y su
+      versión larga sigue R5RS 7.3; `lambda-currificada` sin parámetros da el cuerpo solo;
+      `cond-de-switch` supone al menos un caso; 6-4-16 es mixto (tabla de cuasicitas anidadas y
+      código); `expresion-de-potencia` nombra el cuadrado con un `let` de variable `m`;
+      `sin-let` no toca `quote` ni admite el `let` con nombre; `libres-de-expresion` da el orden de
+      primera aparición libre; los índices de De Bruijn cuentan desde 0 y la λ pierde su parámetro
+      (tipo de firma `termino-sin-nombres`); `con-nombres-unicos` renombra con `v1`, `v2`, … y
+      supone 3.9.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.
