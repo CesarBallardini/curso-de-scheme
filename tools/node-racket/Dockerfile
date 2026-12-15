@@ -8,13 +8,18 @@
 # runs on the bookworm-based Node image; the other way round, node would need
 # a libstdc++ the Racket image does not have.
 #
+# The lazy package (#lang lazy) is installed too, for the one example that is
+# not R5RS, ejemplos/capitulo-06/6-7-perezoso.rkt, which make unit-racket runs
+# whole. It depends on htdp-lib, which brings the GUI libraries: about 600 MB
+# more; installed with --deps force it runs, but raco setup exits with errors.
+#
 # The Makefile passes both build arguments and tags the image after the Node
 # image and a checksum of this file, so any change builds a new image.
 ARG NODE_IMAGE
 ARG RACKET_BASE
 FROM ${RACKET_BASE} AS racket
 RUN raco pkg install --auto --batch --scope installation \
-      --catalog https://download.racket-lang.org/releases/9.0/catalog/ r5rs-lib
+      --catalog https://download.racket-lang.org/releases/9.0/catalog/ r5rs-lib lazy
 
 FROM ${NODE_IMAGE}
 COPY --from=racket /usr/bin/racket /usr/bin/raco /usr/bin/

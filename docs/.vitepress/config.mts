@@ -732,6 +732,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "6.7 Recursión sin nombres",
+                link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7",
+                items: [
+                  {
+                    text: "Práctica 6.7",
+                    link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/practica-6-7",
+                  },
+                  {
+                    text: "Soluciones 6.7",
+                    link: "/parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/soluciones-6-7",
+                  },
+                ],
+              },
             ],
           },
         ],

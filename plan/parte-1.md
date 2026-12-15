@@ -3,9 +3,9 @@
 ## Próximo paso
 
 **Estado al 15/12/2026.** Capítulos 1 a 5 cerrados y en `main`; del capítulo 6, la portada, las
-secciones 6.1 a 6.5, la herramienta de términos y los botones de las columnas en la barra de
-navegación en `main` (la 6.5 en `f489d12`); la 6.6 escrita y verificada en `feat/seccion-6-6`, a
-la espera del commit.
+secciones 6.1 a 6.6, la herramienta de términos y los botones de las columnas en la barra de
+navegación en `main` (la 6.6 en `98857c0`); la 6.7 escrita y verificada en `feat/seccion-6-7`,
+a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -44,22 +44,35 @@ de práctica, todos tablas), 5 diagramas Mermaid y 1 DOT. Escribe un paso como
 $M \to_\beta N$ y la igualdad como $M = N$ (la cátedra usa «=» para los dos), e imita el orden
 normal en Scheme con `(lambda () …)`, sin `delay`, para que se lea sin la 6.2.
 
-**Hecho (15/12/2026), a la espera del commit: la 6.6** «Codificar datos», en `feat/seccion-6-6`,
+**Hecho (15/12/2026, `98857c0`): la 6.6** «Codificar datos», en `feat/seccion-6-6`,
 notas `.progreso/seccion-6-6.md` (`Done`): 3 ejemplos, 17 ejercicios (1 ★ y 16 de práctica, en
 cinco tandas), 30 alternativas, sin diagramas; el escenario de 6-6-09 (`beta`) activo y pasando.
 Fija las conversiones `como-booleano`, `como-natural`, `como-numeral`, `como-lista` y
 `como-cadena`, los términos con nombre en $\mathsf{MAYÚSCULAS}$ (como la cátedra) y los naturales
 de MacLennan (`cero?`, `predecesor`, `natural-codificado`).
 
-**Siguiente, después del commit de la 6.6: la 6.7** «Recursión sin nombres», con
-`.progreso/pedido-seccion.md` (N.M = 6.7, NN = 06), en `feat/seccion-6-7` (la crea el autor desde
-`main`). Lo que fijan las anteriores: la 6.4, la interfaz de términos (`variable?`,
-`abstraccion?`, `aplicacion?`, `parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`,
-`crea-variable`, `nombre-de-variable`, `crea-abstraccion`, `crea-aplicacion`, `termino?`) y
-`texto-del-termino`; la 6.5, la notación $\to_\beta$ y $=$ y el orden normal imitado con
-`(lambda () …)`; la 6.6, los numerales de Church, los booleanos codificados y los nombres en
-$\mathsf{MAYÚSCULAS}$. El paso que no termina es una fila `no-termina` (plan de la 6.7 en
-`borrador-capitulo-06.md`).
+**Hecho (15/12/2026), a la espera del commit: la 6.7** «Recursión sin nombres», en
+`feat/seccion-6-7`, notas `.progreso/seccion-6-7.md` (`Done`): 4 ejemplos más
+`6-7-perezoso.rkt`, 9 ejercicios (1 ★ y 8 de práctica), 13 alternativas, 1 Mermaid. Ampliada a
+pedido del autor: todos los combinadores con nombre (I, K, KI, S, B, C, W, ω, Ω, Y, Θ, Z) con su
+tabla, `6-7-combinadores` y 6-7-09; el orden normal en R5RS demorando argumentos
+(`6-7-orden-normal`); el recuadro «Esto no es R5RS: Racket con `#lang lazy`», que muestra
+`ejemplos/capitulo-06/6-7-perezoso.rkt` con `<<<`, probado en `make unit-racket`
+(`tests/racket/lazy-example.racket.test.ts`; la imagen de Racket suma el paquete `lazy`). Lectura,
+unos 38 min. Para «Temas que se retoman», al cierre: la fábrica autoaplicada y Y → el reductor
+del capítulo 9; el orden normal demorado y `#lang lazy` → el intérprete perezoso de la Parte III
+(SICP 4.2); los combinadores → la Parte IV.
+
+**También hecho, a la espera de su propio PR: `make pr-check`** (`pre-commit-branch`, `test`,
+`docs`) y `make pre-commit-branch` (pre-commit sobre los archivos que cambia la rama), en el
+`Makefile` y el README, sin commit en `feat/seccion-6-7`; el commit de la 6.7 los deja afuera y
+van en `feat/pr-check`.
+
+**Siguiente, después del commit de la 6.7: la 6.8** «Prueba por inducción», con
+`.progreso/pedido-seccion.md` (N.M = 6.8, NN = 06), en `feat/seccion-6-8` (la crea el autor desde
+`main`). Sus demostraciones guiadas (`DG`) se arman con las filas que ya existen, sin herramienta
+nueva, como propone su plan en `borrador-capitulo-06.md`. Después, el cierre del capítulo 6
+(`.progreso/pedido-cierre.md`).
 
 ## Marco
 
@@ -921,6 +934,18 @@ cuyos catálogos ya se cerraron, están solo aquí.
       (`lista-por-mensajes`); 6-6-16 codifica los caracteres con naturales de MacLennan; la
       conmutatividad de la suma se cita como 6-8-35; sin diagramas (una tabla con cada codificación);
       la práctica en cinco tandas; ruta sugerida 6-6-02 y 6-6-07; lectura de unos 27 min contra 25.
+    - 6.7, **ampliada (15/12/2026, pedido del autor**, «try to explain all combinators»): después de
+      Y y Z, un `##` con los combinadores con nombre (I, K, KI, S, B, C, W, ω, Ω, Y, Θ, Z): término,
+      qué hace, una reducción y dónde apareció en el curso; K es `verdadero`, KI es `falso` y UNO es
+      I salvo η; cuáles corren en Scheme y cuáles no (Y, Θ, Ω); una tabla resumen; el ejemplo
+      `6-7-combinadores` y un ejercicio de práctica propio con tablas bajo `; comparar: beta`.
+      Segundo pedido del mismo día: el texto sigue en R5RS y ejecutable, e imita el orden normal
+      para Y, Θ y Ω demorando cada argumento con `(lambda () …)` (Z es Y con la autoaplicación
+      demorada; un Θ demorado que corre; K aplicado a un Ω demorado da `a`), con `delay` de la 6.2
+      solo como aparte; un recuadro `::: warning` «Esto no es R5RS: Racket con `#lang lazy`», con
+      un bloque `racket` estático y el archivo probado `ejemplos/capitulo-06/6-7-perezoso.rkt`
+      (prueba de `make unit-racket`); «Lo que viene» apunta al reductor del capítulo 9 y al
+      intérprete perezoso de la Parte III (SICP 4.2).
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.
