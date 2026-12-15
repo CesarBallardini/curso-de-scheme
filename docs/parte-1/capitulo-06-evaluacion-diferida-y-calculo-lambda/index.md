@@ -109,7 +109,9 @@ página aparte para cada sección.
   recibe a sí misma; la expansión η y el combinador Z, que corre en Scheme; el combinador Y y el
   punto fijo de un funcional; los combinadores con nombre (I, K, S, B, C, W, ω, Ω, Y, Θ), y el orden
   normal imitado en Scheme.
-- 6.8 Prueba por inducción (en preparación): inducción sobre los naturales y sobre listas, para
-  demostrar propiedades de las funciones de los capítulos 3 a 5.
+- [6.8 Prueba por inducción](./seccion-6-8.md): el principio de inducción sobre los naturales, con
+  el factorial y la fila de fichas de dominó; la inducción estructural sobre listas, con `largo` y
+  `mapeo`; probar no es demostrar; generalizar el enunciado con un acumulador, y la inducción sobre
+  árboles, términos y flujos.
 
 <!-- Al cerrar el capítulo van aquí ## Ejercicios, ## Resumen y ## Temas que se retoman. -->

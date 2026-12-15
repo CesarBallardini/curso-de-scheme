@@ -3,8 +3,8 @@ prev:
   text: "6.6 Codificar datos"
   link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-6
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "6.8 Prueba por inducción"
+  link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-8
 ---
 
 # 6.7 Recursión sin nombres
