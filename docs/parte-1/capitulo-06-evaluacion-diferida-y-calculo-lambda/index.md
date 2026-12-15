@@ -99,8 +99,9 @@ página aparte para cada sección.
   notación de la cátedra y como listas de Scheme; variables libres y ligadas; la sustitución con
   las seis reglas, la captura y el renombre α; varios parámetros por currificación, y `let` como
   abstracción aplicada.
-- 6.5 Reducción y formas normales (en preparación): la regla β; redex; estrategias normal y
-  aplicativa; forma normal y Church-Rosser; el grafo de reducción.
+- [6.5 Reducción y formas normales](./seccion-6-5.md): la regla β, que es la regla de aplicación de
+  la sección 2.6; redex y forma normal, y $\Omega$, que no la tiene; el orden normal y el aplicativo
+  con términos; el grafo de reducción, la propiedad del diamante y el teorema de Church-Rosser.
 - 6.6 Codificar datos (en preparación): booleanos, pares y numerales de Church, como `lambda` de
   Scheme y como términos.
 - 6.7 Recursión sin nombres (en preparación): una función que se recibe a sí misma; el combinador Y
