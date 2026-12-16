@@ -2,10 +2,10 @@
 
 ## Próximo paso
 
-**Estado al 15/12/2026.** Capítulos 1 a 5 cerrados y en `main`; el capítulo 6 entero en `main`
-(la 6.8 en `070651a`), con la herramienta de términos, los botones de las columnas en la barra de
-navegación y `make pr-check` (`bf1f607`); su cierre escrito y verificado en
-`feat/cierre-capitulo-06`, a la espera del commit.
+**Estado al 15/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+con la herramienta de términos, los botones de las columnas en la barra de navegación y
+`make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 escritos y
+reconciliados en `docs/plan-capitulos-7-a-10`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -81,7 +81,7 @@ que usa lo que se quiere demostrar), huecos `escribir` y una fila `predecir` fin
 la propiedad en muchas entradas. Lectura, unos 35 min. Nombres locales nuevos y valores por
 omisión en «Decisiones pendientes de confirmar», Capítulo 6.
 
-**Hecho (15/12/2026), a la espera del commit: el cierre del capítulo 6**, en
+**Hecho (15/12/2026, `f2131b7`): el cierre del capítulo 6**, en
 `feat/cierre-capitulo-06`, notas `.progreso/cierre-capitulo-06.md` (`Done`): portada con
 `## Ejercicios` (15 ★ y las ocho rutas de práctica), `## Resumen` y `## Temas que se retoman`
 (con lo que pidió el autor en la 6.7: Y → el reductor del capítulo 9; el orden normal demorado y
@@ -92,14 +92,24 @@ secciones sin claves). El capítulo: 30 ejemplos y 163 ejercicios (15 ★, 148 d
 alternativas; unas 11 h 50 en la semana (4 h 30 de lectura, 3 h 20 de ★, 4 h de práctica), contra
 11 h 20 planeadas. `CBN-1-nombre-valor`, que ninguna fila acreditaba, quedó en `6-1-dos-ordenes`.
 
-**Siguiente, después del commit del cierre: el plan y el catálogo de los capítulos 7 a 10** (el
-paso 4 de la lista), en `docs/plan-capitulos-7-a-10` (la crea el autor desde `main`). Un
-borrador por capítulo, `plan/catalogo-parte-1/borrador-capitulo-0N.md` para 7, 8 y 9 y
-`borrador-capitulo-10.md`, como los de los capítulos 5 y 6: el plan de secciones (una etapa del
-proyecto por sección, cada una con sus pruebas de **Verificar**) y una fila por cada fuente. Las
-fuentes son la tabla de «Capítulos 7 a 10», `plan/cursos-anteriores.md` sección 5, y las filas
-«Fuera» de los catálogos 1 a 6 que mandan a `I 7`–`I 10`. Después, las secciones de cada
-proyecto, una etapa por sección.
+**Hecho (15/12/2026), a la espera del commit: el plan y el catálogo de los capítulos 7 a 10**,
+en `docs/plan-capitulos-7-a-10`, notas `.progreso/plan-capitulos-7-a-10.md` y
+`.progreso/reconciliar-capitulos-7-a-10.md` (las dos `Done`): `borrador-capitulo-07.md` a
+`borrador-capitulo-10.md`, cada uno con su plan de secciones (una etapa del proyecto por sección;
+núcleo de 7 a 8 h en lugar de la práctica sugerida de las semanas 5 y 6; etapas optativas sin ★)
+y una fila por fuente. Reconciliados: «Capítulos 7 a 10» con «Supone» y «Etapas» de cada
+proyecto, «Decisiones» («Proyectos», «Licencia»), los bancos (9 ids del 10 a la Parte III,
+`DP-ej-grafo-y-o` al 7, la fila de las máquinas de PLLC a la Parte IV) y
+`cursos-anteriores.md`; los valores por omisión, en «Decisiones pendientes de confirmar»,
+«Capítulos 7 a 10». **Decisión del autor:** los mapas del capítulo 7 son el de Rumania de AIMA
+(Russell y Norvig, cap. 3), con los datos de aima-python (MIT), acreditados
+(`AIMA-3-rumania`, banco `aima.md`); los km de tierra son datos del curso.
+
+**Siguiente, después del commit: la 7.1** «El mapa como dato», la primera etapa del proyecto «Rutas en un mapa», con
+`.progreso/pedido-seccion.md` (N.M = 7.1, NN = 07), en `feat/seccion-7-1` (la crea el autor desde
+`main`). Como primera sección del capítulo, escribe también la portada (`index.md`, con la lista
+de secciones que el proyecto supone) y su fila en `docs/parte-1/index.md`. Después, 7.2 a 7.6 y el
+cierre del capítulo 7; luego los capítulos 8, 9 y 10 en ese orden.
 
 ## Marco
 
@@ -148,6 +158,13 @@ Cada capítulo tiene sus ejercicios propios más los **problemas L-99** que le c
 problemas de L-99 están en la Parte I: ver [l-99.md](l-99.md)). Los marcados con ★ son el recorrido
 mínimo de la semana y entran en las 11 h; el resto es práctica del capítulo. Dificultad de (1) a (3).
 Cada ejercicio se resuelve en el navegador con **Ejecutar** y **Verificar**.
+
+**Los proyectos (capítulos 7 a 10)** no suman una semana: el proyecto elegido se empieza en la
+semana 5 y sigue en la 6, y su **núcleo, de 7 a 8 h**, ocupa el lugar de la práctica sugerida de
+esas dos semanas (4 h cada una), así que la semana de quien hace el proyecto sigue en 11 h ± 1.
+Cada etapa optativa suma de 1 a 2 h; la práctica del capítulo del proyecto queda fuera de las 11 h.
+Núcleo y optativas de cada uno: 7, 7 h 15 y 1 h 15; 8, 7 h 50 y unas 2 h (1 h 05 y 55 min); 9,
+7 h 50 y 3 h (1 h 15 y 1 h 45); 10, 7 h 25 y 1 h 50.
 
 **Todo ejercicio tiene solución, toda solución tiene pruebas unitarias y las pasa en la CI.** Las
 pruebas son las mismas que corre Verificar. Todo ejemplo se explica a fondo: qué calcula y por qué,
@@ -399,24 +416,60 @@ curso.
   **Verificar**.
 
 El alcance y las fuentes de cada uno están en
-[cursos-anteriores.md](cursos-anteriores.md), sección 5.
+[cursos-anteriores.md](cursos-anteriores.md), sección 5; el plan de cada capítulo (etapas,
+pruebas de Verificar, horas, una fila por fuente) está en `catalogo-parte-1/borrador-capitulo-07.md`,
+`-08.md`, `-09.md` y `borrador-capitulo-10.md` (15/12/2026). Cada «Supone» incluye lo que suponen
+esas secciones (los capítulos 1 a 3 y, para los que suponen 5.4–5.6, también 5.1–5.3: la búsqueda
+recibe procedimientos y `sort` un comparador).
 
 | Capítulo | Contenido | Supone |
 |---|---|---|
-| 7 Rutas en un mapa | Un grafo de ciudades, con la distancia y los kilómetros de tierra de cada tramo. Vecinos; caminos sin ciclos; búsqueda en profundidad y en anchura con una misma función de orden superior (solo cambia la agenda); la ruta más corta que no supera un máximo de tierra. Opcional: un flujo de caminos ordenados por longitud | 3.9, 4.7, 5.4–5.6 (6.3 para lo opcional) |
-| 8 Una base de datos | Registros de un dominio (un torneo, una biblioteca, una planilla de notas), con el formato del ejercicio 4 de los parciales de FRSF. Consultas de primer orden; funciones que devuelven funciones; seleccionar, proyectar y unir; una pregunta final sobre una lista infinita | 3.9, 4.1, 5.3–5.6, 6.3 |
-| 9 Un reductor del cálculo lambda | Leer la notación de la cátedra. Variables libres y ligadas; lista de redex; sustitución sin captura; un paso β en orden normal y en orden aplicativo; forma normal con un tope de pasos; el grafo de reducción de un término chico; numerales de Church como datos de prueba. Etapa final optativa: un evaluador por sustitución con primitivas (las filas de `scheme-1`) | 4.5, cap. 5, 6.4–6.7 |
-| 10 Un evaluador de expresiones | Expresiones con variables y un entorno como lista de asociación (la evaluación con entorno que 4.6 dejó para aquí). Una tabla de operadores; `if`; derivación simbólica con simplificación; leer las notaciones posfija e infija (de la secuencia al árbol) y evaluar la posfija con una pila; los errores como símbolos. Etapa final optativa: `lambda` y clausuras (`TSPL-12.7-ej1`, versión pura) | 3.9, 4.1, 4.6, cap. 5 |
+| 7 Rutas en un mapa | El mapa de carreteras de Rumania de AIMA (Russell y Norvig, cap. 3), con la distancia de cada tramo y los kilómetros de tierra que agrega el curso. Vecinos; caminos sin ciclos; búsqueda en profundidad y en anchura con una misma función de orden superior (solo cambia la agenda); la ruta más corta que no supera un máximo de tierra. Opcional: un flujo de caminos ordenados por longitud | 3.9, 4.1, 4.7, 5.1–5.6 (6.2 y 6.3 para lo opcional) |
+| 8 Una base de datos | Registros de una biblioteca (libros, socios y préstamos), con el formato del ejercicio 4 de los parciales de FRSF; la planilla de notas, el torneo y los dominios de FRBA, en la práctica. Consultas de primer orden; funciones que devuelven funciones; seleccionar, proyectar, unir y reunir; agrupamientos; una pregunta final sobre una lista infinita | 3.9, 4.1, 5.3–5.6, 6.2 y 6.3, `aleatorio` de la biblioteca del curso (4.3 y 5-1-29 para la optativa 8.8) |
+| 9 Un reductor del cálculo lambda | Leer la notación de la cátedra. Variables libres y ligadas; lista de redex; sustitución sin captura; un paso β en orden normal y en orden aplicativo; forma normal con un tope de pasos; el grafo de reducción de un término chico; numerales de Church como datos de prueba. Etapas finales optativas: términos sin nombres (De Bruijn) y un evaluador por sustitución con primitivas (las filas de `scheme-1`) | 4.5, cap. 5, 6.4–6.7, con lo que suponen (3.8 para los conjuntos de variables; 1.2 y 1.9 para los caracteres del lector) |
+| 10 Un evaluador de expresiones | Expresiones con variables y un entorno como lista de asociación (la evaluación con entorno que 4.6 dejó para aquí). Una tabla de operadores; los errores como símbolos; `if`; derivación simbólica con simplificación; leer las notaciones posfija e infija (de la secuencia al árbol) y evaluar la posfija con una pila. Etapa final optativa: `lambda` y clausuras (`TSPL-12.7-ej1`, versión pura, con el intérprete del capítulo 10 de *The Little Schemer* y el Micro-Scheme de *Concrete Abstractions*) | 3.9, 4.1, 4.6, cap. 5; nada del capítulo 6 (1.5, 1.7 y 4.5 para lo opcional) |
 
-El proyecto 8 recibe como dominios alternativos los parciales de FRBA, la carrera de chocobos
-(`MK-CH-1..11`) y las guías `FRBA08-G5-2` y `FRBA08-G5-3`. Las máquinas abstractas CC, SCC, CEK y CK
-(*Programming Languages and Lambda Calculi*, cap. 7) **no** entran en los proyectos: van a la Parte IV.
-Otras filas de los bancos que los catálogos mandan a los capítulos 7 a 10 o a las Partes II a IV están en
-la tabla «Fuera» del catálogo de cada capítulo (`catalogo-parte-1/capitulo-0N.md`, o
-`borrador-capitulo-0N.md` mientras el capítulo se escribe).
+**Etapas** (una por sección; una etapa optativa no tiene ★):
 
-El reductor del capítulo 9 también es el motor con que **Verificar** comprueba los ejercicios de
-reducción de 6.4–6.7. Las pruebas ocultas de esos ejercicios usan una copia de la solución.
+- **7:** 7.1 el mapa como dato; 7.2 recorridos; 7.3 todos los caminos (la fuerza bruta, referencia
+  de Verificar para 7.5); 7.4 una búsqueda, dos agendas; 7.5 la ruta más corta con tope de tierra;
+  7.6 (optativa) un flujo de caminos ordenados por longitud. Semana 5: 7.1–7.3; semana 6: 7.4–7.5.
+- **8:** 8.1 los registros y la base; 8.2 consultas con orden superior; 8.3 consultas que
+  devuelven consultas; 8.4 un álgebra relacional (tablas con esquema); 8.5 resúmenes y
+  agrupamientos; 8.6 la pregunta sobre una lista infinita; 8.7 (optativa) preguntas en castellano;
+  8.8 (optativa) índices por clave. Semana 5: 8.1–8.3; semana 6: 8.4–8.6 (la 8.6 después de 6.3).
+- **9:** 9.1 leer la notación de la cátedra; 9.2 libres y ligadas; 9.3 sustitución sin captura; 9.4
+  redex y un paso en cada orden; 9.5 la forma normal con un tope; 9.6 el grafo de reducción; 9.7
+  (optativa) términos sin nombres; 9.8 (optativa) un evaluador por sustitución con primitivas.
+  Semana 5: 9.1–9.3; semana 6: 9.4–9.6. Quien lo elige en la semana 5 lee antes 6.4–6.7.
+- **10:** 10.1 variables, entorno y tabla de operadores; 10.2 los errores como símbolos; 10.3 el
+  `si` y los booleanos (con la evaluación paso a paso como lectura); 10.4 derivación simbólica con
+  simplificación; 10.5 leer las notaciones posfija e infija; 10.6 (optativa) `lambda` y clausuras.
+  Semana 5: 10.1–10.3; semana 6: 10.4–10.5; como no supone nada del 6, se puede empezar al terminar
+  5.6. Para «Temas que se retoman», al cerrarlo: la evaluación paso a paso de 10.3 es la reducción
+  de 6.5 sobre otro lenguaje; las clausuras de 10.6 vuelven en el evaluador con entornos de la
+  Parte III; la aplicación por sustitución de `10-6-por-sustitucion` es el reductor del capítulo 9.
+
+El núcleo del proyecto 8 es la biblioteca. La planilla de notas y el torneo, los parciales de FRBA,
+la carrera de chocobos (`MK-CH-1..11`, reescrita con otro dominio, ciclistas por etapas, y datos
+propios, porque Mumuki es CC BY-SA) y las guías `FRBA08-G5-2` y `FRBA08-G5-3` son prácticas con
+otros datos (8-2-02, 8-2-03, 8-3-02, 8-3-03, 8-5-02 a 8-5-04, 8-6-02, 8-6-03). `DP-ej-grafo-y-o`
+(grafos Y/O), que el banco ubicaba en el 8, es la práctica 7-4-06. Las máquinas abstractas CC, SCC,
+CEK y CK (*Programming Languages and Lambda Calculi*, cap. 7) **no** entran en los proyectos: van a
+la Parte IV. La salida explicativa de Mini-Scheme de *Concrete Abstractions* y TLS-10.94-10.100
+pasan a la Parte III. Otras filas de los bancos que los catálogos mandan a los capítulos 7 a 10 o a
+las Partes II a IV están en la tabla «Fuera» del catálogo de cada capítulo
+(`catalogo-parte-1/capitulo-0N.md`, o `borrador-capitulo-0N.md` mientras el capítulo se escribe).
+
+**El reductor y Verificar.** Verificar comprueba las tablas de términos de 6.4–6.7 con
+`src/core/predict/alpha.ts` y `beta.ts` (`; comparar: alfa` y `; comparar: beta`), en TypeScript.
+El reductor del capítulo 9 escribe en Scheme la misma especificación (orden normal, el nombre nuevo
+`x1`, `x2`, …, los topes de 1000 pasos y 2000 nodos), así que sus resultados coinciden con los que
+aceptan esas tablas; las pruebas ocultas del capítulo usan una copia de su solución. Con el
+capítulo, no antes, se escribe una prueba de contrato en `make unit-hoot`: carga la solución de
+9-5-01 (y la de 9-5-05, con números y aplicación currificada) en Hoot y compara su forma normal con
+la de `beta.ts` sobre los mismos términos (las tablas `beta` de 6.6 y 6.7 y las colecciones del
+capítulo), para que la CI avise si uno de los dos cambia.
 
 ## Infraestructura que la Parte I necesita
 
@@ -503,6 +556,10 @@ reducción de 6.4–6.7. Las pruebas ocultas de esos ejercicios usan una copia d
     la fila marcada como vista.
   - **Comparación:** la respuesta se escribe como la imprime el intérprete, más cinco palabras:
     `error`, `no-termina`, `procedimiento`, `promesa` (desde el capítulo 6) y `nada`.
+  - **`sin-forma-normal` no es una palabra de respuesta** (capítulo 9, 15/12/2026): es el símbolo
+    que devuelve el reductor del proyecto cuando el tope de pasos se agota. Una fila `predecir` cuyo
+    valor es ese símbolo se responde `sin-forma-normal`, como cualquier símbolo que imprime el
+    intérprete, y `no-termina` queda para un cálculo de Scheme que no termina.
   - **Respuestas fuera de la página:** el navegador las calcula, así que no viajan en el HTML.
   - **Clasificaciones** (¿expresión, definición o error?, ¿forma especial o procedimiento?): un
     menú por fila que se corrige al elegir. La respuesta viaja en la página, codificada.
@@ -553,6 +610,34 @@ reducción de 6.4–6.7. Las pruebas ocultas de esos ejercicios usan una copia d
   como contraejemplo, y el chequeo de pureza los excluye por esa marca explícita.
 - **Evaluación**: cuatro **proyectos integradores** (capítulos 7 a 10), publicados en el sitio con
   pruebas de Verificar. Se elige cualquiera de ellos, y el elegido se empieza en la semana 5.
+- **Proyectos (capítulos 7 a 10)** (al planearlos, 15/12/2026):
+  - **Presupuesto:** el núcleo, de 7 a 8 h, ocupa el lugar de la práctica sugerida de las semanas 5
+    y 6; cada etapa optativa suma de 1 a 2 h; la práctica del capítulo queda fuera de las 11 h (ver
+    «Presupuesto de tiempo por capítulo»).
+  - **Roles:** un ★ es una etapa del proyecto (varias funciones, con Verificar), y hacer los ★ del
+    núcleo es hacer el proyecto; la práctica son variaciones, otros dominios y ampliaciones; una
+    etapa optativa no tiene ★, como la 3.10.
+  - **Etapas encadenadas:** cada bloque es autocontenido, así que el `propuesto` de la etapa k trae,
+    marcadas «de la etapa j, dada», las funciones anteriores que usa, en su versión de referencia:
+    quien no terminó una etapa sigue igual, y quien prefiere la suya la pega encima.
+  - **Datos:** tres o cuatro conjuntos por capítulo (mapas, bases, colecciones de términos,
+    entornos); los ejemplos y los ★ usan los visibles, y uno o dos se definen solo en
+    `;;; pruebas`, para que ninguna solución dependa de los datos que ve.
+  - **Prueba por propiedad (`PP`):** donde el resultado no es único o el valor exacto no es lo que
+    se pide, las pruebas ocultas definen una solución de referencia (la fuerza bruta de 7.3, la
+    consulta escrita a mano de 8.2, la α-equivalencia de 6-4-21) y comparan con ella, o comprueban
+    una propiedad del resultado (un camino del mapa, filas como conjunto, ida y vuelta de un lector,
+    una derivada evaluada en varios puntos). No necesita herramienta: es Scheme en `;;; pruebas`.
+    Se suma a los formatos de `cursos-anteriores.md`, sección 3.
+  - **Errores como símbolos** (capítulo 10, y las bases del 8: `esquemas-distintos`,
+    `columna-inexistente`): un error del lenguaje del proyecto es un valor, un símbolo que nombra el
+    error (`variable-no-definida`, `operador-desconocido`, `division-por-cero`,
+    `expresion-mal-formada`, `no-es-booleano`, `no-es-numero`, `sintaxis`, `no-es-procedimiento`,
+    `cantidad-de-argumentos`), que cada caso propaga. Como los valores son números, booleanos y (en
+    10.6) clausuras etiquetadas, `error?` es `symbol?`, y por eso las palabras de 61A-H5.11 son
+    cadenas. Se prueban con `probar` contra el símbolo, nunca con `probar-error`.
+  - **Fuentes ya catalogadas** en los capítulos 1 a 6 se citan con «véase» en las notas, sin
+    volver a acreditarlas.
 - **Semana 6**: tiene una sobrecarga, porque solo la sección 6.8 trae 88 demostraciones de MacLennan.
   - **Proyecto:** empieza en la semana 5.
   - **Demostraciones de la 6.8:** a lo sumo una docena son ★ y el resto va a la página de práctica.
@@ -581,6 +666,16 @@ reducción de 6.4–6.7. Las pruebas ocultas de esos ejercicios usan una copia d
   `$\to_\beta$`.
 - **Licencia**: todos los enunciados se escriben de nuevo, con otros datos, y se acredita la fuente
   por su identificador. Así el sitio entero queda bajo la licencia MIT.
+  - **Excepción deliberada, el mapa de Rumania** (decisión del autor, 15/12/2026): todos los mapas
+    del capítulo 7 son el de carreteras de Rumania de Russell y Norvig, *Artificial Intelligence: A
+    Modern Approach* (cap. 3), con las 20 ciudades y las distancias de `romania_map` de aima-python
+    (licencia MIT), tal cual, para que el estudiante lo compare con el libro; las ciudades van en
+    minúscula y kebab-case (`arad`, `rimnicu-vilcea`, `bucharest`). El mapa es un dato fáctico, no
+    un enunciado: se copia y se acredita (id `AIMA-3-rumania`, banco
+    [aima.md](banco-de-ejercicios/aima.md)) en cada página que lo usa. Los kilómetros de tierra de
+    cada ruta, que AIMA no trae, son datos del curso, y el texto lo dice. Los grafos chicos son
+    submapas de Rumania; las distancias en línea recta a Bucarest solo aparecen como dato de una
+    práctica optativa (7-4-04), sin A* ni etapa nueva.
 - **Soluciones guiadas**: las páginas de soluciones siguen el modelo de los ejercicios resueltos de
   `programacion-drracket` ([inventario](banco-de-ejercicios/ejercicios-resueltos.md)).
   - **Ejemplos primero:** se parte de llamadas concretas con su valor.
@@ -1018,6 +1113,50 @@ cuyos catálogos ya se cerraron, están solo aquí.
       borrador tenía, se acredita en el ejemplo 6-1-dos-ordenes; «Temas que se retoman» solo nombra
       destinos con respaldo en el plan o en los bancos, y las macros higiénicas sin ubicarlas, porque
       su lugar sigue abierto.
+- **Capítulos 7 a 10** (plan y catálogo, 15/12/2026, modo autónomo; detalles en
+  `catalogo-parte-1/borrador-capitulo-07.md` a `borrador-capitulo-10.md`):
+  - **Decisión del autor (15/12/2026), no un valor por omisión:** los mapas del capítulo 7 son el
+    de Rumania de AIMA con los datos de aima-python (ver «Licencia» en «Decisiones»): `rumania` (las
+    20 ciudades, el de los ★), `rumania-noroeste` (6 ciudades, el del texto) y, solo en las
+    pruebas, `rumania-este` (7 ciudades, con `giurgiu` aislada) y `rumania-tras-la-lluvia` (otra
+    tierra); la tierra de cada ruta es del curso, elegida para que la ruta más corta de `arad` a
+    `bucharest` (418 km) lleve más tierra que la de `fagaras` (450 km). Reemplaza el valor por
+    omisión del borrador (pueblos inventados, mapas `llanura`, `sierras` y `delta`).
+  - **Comunes:** páginas como los capítulos 2 a 6, una etapa por sección; carpetas
+    `capitulo-07-rutas-en-un-mapa`, `capitulo-08-una-base-de-datos`,
+    `capitulo-09-un-reductor-del-calculo-lambda`, `capitulo-10-un-evaluador-de-expresiones`; los
+    presupuestos, los roles, las etapas encadenadas, los datos ocultos y `PP` de «Decisiones»,
+    «Proyectos»; un recuadro Haskell/ML por capítulo (en 7.4, 8.4, 9.2 y 10.2).
+  - **Capítulo 7:** el tramo es `(destino km tierra)` detrás de su barrera, el mapa una tabla de
+    3.9 no dirigida; 6 ★ (7-1-01, 7-1-02, 7-2-01, 7-3-01, 7-4-01, 7-5-01) y 7.6 optativa sin ★;
+    el desempate de `mas-corto` es el primero en el orden de `caminos-sin-ciclos`; con tope solo se
+    descartan los ciclos del propio camino (no los visitados), con un contraejemplo; la búsqueda «la
+    mejor primero» que anunció la 5.9 es la práctica 7-4-04, sin A*; `DP-ej-grafo-y-o` (grafos
+    Y/O) pasa del 8 al 7, como práctica 7-4-06.
+  - **Capítulo 8:** el dominio del núcleo es una biblioteca (libros, socios, préstamos: tres
+    registros que se reúnen); los días son números de día del año, sin fechas; bases
+    `biblioteca-del-barrio`, `biblioteca-escolar` y, oculta, `biblioteca-popular`; desde 8.4 la
+    misma información como tablas con esquema (la de HtDP); la 8.6 (el flujo de pedidos con
+    `aleatorio`) es del núcleo y supone 6.2–6.3; dos etapas optativas, 8.7 preguntas en castellano
+    (patrones y acciones de *Concrete Abstractions*, cap. 7) y 8.8 índices sobre el árbol rojinegro
+    de 4-3-12; `MK-CH-1..11` reescrito como ciclistas por etapas; el diagrama de 8.1 es un Mermaid
+    `erDiagram` (o un `flowchart` si no se lee bien).
+  - **Capítulo 9:** el núcleo trabaja con aplicaciones binarias y solo variables, como 6-4-06; las
+    constantes y la aplicación currificada van a 9-5-05 y a 9.8; el reductor sigue la
+    especificación de `beta.ts` (orden normal, nombre nuevo `x1`, `x2`…, 1000 pasos y 2000 nodos) y
+    responde `sin-forma-normal`; $((\mathsf{Y}\;F)\;3)$ con numerales de Church en 9.5 (si la
+    reducción del factorial de 3 no entra en los topes, el de 2) y con números y Z en 9.8; la parte
+    C de 9-4-03 (`CBN-3-estandar`, por necesidad) puede quedar en una tabla `clasificar` si la
+    versión pura no cabe, y la reducción por necesidad pasa al intérprete perezoso de la Parte III;
+    optativas 9.7 (De Bruijn) y 9.8 (evaluador con primitivas); la prueba de contrato contra
+    `beta.ts` se escribe con el capítulo; las máquinas CC, SCC, CK y CEK, a la Parte IV, nombradas
+    en la introducción.
+  - **Capítulo 10:** entornos `cocina`, `viaje` y, oculto, `obra`; los errores como símbolos de
+    «Decisiones», «Proyectos»; nada del capítulo 6; `apply` sí, `eval` no; la derivada se prueba
+    evaluándola en varios puntos (`PP`) y por su forma; 10.6 optativa, con clausuras como lista
+    etiquetada `(clausura parametros cuerpo entorno)`; la salida explicativa de Mini-Scheme
+    (`CA-ej-mini-scheme-traza`, `CA-10.23`, `CA-10.24`, `CA-10.26`–`10.30`) y `TLS-10.94-10.100`
+    pasan a la Parte III (bancos corregidos a `III`).
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.

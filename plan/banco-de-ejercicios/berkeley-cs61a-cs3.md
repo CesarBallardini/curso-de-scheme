@@ -546,7 +546,7 @@ a SICP (`SICP 1.3` es el ejercicio 1.3) o a *Simply Scheme* (`SS cap. N`).
 | PY-sp22-hw07.kwlist | Listas de pares clave–valor con dos representaciones distintas detrás de la misma interfaz (construir, claves, valores, agregar, primer valor de una clave); el código cliente no cambia al cambiar la representación | abstracción, cambio de representación | ejercicio | 2 | no | — | I 4.1 | [py-sp22] |
 | PY-fa22-disc12.replace-helper | Reemplazar un símbolo por una expresión dentro de una expresión anidada (la parte pura de la macro `replace`) | listas anidadas | ejercicio | 2 | no | — | I 4.5 | [py-fa22] |
 | PY-sp21-ep07.find-in-tree | Camino de etiquetas desde la raíz hasta un objetivo en un árbol n-ario, o lista vacía | árboles n-arios, recursión mutua | ejercicio | 2 | no | — | I 4.4 | [py-sp21] |
-| PY-sp21-ep08.infix | Evaluar una expresión infija con `+`, `*`, paréntesis y variables, respetando la precedencia | expresiones aritméticas | ejercicio | 3 | no (usa `eval` para variables) | — | I 10 | [py-sp21] |
+| PY-sp21-ep08.infix | Evaluar una expresión infija con `+`, `*`, paréntesis y variables, respetando la precedencia | expresiones aritméticas | ejercicio | 3 | no (usa `eval` para variables; en el curso, un entorno) | — | I 10 | [py-sp21] |
 | PY-sp21-ep08.directions | Devolver la expresión de `car` y `cdr` que extrae un número de una lista anidada con nombre | programas como datos, listas anidadas | ejercicio | 2 | no | — | I 4.5 | [py-sp21] |
 | PY-mb-proj.tree-sums | Lista de las sumas de cada camino de la raíz a una hoja en un árbol n-ario | árboles n-arios | ejercicio | 2 | no | — | I 4.4 | [py-mb] |
 
@@ -716,11 +716,11 @@ a SICP (`SICP 1.3` es el ejercicio 1.3) o a *Simply Scheme* (`SS cap. N`).
 | 61A-N11 | Ejemplo de clase: primos con flujos; rangos como flujos | flujos | ejemplo | 2 | no | SICP 3.5.1 | I 6.3 | [notes] |
 | 61A-H8.X | Renombrar todas las variables de una lambda citada para que sean únicas; explicar cómo eso permitiría un solo marco global | variables ligadas, renombrado α | ejercicio | 3 | el original usa un contador con estado: se pasa el contador como argumento y se devuelve | — | I 6.4 | [hw] |
 | 61A-L6.1a | Seguir paso a paso cómo `scheme-1` (evaluador por sustitución, sin `define`) evalúa la aplicación de una lambda | sustitución, reducción β | ejemplo | 2 | no (el evaluador; el bucle lector sí) | — | I 6.5 | [labs] |
-| 61A-L6.1c | Explicar por qué el `map` primitivo funciona con una primitiva pero no con una lambda de `scheme-1` | evaluador | ejercicio | 2 | no | — | I 9 | [labs] |
-| 61A-L6.1d | Agregar `and` a `scheme-1`, deteniéndose en el primer falso | evaluador | ejercicio | 2 | no | — | I 9 | [labs] |
-| 61A-H6.5 | Escribir un `map` propio para `scheme-1` que funcione con cualquier procedimiento | evaluador | ejercicio | 2 | no | — | I 9 | [hw] |
-| 61A-H6.6 | Agregar `let` a `scheme-1` por sustitución | evaluador | ejercicio | 2 | no | — | I 9 | [hw] |
-| 61A-MT2-2.P5 | A partir de casos de prueba que fallan, encontrar la línea mal tipeada de `scheme-1` | evaluador, depuración | ejercicio | 2 | no | — | I 9 | [mt2-2] |
+| 61A-L6.1c | Explicar por qué el `map` primitivo funciona con una primitiva pero no con una lambda de `scheme-1` | evaluador | ejercicio | 2 | no | — | I 9 (etapa optativa 9.8, sobre un evaluador propio, no sobre `scheme-1`) | [labs] |
+| 61A-L6.1d | Agregar `and` a `scheme-1`, deteniéndose en el primer falso | evaluador | ejercicio | 2 | no | — | I 9 (etapa optativa 9.8, sobre un evaluador propio, no sobre `scheme-1`) | [labs] |
+| 61A-H6.5 | Escribir un `map` propio para `scheme-1` que funcione con cualquier procedimiento | evaluador | ejercicio | 2 | no | — | I 9 (etapa optativa 9.8, sobre un evaluador propio, no sobre `scheme-1`) | [hw] |
+| 61A-H6.6 | Agregar `let` a `scheme-1` por sustitución | evaluador | ejercicio | 2 | no | — | I 9 (etapa optativa 9.8, sobre un evaluador propio, no sobre `scheme-1`) | [hw] |
+| 61A-MT2-2.P5 | A partir de casos de prueba que fallan, encontrar la línea mal tipeada de `scheme-1` | evaluador, depuración | ejercicio | 2 | no | — | I 9 (etapa optativa 9.8, sobre un evaluador propio, no sobre `scheme-1`) | [mt2-2] |
 | 61A-L4.6c | Pares representados como procedimientos | codificar datos | ejercicio | 2 | no | SICP 2.4 | I 6.6 | [labs] |
 | 61A-F3.P8 | Par por paso de mensajes al que se le agrega el mensaje `cadr` | codificar datos | ejercicio | 2 | no | — | I 6.6 | [f-3] |
 | 61A-H4.X2 | Numerales de Church: uno, dos, suma; inventar producto, potencia y, si se puede, resta | numerales de Church | ejercicio | 3 | no | SICP 2.6 | I 6.6 | [hw] |

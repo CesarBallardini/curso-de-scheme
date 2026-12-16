@@ -643,7 +643,7 @@ L-99: P80 (ejemplo; es `FRSF-guia2-ej41`, y se usan los datos de la cátedra), P
 
 | Ítem | Rol | Dif. | Fuente | Adaptación |
 |---|---|---|---|---|
-| Búsqueda genérica: el orden en que se arma la agenda decide si es en profundidad o en anchura | ejemplo | 2 | `MIT-P3-1`, `P3-2a`, `P3-2b`; equiv. `TEC-EX-26`, `HtDP2e-mp-31.2` | La lista de visitados es un argumento |
+| Búsqueda genérica: el orden en que se arma la agenda decide si es en profundidad o en anchura | ejemplo | 2 | `MIT-P3-1`, `P3-2a`, `P3-2b`; equiv. `TEC-EX-26`, `HtDP2e-mp-31.2` | La lista de visitados es un argumento. Quedó repartida: la línea que cambia entre las dos búsquedas en 4-7-07 (`MIT-P3-1`, `TEC-EX-26`), y la función genérica en el ★ 7-4-01 del proyecto (`P3-2a`–`c`) |
 | Grafo de un proceso productivo: dar la transición, el nodo destino, las actividades sin repetir, y decidir si un proceso es válido | ejercicio ★ | 2 | `FRSF-parcial-1C2023-ej4` | Datos propios |
 | Por qué la búsqueda ingenua no termina si hay ciclos | ejercicio | 1 | `MIT-P3-W2`; equiv. `HtDP2e-ej-473` | Formato 3 |
 | ¿Es conexo? A partir de las componentes de P88 | ejercicio | 1 | `FRSF-guia2-ej39`; equiv. `USM-T4-8` | Ninguna |
@@ -896,6 +896,11 @@ Verificar.
 **Integra.** 3.9, 4.7, 5.4–5.6 y, con la parte opcional, 6.3. Coincide con la primera opción de
 [parte-1.md](parte-1.md).
 
+**Datos** (decisión del autor, 15/12/2026). El mapa es el de carreteras de Rumania de Russell y
+Norvig, *Artificial Intelligence: A Modern Approach* (cap. 3), con las distancias de `romania_map`
+de aima-python (MIT) y los kilómetros de tierra que agrega el curso (`AIMA-3-rumania`, banco
+[aima.md](banco-de-ejercicios/aima.md)).
+
 **Verificar.**
 - Pruebas ocultas sobre tres mapas.
 - Pruebas por propiedad: la ruta devuelta es un camino del grafo, respeta el tope de tierra y
@@ -959,8 +964,12 @@ matriz del torneo.
 **Integra.** 4.5, el capítulo 5 y 6.4–6.7. Es la tercera opción de [parte-1.md](parte-1.md).
 
 **Verificar.** Compara las formas normales salvo renombrado α, la cantidad de pasos y los redex
-elegidos. Ventaja: el resultado del proyecto es el mismo motor que Verificar necesita para el
-formato 4.
+elegidos. Las tablas de términos de 6.4–6.7 ya se comprueban sin este proyecto, con
+`src/core/predict/alpha.ts` y `beta.ts` (`; comparar: alfa` y `; comparar: beta`), en TypeScript.
+El reductor del capítulo 9 escribe en Scheme la misma especificación (orden normal, el nombre
+nuevo `x1`, `x2`, …, topes de 1000 pasos y 2000 nodos), así que sus resultados coinciden con los
+que aceptan esas tablas; una prueba de contrato en Hoot lo vigila (ver [parte-1.md](parte-1.md),
+«Capítulos 7 a 10»).
 
 ### E. Evaluador de expresiones extendido
 
@@ -971,7 +980,9 @@ formato 4.
 - Errores como símbolos.
 
 **Fuentes.** `61A-LIB-calc`, `HtDP2e-ej-345`–`355`, `MIT-L19-ej2`–`ej6`, `PY-sp18-hw09.derive`,
-`FRSF-guia2-ej36` y `FRSF-guia2-ej43`.
+`FRSF-guia2-ej36` y `FRSF-guia2-ej43`. De las de HtDP, `345`–`348` están en la sección 4.6
+(4-6-arboles-de-expresion y 4-6-valor), `352` y `353` en 4-6-06, y el resto (`349`–`351`, `354`,
+`355`) en el capítulo 10.
 
 **Integra.** 3.9, 4.1, 4.6 y el capítulo 5. Es la segunda opción de [parte-1.md](parte-1.md).
 
@@ -1023,7 +1034,11 @@ segmentos y el sitio la dibuja en SVG.
   - `C311-a3`–`a5` (entornos como datos y como procedimientos, y cuatro modos de pasar
     parámetros);
   - las extensiones de `MIT-P5-CE1`–`CE10` y `MIT-MITP-ps8`;
-  - el intérprete de Logo `61A-P4.*`, para contrastar alcance dinámico y léxico.
+  - el intérprete de Logo `61A-P4.*`, para contrastar alcance dinámico y léxico;
+  - desde el plan del capítulo 10 (15/12/2026): la salida explicativa de Mini-Scheme de *Concrete
+    Abstractions* (`CA-ej-mini-scheme-traza`, `CA-10.23`, `CA-10.24`, `CA-10.26`–`10.30`), junto
+    al evaluador de SICP 4.1 (separar el análisis de la ejecución, 4.1.7) y al de control explícito
+    de 5.4, y `TLS-10.94-10.100` (el intérprete sin `define` y la parada), junto a SICP 4.15 y 4.21.
 - **Flujos**: series de potencias, `MIT-MITP-ps9` (SICP 3.59–3.62).
 - **Macros** (si van al cierre de la Parte III, como sugiere [bibliografia.md](bibliografia.md)):
   - las transformaciones sintácticas de `MIT-P5-CE6`–`CE10`, `MIT-MITP-ps4-3`, `MIT-6037-P3-3` y
@@ -1207,7 +1222,11 @@ Para que un estudiante de FRSF encuentre dónde se practica cada tema de su prog
    - un comprobador de trazas de sustitución;
    - un analizador sintáctico que detecte formas prohibidas, recursión y posición de cola.
 
-   Todas se escriben en Scheme y corren en Hoot, como el resto de Verificar.
+   Todas se escriben en Scheme y corren en Hoot, como el resto de Verificar. **Hecho de otra
+   manera** (capítulo 6, 10/12/2026): el comprobador de pasos β y de igualdad salvo α existe en
+   TypeScript (`src/core/predict/alpha.ts` y `beta.ts`, las tablas `; comparar: alfa` y
+   `; comparar: beta`); el analizador de la notación de la cátedra es la etapa 9.1 del proyecto
+   del capítulo 9, que escribe en Scheme la misma especificación que `beta.ts`.
 5. Definir cómo se guardan las claves de opción múltiple en un sitio estático: a la vista para
    autoestudio, o con hash.
 

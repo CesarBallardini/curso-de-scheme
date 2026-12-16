@@ -41,7 +41,7 @@ control y de estado. La tercera agrega tipos.
 | 4. *The λ-Calculus* | 25–38 | 15 | Gramática, variables libres, sustitución, α, β, η; booleanos, pares y numerales de Church; recursión por autoaplicación y Y; formas normales | I 6.4–6.7 |
 | 5. *ISWIM* | 41–52 | 6 | Constantes y primitivas; valores y βv; el combinador Yv; la función de evaluación; consistencia; equivalencia observacional | I 6.1, I 6.5, I 6.7, I 9, fuera |
 | 6. *Standard Reduction* | 53–68 | 2 | Contextos de evaluación y reducción estándar; el teorema y su prueba; evaluación uniforme | I 9, fuera |
-| 7. *Machines* | 69–82 | 8 | Máquinas CC, SCC, CK y CEK | I 9, I 10, IV |
+| 7. *Machines* | 69–82 | 8 | Máquinas CC, SCC, CK y CEK | IV |
 | 8. *SECD, Tail Calls, and Safe for Space* | 83–88 | 2 | La máquina SECD; las llamadas de cola no hacen crecer el contexto; espacio de los entornos | I 3.7, fuera |
 | 9. *Continuations* | 89–92 | 6 | `letcc` y `cc`; máquina textual y CEK con continuaciones | IV |
 | 10. *Errors and Exceptions* | 93–110 | 16 | Errores que abortan, excepciones con manejadores, sus cálculos y máquinas | I 6.1, I 10, IV, fuera |
@@ -221,7 +221,7 @@ El libro no da soluciones, así que no hay columna de solución.
 |---|---|---|---|---|---|---|---|---|
 | PLLC-ej-maquina-cc | Máquina CC: el estado es la expresión de control y el contexto de evaluación; cada regla mueve el foco o reduce | máquina de reducción | ejemplo | 3 | estado como lista; una función pura de un estado al siguiente | — | IV (máquinas abstractas) | p. 69–72 |
 | PLLC-7.1 | Ejecutar la máquina CC sobre una aplicación de orden superior hasta un valor | máquina CC | pregunta | 2 | expresión propia | — | IV (máquinas abstractas) | p. 72 |
-| PLLC-7.2 | Implementar la máquina CC | máquina CC | ejercicio | 3 | en Scheme puro; etapa opcional del reductor | — | IV (máquinas abstractas) | p. 72 |
+| PLLC-7.2 | Implementar la máquina CC | máquina CC | ejercicio | 3 | en Scheme puro | — | IV (máquinas abstractas) | p. 72 |
 | PLLC-ej-maquina-scc | Máquina SCC: evita volver a recorrer el contexto, tomando siempre la aplicación más interna | máquina de reducción | ejemplo | 3 | puro | — | IV (máquinas abstractas) | p. 72–75 |
 | PLLC-7.3 | Ejecutar la máquina SCC sobre la misma expresión | máquina SCC | pregunta | 2 | expresión propia | — | IV (máquinas abstractas) | p. 75 |
 | PLLC-7.4 | Implementar la máquina SCC | máquina SCC | ejercicio | 3 | en Scheme puro | — | IV (máquinas abstractas) | p. 75 |
@@ -230,7 +230,7 @@ El libro no da soluciones, así que no hay columna de solución.
 | PLLC-7.6 | Implementar la máquina CK | máquina CK | ejercicio | 3 | en Scheme puro | — | IV | p. 77 |
 | PLLC-ej-maquina-cek | Máquina CEK: en lugar de sustituir, un entorno asocia variables con valores; las λ se vuelven clausuras | entornos y clausuras | ejemplo | 3 | entorno como lista de asociación | CA-ej-mini-scheme-entorno [?] | IV (máquinas abstractas) | p. 77–80 |
 | PLLC-7.7 | Ejecutar la máquina CEK sobre la misma expresión | máquina CEK | pregunta | 2 | expresión propia | — | IV (máquinas abstractas) | p. 80 |
-| PLLC-7.8 | Implementar la máquina CEK | máquina CEK | ejercicio | 3 | en Scheme puro; etapa opcional del evaluador | — | IV (máquinas abstractas) | p. 80 |
+| PLLC-7.8 | Implementar la máquina CEK | máquina CEK | ejercicio | 3 | en Scheme puro | — | IV (máquinas abstractas) | p. 80 |
 | PLLC-ej-resumen-de-maquinas | Las cuatro máquinas lado a lado, con sus reglas completas | máquinas abstractas | ejemplo | 2 | tabla de referencia para los proyectos | — | IV (máquinas abstractas) | p. 81–82 |
 
 ### Capítulo 8 — SECD, Tail Calls, and Safe for Space
@@ -500,7 +500,7 @@ recursión entra como `fix` o `let rec`, polimorfismo, e inferencia por unificac
 | 4. The λ-Calculus | 15 | 11 | 26 | 26 | 0 | 0 | 0 | 0 |
 | 5. ISWIM | 6 | 7 | 13 | 5 | 2 | 0 | 0 | 6 |
 | 6. Standard Reduction | 2 | 4 | 6 | 0 | 3 | 0 | 0 | 3 |
-| 7. Machines | 8 | 5 | 13 | 0 | 10 | 0 | 3 | 0 |
+| 7. Machines | 8 | 5 | 13 | 0 | 0 | 0 | 13 | 0 |
 | 8. SECD, Tail Calls, and Safe for Space | 2 | 3 | 5 | 3 | 0 | 0 | 0 | 2 |
 | 9. Continuations | 6 | 2 | 8 | 0 | 0 | 0 | 8 | 0 |
 | 10. Errors and Exceptions | 16 | 3 | 19 | 1 | 1 | 0 | 4 | 13 |
@@ -514,7 +514,7 @@ recursión entra como `fix` o `let rec`, polimorfismo, e inferencia por unificac
 | 18. Data Abstraction and Existential Types | 1 | 1 | 2 | 0 | 0 | 1 | 0 | 1 |
 | 19. Subtyping | 1 | 1 | 2 | 0 | 0 | 0 | 0 | 2 |
 | 20. Objects and Classes | 5 | 1 | 6 | 0 | 0 | 0 | 0 | 6 |
-| **Total** | **98** | **59** | **157** | **59** | **17** | **4** | **17** | **60** |
+| **Total** | **98** | **59** | **157** | **59** | **7** | **4** | **27** | **60** |
 
 ### Filas por sección del curso
 
@@ -525,10 +525,10 @@ recursión entra como `fix` o `let rec`, polimorfismo, e inferencia por unificac
 | 4. Árboles y grafos | 3 | 4.1: 3 |
 | 5. Funciones de orden superior | 5 | 5.1: 3, 5.3: 2 |
 | 6. Evaluación diferida y cálculo lambda | 45 | 6.1: 2, 6.4: 5, 6.5: 12, 6.6: 12, 6.7: 11, 6.8: 3 |
-| Proyecto I 9 (reductor del cálculo lambda) | 11 | — |
-| Proyecto I 10 (evaluador de expresiones) | 6 | — |
+| Proyecto I 9 (reductor del cálculo lambda) | 5 | — |
+| Proyecto I 10 (evaluador de expresiones) | 2 | — |
 | Parte III | 4 | asignación y máquina CEKS, abstracción de datos |
-| Parte IV | 17 | máquina CK, continuaciones, excepciones, unificación |
+| Parte IV | 27 | máquinas CC, SCC, CK y CEK, continuaciones, excepciones, unificación |
 | Fuera | 60 | ver motivos |
 | **Total** | **157** | |
 
