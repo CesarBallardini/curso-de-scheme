@@ -2,11 +2,12 @@
 
 ## Próximo paso
 
-**Estado al 15/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+**Estado al 16/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
-Parte IV, hecha en `feat/spike-prolog`, a la espera del commit.
+Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile`, hecho en `fix/hoot-snapshot`, a
+la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -123,7 +124,7 @@ tierra)`), `tramos-desde`, `ciudades`, `vecinas`, y el registro de la carretera,
 porque desde la 7.3, como en la 4.7, un camino es una lista de ciudades. Los tipos `ciudad`,
 `tramo`, `mapa` y `carretera` van a «Firmas» de `docs/notacion.md` al cerrar el capítulo.
 
-**Hecho (16/12/2026), a la espera del commit: la prueba de concepto del Prolog de la Parte IV**
+**Hecho (16/12/2026, `22e6286`): la prueba de concepto del Prolog de la Parte IV**
 (pedido del autor), en `spikes/prolog/`, en `feat/spike-prolog`, notas `.progreso/spike-prolog.md`
 (`Done`; resultados y preguntas en `spikes/prolog/README.md`): las dos versiones
 que describe [README.md](README.md), Parte IV (el intérprete de cláusulas de Horn en Scheme estándar, y la macro
@@ -134,9 +135,16 @@ runner expanda `#prolog{…}` antes de leer (ver `plan/README.md`, Parte IV). De
 primcall neg`); con `apt` apuntado a la instantánea de la imagen base (`20261123T000000Z`, Guile
 3.0.11) reconstruye `docs/public/hoot/` idéntico.
 
-**Siguiente, después del commit:** el arreglo de `hoot/Dockerfile` en `fix/hoot-snapshot` (la
-instantánea de Debian, comprobando con `make hoot` que los hashes no cambian). Después, 7.2 a 7.6
-y el cierre del capítulo 7; luego los capítulos 8, 9 y 10 en ese orden.
+**Hecho (16/12/2026), a la espera del commit: el arreglo de `hoot/Dockerfile`**, en
+`fix/hoot-snapshot`. `apt` lee la instantánea de Debian de la que salió la imagen base
+(`ARG DEBIAN_SNAPSHOT=20261123T000000Z`, Guile 3.0.11), con un `grep` que corta la construcción si
+el `sed` no cambió el espejo. `make hoot` (4 min) reconstruyó `docs/public/hoot/` idéntico: los
+cuatro archivos con el mismo sha256; en `hoot/hoot.lock.json` solo cambia el del `Dockerfile`, y
+`make hoot-check` pasa.
+
+**Siguiente, después del commit:** 7.2 a 7.6 y el cierre del capítulo 7 (cada sección en su rama
+`feat/seccion-7-M`, con `.progreso/pedido-seccion.md`); luego los capítulos 8, 9 y 10 en ese
+orden.
 
 ## Marco
 
