@@ -109,9 +109,9 @@ referencia de todos modos.
 - [7.2 Recorridos](./seccion-7-2.md): un recorrido es una lista de ciudades; sus pares
   consecutivos, con recursión y con `map`; si es un recorrido del mapa (`todos?`), su longitud y su
   tierra (plegados sobre sus tramos), y si repite ciudades.
-- 7.3 Todos los caminos (en preparación): todos los caminos sin ciclos entre dos ciudades; la ruta
-  más corta que no pasa el tope de tierra, por fuerza bruta: generar, filtrar y elegir; cuántos
-  caminos hay.
+- [7.3 Todos los caminos](./seccion-7-3.md): todos los caminos sin ciclos entre dos ciudades, con
+  el recorrido como argumento; el árbol de caminos parciales; la ruta más corta que no pasa el tope
+  de tierra, por fuerza bruta: generar, filtrar y elegir; cuántos caminos hay, y por qué no escala.
 - 7.4 Una búsqueda, dos agendas (en preparación): la agenda de caminos parciales; profundidad y
   anchura como una sola búsqueda de orden superior que recibe cómo combinar la agenda.
 - 7.5 La ruta más corta con tope de tierra (en preparación): la agenda ordenada por longitud; el

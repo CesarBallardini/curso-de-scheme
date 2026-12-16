@@ -6,8 +6,8 @@
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
-Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2,
-escrita y verificada en `feat/seccion-7-2`, a la espera del commit.
+Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
+`main` (`3bc3025`); la 7.3, escrita y verificada en `feat/seccion-7-3`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -142,7 +142,7 @@ el `sed` no cambió el espejo. `make hoot` (4 min) reconstruyó `docs/public/hoo
 cuatro archivos con el mismo sha256; en `hoot/hoot.lock.json` solo cambia el del `Dockerfile`, y
 `make hoot-check` pasa.
 
-**Hecho (16/12/2026), a la espera del commit: la 7.2** «Recorridos», la segunda etapa del
+**Hecho (16/12/2026, `3bc3025`): la 7.2** «Recorridos», la segunda etapa del
 proyecto, en `feat/seccion-7-2`, notas `.progreso/seccion-7-2.md` (`Done`): 1 ejemplo
 (`7-2-recorridos`), 5 ejercicios (1 ★, 7-2-01, y 4 de práctica; 7-2-02 es una tabla de 14 filas),
 8 alternativas y 2 diagramas DOT; lectura, unos 16 min. Nombres que fija: `recorrido-valido?`,
@@ -154,7 +154,20 @@ nuevo, `map-largos-distintos` (`map` con listas de largos distintos: Hoot corta 
 Racket da error), explicado en la página y sin bloque que lo ejecute. `make check` y `make bdd`
 pasan. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
 
-**Siguiente, después del commit:** 7.3 a 7.6 y el cierre del capítulo 7 (cada sección en su rama
+**Hecho (16/12/2026), a la espera del commit: la 7.3** «Todos los caminos», la tercera etapa, en
+`feat/seccion-7-3`, notas `.progreso/seccion-7-3.md` (`Done`): 1 ejemplo (`7-3-caminos`), 5
+ejercicios (1 ★, 7-3-01, y 4 de práctica; 7-3-02 es una tabla de 12 filas `predecir` y 4
+`clasificar`), 10 alternativas y 3 diagramas DOT; lectura, unos 21 min. Desde aquí un camino es un
+recorrido sin ciclos. Nombres que fija: `caminos-sin-ciclos` (con los auxiliares de 4-7-01,
+`caminos-con-recorrido` y `caminos-desde-lista`), `caminos-con-tope`, `mas-corto`,
+`ruta-por-fuerza-bruta` (da `#f` si no hay ruta), y en la práctica `ordenados-por-longitud` y
+`comparador-por`. De `arad` a `bucharest` hay solo 10 caminos sin ciclos (la lista, con km y
+tierra, en «Decisiones» de las notas, para 7.4 a 7.6), así que el crecimiento se muestra con
+submapas y, en prosa, con los caminos de esquina a esquina de una cuadrícula. Sin desvíos de R5RS.
+`make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
+confirmar», Capítulo 7.
+
+**Siguiente, después del commit:** 7.4 a 7.6 y el cierre del capítulo 7 (cada sección en su rama
 `feat/seccion-7-M`, con `.progreso/pedido-seccion.md`); luego los capítulos 8, 9 y 10 en ese
 orden.
 
@@ -1225,3 +1238,14 @@ cuyos catálogos ya se cerraron, están solo aquí.
     capítulo, con los cuatro tipos de la 7.1;
   - 7-2-03 suma una cuarta función, `velocidad-media`, y 7-2-02 tiene 14 filas en lugar de unas
     10.
+- **Capítulo 7, sección 7.3** (16/12/2026):
+  - `mas-corto` recibe una lista no vacía, y `ruta-por-fuerza-bruta` devuelve `#f` cuando no hay
+    ruta (la alternativa `con-falso-inicial` muestra el otro diseño);
+  - la tabla de caminos en una cuadrícula de calles (2, 12, 184, 8512, 1 262 816, 575 780 564) va
+    en prosa: con los 10 caminos de Rumania no se ve el crecimiento;
+  - «camino» no es un tipo nuevo: las firmas siguen con `recorrido`;
+  - los submapas `rumania-centro` y `rumania-centro-sur` existen solo en 7-3-02, que tiene 4 filas
+    `clasificar` en lugar de una;
+  - la parte F18 de 7-3-05 se llama `comparador-por`; 7-3-04 pide además
+    `ordenados-por-longitud`;
+  - Verificar compara `caminos-con-tope` como conjunto, sin fijar el orden.

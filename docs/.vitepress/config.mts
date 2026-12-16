@@ -796,6 +796,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "7.3 Todos los caminos",
+                link: "/parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3",
+                items: [
+                  {
+                    text: "Práctica 7.3",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/practica-7-3",
+                  },
+                  {
+                    text: "Soluciones 7.3",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/soluciones-7-3",
+                  },
+                ],
+              },
             ],
           },
         ],
