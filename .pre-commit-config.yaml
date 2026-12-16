@@ -32,8 +32,9 @@ repos:
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
-        # A Gherkin table or doc string may end a line with spaces on purpose.
-        exclude: \.feature$
+        # A Gherkin table or doc string may end a line with spaces on purpose,
+        # and a diff's context line for an empty line is a single space.
+        exclude: \.(feature|diff)$
       - id: mixed-line-ending
         # LF everywhere, as .gitattributes and .editorconfig say: a file written
         # entirely with CRLF on Windows is converted too, not only a mixed one.

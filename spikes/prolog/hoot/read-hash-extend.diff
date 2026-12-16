@@ -1,0 +1,40 @@
+--- a/lib/hoot/read.scm
++++ b/lib/hoot/read.scm
+@@ -20,7 +20,7 @@
+ ;;; Code:
+ 
+ (library (hoot read)
+-  (export read read-syntax string->number)
++  (export read read-syntax string->number read-hash-extend)
+   (import (hoot bitvectors)
+           (hoot char)
+           (hoot eq)
+@@ -267,6 +267,16 @@
+         ;; Input should be completely consumed at this point.
+         (and (eof-object? (peek-char port)) x))))
+ 
++  ;; Extensions of the # syntax: an association list (char . proc).
++  (define hash-extensions (quote ()))
++  (define (read-hash-extend ch proc)
++    (set! hash-extensions (cons (cons ch proc) hash-extensions)))
++  (define (hash-extension ch)
++    (let lp ((l hash-extensions))
++      (cond ((null? l) #f)
++            ((eqv? (car (car l)) ch) (cdr (car l)))
++            (else (lp (cdr l))))))
++
+   (define (%read port annotate strip-annotation)
+     (define fold-case? (%port-fold-case? port))
+     (define (set-fold-case?! val)
+@@ -648,7 +658,10 @@
+                  (list 'unsyntax (read-subexpression "unsyntax expression"))))
+             ((#\n) (read-nil))
+             (else
+-             (error "Unknown # object: ~S" (string #\# ch))))))))
++             (let ((extension (hash-extension ch)))
++               (if extension
++                   (extension ch port)
++                   (error "Unknown # object: ~S" (string #\# ch))))))))))
+ 
+     (define (read-number ch)
+       (let ((str (read-token ch)))
