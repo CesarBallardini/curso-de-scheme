@@ -141,11 +141,14 @@ Ideas generales:
      macro de lectura lo convierte en las listas de la primera versión, que la evalúa sin cambios.
      El lector lee los caracteres, así que distingue `X` de `x` aunque R5RS pliegue las mayúsculas.
 
-  Las macros de lectura no son estándar (ni R5RS ni R7RS las tienen): el mecanismo se elige al
-  empezar la Parte IV, con una prueba de concepto. La opción preferida es la del intérprete del
-  sitio, si el lector de Hoot acepta extensiones (`read-hash-extend` de Guile), para que corra en
-  el navegador; si no, un lector de Racket (`#lang` propio o una tabla de lectura), en un recuadro
-  «Esto no es R5RS» probado con `make unit-racket`, como el `#lang lazy` de la 6.7.
+  Las macros de lectura no son estándar (ni R5RS ni R7RS las tienen). La prueba de concepto
+  (`spikes/prolog/`, 16/12/2026) mostró que el lector de Hoot 0.9.0 no acepta extensiones (su
+  despacho de `#` es cerrado y `read-hash-extend` no está), pero el runner del sitio lee el código
+  del estudiante, y ahí se engancha. **Propuesta (a confirmar por el autor):** el runner expande
+  `#prolog{…}` en el texto del bloque antes de leerlo, con el analizador en Scheme, sin tocar
+  Hoot; Racket lo lee con una tabla de lectura (`#p`), para que `make racket` compare. La otra
+  opción probada, agregar `read-hash-extend` a la copia de Hoot, solo hace falta si los
+  estudiantes escriben sus propias macros de lectura.
 - **Trampolines**: recursión de cola en un anfitrión que no la tiene; un intérprete trampolinado;
   relación con CPS.
 - El entorno de ejecución del sitio tiene que soportar `call/cc` reentrante: es un criterio de la

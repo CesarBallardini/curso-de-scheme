@@ -5,7 +5,8 @@
 **Estado al 15/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
-La 7.1, escrita y verificada en `feat/seccion-7-1`, a la espera del commit.
+La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
+Parte IV, hecha en `feat/spike-prolog`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -105,7 +106,7 @@ proyecto, «Decisiones» («Proyectos», «Licencia»), los bancos (9 ids del 10
 (Russell y Norvig, cap. 3), con los datos de aima-python (MIT), acreditados
 (`AIMA-3-rumania`, banco `aima.md`); los km de tierra son datos del curso.
 
-**Hecho (15/12/2026), a la espera del commit: la 7.1** «El mapa como dato», la primera etapa del proyecto «Rutas en un mapa», con
+**Hecho (15/12/2026, `6fd01e9`): la 7.1** «El mapa como dato», la primera etapa del proyecto «Rutas en un mapa», con
 `.progreso/pedido-seccion.md` (N.M = 7.1, NN = 07), en `feat/seccion-7-1`, notas
 `.progreso/seccion-7-1.md`. Sus filas son las de «7.1 El mapa como dato» en
 `borrador-capitulo-07.md` (2 ejemplos, 2 ★, 4 de práctica); donde el plan de secciones y las filas
@@ -122,12 +123,20 @@ tierra)`), `tramos-desde`, `ciudades`, `vecinas`, y el registro de la carretera,
 porque desde la 7.3, como en la 4.7, un camino es una lista de ciudades. Los tipos `ciudad`,
 `tramo`, `mapa` y `carretera` van a «Firmas» de `docs/notacion.md` al cerrar el capítulo.
 
-**Siguiente, después del commit de la 7.1 (pedido del autor, 15/12/2026): la prueba de
-concepto del Prolog de la Parte IV**, en `spikes/prolog/`, en su propia rama: las dos versiones
+**Hecho (16/12/2026), a la espera del commit: la prueba de concepto del Prolog de la Parte IV**
+(pedido del autor), en `spikes/prolog/`, en `feat/spike-prolog`, notas `.progreso/spike-prolog.md`
+(`Done`; resultados y preguntas en `spikes/prolog/README.md`): las dos versiones
 que describe [README.md](README.md), Parte IV (el intérprete de cláusulas de Horn en Scheme estándar, y la macro
 de lectura con sintaxis de Prolog que traduce a la primera), probando primero si el lector de Hoot
-acepta `read-hash-extend` y, si no, un lector de Racket. Después, 7.2 a 7.6 y el cierre del
-capítulo 7; luego los capítulos 8, 9 y 10 en ese orden.
+acepta `read-hash-extend` y, si no, un lector de Racket. Hoot no lo acepta; la propuesta es que el
+runner expanda `#prolog{…}` antes de leer (ver `plan/README.md`, Parte IV). De paso encontró que
+`hoot/Dockerfile` ya no construye (Debian sid trae Guile 3.0.12, y Hoot falla con `unexpected
+primcall neg`); con `apt` apuntado a la instantánea de la imagen base (`20261123T000000Z`, Guile
+3.0.11) reconstruye `docs/public/hoot/` idéntico.
+
+**Siguiente, después del commit:** el arreglo de `hoot/Dockerfile` en `fix/hoot-snapshot` (la
+instantánea de Debian, comprobando con `make hoot` que los hashes no cambian). Después, 7.2 a 7.6
+y el cierre del capítulo 7; luego los capítulos 8, 9 y 10 en ese orden.
 
 ## Marco
 
