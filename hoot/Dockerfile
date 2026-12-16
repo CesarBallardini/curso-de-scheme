@@ -43,12 +43,24 @@
 # only when Guile Fibers and guile-websocket are installed. --libdir puts
 # the compiled modules where that Guile looks for them, and INFO_DEPS=
 # skips the Texinfo manual.
+#
+# The digest pins the base image, but not what apt installs: by 2026-12-16
+# sid had moved to Guile 3.0.12, and Hoot 0.9.0 failed to build with it
+# ("hoot/backend.scm: unexpected primcall neg #f"). So apt reads the
+# Debian snapshot the base image was made from (its debian.sources names
+# it in a comment), which has Guile 3.0.11 and rebuilds
+# docs/public/hoot/ byte for byte. The snapshot's Release files are past
+# their Valid-Until date, hence Check-Valid-Until=false.
 FROM debian:sid@sha256:06889db0e48042b40d026b4505858812e4cb29f5cf7822189bb5be6522b4bee0
+ARG DEBIAN_SNAPSHOT=20261123T000000Z
 ARG HOOT_REPOSITORY=https://github.com/CesarBallardini/hoot
 ARG HOOT_TAG=course-0.9.0-1
 ARG HOOT_COMMIT=15649b4abf9c8976240a1052ae9e38a9230c9527
 ARG HOOT_SHA256=9e87bf7f8028f95588c6fc22fa9017449666b2d0e839ebf09ad03a9ca36fc330
-RUN apt-get update \
+RUN sed -i "s|^URIs: http://deb.debian.org/debian$|URIs: http://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}|" \
+      /etc/apt/sources.list.d/debian.sources \
+ && grep -q "snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}" /etc/apt/sources.list.d/debian.sources \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
  && apt-get install -y --no-install-recommends guile-3.0 guile-fibers guile-websocket \
       guile-3.0-dev autoconf automake make pkg-config curl ca-certificates \
  && curl -fsSL -o /tmp/hoot.tar.gz "${HOOT_REPOSITORY}/archive/${HOOT_COMMIT}.tar.gz" \
