@@ -30,14 +30,18 @@ Otros documentos de esta carpeta:
   decisiones pendientes para el autor.
 - [Banco de ejercicios](banco-de-ejercicios/): inventarios por fuente con el mismo formato de nueve
   columnas (id, descripción, tema, tipo, dificultad, efectos, duplicado de, ubicación, URL). Hay
-  ocho hechos: MIT 6.001, Berkeley CS61A/CS3, HtDP e Indiana, cursos en castellano, TSPL4 (205 filas),
-  Fixnum Days (113 filas), MacLennan (860 filas, 630 en la Parte I) y los ejercicios resueltos paso
-  a paso de `programacion-drracket` (18 filas; modelo de las páginas de soluciones).
-- Catálogo de la Parte I (`catalogo-parte-1/capitulo-NN.md`, por hacer): asigna cada ítem de las
+  diecisiete: MIT 6.001, Berkeley CS61A/CS3, HtDP e Indiana, cursos en castellano, TSPL4 (205
+  filas), Fixnum Days (113 filas), MacLennan (860 filas, 630 en la Parte I), los ejercicios
+  resueltos paso a paso de `programacion-drracket` (18 filas; modelo de las páginas de
+  soluciones), *The Little Schemer*, *Concrete Abstractions*, Michaelson, Felleisen y Flatt
+  (PLLC), los tutoriales de cálculo lambda, *Drawing Programs*, los artículos del enfoque, el
+  enfoque de SICP y *Simply Scheme*, y AIMA (el mapa del capítulo 7).
+- Catálogo de la Parte I (`catalogo-parte-1/capitulo-NN.md`; `borrador-capitulo-NN.md` mientras
+  el capítulo se escribe): asigna cada ítem de las
   fuentes a un ítem del curso, con su rol (ejemplo en el texto, ★ o práctica). `make catalogo`
   comprueba que no falte ninguno.
 
-## Estado (30/11/2026)
+## Estado (15/12/2026)
 
 - **Decidido:**
   - **Entorno de ejecución:** Guile Hoot 0.9.0.
@@ -45,16 +49,16 @@ Otros documentos de esta carpeta:
   - **Formato de ejemplos y ejercicios:** el que fija el `README.md` («Un ejemplo», «Un ejercicio»).
   - **Herramientas:** TypeScript con arquitectura de puertos y adaptadores, Vitest, QuickPickle
     (BDD), ESLint, Prettier, Stryker y un `Makefile` como punto de entrada.
-- **Construido:** la infraestructura (fase A). El entorno Hoot está en `hoot/`, con cinco parches a
-  Hoot 0.9.0 (`set!` bajo `eval`, la escritura de números inexactos, `round`, la escritura de
-  complejos y `rational?`). Están también el sitio
-  VitePress con los bloques ejecutables, la biblioteca del curso, los verificadores, las pruebas
-  (unitarias, de Hoot, Gherkin en Chromium, cobertura, mutación y rendimiento) y la CI. El
-  `README.md` del repositorio lo describe; `make check` lo verifica.
-- **Después, un capítulo a la vez y con revisión al final de cada uno:**
-  1. El catálogo.
-  2. El capítulo 1.
-  3. Los capítulos 2 a 6.
+- **Construido:** la infraestructura (fase A). El entorno Hoot está en `hoot/`: Hoot 0.9.0
+  compilado desde la copia del autor, con trece arreglos, uno por commit (`hoot/github-copy.md`;
+  la lista está en el `README.md` del repositorio). Están también el sitio VitePress con los
+  bloques ejecutables, la biblioteca del curso, los verificadores, la comparación con Racket 9.0,
+  las pruebas (unitarias, de Hoot, de Racket, Gherkin en Chromium, cobertura, mutación y
+  rendimiento) y la CI. El `README.md` del repositorio lo describe; `make check` lo verifica.
+- **Escrito:** los capítulos 1 a 6 de la Parte I, cerrados, cada uno con su catálogo
+  (`catalogo-parte-1/capitulo-01.md` a `capitulo-06.md`). Los capítulos 7 a 10, los proyectos,
+  están planificados (`borrador-capitulo-07.md` a `-10.md`) y se escriben una sección a la vez;
+  lo que sigue está en «Próximo paso» de [parte-1.md](parte-1.md).
 
 ## Hilo conductor
 
@@ -126,8 +130,22 @@ Ideas generales:
 - **No determinismo**: el operador `amb` con `call/cc` (Fixnum Days cap. 14) y el evaluador `amb` de
   SICP 4.3; acertijos lógicos con vuelta atrás.
 - **Un ejemplo de Prolog**: un intérprete pequeño de cláusulas de Horn en Scheme, con unificación
-  (MacLennan 5.10) y vuelta atrás con continuaciones de éxito y de fracaso, o el sistema de consultas
-  de SICP 4.4. Se conecta con el curso de Prolog.
+  (MacLennan 5.10) y vuelta atrás con continuaciones de éxito y de fracaso; el sistema de consultas
+  de SICP 4.4 queda como contraste. Se conecta con el curso de Prolog. **Dos versiones** (decisión
+  del autor, 15/12/2026):
+  1. **Scheme estándar**: las cláusulas son datos, listas como
+     `((abuelo ?x ?z) (padre ?x ?y) (padre ?y ?z))`, y el intérprete, la unificación y la vuelta
+     atrás son código Scheme estándar, sin extensiones.
+  2. **Sintaxis de Prolog con macros de lectura**: el programa se escribe como en Prolog
+     (`abuelo(X, Z) :- padre(X, Y), padre(Y, Z).`, variables en mayúscula, `?- consulta.`), y una
+     macro de lectura lo convierte en las listas de la primera versión, que la evalúa sin cambios.
+     El lector lee los caracteres, así que distingue `X` de `x` aunque R5RS pliegue las mayúsculas.
+
+  Las macros de lectura no son estándar (ni R5RS ni R7RS las tienen): el mecanismo se elige al
+  empezar la Parte IV, con una prueba de concepto. La opción preferida es la del intérprete del
+  sitio, si el lector de Hoot acepta extensiones (`read-hash-extend` de Guile), para que corra en
+  el navegador; si no, un lector de Racket (`#lang` propio o una tabla de lectura), en un recuadro
+  «Esto no es R5RS» probado con `make unit-racket`, como el `#lang lazy` de la 6.7.
 - **Trampolines**: recursión de cola en un anfitrión que no la tiene; un intérprete trampolinado;
   relación con CPS.
 - El entorno de ejecución del sitio tiene que soportar `call/cc` reentrante: es un criterio de la
@@ -136,6 +154,9 @@ Ideas generales:
   poder, `syntax-case` (R6RS). **No se usa `define-macro`** ni el cap. 8 de Fixnum Days, que se basa
   en ella y no es higiénica. Fuentes: TSPL4 (Dybvig, 2009: 3.1 y cap. 8), R7RS-small §4.3 (2013) y
   PLAI 3.ª ed. (Krishnamurthi, 2022: macros como desazucarado). El `amb` del cap. 14 de Fixnum Days
-  también está escrito con `define-macro`: se reescribe con `syntax-rules`.
+  también está escrito con `define-macro`: se reescribe con `syntax-rules`. Una **macro de
+  lectura** no es una macro del expansor: extiende el lector, no reescribe código. Se usa solo en
+  la segunda versión del Prolog de la Parte IV, que traduce la sintaxis de Prolog a datos de
+  Scheme.
 - Abierto: dónde van las macros. La bibliografía recomienda ubicarlas al final de la Parte III,
   después del evaluador metacircular, como desazucarado.

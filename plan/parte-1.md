@@ -4,8 +4,8 @@
 
 **Estado al 15/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
-`make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 escritos y
-reconciliados en `docs/plan-capitulos-7-a-10`, a la espera del commit.
+`make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
+La 7.1, escrita y verificada en `feat/seccion-7-1`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -92,7 +92,7 @@ secciones sin claves). El capítulo: 30 ejemplos y 163 ejercicios (15 ★, 148 d
 alternativas; unas 11 h 50 en la semana (4 h 30 de lectura, 3 h 20 de ★, 4 h de práctica), contra
 11 h 20 planeadas. `CBN-1-nombre-valor`, que ninguna fila acreditaba, quedó en `6-1-dos-ordenes`.
 
-**Hecho (15/12/2026), a la espera del commit: el plan y el catálogo de los capítulos 7 a 10**,
+**Hecho (15/12/2026, `602c091`): el plan y el catálogo de los capítulos 7 a 10**,
 en `docs/plan-capitulos-7-a-10`, notas `.progreso/plan-capitulos-7-a-10.md` y
 `.progreso/reconciliar-capitulos-7-a-10.md` (las dos `Done`): `borrador-capitulo-07.md` a
 `borrador-capitulo-10.md`, cada uno con su plan de secciones (una etapa del proyecto por sección;
@@ -105,11 +105,29 @@ proyecto, «Decisiones» («Proyectos», «Licencia»), los bancos (9 ids del 10
 (Russell y Norvig, cap. 3), con los datos de aima-python (MIT), acreditados
 (`AIMA-3-rumania`, banco `aima.md`); los km de tierra son datos del curso.
 
-**Siguiente, después del commit: la 7.1** «El mapa como dato», la primera etapa del proyecto «Rutas en un mapa», con
-`.progreso/pedido-seccion.md` (N.M = 7.1, NN = 07), en `feat/seccion-7-1` (la crea el autor desde
-`main`). Como primera sección del capítulo, escribe también la portada (`index.md`, con la lista
-de secciones que el proyecto supone) y su fila en `docs/parte-1/index.md`. Después, 7.2 a 7.6 y el
-cierre del capítulo 7; luego los capítulos 8, 9 y 10 en ese orden.
+**Hecho (15/12/2026), a la espera del commit: la 7.1** «El mapa como dato», la primera etapa del proyecto «Rutas en un mapa», con
+`.progreso/pedido-seccion.md` (N.M = 7.1, NN = 07), en `feat/seccion-7-1`, notas
+`.progreso/seccion-7-1.md`. Sus filas son las de «7.1 El mapa como dato» en
+`borrador-capitulo-07.md` (2 ejemplos, 2 ★, 4 de práctica); donde el plan de secciones y las filas
+no coinciden (los nombres del ★ 7-1-01), mandan las filas. Como primera sección del capítulo,
+escribe también la portada (`index.md`, con la lista de secciones que el proyecto supone) y su
+fila en `docs/parte-1/index.md`. Notas `.progreso/seccion-7-1.md` (`Done`): 2 ejemplos, 2 ★ y 4 de
+práctica, 9 alternativas, 2 DOT con `neato` y las posiciones de aima-python. Fija la tierra de cada
+carretera (330 de 2483 km; de `arad` a `bucharest`: 418 km con 100 de tierra, 450 con 75, 607 con
+50, 733 con 25, ninguna por debajo de 25), las filas y los tramos en orden alfabético, y la
+interfaz: `crea-tramo`, `tramo-destino`, `tramo-km`, `tramo-tierra` (la lista `(destino km
+tierra)`), `tramos-desde`, `ciudades`, `vecinas`, y el registro de la carretera, `(a b km tierra)`:
+`crea-carretera`, `carretera-desde`, `carretera-hasta`, `carretera-km`, `carretera-tierra`,
+`con-carretera`, `mapa-de-carreteras`. **Decisión del coordinador:** «carretera» y no «camino»,
+porque desde la 7.3, como en la 4.7, un camino es una lista de ciudades. Los tipos `ciudad`,
+`tramo`, `mapa` y `carretera` van a «Firmas» de `docs/notacion.md` al cerrar el capítulo.
+
+**Siguiente, después del commit de la 7.1 (pedido del autor, 15/12/2026): la prueba de
+concepto del Prolog de la Parte IV**, en `spikes/prolog/`, en su propia rama: las dos versiones
+que describe [README.md](README.md), Parte IV (el intérprete de cláusulas de Horn en Scheme estándar, y la macro
+de lectura con sintaxis de Prolog que traduce a la primera), probando primero si el lector de Hoot
+acepta `read-hash-extend` y, si no, un lector de Racket. Después, 7.2 a 7.6 y el cierre del
+capítulo 7; luego los capítulos 8, 9 y 10 en ese orden.
 
 ## Marco
 
@@ -504,7 +522,8 @@ capítulo), para que la CI avise si uno de los dos cambia.
   - **La portada** (`index.md`) tiene la introducción, los objetivos, el tiempo estimado, la lista
     de secciones y, al cerrar el capítulo, los ejercicios, el resumen y los temas que se retoman.
   - **El texto**, una página por sección (`seccion-N-M.md`, encadenadas con `prev`/`next`), tiene
-    los ejemplos trabajados y un camino ★ de 20 a 30 ejercicios, pensado para 10–12 h por semana.
+    los ejemplos trabajados y un camino ★ de unos 13 a 15 ejercicios (en el capítulo 1, 31, en sus
+    páginas de práctica), pensado para 10–12 h por semana.
   - **Una página de práctica por sección** (`practica-N-M.md`) reúne el resto de los ejercicios,
     ordenados por dificultad.
   - **Una página de soluciones por sección** (`soluciones-N-M.md`).
@@ -710,14 +729,17 @@ capítulo), para que la CI avise si uno de los dos cambia.
 
 ## Formatos pendientes de construir
 
-Aprobados el 2/12/2026 para el capítulo 2, **sin herramienta todavía**; mientras tanto, los ítems
-correspondientes se escriben como ejercicios de código corrientes o en prosa.
+Aprobados el 2/12/2026 para el capítulo 2. Salvo la demostración guiada, que la 6.8 armó con las
+filas que ya existen, siguen **sin herramienta**; mientras tanto, los ítems correspondientes se
+escriben como ejercicios de código corrientes o en prosa.
 
 - **`;;; trazar`:** una tabla de pasos de una traza de sustitución que el estudiante completa y
   Verificar comprueba paso a paso (11 ítems de traza, 2.6).
-- **Demostración guiada (`DG`):** contexto, `clasificar` de las justificaciones con «no vale»,
-  `escribir` de los huecos sobre testigos y una fila `predecir` que prueba la propiedad en muchas
-  entradas (7 ítems en 2.7; se reutiliza en 6.8).
+- **Demostración guiada (`DG`):** hecha en la 6.8 (15/12/2026, `070651a`) sin herramienta nueva,
+  con las filas que ya existen: contexto con testigos, `clasificar` de las justificaciones con «no
+  vale», `escribir` de los huecos y una fila `predecir` que prueba la propiedad en muchas entradas
+  (el formato, en «Decisiones pendientes de confirmar», Capítulo 6). Los 7 ítems de 2.7, escritos
+  antes, quedan como estaban.
 - **Herramienta de mutantes** («encontrar la mutación»): no se construye; `2-8-05` y `2-8-11` son
   ejercicios corrientes.
 - **Formato 17, la posición de cola** (sección 3.7, 4/12/2026): Verificar comprueba los valores,
@@ -943,9 +965,9 @@ cuyos catálogos ya se cerraron, están solo aquí.
     prop `extensiones`): suma un botón `λ` junto a Ejecutar, y en su editor `\` escribe `λ`,
     salvo en un carácter, en una cadena o en un comentario (`src/core/sexp/backslash.ts`); lo
     pegado conserva sus barras; los demás bloques no cambian; η y δ quedan para cuando una sección los
-    necesite; los escenarios BDD de las tablas de términos esperan con `@todo` en
-    `features/predecir.feature` a la ★ 6-4-03 y a la 6-6-09: quien escriba esas secciones ajusta
-    filas y mensajes y quita `@todo`;
+    necesite; los escenarios BDD de las tablas de términos, escritos con `@todo` contra la ★
+    6-4-03 y la 6-6-09 en `features/predecir.feature`, quedaron activos al escribir esas secciones
+    (`673402f`, `98857c0`);
   - solo 2 ★ en 6.8 (30 min; la semana suma 15 ★ y 3 h 20), contra «a lo sumo una docena»; las otras
     47 demostraciones van a la práctica;
   - el evaluador `scheme-1` va al capítulo 9, no al 10 (evalúa por sustitución);

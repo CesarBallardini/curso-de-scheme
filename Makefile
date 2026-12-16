@@ -103,7 +103,7 @@ unit: ## Run the unit tests (Vitest; no runner.wasm, no browser)
 unit-hoot: ## Run the tests that load runner.wasm: the evaluator contract, the course library and the Hoot checklist
 	$(NODE) npx vitest run --config vitest.hoot.config.ts
 
-unit-racket: ## Run the tests that start Racket 9.0 (racket/runner.rkt): the evaluator contract and the course library
+unit-racket: ## Run the tests that start Racket 9.0 (racket/runner.rkt): the evaluator contract, the course library and the #lang lazy example of 6.7
 	$(NODE_RACKET) npx vitest run --config vitest.racket.config.ts
 
 ejemplos: ## Check the ; ⇒ values of every example (one chapter or file: make ejemplos e=capitulo-01)

@@ -56,8 +56,8 @@ En Windows, los comandos se ejecutan desde Git Bash. No hace falta Node ni Guile
   bibliotecas, en la versión de `playwright` de `package.json`;
 - Guile Hoot 0.9.0 corre en la imagen que construye `hoot/Dockerfile`;
 - Racket 9.0 con R5RS (para `make racket`) corre en la imagen que construye
-  `tools/node-racket/Dockerfile`: la de Node más Racket 9.0 mínimo y el paquete `r5rs-lib`, instalado
-  del catálogo de la versión 9.0;
+  `tools/node-racket/Dockerfile`: la de Node más Racket 9.0 mínimo y los paquetes `r5rs-lib` y
+  `lazy` (este, para el ejemplo `#lang lazy` de la 6.7), instalados del catálogo de la versión 9.0;
 - las herramientas de Python (pre-commit, commitizen y los conversores de `libros/`) se ejecutan con
   `uv run --frozen`, en las versiones de `uv.lock`.
 
@@ -75,7 +75,8 @@ docs/                       el sitio (VitePress)
   .vitepress/config.mts     configuración: idioma, base, barra lateral, búsqueda, el plugin del curso
   .vitepress/theme/         el tema: EjecutorScheme.vue (el bloque ejecutable), EjecutorTerminos.vue
                             (el mismo bloque con el botón λ, para el código con λ), el editor CodeMirror,
-                            los botones de las columnas, el panel «Preguntar al curso», los diagramas de Mermaid
+                            PredecirValor.vue (las tablas de predecir, clasificar y escribir), los botones
+                            de las columnas, el panel «Preguntar al curso», los diagramas de Mermaid
   public/hoot/              runner.wasm y los archivos de Hoot que sirve el sitio (make hoot)
   public/fuentes/juliamono/ la fuente del código, JuliaMono, y su licencia
   parte-1/capitulo-NN-*/    index.md (la portada del capítulo) y, por sección, seccion-N-M.md (el
@@ -570,7 +571,7 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | `make ejemplos` | cada `; ⇒` de `ejemplos/` |
 | `make ejercicios` | cada solución y cada alternativa contra sus pruebas, al menos tres por ejercicio |
 | `make test` | `unit`, `unit-hoot`, `ejemplos` y `ejercicios` |
-| `make unit-racket` | las pruebas con Racket 9.0: el contrato del evaluador y la biblioteca del curso |
+| `make unit-racket` | las pruebas con Racket 9.0: el contrato del evaluador, la biblioteca del curso y el ejemplo `#lang lazy` de la 6.7 (`ejemplos/capitulo-06/6-7-perezoso.rkt`) |
 | `make racket` | cada ejemplo y cada ejercicio en Hoot y en Racket 9.0 con R5RS, contra `plan/desvios-r5rs.md` |
 | `make pureza` | la Parte I no tiene efectos laterales |
 | `make parte-1` | el código ejecutable de la Parte I usa solo R5RS, la biblioteca del curso y los nombres que define, y no usa `do`, `for-each`, `eval` ni macros; un bloque sin ejecutar puede usar cualquier nombre |
@@ -581,6 +582,7 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | `make coverage` | cobertura de las pruebas unitarias en `coverage/` |
 | `make mutation`, `make mutation-incremental` | pruebas de mutación con StrykerJS, completas o solo lo que cambió |
 | `make bench`, `make bench-baseline` | mediciones de rendimiento, comparadas con la línea base o guardándola |
+| `make asistente c="…"` | un comando de la herramienta de palabras clave del asistente, como `c="export --only capitulo-02"` |
 | `make asistente-claves` | las secciones cuyas palabras clave del asistente faltan o están desactualizadas |
 | `make asistente-evaluar s=DIR` | el acierto de la búsqueda del asistente sobre un conjunto de preguntas a ciegas |
 | `make libros` | regenera los libros de referencia (`libros/README.md`) |
@@ -605,7 +607,7 @@ minutos y corre en CI con cada pull request.
 | `make catalogo` | cada ejercicio del catálogo existe y está en una página; cada ítem de las fuentes está en el catálogo o en la tabla «fuera» |
 | `make hoot-check` | el runtime publicado es el que se compiló de las fuentes fijadas |
 | `make docs` | el sitio se construye: sin enlaces rotos ni identificadores de ejercicio desconocidos |
-| `make bdd` | Ejecutar, Verificar, Detener, Restaurar, la página de soluciones, los botones de las columnas, la búsqueda, el asistente, los diagramas y la fuente funcionan en Chromium |
+| `make bdd` | Ejecutar, Verificar, Detener, Restaurar, las tablas de predecir (también las de términos), el botón λ, la página de soluciones, los botones de las columnas, la búsqueda, el asistente, los diagramas y la fuente funcionan en Chromium |
 
 Además, fuera de `make check`:
 
