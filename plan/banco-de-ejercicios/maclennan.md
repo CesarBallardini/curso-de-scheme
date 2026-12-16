@@ -847,7 +847,7 @@ equivalencia dudosa. **ubicación** es una sección de la Parte I (`I N.M`), otr
 | ML-10-ej3 | El cálculo lambda abstracto: términos como árboles y la sustitución como función sobre ellos | sintaxis lambda | ejemplo | 2 | puro | P5-CE9 [?] | I 6.4 | 14-chapter-10-abstract-calculi.md |
 | ML-10.15 | Pasar cinco términos lambda concretos a forma abstracta (árbol) | sintaxis lambda | ejercicio | 1 | puro | — | I 6.4 | 14-chapter-10-abstract-calculi.md |
 | ML-10.16 | Por qué no hace falta una regla para aplicar una abstracción a otra abstracción | sintaxis lambda | pregunta | 2 | puro | — | I 6.4 | 14-chapter-10-abstract-calculi.md |
-| ML-10.17 | Completar la sustitución de una variable libre en un término abstracto, evitando la captura | sustitución | ejercicio | 3 | puro | afín a P5-CE9; el capítulo 6 lo toma en 6.4 y el capítulo 9 lo reutiliza | I 9 | 14-chapter-10-abstract-calculi.md |
+| ML-10.17 | Completar la sustitución de una variable libre en un término abstracto, evitando la captura | sustitución | ejercicio | 3 | puro | afín a P5-CE9; 6-4-03 la hace a mano, 9-3-01 la programa | I 9 | 14-chapter-10-abstract-calculi.md |
 | ML-10.18 | Cálculo abstracto que evalúa expresiones aritméticas en un contexto | reescritura | ejercicio | 2 | puro | ML-5-ej8 | I 10 | 14-chapter-10-abstract-calculi.md |
 | ML-10.19 | Cálculo abstracto para unificar expresiones aritméticas | unificación | ejercicio | 3 | puro | ML-5-ej9 | IV | 14-chapter-10-abstract-calculi.md |
 | ML-10-ej4 | El cálculo SKI: tres combinadores, sus reglas y la abstracción de corchetes que elimina variables | combinadores SKI | ejemplo | 3 | puro | — | fuera: combinadores SKI (no están en el programa) | 14-chapter-10-abstract-calculi.md |

@@ -335,7 +335,7 @@ la Parte I (`I N.M`), un proyecto (`I 7` a `I 10`), otra parte (`II`, `III`, `IV
 | TLS-evlis | Evaluar la lista de argumentos y la acción de las aplicaciones; por qué los argumentos se evalúan antes de aplicar | intérprete, orden de evaluación | ejercicio | 2 | puro | CS2500-S23-HW11 [?] | I 10 | 13, Q 10.63–10.72 |
 | TLS-apply | Dos clases de funciones, primitivas y clausuras; aplicar una primitiva por su nombre (con una versión de `atom?` que reconoce funciones etiquetadas) | intérprete | ejercicio | 2 | puro; **nombre de primitiva** | TSPL-12.7-ej1 | I 10 | 13, Q 10.73–10.77 |
 | TLS-apply-closure | Aplicar una clausura: extender su tabla con los parámetros y los valores y evaluar el cuerpo; un ejemplo seguido paso a paso | clausuras, entornos | ejemplo | 3 | puro | TSPL-12.7-ej1, ML-11-ej2, HtDP2e-ej-362 | I 10 | 13, Q 10.78–10.93 |
-| TLS-10.94-10.100 | Por qué el intérprete no necesita `define` (basta Y) y por qué no puede escribirse una función que decida si `value` termina | intérprete, combinador Y, indecidibilidad | pregunta | 3 | puro | — | I 10 | 13, Q 10.94–10.100 |
+| TLS-10.94-10.100 | Por qué el intérprete no necesita `define` (basta Y) y por qué no puede escribirse una función que decida si `value` termina | intérprete, combinador Y, indecidibilidad | pregunta | 3 | puro | — | III (con SICP 4.15 y 4.21) | 13, Q 10.94–10.100 |
 
 ## 4. Enfoque didáctico
 
@@ -650,15 +650,15 @@ Solo las secciones con alguna fila.
 | I 6.1 Orden de evaluación | 4 |
 | I 6.7 Recursión sin nombres | 3 |
 | I 6.8 Prueba por inducción | 1 |
-| I 10 Proyecto: evaluador de expresiones | 12 |
-| **Parte I** | **132** |
-| III | 1 |
+| I 10 Proyecto: evaluador de expresiones | 11 |
+| **Parte I** | **131** |
+| III | 2 |
 | IV | 2 |
 | Fuera | 1 |
 | **Total** | **136** |
 
 Parte I por capítulo del curso: cap. 1, 25; cap. 2, 8; cap. 3, 42; cap. 4, 25; cap. 5, 12; cap. 6,
-8; proyecto 10, 12.
+8; proyecto 10, 11 (`TLS-10.94-10.100` pasó a la Parte III el 15/12/2026).
 
 ### Duplicados
 

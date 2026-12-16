@@ -403,7 +403,7 @@ dudosa o parcial. **ubicación** es una sección de la Parte I (`I N.M`), un pro
 | DP-ej-control-de-evaluacion | Controlar cuándo se evalúa un argumento: evaluación diferida y funciones que retienen sus argumentos | evaluación diferida | ejemplo | 2 | puro; `delay` y `force` | DP-Q2.3-5 | I 6.2 | pdf 243–244 |
 | DP-ej-efectos-benignos-y-malignos | Efectos que no cambian el valor de ninguna expresión (mostrar, registrar) frente a efectos que sí (asignar estado que otra función lee) | efectos | ejemplo | 1 | puro | DP-Q2.2-1 | I 2.1 | pdf 244–245 |
 | DP-ej-busqueda-en-grafos | Resolver un problema como búsqueda en un grafo de estados: el rompecabezas de fichas deslizantes, el espacio de estados y los movimientos que lo recorren | búsqueda en grafos | ejemplo | 2 | puro; un rompecabezas propio, más chico | HtDP2e-mp-29.1; HtDP2e-mp-33.2 [?]; L-99 P87 [?] | I 4.7 | pdf 246–249 |
-| DP-ej-grafo-y-o | Grafos Y/O para descomponer un problema en subproblemas que se resuelven todos (Y) o alcanza con uno (O); diseño emergente del modelo en tres intentos, los tipos de datos y la función que resuelve | grafos Y/O, diseño | ejemplo | 3 | puro; el grafo como lista de asociación de nodos a conectores | DP-ej-busqueda-en-grafos | I 8 | pdf 249–263 |
+| DP-ej-grafo-y-o | Grafos Y/O para descomponer un problema en subproblemas que se resuelven todos (Y) o alcanza con uno (O); diseño emergente del modelo en tres intentos, los tipos de datos y la función que resuelve | grafos Y/O, diseño | ejemplo | 3 | puro; el grafo como lista de asociación de nodos a conectores | DP-ej-busqueda-en-grafos | I 7 (práctica 7-4-06, búsqueda sobre un grafo implícito) | pdf 249–263 |
 | DP-7.1-1 | Un modelo conceptual del problema de los talles | modelado de datos | ejercicio | 2 | **dibujo**: el modelo como diagrama Mermaid o como tipos y tablas | DP-ej-talles | I 8 | pdf 263 |
 | DP-7.1-2 | Generalizar el modelo con otras medidas y con el precio | modelado de datos | ejercicio | 2 | puro; datos propios | DP-7.1-1 | I 8 | pdf 263 |
 | DP-7.1-3 | Volver recursiva la auxiliar de un componente por talle | tablas de rangos | ejercicio | 2 | puro | DP-ej-talles | I 3.9 | pdf 263 |
@@ -681,8 +681,8 @@ Por tipo: 119 ejercicios, 7 de predecir, 86 preguntas y 74 ejemplos. Dificultad:
 | I 4 | 30 | 4.1: 25, 4.2: 1, 4.4: 1, 4.7: 3 |
 | I 5 | 30 | 5.1: 6, 5.2: 6, 5.3: 5, 5.5: 1, 5.6: 10, 5.8: 1, 5.9: 1 |
 | I 6 | 5 | 6.1: 1, 6.2: 3, 6.6: 1 |
-| I 7 | 0 | — |
-| I 8 | 7 | La base de datos: funciones como relaciones, el modelo de talles, la factura |
+| I 7 | 1 | Grafos Y/O como búsqueda (`DP-ej-grafo-y-o`, práctica 7-4-06) |
+| I 8 | 6 | La base de datos: funciones como relaciones, el modelo de talles, la factura |
 | I 9 | 0 | — |
 | I 10 | 1 | Leer un dato reconociendo su tipo (`DP-4.1-8`) |
 | II | 3 | Secuenciación, archivos como listas |

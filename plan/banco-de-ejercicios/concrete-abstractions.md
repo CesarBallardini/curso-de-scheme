@@ -378,14 +378,14 @@ parte (`II`, `III`, `IV`) o `fuera: razón`.
 | CA-7.19 | Contar las combinaciones de monto exacto con a lo sumo un premio de cada clase | recursión en árbol | ejercicio | 2 | puro | CS017-F17-HW7-3 [?] | I 3.10 | 11, p. 187 |
 | CA-7.20 | Contar las combinaciones que no superan un monto con a lo sumo uno de cada clase | recursión en árbol | ejercicio | 2 | puro | — | I 3.10 | 11, p. 187 |
 | CA-7.21 | Contar las maneras de dar un monto con monedas de 25, 10, 5 y 1 | recursión en árbol | ejercicio | 1 | puro | 61A-L3.3, 61A-L3.1 [?], 61A-H3.X2 [?] | I 3.10 | 11, p. 187 |
-| CA-ej-movie-database | Registro película (título, director, año, actores) como lista con `make-movie` y selectores `car`, `cadr`, `caddr`, `cadddr`; nombres como listas de símbolos; la base es una lista de registros | registros como listas | ejemplo | 1 | puro | HtDP2e-ej-403 [?] | I 8 | 11, p. 188 |
+| CA-ej-movie-database | Registro película (título, director, año, actores) como lista con `make-movie` y selectores `car`, `cadr`, `caddr`, `cadddr`; nombres como listas de símbolos; la base es una lista de registros | registros como listas | ejemplo | 1 | puro | afín a HtDP2e-ej-403 (registros como listas frente a tablas con esquema) | I 8 | 11, p. 188 |
 | CA-ej-movie-query-loop | Bucle de consultas en lenguaje natural: lee una pregunta, la compara con una lista de pares patrón–acción, aplica la acción con `apply` y responde «no sé» o «no entiendo»; `exit?` con `member` | sistema de consultas | ejemplo | 2 | puro; **E/S**, **secuencia**: una función de la pregunta a la respuesta, y la sesión como lista de preguntas a lista de respuestas | — | I 8 | 11, p. 191 |
 | CA-ej-apply-builtin | `apply` de un procedimiento a una lista de argumentos: suma, producto, una `lambda` y una consulta a la base | apply | ejemplo | 1 | puro | 1-5-apply, TYS-3.2-ej1 | I 1.5 | 11, p. 194 |
 | CA-ej-pattern-action | TAD par patrón–acción; el patrón `(who is the director of ...)` con comodín final y su acción, una `lambda` que consulta la base; la lista de pares que crece en la sección | patrones como datos | ejemplo | 2 | puro | — | I 8 | 11, p. 195 |
 | CA-ej-matches-wildcards | `matches?` (sugerido: `coincide?`): recorrer patrón y pregunta a la vez, con el comodín `...` al final; después, comodines de lista como `(movie movies)` con `list?` y `member` | coincidencia de patrones | ejemplo | 2 | puro | 61A-L13.3a [?], CS3-fa91-f-P8b [?] | I 8 | 11, p. 196 |
-| CA-7.22 | Búsquedas con `filter`: (a) películas de un año; (b) las de un director dado; (c) `movies-directed-by`; (d) `movies-with-actor`, con `member` | seleccionar registros | ejercicio | 1 | puro | HtDP2e-ej-408 [?], HtDP2e-ej-276 [?] | I 8 | 11, p. 189 |
-| CA-7.23 | `titles-of-movies-satisfying` (sugerido: `titulos-que-cumplen`): los títulos de las películas que cumplen un predicado, con `filter` y `map` | seleccionar y proyectar | ejercicio | 1 | puro | HtDP2e-ej-408 [?] | I 8 | 11, p. 190 |
-| CA-7.24 | Generalizar con un selector como parámetro: `movies-satisfying` devuelve ese atributo de las películas que cumplen el predicado | seleccionar y proyectar | ejercicio | 1 | puro | HtDP2e-ej-408 [?] | I 8 | 11, p. 190 |
+| CA-7.22 | Búsquedas con `filter`: (a) películas de un año; (b) las de un director dado; (c) `movies-directed-by`; (d) `movies-with-actor`, con `member` | seleccionar registros | ejercicio | 1 | puro | afín a HtDP2e-ej-408; HtDP2e-ej-276 [?] | I 8 | 11, p. 189 |
+| CA-7.23 | `titles-of-movies-satisfying` (sugerido: `titulos-que-cumplen`): los títulos de las películas que cumplen un predicado, con `filter` y `map` | seleccionar y proyectar | ejercicio | 1 | puro | afín a HtDP2e-ej-408 | I 8 | 11, p. 190 |
+| CA-7.24 | Generalizar con un selector como parámetro: `movies-satisfying` devuelve ese atributo de las películas que cumplen el predicado | seleccionar y proyectar | ejercicio | 1 | puro | afín a HtDP2e-ej-408 | I 8 | 11, p. 190 |
 | CA-7.25 | Agregar el par patrón–acción para preguntar quién actuó en una película, y proponer otros | patrones como datos | ejercicio | 1 | puro | — | I 8 | 11, p. 196 |
 | CA-7.26 | `substitutions-in-to-match` (sugerido: `sustituciones`): la lista de lo que cubre el comodín final, probada sin el bucle | coincidencia de patrones | ejercicio | 2 | puro | 61A-L13.3a [?] | I 8 | 11, p. 197 |
 | CA-7.27 | Probar el sistema completo de consultas | sistema de consultas | ejercicio | 1 | puro; **E/S**: la sesión es una lista de preguntas y se compara la lista de respuestas | — | I 8 | 11, p. 197 |
@@ -508,7 +508,7 @@ parte (`II`, `III`, `IV`) o `fuera: razón`.
 | CA-10.4 | Producciones EBNF para `let` (con una categoría para las ligaduras) y para `cond` (con `else` opcional al final) | gramáticas, formas especiales | pregunta | 2 | puro; en la Parte I cada cuerpo y cada cláusula llevan una sola expresión | — | I 4.6 | 14, p. 284 |
 | CA-10.5 | Conjeturar por qué algunos autores escriben la aplicación como una expresión seguida de cero o más, en vez de una o más | gramáticas | pregunta | 1 | puro | — | I 4.6 | 14, p. 284 |
 | CA-10.6 | Decidir cuáles de diez expresiones potenciales son sintácticamente válidas en Micro-Scheme y por qué (un `if` de más ramas, `lambda` sin lista de parámetros, palabras clave como nombres, aplicaciones sin sentido) | sintaxis frente a semántica | pregunta | 1 | puro | 1-4-04 [?], HtDP2e-ej-116 [?], HtDP2e-ej-117 [?] | I 1.4 | 14, p. 286 |
-| CA-ej-micro-scheme-syntax-ok | Verificador de sintaxis guiado por la gramática: literales y nombres directamente; las formas compuestas con una lista de pares patrón/acción (de la búsqueda de películas del capítulo 7) cuyas acciones verifican las partes; recursión mutua que copia la forma de la expresión | análisis sintáctico, recursión mutua | ejemplo | 3 | puro | C311-a2-5 [?], HtDP2e-ej-351 [?] | I 10 | 14, p. 287 |
+| CA-ej-micro-scheme-syntax-ok | Verificador de sintaxis guiado por la gramática: literales y nombres directamente; las formas compuestas con una lista de pares patrón/acción (de la búsqueda de películas del capítulo 7) cuyas acciones verifican las partes; recursión mutua que copia la forma de la expresión | análisis sintáctico, recursión mutua | ejemplo | 3 | puro | C311-a2-5 [?]; afín a HtDP2e-ej-351 | I 10 | 14, p. 287 |
 | CA-10.7 | Por qué termina la recursión mutua del verificador en `(if 3 1 5)` y en cualquier expresión que sea una lista | terminación, recursión estructural | pregunta | 2 | puro | — | I 10 | 14, p. 289 |
 | CA-10.8 | Qué pasa al verificar la lista vacía | casos borde | pregunta | 1 | puro | — | I 10 | 14, p. 289 |
 | CA-ej-micro-scheme-parse | El analizador: misma lista de patrones que el verificador, pero cada acción arma un árbol de sintaxis abstracta (nombre, constante, condicional, abstracción, aplicación); separar sintaxis superficial de evaluación | árbol de sintaxis abstracta | ejemplo | 2 | puro; **`error`** (expresión inválida: devolver un símbolo) | TLS-expression-to-action [?], L19-ej1 [?] | I 10 | 14, p. 293 |
@@ -521,7 +521,7 @@ parte (`II`, `III`, `IV`) o `fuera: razón`.
 | CA-10.13 | Dibujar el árbol del ejemplo que da 28 y seguir su evaluación, numerando los 19 árboles que aparecen (en pareja) | trazas, sustitución | actividad | 3 | puro | — | I 6.5 | 14, p. 301 |
 | CA-ej-make-procedure | El procedimiento que crea una abstracción: recibe sus argumentos como lista (`(lambda args …)`), sustituye uno por uno en el cuerpo y avisa si sobran o faltan | aridad variable, aplicación | ejemplo | 2 | puro; **`error`** (aridad) | 1-5-aridad-variable [?] | I 10 | 14, p. 302 |
 | CA-10.14 | Qué primitiva se comporta igual que `(lambda x x)` | aridad variable | pregunta | 1 | puro | 1-5-aridad-variable [?], 1-5-04 [?], TSPL-2.5.2 [?] | I 1.5 | 14, p. 302 |
-| CA-10.15 | Agregar `let` a Micro-Scheme | extender el lenguaje | ejercicio | 2 | puro | 61A-H6.6, PY-sp23-proj04.opt [?] | I 10 | 14, p. 303 |
+| CA-10.15 | Agregar `let` a Micro-Scheme | extender el lenguaje | ejercicio | 2 | puro | afín a 61A-H6.6 (el `let` de `scheme-1`, en el 9); PY-sp23-proj04.opt [?] | I 10 | 14, p. 303 |
 | CA-10.16 | Agregar una forma `with x = E compute C` (un solo nombre y un solo cuerpo) | extender el lenguaje | ejercicio | 2 | puro | — | I 10 | 14, p. 303 |
 | CA-10.17 | Agregar a Micro-Scheme otra forma de Scheme, a elección | extender el lenguaje | ejercicio | 2 | puro | 61A-L6.1d [?] | I 10 | 14, p. 303 |
 | CA-10.18 | Agregar una forma que no exista en Scheme, a elección | extender el lenguaje | ejercicio | 2 | puro | — | I 10 | 14, p. 303 |
@@ -529,16 +529,16 @@ parte (`II`, `III`, `IV`) o `fuera: razón`.
 | CA-10.19 | Reescribir el procedimiento creado con una lista de parámetros con punto (entorno, luego el resto) | aridad variable, parámetro resto | ejercicio | 1 | puro | 1-5-aridad-variable, TSPL-2.5-ej5 | I 1.5 | 14, p. 309 |
 | CA-10.20 | Completar el entorno global inicial con todas las primitivas | entornos | ejercicio | 1 | puro; **`error`** | — | I 10 | 14, p. 311 |
 | CA-10.21 | Aplicar la lista de parámetros con punto también al adaptador de primitivas | aridad variable | ejercicio | 1 | puro | — | I 10 | 14, p. 311 |
-| CA-ej-mini-scheme-traza | Salida explicativa: una operación nueva reconstruye la expresión desde el árbol (`unparse`); la evaluación lleva el nivel de subproblema, sangra cada paso y, al final, dibuja con caracteres flechas de ida y vuelta y líneas que unen problemas equivalentes | trazas, modelo de sustitución | ejemplo | 3 | puro; **E/S** (devolver la traza como lista de líneas); **secuencia** | — | I 10 | 14, p. 311 |
+| CA-ej-mini-scheme-traza | Salida explicativa: una operación nueva reconstruye la expresión desde el árbol (`unparse`); la evaluación lleva el nivel de subproblema, sangra cada paso y, al final, dibuja con caracteres flechas de ida y vuelta y líneas que unen problemas equivalentes | trazas, modelo de sustitución | ejemplo | 3 | puro; **E/S** (devolver la traza como lista de líneas); **secuencia** | — | III (con SICP 4.1 y 5.4) | 14, p. 311 |
 | CA-10.22 | Agregar la reconstrucción de la expresión a los demás árboles; una constante que no es número, cadena ni booleano vuelve como cita | árboles de sintaxis, `quote` | ejercicio | 2 | puro | — | I 10 | 14, p. 312 |
-| CA-10.23 | Proponer cómo volver a concentrar en un solo lugar el conocimiento de la forma de las expresiones, hoy repartido entre el analizador y la reconstrucción | diseño, separación de intereses | pregunta | 3 | puro | — | I 10 | 14, p. 313 |
-| CA-10.24 | Evaluación con nivel en los demás árboles: la prueba de un condicional es un subproblema, la rama elegida sigue en el mismo nivel | niveles de subproblema | ejercicio | 2 | puro; **E/S** (traza como lista de líneas) | — | I 10 | 14, p. 314 |
+| CA-10.23 | Proponer cómo volver a concentrar en un solo lugar el conocimiento de la forma de las expresiones, hoy repartido entre el analizador y la reconstrucción | diseño, separación de intereses | pregunta | 3 | puro | — | III (SICP 4.1.7) | 14, p. 313 |
+| CA-10.24 | Evaluación con nivel en los demás árboles: la prueba de un condicional es un subproblema, la rama elegida sigue en el mismo nivel | niveles de subproblema | ejercicio | 2 | puro; **E/S** (traza como lista de líneas) | — | III (con SICP 4.1 y 5.4) | 14, p. 314 |
 | CA-10.25 | Hacer que el ciclo lector evalúe en el nivel 1 | ciclo lector | ejercicio | 1 | **E/S** (`read`, `write`), **secuencia** | — | II | 14, p. 315 |
-| CA-10.26 | Que los procedimientos reciban el nivel después del entorno y evalúen el cuerpo en él; adaptar la aplicación y las primitivas | niveles de subproblema | ejercicio | 2 | puro; **E/S** (traza como lista de líneas) | — | I 10 | 14, p. 315 |
-| CA-10.27 | Cambiar tres evaluaciones por la variante que continúa el mismo problema (cuerpo tras sustituir y rama de un condicional) | trazas, problemas equivalentes | ejercicio | 2 | puro; **E/S**; **secuencia** | — | I 10 | 14, p. 322 |
-| CA-10.28 | Poner la línea en blanco antes del valor de una primitiva | trazas | ejercicio | 1 | puro; **E/S** | — | I 10 | 14, p. 322 |
-| CA-10.29 | Mostrar en la traza qué procedimiento se aplica y a qué argumentos, una vez evaluados | trazas | ejercicio | 2 | puro; **E/S** | — | I 10 | 14, p. 322 |
-| CA-10.30 | Otras mejoras de la salida explicativa, a elección | trazas | ejercicio | 2 | puro; **E/S** | — | I 10 | 14, p. 323 |
+| CA-10.26 | Que los procedimientos reciban el nivel después del entorno y evalúen el cuerpo en él; adaptar la aplicación y las primitivas | niveles de subproblema | ejercicio | 2 | puro; **E/S** (traza como lista de líneas) | — | III (con SICP 4.1 y 5.4) | 14, p. 315 |
+| CA-10.27 | Cambiar tres evaluaciones por la variante que continúa el mismo problema (cuerpo tras sustituir y rama de un condicional) | trazas, problemas equivalentes | ejercicio | 2 | puro; **E/S**; **secuencia** | — | III (con SICP 4.1 y 5.4) | 14, p. 322 |
+| CA-10.28 | Poner la línea en blanco antes del valor de una primitiva | trazas | ejercicio | 1 | puro; **E/S** | — | III (con SICP 4.1 y 5.4) | 14, p. 322 |
+| CA-10.29 | Mostrar en la traza qué procedimiento se aplica y a qué argumentos, una vez evaluados | trazas | ejercicio | 2 | puro; **E/S** | — | III (con SICP 4.1 y 5.4) | 14, p. 322 |
+| CA-10.30 | Otras mejoras de la salida explicativa, a elección | trazas | ejercicio | 2 | puro; **E/S** | — | III (con SICP 4.1 y 5.4) | 14, p. 323 |
 | CA-10.31 | Gramática EBNF de las cadenas de dígitos que alternan par e impar y además son capicúas | gramáticas | pregunta | 3 | puro | — | I 4.6 | 14, p. 323 |
 | CA-10.32 | Dibujar el árbol de `((lambda (x) x) (if (+ 2 3) + 3))` y marcar los dos subárboles que no se evalúan, con la razón | árboles de sintaxis, `if` | pregunta | 2 | puro | — | I 10 | 14, p. 324 |
 | CA-10.33 | Que una «aplicación» cuyo operador no es un procedimiento dé la lista de los valores; argumentar a favor y en contra | diseño de lenguajes | ejercicio | 2 | puro | — | I 10 | 14, p. 324 |
@@ -673,7 +673,7 @@ parte (`II`, `III`, `IV`) o `fuera: razón`.
 | CA-13.16 | Mostrar un árbol con rango con un nodo por línea, sangrado por profundidad, con su valor (o vacío) y su rango, en preorden. En la Parte I devuelve la lista de líneas (profundidad, valor, rango) sobre un árbol puro | recorrido de árboles | ejercicio | 2 | puro; **E/S** (devolver una lista de líneas), **mutación** (árbol como lista) | — | I 4.2 | 18, p. 465 |
 | CA-ej-bst-insertion-point | Árbol binario de búsqueda sobre la capa anterior: `binary-search-in?`, `insertion-point` (la hoja vacía donde va el elemento, a la derecha si se repite) y `binary-search-insert!`, que devuelve el nodo insertado | ABB mutable | ejemplo | 2 | **mutación** | HtDP2e-ej-326 [?], UCO-T6-ABB [?] | III | 18, p. 466 |
 | CA-13.17 | Hallar otra secuencia de intercambios de valores y subárboles que logre la rotación a la izquierda y escribir esa versión de `rotate-left!` | rotaciones por intercambio | ejercicio | 3 | **mutación**, **secuencia** | — | III | 18, p. 470 |
-| CA-ej-key-comparator | Diccionario como capa sobre el árbol rojinegro: extractor de clave y comparador de tres vías que devuelve `<`, `=` o `>` (`string-comparator` con `string<?`/`string=?`); dos diccionarios sobre los mismos registros de películas, por título y por director | diccionario por clave | ejemplo | 2 | puro; **mutación** (inserción en el árbol), **vectores** | 61A-N4b [?], PY-sp22-hw07.kwlist [?] | I 8 | 18, p. 472 |
+| CA-ej-key-comparator | Diccionario como capa sobre el árbol rojinegro: extractor de clave y comparador de tres vías que devuelve `<`, `=` o `>` (`string-comparator` con `string<?`/`string=?`); dos diccionarios sobre los mismos registros de películas, por título y por director | diccionario por clave | ejemplo | 2 | **mutación** (inserción en el árbol), **vectores** en el libro; la versión del curso es pura (el rojinegro de 4-3-12) | 61A-N4b [?], PY-sp22-hw07.kwlist [?] | I 8 | 18, p. 472 |
 | CA-13.18 | Comparador de tres vías para símbolos a partir de sus nombres como cadenas. Con un Scheme sensible a mayúsculas (R7RS, Hoot) el ejemplo con mayúsculas del libro da otro resultado | comparación de símbolos | ejercicio | 1 | puro | — | I 3.6 | 18, p. 473 |
 | CA-13.19 | Comparador de tres vías para listas de símbolos en orden lexicográfico (un prefijo va antes) | orden lexicográfico | ejercicio | 2 | puro | ML-4.52 | I 3.6 | 18, p. 473 |
 | CA-13.20 | Generalizar `insertion-point` con un comparador y un extractor de clave como argumentos. En la Parte I no hace falta el punto de inserción: la inserción pura baja y reconstruye | ABB con clave | ejercicio | 2 | puro; **mutación** (devuelve un nodo para mutar) | — | I 5.1 | 18, p. 474 |
@@ -681,9 +681,9 @@ parte (`II`, `III`, `IV`) o `fuera: razón`.
 | CA-13.22 | Variante del listado sangrado del árbol que muestra solo lo que devuelve un selector del registro (por ejemplo el título) | orden superior sobre árboles | ejercicio | 1 | puro; **E/S** (devolver líneas), **mutación** (árbol como lista) | — | I 4.2 | 18, p. 475 |
 | CA-13.23 | Recuperar todos los registros con una clave dada, con comparador y extractor, acumulando en un parámetro «sobre» en lugar de `append` | búsqueda por clave | ejercicio | 2 | puro (solo lee el árbol) | — | I 8 | 18, p. 476 |
 | CA-13.24 | Agregar comparador y extractor a la inserción rojinegra; en la Parte I, sobre la versión pura que devuelve un árbol nuevo | árbol rojinegro con clave | ejercicio | 3 | puro; **mutación** | — | I 5.1 | 18, p. 476 |
-| CA-13.25 | Insertar un registro en un diccionario; en la Parte I devuelve el diccionario nuevo | diccionario | ejercicio | 1 | puro; **mutación** | — | I 8 | 18, p. 478 |
+| CA-13.25 | Insertar un registro en un diccionario; en la Parte I devuelve el diccionario nuevo | diccionario | ejercicio | 1 | **mutación** en el libro; en la Parte I devuelve el diccionario nuevo | — | I 8 | 18, p. 478 |
 | CA-13.26 | Recuperar de un diccionario los registros de una clave | diccionario | ejercicio | 1 | puro | — | I 8 | 18, p. 478 |
-| CA-13.27 | Cargar la base de películas en los dos diccionarios (por título y por director); el libro usa `for-each` por efecto, en la Parte I se pliega la lista con `plegar` | carga de una base | ejercicio | 1 | puro; **mutación** (`for-each` por efecto) | — | I 8 | 18, p. 478 |
+| CA-13.27 | Cargar la base de películas en los dos diccionarios (por título y por director); el libro usa `for-each` por efecto, en la Parte I se pliega la lista con `plegar` | carga de una base | ejercicio | 1 | **mutación** en el libro (`for-each` por efecto); en la Parte I devuelve el diccionario nuevo | — | I 8 | 18, p. 478 |
 | CA-13.28 | Agregar el factorial posfijo `!` al evaluador: una fila y una columna nuevas en la tabla de acciones, detectando los errores lo antes posible | tabla de acciones | pregunta | 2 | puro | — | I 10 | 18, p. 478 |
 | CA-13.29 | Si la pila se guarda al final del vector de celdas, ¿qué operaciones cambian y cuáles no? Justificar | cambio de representación | pregunta | 1 | **mutación**, **vectores** | — | III | 18, p. 479 |
 | CA-13.30 | Película mutable con préstamo: prestar a una persona, devolver y consultar a quién está prestada, con error si la operación no corresponde al estado. En la Parte I se puede rehacer como actualización funcional del registro en el proyecto de la base de datos | objeto con estado | ejercicio | 2 | **mutación**, **`error`** | UCO-T6-LIBRO [?] | III | 18, p. 479 |
@@ -1155,15 +1155,16 @@ Solo las secciones con alguna fila.
 | I 6.7 Recursión sin nombres | 1 |
 | I 6.8 Prueba por inducción | 20 |
 | I 8 Proyecto: base de datos | 26 |
-| I 10 Proyecto: evaluador de expresiones | 42 |
-| **Parte I** | **406** |
+| I 10 Proyecto: evaluador de expresiones | 34 |
+| **Parte I** | **398** |
 | II | 32 |
-| III | 83 |
+| III | 91 |
 | Fuera | 47 |
 | **Total** | **568** |
 
 Parte I por capítulo del curso: cap. 1, 58; cap. 2, 12; cap. 3, 82; cap. 4, 76; cap. 5, 85; cap. 6,
-25; proyecto 8, 26; proyecto 10, 42. Ninguna fila va a los proyectos 7 (rutas) ni 9 (reductor del
+25; proyecto 8, 26; proyecto 10, 34 (ocho filas de la salida explicativa de Mini-Scheme pasaron a la
+Parte III el 15/12/2026). Ninguna fila va a los proyectos 7 (rutas) ni 9 (reductor del
 cálculo lambda), ni a las secciones 4.5, 4.7, 6.4 y 6.6.
 
 ### Duplicados
