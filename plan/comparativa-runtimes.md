@@ -47,7 +47,9 @@ y trampolines de 10⁶ pasos, y una biblioteca precargada una vez y compartida p
   después de cada Detener (~0,3 s con el `.wasm` en caché). Es ~50 veces más rápido que MiniScheme,
   pero ~35 veces más lento que Chez.
 - **Defectos de `eval` en 0.9.0** (también presentes en el código de 0.10.0):
-  - `set!` de nivel superior falla: se corrigió con un parche en el `Dockerfile`.
+  - `set!` de nivel superior falla: se corrigió en la copia del autor (`CesarBallardini/hoot`,
+    etiqueta `course-0.9.0-1`), el primero de los trece arreglos que compila `hoot/Dockerfile`
+    (ver `hoot/github-copy.md`).
   - `exact->inexact`, `inexact->exact`, `(- x)`, `(/ x)` y los operadores de comparación usados
     como valores fallan: el runner los reemplaza por versiones compiladas (~20 % más lento en
     aritmética).
@@ -55,9 +57,11 @@ y trampolines de 10⁶ pasos, y una biblioteca precargada una vez y compartida p
   - `define-record-type` no funciona dentro de `eval`, y `call/cc` dentro de `dynamic-wind`
     vuelve a ejecutar las guardas (desviación documentada de Hoot). Ninguno de los dos afecta a la
     Parte I.
-- **Faltan** (no son R7RS-small) `sort`, `random`, `assert`: van en la biblioteca del curso.
-- **El paquete 0.9.0 ya solo está en snapshot.debian.org**: hay que fijar la versión y conservar el
-  `runner.wasm` construido.
+- **Faltan** (no son R7RS-small) `sort`, `random` y `assert`. Hoy la biblioteca del curso trae
+  `sort` (estable), `aleatorio` (puro, con semilla explícita) y, en lugar de `assert`, `probar`,
+  `probar-aprox` y `probar-error`.
+- **El paquete 0.9.0 ya solo está en snapshot.debian.org**: por eso `hoot/Dockerfile` compila Hoot
+  desde las fuentes de la copia del autor, y `runner.wasm` se versiona con su hash.
 
 ## MiniScheme (WebRacket)
 
@@ -104,18 +108,19 @@ estático sin cabeceras especiales.
 Condiciones:
 
 1. **Fijar la versión** y versionar `runner.wasm` con su hash, como estaba planeado (`make hoot`,
-   `make hoot-check`). El parche de `set!` y los reemplazos del runner quedan documentados junto al
-   `Dockerfile`.
+   `make hoot-check`). Los trece arreglos están documentados en `hoot/Dockerfile` y
+   `hoot/github-copy.md`, y los reemplazos del runner en `hoot/runner.scm`.
 2. **La lista de comprobación de la prueba pasa a ser una prueba de regresión en CI**: cada cambio
    de versión de Hoot la vuelve a correr.
 3. **Tipo MIME**: comprobar en el primer despliegue que GitHub Pages sirve `.wasm` como
    `application/wasm` (`curl -sI`). Si no, cargar con `fetch` + `WebAssembly.instantiate` en lugar
-   de `instantiateStreaming`.
+   de `instantiateStreaming`. Resuelto: `src/adapters/hoot/wasm-mime.ts` carga con `arrayBuffer`
+   cuando el tipo no es `application/wasm`, así que el sitio funciona con cualquier servidor.
 4. **Errores para principiantes**: el runner ya traduce los de ejecución; los del lector (paréntesis
    sin cerrar) y del expansor conviene traducirlos también, y agregar el número de forma donde
    ocurrió el error.
-5. **Biblioteca del curso** precargada: `sort`, `random` con semilla explícita (para L-99 P23–P25),
-   `assert` y las funciones de Verificar.
+5. **Biblioteca del curso** precargada: `sort` (estable), `aleatorio` con semilla explícita (para
+   L-99 P23–P25) y las formas de prueba de Verificar (`probar`, `probar-aprox`, `probar-error`).
 
 MiniScheme queda descartado por velocidad y por las faltas de lenguaje. Jupyter queda como posible
 extra para más adelante, construido sobre Hoot.

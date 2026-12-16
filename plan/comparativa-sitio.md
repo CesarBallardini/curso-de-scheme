@@ -50,7 +50,7 @@ ejecución de Scheme** y la forma de cargarlo:
 | Sin cabeceras propias (no hay COOP/COEP) | Medido en `katra.ballardini.com.ar/curso-de-prolog/`: la respuesta no trae cabeceras de aislamiento | Sin aislamiento entre orígenes no hay `SharedArrayBuffer`. El botón **Detener** no puede depender de él: se implementa terminando el Web Worker (`worker.terminate()`) y creando otro. Un entorno que necesite `SharedArrayBuffer` (p. ej. la interrupción del kernel en JupyterLite) requiere el truco de [coi-serviceworker](https://github.com/gzuidhof/coi-serviceworker), que recarga la página en la primera visita y trae sus propios problemas |
 | `Cache-Control: max-age=600` y `ETag` | Medido: `max-age=600`, con `ETag` | El runtime Wasm se revalida cada 10 minutos (respuesta 304, sin volver a bajarlo). Para uso sin conexión o en teléfonos con datos escasos, un *service worker* puede guardarlo en caché |
 | Límites de GitHub Pages | Documentados por GitHub: sitio de hasta 1 GB, ancho de banda orientativo de 100 GB/mes | Un runtime de pocos MB no es problema. Un JupyterLite con Pyodide (decenas de MB por visitante) sí pesa en el ancho de banda |
-| Tipo MIME de `.wasm` | A verificar en el primer despliegue (`curl -sI …/runner.wasm`) | `WebAssembly.instantiateStreaming` necesita `application/wasm`; si no llegara así, se carga con `fetch` + `arrayBuffer` |
+| Tipo MIME de `.wasm` | Resuelto: el sitio carga con cualquier tipo | `WebAssembly.instantiateStreaming` necesita `application/wasm`; si no llegara así, se carga con `fetch` + `arrayBuffer` (`src/adapters/hoot/wasm-mime.ts`) |
 
 ## Teléfonos, tabletas y portátiles
 

@@ -762,6 +762,28 @@ export default defineConfig({
               },
             ],
           },
+          {
+            text: "Capítulo 7 — Rutas en un mapa",
+            link: "/parte-1/capitulo-07-rutas-en-un-mapa/",
+            // One entry per section, linking to its page (seccion-7-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "7.1 El mapa como dato",
+                link: "/parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1",
+                items: [
+                  {
+                    text: "Práctica 7.1",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/practica-7-1",
+                  },
+                  {
+                    text: "Soluciones 7.1",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/soluciones-7-1",
+                  },
+                ],
+              },
+            ],
+          },
         ],
       },
       { text: "Notación del curso", link: "/notacion" },

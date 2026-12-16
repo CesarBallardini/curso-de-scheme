@@ -40,7 +40,7 @@ Convenciones:
 2. [Enfoque propuesto](#2-enfoque-propuesto)
 3. [Tipos de ejercicio para Verificar](#3-tipos-de-ejercicio-para-verificar)
 4. [Parte I, sección por sección](#4-parte-i-seccion-por-seccion)
-5. [Proyecto integrador (6.9)](#5-proyecto-integrador-6-9)
+5. [Proyectos integradores (capítulos 7 a 10)](#5-proyectos-integradores-capitulos-7-a-10)
 6. [Partes II, III y IV](#6-partes-ii-iii-y-iv)
 7. [Equivalencias entre fuentes](#7-equivalencias-entre-fuentes)
 8. [Huecos](#8-huecos)
@@ -231,7 +231,7 @@ Fuentes: FRBA (restricciones) y C311 (la regla de la primitiva).
 Un mismo dominio vuelve de capítulo en capítulo. Hay tres hilos:
 - el **cifrado de César**, en 2.5, 3.5 y 5.9;
 - **«múltiplo de»**, en 1.6, 2.5, 2.7 y 5.5;
-- una **base de registros al estilo de los TP de FRSF**, en 3.9, 4.1, 5.3 y 6.9.
+- una **base de registros al estilo de los TP de FRSF**, en 3.9, 4.1, 5.3 y el proyecto del capítulo 8.
 
 Fuentes: Alicante y FRBA.
 
@@ -243,8 +243,8 @@ Verificar; algunos necesitan herramientas que hay que escribir (ver 10).
 | # | Formato | Qué entrega el estudiante | Cómo lo comprueba Verificar | De dónde sale |
 |---|---|---|---|---|
 | 1 | Escribir una función | Una definición | Pruebas ocultas (las mismas de la CI) y el chequeo de pureza y de R5RS | Todas las fuentes. Ej. 3 y 4 de los parciales FRSF |
-| 2 | Predecir el valor | Para cada `E`, el valor `v` escrito como dato, o los símbolos `error` o `no-termina` | Evalúa `E` en un worker con tiempo límite y compara con `equal?` | `UA-P01-E1`, `MIT-P0-2`, `61A-L1b.1`, `FRSF-carcdr-ej2`–`ej5` |
-| 3 | Opción múltiple o verdadero/falso | El índice de cada opción elegida; puede haber varias correctas (`FRSF-parcial-1C2015-ej1.4`) | Compara con la clave. En un sitio estático la clave queda visible en el código del sitio: sirve para autoestudio, no para evaluar | Ej. 1 de todos los parciales FRSF, `FRSF-mc-1`–`13`, `MIT-Q1-13`–`18` |
+| 2 | Predecir el valor | Para cada `E`, el valor `v` escrito como dato, o una de las palabras `error`, `no-termina`, `procedimiento`, `promesa` o `nada` | Evalúa `E` en un worker con tiempo límite y compara con `equal?` | `UA-P01-E1`, `MIT-P0-2`, `61A-L1b.1`, `FRSF-carcdr-ej2`–`ej5` |
+| 3 | Opción múltiple o verdadero/falso | El índice de cada opción elegida; puede haber varias correctas (`FRSF-parcial-1C2015-ej1.4`) | Compara con la clave, que viaja codificada en la página (`src/core/predict/choices.ts`): sirve para autoestudio, no para evaluar | Ej. 1 de todos los parciales FRSF, `FRSF-mc-1`–`13`, `MIT-Q1-13`–`18` |
 | 4 | Analizar un término lambda | (a) si el término es válido; (b) la lista de redex, como subtérminos; (c) la tabla de ocurrencias libres y ligadas, como `((x 1 2) (y 0 1))`; (d) la reducción a forma normal paso a paso, como lista de términos y con la estrategia indicada | Un analizador de la notación de la cátedra comprueba (a). Una función de redex resuelve (b) y una de ocurrencias resuelve (c). Para (d) controla que cada paso sea exactamente una reducción β del redex que elige la estrategia, igualdad salvo renombrado α, y que el último término no tenga redex | Ej. 2 de los parciales FRSF, `FRSF-guia1-ej1`–`ej6`, `FRSF-lambda-resol-2013` |
 | 5 | Sustitución con reglas | El resultado de `[N/x]M` y, opcionalmente, el número de regla de cada paso | Compara salvo renombrado α; los números de regla se comparan con los de la solución | `FRSF-guia1-ej5`, `FRSF-lambda-sust`, `FRSF-mc-13` |
 | 6 | Traza de sustitución en Scheme | Una lista de expresiones `E0 … En` | Cada `Ei+1` debe salir de `Ei` por un paso del modelo de sustitución del curso, que hay que escribir. Versión mínima: todas las `Ei` valen lo mismo y `En` es un valor | `HtDP2e-ej-21`, `-22`, `-121`, `-122`; trazas de `FRSF-rkt01-molde1` y `molde3`; `UA-P02-E4a` |
@@ -842,7 +842,7 @@ Ej. 2 de los parciales de FRSF.
 | `invertir` con acumulador es igual a la versión ingenua | ejercicio | 2 | Propio, con el invariante de `HtDP2e-ej-499` [inferido] | Ninguna |
 | Asociatividad de `concatenar` | desafío | 3 | `C311-a12-B1`, replanteado [inferido] | Ninguna |
 
-#### 6.9 Proyecto integrador
+#### Proyectos (capítulos 7 a 10)
 
 Ver la sección 5.
 
@@ -873,9 +873,10 @@ Ver la sección 5.
 - **La semana 6.** Junta 11 ★ con el proyecto integrador, y no entra en 11 h. Ver la decisión 4
   en la sección 10.
 
-## 5. Proyecto integrador (6.9)
+## 5. Proyectos integradores (capítulos 7 a 10)
 
-Cinco candidatos. Todos son puros, tienen datos escritos en el código y se comprueban con
+Cinco candidatos; se eligieron cuatro, cada uno en su capítulo, del 7 al 10 (decisión 8 de la
+sección 10). Todos son puros, tienen datos escritos en el código y se comprueban con
 Verificar.
 
 ### A. Rutas en un mapa (recomendado)
@@ -1190,7 +1191,7 @@ Para que un estudiante de FRSF encuentre dónde se practica cada tema de su prog
 | Definición de funciones con `lambda` | 1.5 | `FRSF-rkt01-repaso`, `FRSF-ejemplos-perimetro` |
 | Funciones como argumento y como resultado | 5.1–5.8 | `FRSF-fos-*`, `FRSF-rkt03-B1`–`B6`, `FRSF-guia2-ej27`, `ej38`, `FRSF-clase2411-*` |
 | Recursión de cola | 3.7 | `FRSF-fos-factorial-cola`, `FRSF-fos-fib-cola`, `FRSF-fos-cola-ej`, `FRSF-fos-primerosN`, `FRSF-tailrec` |
-| Ejemplos de aplicación con el enfoque funcional | 3.2–3.9, 4.1–4.7, 6.9 | `FRSF-guia2-ej1`–`ej43`, `FRSF-tp3-2C2025-A`, `C`, `FRSF-varios-ej1`–`ej6` |
+| Ejemplos de aplicación con el enfoque funcional | 3.2–3.9, 4.1–4.7, 7–10 | `FRSF-guia2-ej1`–`ej43`, `FRSF-tp3-2C2025-A`, `C`, `FRSF-varios-ej1`–`ej6` |
 | Árboles binarios (no figuran en el programa, pero son los parciales de 2015, 2023, 2024 y 2025) | 4.2, 5.4 | `FRSF-rkt01-molde6`, `FRSF-guia2-ej9`–`ej13`, `ej16`, `ej35`, `FRSF-parcial-1C2023-ej3` |
 
 ### El formato de los parciales
@@ -1228,7 +1229,9 @@ Para que un estudiante de FRSF encuentre dónde se practica cada tema de su prog
    `; comparar: beta`); el analizador de la notación de la cátedra es la etapa 9.1 del proyecto
    del capítulo 9, que escribe en Scheme la misma especificación que `beta.ts`.
 5. Definir cómo se guardan las claves de opción múltiple en un sitio estático: a la vista para
-   autoestudio, o con hash.
+   autoestudio, o con hash. **Hecho:** las opciones correctas y las respuestas de `escribir` viajan
+   en la página codificadas, desplazadas según la fila (`src/core/predict/choices.ts`); los valores
+   no viajan.
 
 ### Para el texto del curso
 

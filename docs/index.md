@@ -57,5 +57,5 @@ saludo
 
 ## Requisitos del navegador
 
-Los bloques necesitan un navegador actual con WebAssembly GC: Chrome o Edge 137 o posterior,
-Firefox 131 o posterior, o Safari 18.4 o posterior.
+Los bloques necesitan un navegador actual con WebAssembly GC: Chrome o Edge 119 o posterior,
+Firefox 121 o posterior, o Safari 26 o posterior.

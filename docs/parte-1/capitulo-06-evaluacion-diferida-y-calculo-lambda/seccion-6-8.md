@@ -3,8 +3,8 @@ prev:
   text: "6.7 Recursión sin nombres"
   link: /parte-1/capitulo-06-evaluacion-diferida-y-calculo-lambda/seccion-6-7
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "Capítulo 7 — Rutas en un mapa"
+  link: /parte-1/capitulo-07-rutas-en-un-mapa/
 ---
 
 # 6.8 Prueba por inducción
