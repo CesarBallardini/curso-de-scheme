@@ -3,8 +3,8 @@ prev:
   text: "Capítulo 7 — Rutas en un mapa"
   link: /parte-1/capitulo-07-rutas-en-un-mapa/
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "7.2 Recorridos"
+  link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2
 ---
 
 # 7.1 El mapa como dato

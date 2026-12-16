@@ -13,7 +13,7 @@ Los capítulos 7 a 10 son cuatro proyectos integradores: se elige uno, que empie
 | [4](./capitulo-04-arboles-y-grafos/) | Árboles y grafos | Escrito |
 | [5](./capitulo-05-funciones-de-orden-superior/) | Funciones de orden superior | Escrito |
 | [6](./capitulo-06-evaluacion-diferida-y-calculo-lambda/) | Evaluación diferida y cálculo lambda | Escrito |
-| [7](./capitulo-07-rutas-en-un-mapa/) | Proyecto: rutas en un mapa | En preparación: sección 7.1 |
+| [7](./capitulo-07-rutas-en-un-mapa/) | Proyecto: rutas en un mapa | En preparación: secciones 7.1 a 7.2 |
 | 8 | Proyecto: una base de datos | Pendiente |
 | 9 | Proyecto: un reductor del cálculo lambda | Pendiente |
 | 10 | Proyecto: un evaluador de expresiones | Pendiente |
