@@ -6,8 +6,8 @@
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
-Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile`, hecho en `fix/hoot-snapshot`, a
-la espera del commit.
+Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2,
+escrita y verificada en `feat/seccion-7-2`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -135,14 +135,26 @@ runner expanda `#prolog{…}` antes de leer (ver `plan/README.md`, Parte IV). De
 primcall neg`); con `apt` apuntado a la instantánea de la imagen base (`20261123T000000Z`, Guile
 3.0.11) reconstruye `docs/public/hoot/` idéntico.
 
-**Hecho (16/12/2026), a la espera del commit: el arreglo de `hoot/Dockerfile`**, en
+**Hecho (16/12/2026, `6ba5d7e`): el arreglo de `hoot/Dockerfile`**, en
 `fix/hoot-snapshot`. `apt` lee la instantánea de Debian de la que salió la imagen base
 (`ARG DEBIAN_SNAPSHOT=20261123T000000Z`, Guile 3.0.11), con un `grep` que corta la construcción si
 el `sed` no cambió el espejo. `make hoot` (4 min) reconstruyó `docs/public/hoot/` idéntico: los
 cuatro archivos con el mismo sha256; en `hoot/hoot.lock.json` solo cambia el del `Dockerfile`, y
 `make hoot-check` pasa.
 
-**Siguiente, después del commit:** 7.2 a 7.6 y el cierre del capítulo 7 (cada sección en su rama
+**Hecho (16/12/2026), a la espera del commit: la 7.2** «Recorridos», la segunda etapa del
+proyecto, en `feat/seccion-7-2`, notas `.progreso/seccion-7-2.md` (`Done`): 1 ejemplo
+(`7-2-recorridos`), 5 ejercicios (1 ★, 7-2-01, y 4 de práctica; 7-2-02 es una tabla de 14 filas),
+8 alternativas y 2 diagramas DOT; lectura, unos 16 min. Nombres que fija: `recorrido-valido?`,
+`longitud-del-recorrido`, `tierra-del-recorrido`, `sin-ciclos?`, `pares-consecutivos` (un par es
+la lista `(desde hasta)`), y en la práctica `horas-del-tramo`, `velocidad-media`,
+`tramo-mas-lento`, `pasa-por-todos?` y `reparto-valido?`. La solución principal usa `todos?` y
+plegados, como piden las filas; la recursión directa es la alternativa `con-recursion`. Desvío
+nuevo, `map-largos-distintos` (`map` con listas de largos distintos: Hoot corta en la más corta,
+Racket da error), explicado en la página y sin bloque que lo ejecute. `make check` y `make bdd`
+pasan. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
+
+**Siguiente, después del commit:** 7.3 a 7.6 y el cierre del capítulo 7 (cada sección en su rama
 `feat/seccion-7-M`, con `.progreso/pedido-seccion.md`); luego los capítulos 8, 9 y 10 en ese
 orden.
 
@@ -1199,3 +1211,17 @@ cuyos catálogos ya se cerraron, están solo aquí.
 - **Conflictos entre borradores:** un id que dos capítulos reclaman queda en el de número menor
   (la ubicación de los bancos lo refleja; registro en `.progreso/respaldo/cambios-ubicacion-bancos.txt`);
   los de `Proy-Bignum` del capítulo 6 se fundieron en `3-4-32`.
+- **Capítulo 7, sección 7.2** (16/12/2026):
+  - `tramo-mas-lento` (7-2-03) es la carretera de menor velocidad media (km sobre horas), devuelta
+    como `(desde hasta velocidad)`; en un empate, la primera;
+  - velocidades de 7-2-03: 90 km/h en asfalto y 30 en tierra; con ellas la ruta más rápida de
+    `arad` a `bucharest` (por `fagaras`, 450 km) no es la más corta (418 km), que es el contraste
+    que necesita 7-5-03;
+  - un par de ciudades consecutivas es la lista `(desde hasta)`, leída con `car` y `cadr`, sin
+    constructor;
+  - un recorrido de una sola ciudad es válido aunque la ciudad no esté en el mapa (la solución
+    nombra la ambigüedad; Verificar no la prueba);
+  - `recorrido` (lista no vacía de ciudades) entra a «Firmas» de `docs/notacion.md` al cerrar el
+    capítulo, con los cuatro tipos de la 7.1;
+  - 7-2-03 suma una cuarta función, `velocidad-media`, y 7-2-02 tiene 14 filas en lugar de unas
+    10.

@@ -106,8 +106,9 @@ referencia de todos modos.
   ciudad; el tramo, `(destino km tierra)`, detrás de su constructor y sus selectores; `tramos-desde`,
   `ciudades` y `vecinas`; cada carretera en las dos filas; el mapa armado con un plegado a partir
   del registro de carreteras.
-- 7.2 Recorridos (en preparación): un recorrido es una lista de ciudades; sus tramos son los pares
-  consecutivos; si es un recorrido del mapa, su longitud, su tierra, y si repite ciudades.
+- [7.2 Recorridos](./seccion-7-2.md): un recorrido es una lista de ciudades; sus pares
+  consecutivos, con recursión y con `map`; si es un recorrido del mapa (`todos?`), su longitud y su
+  tierra (plegados sobre sus tramos), y si repite ciudades.
 - 7.3 Todos los caminos (en preparación): todos los caminos sin ciclos entre dos ciudades; la ruta
   más corta que no pasa el tope de tierra, por fuerza bruta: generar, filtrar y elegir; cuántos
   caminos hay.
