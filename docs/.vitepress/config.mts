@@ -824,6 +824,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "7.5 La ruta más corta con tope de tierra",
+                link: "/parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5",
+                items: [
+                  {
+                    text: "Práctica 7.5",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/practica-7-5",
+                  },
+                  {
+                    text: "Soluciones 7.5",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/soluciones-7-5",
+                  },
+                ],
+              },
             ],
           },
         ],

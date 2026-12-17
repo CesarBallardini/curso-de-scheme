@@ -2,13 +2,13 @@
 
 ## Próximo paso
 
-**Estado al 16/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+**Estado al 17/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
-`main` (`3bc3025`) y la 7.3 (`d4a8921`); la 7.4, escrita en `feat/seccion-7-4`, a la espera de
-`make bdd`, `make check` y el commit.
+`main` (`3bc3025`), la 7.3 (`d4a8921`) y la 7.4 (`964f604`); la 7.5, escrita y
+verificada en `feat/seccion-7-5`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -168,10 +168,9 @@ submapas y, en prosa, con los caminos de esquina a esquina de una cuadrícula. S
 `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
 confirmar», Capítulo 7.
 
-**Escrita (16/12/2026), a la espera de `make bdd`, `make check` y el commit: la 7.4** «Una
-búsqueda, dos agendas», la cuarta etapa, en `feat/seccion-7-4`, notas `.progreso/seccion-7-4.md`
-(terminan en `Next:`: la memoria de la computadora cortó `make bdd` durante la construcción del
-sitio; pasan `ejemplos`, `ejercicios`, `pureza`, `parte-1`, `racket` y `lint`): 1 ejemplo
+**Hecho (17/12/2026, `964f604`): la 7.4** «Una búsqueda, dos agendas», la cuarta etapa, en
+`feat/seccion-7-4`, notas `.progreso/seccion-7-4.md` (la memoria de la computadora cortó el
+`make bdd` del agente; el autor corrió las verificaciones finales): 1 ejemplo
 (`7-4-dos-busquedas`), 6 ejercicios (1 ★, 7-4-01, y 5 de práctica), 9 alternativas y 7 diagramas
 DOT; lectura, unos 30 min. Nombres que fija para 7.5 y 7.6: un camino parcial se guarda al revés
 y `extremo` es su `car`; `(extensiones camino mapa visitadas)`;
@@ -181,7 +180,22 @@ ciudad; las combinaciones `en-profundidad` y `en-anchura`; `orden-de-visita`; de
 `ruta-por-profundizacion`, `resoluble?`, `plan-de-solucion` e `insumos-del-plan`. Sin desvíos de
 R5RS. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
 
-**Siguiente, después del commit:** 7.5, 7.6 y el cierre del capítulo 7 (cada sección en su rama
+**Hecho (17/12/2026), a la espera del commit: la 7.5** «La ruta más corta con tope de tierra», la
+quinta etapa, en `feat/seccion-7-5`, notas `.progreso/seccion-7-5.md` (`Done`): 1 ejemplo
+(`7-5-agenda-ordenada`: la combinación `por-longitud`, con la `busqueda` de la 7.4 sin cambios, da
+la ruta de 418 km), 5 ejercicios (1 ★, 7-5-01, y 4 de práctica; 7-5-02 es una tabla de 14 filas
+`predecir` y 7 `clasificar`), 5 alternativas y 2 diagramas DOT; lectura, unos 30 min (plan: 25).
+Cumple lo que anunció la 7.4: el ★ pide `por-longitud-con-tope`, `busqueda-sin-ciclos` (la
+variante de `busqueda` sin lista de visitadas, con `extensiones-sin-ciclos`), `ruta-mas-corta` e
+`informe-de-ruta` (`(ruta km tierra)` o `#f`); 32 de sus 80 pruebas la comparan con la fuerza
+bruta de la 7.3, con topes de 0 a 1000: en los mapas chicos la calculan, y en `rumania` y
+`rumania-tras-la-lluvia` comparan con km literales calculados de antemano. Así quedó después de
+que tres evaluaciones de 7-5-01 y 7-5-04 pasaran el límite de 20 s de Hoot en `make pr-check`:
+ahora cada evaluación tarda menos de 2,1 s (antes, hasta 12 s). De la práctica: `costo-del-recorrido`
+(con el tiempo de 7-2-03), `ruta-sin-tope`. Sin desvíos de R5RS. `make check` y `make bdd`
+pasan. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
+
+**Siguiente, después del commit:** la 7.6 (optativa) y el cierre del capítulo 7 (cada sección en su rama
 `feat/seccion-7-M`, con `.progreso/pedido-seccion.md`); luego los capítulos 8, 9 y 10 en ese
 orden.
 
@@ -1277,3 +1291,18 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - el ejemplo arma la agenda con `car`, `cdr` y `append`, como 4-7-07, sin la barrera de cola;
   - `por-estimacion` (7-4-04) es una fábrica que recibe la tabla de estimaciones; las distancias
     en línea recta a `bucharest` son las de aima-python, y las de `arad`, dato del curso.
+- **Capítulo 7, sección 7.5** (17/12/2026):
+  - `busqueda-sin-ciclos` es parte del ★ (parte B), no se da hecha en el bloque; el nombre sigue a
+    `extensiones-sin-ciclos` y `caminos-sin-ciclos`; `busqueda` queda sin cambios (la fila pedía
+    «la `busqueda` de la 7.4 y una combinación nueva»; manda la decisión de la 7.4);
+  - la lectura pasa unos 5 min de los 25 del plan: quedan las tres tablas de la agenda paso a paso
+    y el recuadro «Tiempo estimado» del capítulo no cambia;
+  - 7-5-04 cuenta «generados» como los caminos parciales construidos (el camino inicial y cada
+    extensión sin ciclos, pase o no el tope), y la poda por dominancia se mira al sacar un camino
+    de la agenda, con `<=` en km y en tierra: los números dependen del algoritmo que fija el
+    enunciado, como en 7-4-05;
+  - 7-5-02 clasifica con «siempre / a veces / nunca» y su contexto define `ruta-con-visitadas`,
+    la versión que pierde rutas, para dos filas de contraste;
+  - 7-5-03 suma `costo-del-recorrido`; 7-5-05 resuelve `ruta-sin-tope` con `busqueda` y
+    `por-longitud` (la alternativa usa `ruta-mas-corta` con un tope enorme);
+  - sin recuadro de Haskell (el plan pone uno solo, en la 7.4).

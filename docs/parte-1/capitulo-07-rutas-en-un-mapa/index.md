@@ -115,8 +115,9 @@ referencia de todos modos.
 - [7.4 Una búsqueda, dos agendas](./seccion-7-4.md): la agenda de caminos parciales y la lista de
   ciudades visitadas; la profundidad y la anchura, que difieren en una línea; qué ruta encuentra
   cada una; una sola búsqueda de orden superior que recibe el objetivo y cómo combinar la agenda.
-- 7.5 La ruta más corta con tope de tierra (en preparación): la agenda ordenada por longitud; el
-  tope de tierra, y por qué con él no se descartan las ciudades ya visitadas.
+- [7.5 La ruta más corta con tope de tierra](./seccion-7-5.md): la agenda ordenada por longitud,
+  con la misma búsqueda; por qué el primer camino que llega es el más corto; el tope de tierra, y
+  por qué con él no se descartan las ciudades ya visitadas, sino solo los ciclos de cada camino.
 - 7.6 Un flujo de caminos ordenados por longitud (optativa, en preparación): la misma agenda, pero
   entregando los caminos de a uno, como un flujo.
 

@@ -588,7 +588,7 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | `make libros` | regenera los libros de referencia (`libros/README.md`) |
 | `make check` | `lint`, `typecheck`, `test`, `unit-racket`, `pureza`, `parte-1`, `catalogo`, `racket`, `hoot-check` y `docs` |
 | `make pre-commit-branch` | los hooks de pre-commit sobre cada archivo que la rama cambia respecto de `main` (`PR_BASE=origin/main` compara con el remoto), con commit o sin él; ningún flujo de CI corre pre-commit |
-| `make pr-check` | antes de abrir un pull request: `pre-commit-branch` y después, en paralelo, los pasos del flujo Ejemplos (`lint`, `typecheck`, `coverage`, `unit-hoot`, `ejemplos`, `ejercicios`, `unit-racket`, `racket`), que corre solo en `main`, y `docs`; cada paso muestra su salida al terminar |
+| `make pr-check` | antes de abrir un pull request: `pre-commit-branch` y después, en paralelo, los pasos del flujo Ejemplos (`lint`, `typecheck`, `coverage`, `unit-hoot`, `ejemplos`, `ejercicios`, `unit-racket`, `racket`), que corre solo en `main`, `docs` y `asistente-claves` (informa cuántas secciones necesitan palabras clave nuevas, sin fallar nunca); cada paso muestra su salida al terminar |
 | `make clean`, `make clean-all` | borra lo generado; también `node_modules`, `.venv` y `reports/` |
 
 ## Verificación
