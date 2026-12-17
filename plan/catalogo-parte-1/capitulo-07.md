@@ -1,299 +1,105 @@
-# Catálogo del capítulo 7 — Rutas en un mapa (borrador)
+# Catálogo del capítulo 7 — Rutas en un mapa
 
-Este archivo planea el proyecto del capítulo 7 y decide, para cada ítem fuente destinado al
-capítulo, en qué ítem del curso se convierte. Es la entrada de quienes escriban las secciones (una
-etapa del proyecto por sección). Lleva el prefijo `borrador-` para que `make catalogo` no lo haga
-cumplir hasta que el capítulo esté escrito; después se renombra a `capitulo-07.md`.
+Este archivo decide, para cada ítem fuente del capítulo 7, el primero de los cuatro proyectos
+integradores, en qué ítem del curso se convierte, y `make catalogo` lo hace cumplir contra los
+archivos y las páginas.
 
 **Fuentes.** Las filas de `plan/banco-de-ejercicios/*.md` cuya ubicación empieza con `I 7` (ocho:
 seis de `mit-6001.md`, `P3-2a`–`c` y `P3-6a`–`c`; `DP-ej-grafo-y-o` de `drawing-programs.md`, que
 llegó del capítulo 8; y `AIMA-3-rumania` de `aima.md`, el mapa de Rumania de *Artificial
-Intelligence: A Modern Approach*, que pidió el autor), las filas «Fuera» de los catálogos cerrados que
-mandan aquí (las tres del capítulo 4: esas mismas seis y `FRSF-guia2-ej33`), y el material de FRSF
-de [cursos-anteriores.md](../cursos-anteriores.md), sección 5.A (ids `FRSF-…`, que `make catalogo`
-no exige). [L-99](../l-99.md) no asigna ningún problema a este capítulo: P81 y P87, que la sección
-5.A nombra, ya están en 4-7-01 y 4-7-profundidad. Las demás fuentes de 5.A (`MIT-P3-1`,
-`TEC-EX-26`, `HtDP2e-mp-29.1`, `61A-LIB-maze`, `FRSF-parcial-1C2023-ej4`) ya están catalogadas en
-la 4.7 (4-7-07, 4-7-camino, 4-7-anchura, 4-7-03): aquí se citan en las notas con «véase», sin
-volver a acreditarlas.
+Intelligence: A Modern Approach*, que pidió el autor), las filas «Fuera» de los catálogos cerrados
+que mandan aquí (las del capítulo 4: esas mismas seis y `FRSF-guia2-ej33`) y el material de FRSF de
+[cursos-anteriores.md](../cursos-anteriores.md), sección 5.A (ids `FRSF-…`, que `make catalogo` no
+exige). [L-99](../l-99.md) no asigna ningún problema a este capítulo: P81 y P87, que la sección 5.A
+nombra, ya están en 4-7-01 y 4-7-profundidad. Las demás fuentes de 5.A (`MIT-P3-1`, `TEC-EX-26`,
+`HtDP2e-mp-29.1`, `61A-LIB-maze`, `FRSF-parcial-1C2023-ej4`) ya están catalogadas en la 4.7
+(4-7-07, 4-7-camino, 4-7-anchura, 4-7-03), y el índice de páginas `P3-5a`–`d`, en 5-6-22: aquí se
+citan en las notas con «véase», sin volver a acreditarlas.
+
+**Los datos.** Todos los mapas del capítulo son el de carreteras de Rumania de Russell y Norvig
+(*AIMA*, 4.ª ed., cap. 3, fig. 3.1), con las 20 ciudades y las distancias de las 23 carreteras tal
+como las escribe `romania_map` en aima-python (licencia MIT): una excepción deliberada a la regla de
+los datos nuevos, decidida por el autor el 15/12/2026, porque el mapa es un dato fáctico de una
+fuente MIT y se acredita. Su id, `AIMA-3-rumania`, va una sola vez, en 7-1-mapa, que lo presenta, y
+cada página que usa el mapa lo acredita al pie. Los kilómetros de tierra de cada carretera son datos
+del curso (la tabla está en `.progreso/seccion-7-1.md` y en el texto de la sección 7.1). Cuatro
+mapas: `rumania` y `rumania-noroeste`, en el texto, y `rumania-este` y `rumania-tras-la-lluvia`,
+solo en las pruebas ocultas; la práctica usa además submapas definidos en su contexto
+(`rumania-centro`, `rumania-centro-sur`).
 
 **Roles.**
 
-- `texto`: ejemplo trabajado en `seccion-7-M.md`, explicado a fondo (qué calcula, cada forma nueva,
-  una traza de la búsqueda, variaciones). Archivo `ejemplos/capitulo-07/7-M-<nombre>.scm`, con
-  `; ⇒ v` después de cada forma.
-- `★`: una etapa del proyecto, en `seccion-7-M.md`: las funciones que el proyecto necesita, con
-  Verificar. Hacer los ★ de 7.1 a 7.5 es hacer el proyecto.
+- `texto`: ejemplo trabajado en la página de su sección (`seccion-7-M.md`), explicado a fondo (qué
+  calcula, cada forma nueva, una traza de la búsqueda, variaciones). Archivo
+  `ejemplos/capitulo-07/7-M-<nombre>.scm`, con `; ⇒ v` después de cada forma.
+- `★`: una etapa del proyecto, al final de la página de su sección: varias funciones, con
+  Verificar, y escritas en el bloque, en su versión de referencia, las de las etapas anteriores que
+  usa. Hacer los ★ de 7.1 a 7.5 es hacer el proyecto.
 - `práctica`: variaciones y ampliaciones de la etapa, en `practica-7-M.md`, por dificultad. No
-  hacen falta para seguir.
-- La etapa optativa (7.6) no tiene ★, como la 3.10: su línea principal es práctica.
+  hacen falta para seguir, y quedan fuera del tiempo de la semana, salvo 7-5-02.
+- La etapa optativa, la 7.6, no tiene ★, como la 3.10: su línea principal es la práctica 7-6-01.
 
 **Ids y archivos.** Los ejemplos se llaman `7-M-<nombre>`; los ejercicios, `7-M-KK`, primero los ★
 y después la práctica de dificultad (1) a (3), con archivo
 `ejercicios/capitulo-07/7-M-KK-<nombre>.scm`. Páginas en
 `docs/parte-1/capitulo-07-rutas-en-un-mapa/`. Nombres en castellano, kebab-case y ASCII.
 
-**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero; «—» marca un
-ítem propio, sin fuente (casi todos: el proyecto es del curso). Las `notas` dicen la adaptación, lo
-que el ítem supone y el **formato de respuesta**: `F1` (escribir una definición, el formato por
-omisión), `F18` (una función que devuelve una función: Verificar comprueba primero que el resultado
-sea un procedimiento), `F13` (contar pasos), `predecir`, `clasificar`, `escribir` (las tablas de
-filas, nunca `respuesta-N`), `PP` (**prueba por propiedad**: las pruebas ocultas definen una
-solución de referencia y comparan con ella, o comprueban una propiedad del resultado, en lugar de
-fijar el valor exacto).
+**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero, y coincide
+con la cabecera `; fuentes:` del archivo; «—» marca un ítem propio, sin fuente (casi todos: el
+proyecto es del curso). Las `notas` dicen la adaptación, lo que el ítem supone y el **formato de
+respuesta**:
 
-**Conteos.** 8 ids fuente de los bancos (todos los del extracto, ninguno de L-99: los seis de
-`mit-6001.md`, `DP-ej-grafo-y-o`, que llegó de la tabla «Fuera» del borrador del capítulo 8, y
-`AIMA-3-rumania`), más `FRSF-guia2-ej33`; todos en filas del catálogo, ninguno fuera. 36 ítems del
-curso: 7 ejemplos `texto`, 6 ★ y 23 de práctica. Casi todos son propios: el proyecto es del curso,
-y sus fuentes (la Guía 2 de FRSF y el problema 3 de 6.001) dan la función principal y la búsqueda
-genérica. Todos usan el mapa de Rumania de AIMA; su id va una sola vez, en `7-1-mapa`, que lo
-presenta, y cada página que usa el mapa lo acredita en el texto.
+- `F1`: escribir una definición, con pruebas ocultas y Verificar. Es el formato por omisión.
+- `F18`: una función que devuelve una función; Verificar comprueba primero que el resultado sea un
+  procedimiento.
+- `F13`: contar pasos, con funciones que devuelven la cuenta junto con el resultado.
+- `F15`: dos representaciones, las mismas pruebas.
+- `predecir`, `clasificar`, `escribir`: las tablas de filas con corrección inmediata, nunca
+  `respuesta-N`. Una respuesta de `predecir` es el valor como lo escribe el intérprete o una de
+  las palabras `error`, `no-termina`, `procedimiento`, `promesa` y `nada`.
+- `PP`: **prueba por propiedad**. Las pruebas ocultas definen una solución de referencia (la fuerza
+  bruta de la sección 7.3, por ejemplo) y comparan con ella, o comprueban una propiedad del
+  resultado, en lugar de fijar el valor exacto. En el mapa entero las respuestas esperadas van como
+  datos literales, para que cada evaluación de Verificar tarde unos pocos segundos.
+
+Un archivo puede mezclar el trío de código (`propuesto`, `solucion`, `pruebas`) con tablas: el
+ejercicio conserva su id.
+
+**Conteos.** 36 ítems del curso: 7 ejemplos `texto`, 6 ★ y 23 de práctica, con 41 soluciones
+alternativas. Las filas acreditan los 8 ids fuente de los bancos con ubicación en el capítulo 7,
+como comprueba `make catalogo`, además de `FRSF-guia2-ej33`. Ninguno sale del capítulo.
 
 | Sección | texto | ★ | práctica | ids fuente |
 |---|---|---|---|---|
-| 7.1 El mapa como dato | 2 | 2 | 4 | 1 (`AIMA-3-rumania`) |
+| 7.1 El mapa como dato | 2 | 2 | 4 | 1 |
 | 7.2 Recorridos | 1 | 1 | 4 | 0 |
 | 7.3 Todos los caminos | 1 | 1 | 4 | 0 |
-| 7.4 Una búsqueda, dos agendas | 1 | 1 | 5 | 7 (`DP-ej-grafo-y-o` llegó del 8) |
+| 7.4 Una búsqueda, dos agendas | 1 | 1 | 5 | 7 |
 | 7.5 La ruta más corta con tope de tierra | 1 | 1 | 4 | 0 (más `FRSF-guia2-ej33`) |
-| 7.6 Un flujo de caminos (optativa) | 1 | 0 | 2 | 0 |
+| 7.6 Un flujo de caminos ordenados por longitud (optativa) | 1 | 0 | 2 | 0 |
 | **Total** | **7** | **6** | **23** | **8** |
 
-## Plan de secciones
+**Notas «Escrito».** La nota de cada ítem empieza por lo que el plan pedía y sigue, desde
+«Escrito (fecha)», con lo que se escribió: nombres de las funciones, datos, tablas, alternativas y
+la medida de Verificar. Si las dos partes difieren, vale la segunda. Los títulos de la columna
+`título` son los de la página.
 
-### El capítulo en una página
-
-- **Qué es.** El proyecto de la búsqueda. El mapa de carreteras de Rumania de AIMA: ciudades unidas
-  por rutas; cada tramo tiene su largo en kilómetros (el de AIMA) y cuántos de esos kilómetros son
-  de tierra (un dato del curso). La pregunta final, la de la
-  Guía 2 de FRSF (`FRSF-guia2-ej33`): la ruta más corta entre dos ciudades que no recorre más de un
-  máximo de kilómetros de tierra. Para llegar, el capítulo arma una sola función de búsqueda de orden
-  superior que recibe la manera de ordenar la agenda: con una pila es la profundidad, con una cola
-  la anchura, y con la agenda ordenada por longitud encuentra la ruta más corta.
-- **Lo que prometió el capítulo 5.** La 5.9 y la portada del capítulo 5 presentan este proyecto
-  así: vecinos, caminos sin ciclos, profundidad y anchura con una misma función de orden superior
-  («solo cambia la agenda»), la ruta más corta que no supera un máximo de tierra, y, como parte
-  optativa, un flujo de caminos ordenados por longitud, que espera a la 6.3. El plan lo cumple
-  tal cual; la 5.9 también anuncia que «el proyecto del capítulo 7 escribe búsquedas en las que solo
-  cambia la agenda», y la búsqueda «el mejor primero» que nombra entra como práctica de 7.4.
-- **Supone.** Las secciones 3.9 (tablas), 4.1 (registros), 4.7 (grafos: la tabla de adyacencia
-  `(nodo vecino …)`, la profundidad con los visitados, la cola pura de 4-7-anchura, los caminos de
-  4-7-01 y el grafo con pesos de 4-7-09) y 5.4 a 5.6 (`filtrar`, `alguno?`, `todos?`, `componer`,
-  los plegados), con lo que esas secciones suponen (capítulos 1 a 3 y 5.1 a 5.3: funciones como
-  argumento, secciones, `sort` con un comparador). La etapa optativa supone además 6.2 y 6.3
-  (flujos: `cabeza`, `cola`, `primeros`, `filtrar-flujo`). Nada de 5.7 a 5.9 ni del resto del
-  capítulo 6: la búsqueda genérica se presenta aquí desde cero, y la «lista de éxitos» de 5.9 se
-  nombra como lectura complementaria.
-- **Etapas.** 7.1 el mapa como dato; 7.2 recorridos; 7.3 todos los caminos y la ruta más corta
-  por fuerza bruta; 7.4 una búsqueda, dos agendas; 7.5 la ruta más corta con tope de tierra; 7.6
-  (optativa) un flujo de caminos ordenados por longitud. Cada etapa usa las anteriores, y su archivo
-  las trae hechas (ver «Etapas encadenadas»).
-- **Datos: el mapa de Rumania de AIMA** (decisión del autor, 15/12/2026; fuente `AIMA-3-rumania`).
-  Todos los mapas del capítulo, en los ejemplos, los ★ y la práctica, son el mapa de carreteras de
-  Rumania de Russell y Norvig, *Artificial Intelligence: A Modern Approach* (4.ª ed., cap. 3, fig.
-  3.1: el problema de ir de Arad a Bucarest), con las 20 ciudades y las distancias en km de las 23
-  rutas tal como las codifica `romania_map` en aima-python (`aima/search.py`, licencia MIT), y el
-  estudiante puede compararlo con el libro. Las ciudades son símbolos en minúscula y kebab-case con
-  los nombres de AIMA: `arad`, `zerind`, `oradea`, `sibiu`, `timisoara`, `lugoj`, `mehadia`,
-  `drobeta`, `craiova`, `rimnicu-vilcea`, `pitesti`, `fagaras`, `bucharest`, `giurgiu`,
-  `urziceni`, `hirsova`, `eforie`, `vaslui`, `iasi`, `neamt`. **AIMA no trae kilómetros de tierra:**
-  la tierra de cada ruta es un dato del curso agregado sobre las distancias de AIMA, y el texto lo
-  dice al presentar el mapa (y lo acredita en cada página que lo usa). La tierra se elige para que
-  el tope cambie la respuesta: la ruta más corta de `arad` a `bucharest` (por `sibiu`,
-  `rimnicu-vilcea` y `pitesti`, 418 km) lleva más tierra que la de `fagaras` (450 km). Es una
-  excepción deliberada a la regla de los datos nuevos: el mapa es un dato fáctico, de una fuente
-  MIT, y se acredita. Cuatro mapas:
-  - `rumania` (las 20 ciudades, con ciclos; el de los ★);
-  - `rumania-noroeste`, el submapa de `arad`, `zerind`, `oradea`, `sibiu`, `timisoara` y
-    `rimnicu-vilcea` (6 ciudades, un ciclo; el del texto, dibujado);
-  - solo en las pruebas ocultas, `rumania-este`, el submapa de `urziceni`, `hirsova`, `eforie`,
-    `vaslui`, `iasi`, `neamt` y `giurgiu` (7 ciudades, sin ciclos, con `giurgiu` aislada porque su
-    única ruta va a `bucharest`, y un par sin ruta posible por el tope de tierra), y
-    `rumania-tras-la-lluvia`, el mapa entero con otra tierra en cada ruta, para que ninguna
-    solución dependa de las rutas de `rumania`.
-
-  Los grafos chicos de las primeras etapas y de la práctica son submapas de Rumania (unas pocas
-  ciudades), nunca pueblos inventados. Las distancias en línea recta a Bucarest de AIMA (fig. 3.16,
-  también en aima-python) pueden aparecer solo como dato de una observación optativa (la práctica
-  7-4-04); el capítulo no agrega A* ni ninguna etapa nueva.
-- **Representación.** El mapa es una tabla de 3.9, una fila por ciudad: `(ciudad tramo …)`; un
-  tramo es un registro de 4.1 con constructor y selectores, `(crea-tramo destino km tierra)`,
-  `tramo-destino`, `tramo-km`, `tramo-tierra`, representado como la lista `(destino km tierra)`. El
-  mapa es no dirigido: cada carretera aparece en las dos filas, con los mismos datos. Una ruta o un
-  recorrido es la lista de ciudades, del origen al destino. Es la forma de 4-7-09 con dos datos en
-  lugar de un peso.
-- **Etapas encadenadas.** Cada bloque es autocontenido, así que el `propuesto` de la etapa k trae,
-  marcadas con un comentario «de la etapa j, dada», las funciones de las etapas anteriores que usa,
-  en su versión de referencia: quien no terminó una etapa sigue igual, y quien prefiere la suya la
-  pega encima. Es lo que hicieron las prácticas de 5.9 («dados en el bloque»).
-- **Cómo verifica.** Pruebas fijas sobre `rumania-noroeste` y `rumania`, y las mismas preguntas sobre
-  `rumania-este` y `rumania-tras-la-lluvia`, definidos solo en `;;; pruebas`. En 7.5, además, pruebas por propiedad (`PP`): la ruta
-  devuelta es un camino del mapa, empieza y termina donde debe, no pasa el tope de tierra, y ninguna
-  ruta válida es más corta, lo que se comprueba contra la fuerza bruta de 7.3, definida en
-  `;;; pruebas` (Rumania es un mapa chico: la fuerza bruta corre en el sitio). Lo que Verificar no ve (que la búsqueda no recorre todos los
-  caminos, por ejemplo) se cuenta con `F13` donde importa, o lo dice la solución bajo «Lo que
-  Verificar no ve».
-- **Recuadro «La misma idea en Haskell / ML»** (uno, en 7.4): la búsqueda genérica con la agenda
-  como parámetro, `buscar :: ([Ruta] -> [Ruta] -> [Ruta]) -> …`, el mapa como `[(Ciudad,
-  [(Ciudad, Int, Int)])]` o `Data.Map`, y en 7.6 la lista perezosa de caminos de Haskell, que no
-  necesita `delay`.
-
-### Presupuesto
-
-El proyecto se elige en la semana 5 y sigue en la 6 (decisión «Semana 6» de `plan/parte-1.md`).
-**Propuesta:** el núcleo (7.1 a 7.5) lleva unas **7 h 15**, que ocupan el lugar de la práctica
-sugerida de esas dos semanas (4 h cada una), así que la semana de quien hace el proyecto sigue en
-11 h ± 1; la etapa optativa suma 1 h 15. La práctica de este capítulo queda fuera del presupuesto.
-
-| Sección | Lectura | ★ | Práctica sugerida | Total |
-|---|---|---|---|---|
-| 7.1 El mapa | 20 min | 1 h 05 (2) | — | 1 h 25 |
-| 7.2 Recorridos | 15 min | 45 min (1) | — | 1 h |
-| 7.3 Todos los caminos | 20 min | 50 min (1) | — | 1 h 10 |
-| 7.4 Una búsqueda, dos agendas | 30 min | 1 h 15 (1) | — | 1 h 45 |
-| 7.5 La ruta más corta con tope de tierra | 25 min | 1 h 15 (1) | 15 min (7-5-02) | 1 h 55 |
-| **Núcleo** | **1 h 50** | **5 h 10 (6)** | **15 min** | **7 h 15** |
-| 7.6 Un flujo de caminos (optativa) | 25 min | — | 50 min (7-6-01) | 1 h 15 |
-
-Semana 5: 7.1 a 7.3 (unas 3 h 35). Semana 6: 7.4 y 7.5 (unas 3 h 40). La portada lo dice así.
-
-### 7.1 El mapa como dato (1 h 25)
-
-- **Supone.** 3.9 (tablas: `valor-de`, filas `(clave valor …)`), 4.1 (registros), 4.7
-  (4-7-listas-de-adyacencia, 4-7-09), 5.6 (plegados).
-- **Contenido.** El mapa como tabla de adyacencia con dos datos por tramo. La barrera del tramo
-  (`crea-tramo`, `tramo-destino`, `tramo-km`, `tramo-tierra`) y la del mapa (`tramos-desde`,
-  `ciudades`). Mapa no dirigido: cada carretera en las dos filas. Construir el mapa a partir de una
-  lista de carreteras `(a b km tierra)` con un plegado, que pone cada carretera en las dos filas. Un tramo todo
-  de asfalto tiene tierra 0; la tierra nunca supera el largo.
-- **Ejemplos `texto`.** `7-1-mapa` (la tabla de `rumania-noroeste`, sus selectores, `tramos-desde`,
-  `vecinas` con `map`, una traza de `valor-de`; DOT del mapa), `7-1-de-carreteras-a-mapa` (el mapa a
-  partir de la lista de carreteras, con `plegar-derecha` y una fila nueva por ciudad que aparece; la
-  vuelta queda para la práctica).
-- **★.** 7-1-01 (tramos y vecinas: `tramo-entre`, que da el tramo o `#f`, `km-entre`,
-  `vecinas-por-tierra`, las ciudades alcanzables sin tierra en un paso) y 7-1-02 (un mapa bien
-  formado: `simetrico?`, `datos-validos?` y `ciudades-aisladas`).
-- **Verificar.** 7-1-01: cada función sobre `rumania-noroeste`, `rumania` y los dos mapas ocultos,
-  con pares que no son vecinos (`#f`) y una ciudad que no está en el mapa (`#f` o `'()`, según el enunciado).
-  7-1-02: submapas de Rumania estropeados a propósito en las pruebas, con un tramo sin su vuelta, con datos distintos a la ida y a
-  la vuelta, con tierra mayor que el largo y con una ciudad sin tramos.
-- **Enfoque.** Esconder la representación detrás de selectores (TLS-mandamiento-8, como en 4.6): la
-  práctica 7-1-05 cambia la representación del tramo y las pruebas siguen pasando (`F15`).
-- **Diagramas.** DOT de `rumania-noroeste` y de `rumania` (no dirigidos, `neato` con las posiciones
-  de `romania_map.locations` de aima-python, para que el dibujo se parezca al del libro), cada
-  arista con la etiqueta `km / tierra` y los tramos con tierra punteados; el mismo dibujo vuelve en
-  7.3 y 7.5 con la ruta resaltada.
-
-### 7.2 Recorridos (1 h)
-
-- **Supone.** 7.1, 5.4 (`todos?`), 5.6 (plegados).
-- **Contenido.** Un recorrido es una lista de ciudades. Sus tramos son los pares consecutivos; es un
-  recorrido del mapa si cada par es un tramo. Su longitud y su tierra se suman con un plegado sobre
-  los tramos. Un camino sin ciclos no repite ciudades. Retoma la validación de un proceso de 4-7-03
-  (`FRSF-parcial-1C2023-ej4`), que aquí recorre tramos con dos datos.
-- **Ejemplos `texto`.** `7-2-recorridos` (`pares-consecutivos`, que se escribe con recursión y
-  después con `map` sobre la lista y su `cdr`; un recorrido de `rumania-noroeste` y uno que salta una ciudad).
-- **★.** 7-2-01 (`recorrido-valido?`, `longitud-del-recorrido`, `tierra-del-recorrido`,
-  `sin-ciclos?`).
-- **Verificar.** Recorridos de una sola ciudad (válido, longitud 0), de dos, largos, con un par que
-  no es tramo (inválido), con una ciudad repetida (válido pero con ciclos); la longitud y la tierra
-  de un recorrido inválido no se piden (el enunciado lo dice). Sobre los cuatro mapas.
-- **Enfoque.** Diseño en cuatro pasos sobre la lista; la versión con plegado como «Otra solución».
-- **Diagramas.** Ninguno nuevo: el DOT de `rumania-noroeste` con un recorrido resaltado.
-
-### 7.3 Todos los caminos (1 h 10)
-
-- **Supone.** 4.7 (4-7-01, `caminos-entre`, y 4-7-09, `caminos-extendidos`), 5.4 (`filtrar`), 5.6.
-- **Contenido.** Todos los caminos sin ciclos de una ciudad a otra, en el mapa con datos: la búsqueda
-  de 4-7-01, con el camino recorrido como argumento. Con todos a mano, la ruta pedida sale de
-  generar y filtrar: quedarse con los que no pasan el tope de tierra y elegir el de menor longitud.
-  Es la **fuerza bruta**: correcta, y cara (la cantidad de caminos crece muy rápido, y se cuenta).
-  Esta función es la referencia con que Verificar comprueba la etapa 7.5.
-- **Ejemplos `texto`.** `7-3-caminos` (`caminos-sin-ciclos` sobre `rumania-noroeste`, con la traza de las
-  primeras extensiones en una tabla, y cuántos caminos hay entre dos ciudades de cada mapa).
-- **★.** 7-3-01 (`caminos-con-tope`, `mas-corto` con un plegado y un desempate fijado en el
-  enunciado: el primero en el orden de `caminos-sin-ciclos`, y `ruta-por-fuerza-bruta`, que da la
-  ruta o `#f`).
-- **Verificar.** Las rutas de `rumania` y de los dos mapas ocultos para varios topes: 0 (solo asfalto), uno que
-  obliga a dar la vuelta, uno que no deja ninguna ruta (`#f`), uno tan grande que da la más corta
-  sin restricción; origen igual a destino (la ruta de una ciudad). Los caminos se comparan como
-  conjuntos donde el orden no es parte del enunciado.
-- **Enfoque.** Generar y filtrar (5.4) antes que buscar con inteligencia; la cuenta de caminos
-  motiva 7.4 y 7.5.
-- **Diagramas.** DOT del árbol de caminos desde una ciudad de `rumania-noroeste` (cada nodo, un camino
-  parcial), con las hojas que llegan al destino marcadas.
-
-### 7.4 Una búsqueda, dos agendas (1 h 45)
-
-- **Supone.** 4.7 (4-7-profundidad, 4-7-anchura y su cola, 4-7-07), 5.1–5.3 (funciones como
-  argumento, secciones), 5.4.
-- **Contenido.** La **agenda** es la lista de caminos parciales que faltan explorar. Un paso saca
-  el primero, lo da como respuesta si llega al objetivo, y si no lo extiende a sus vecinas no
-  visitadas y mete los caminos nuevos en la agenda. Dónde se meten decide el recorrido: adelante
-  (pila) es la profundidad, atrás (cola) es la anchura. 4-7-07 lo mostró con dos funciones que
-  difieren en una línea (`P3-1`, `TEC-EX-26`); aquí se escribe una sola, que recibe la manera de
-  combinar la agenda. Los visitados son un argumento y una salida, sin mutación (4-7-profundidad),
-  así que en un grafo con ciclos cada ciudad se visita una vez. La anchura encuentra la ruta con
-  menos tramos; la profundidad, una cualquiera.
-- **Ejemplos `texto`.** `7-4-dos-busquedas` (la profundidad y la anchura sobre caminos, escritas
-  por separado; la línea que cambia; la agenda paso a paso en una tabla para `rumania-noroeste`).
-- **★.** 7-4-01 (`busqueda`, que recibe la ciudad de partida, el predicado objetivo, la
-  combinación de la agenda y el mapa, y devuelve el camino o `#f`; `en-profundidad` y `en-anchura`
-  como combinaciones; `orden-de-visita`, la lista de ciudades en el orden en que salen de la agenda).
-- **Verificar.** `F18` para las combinaciones (son procedimientos de dos listas). El orden de visita
-  de cada combinación desde varias ciudades de los cuatro mapas (el orden de las vecinas, el de la fila
-  del mapa, lo fija el enunciado); la ruta de la anchura tiene la menor cantidad de tramos (`PP`
-  contra `caminos-sin-ciclos` de 7.3); un objetivo inalcanzable da `#f`; en `rumania`, con ciclos,
-  ninguna ciudad aparece dos veces en el orden de visita. Una tercera combinación que define el
-  estudiante (la de 7.5, adelantada) debe correr sin tocar `busqueda`.
-- **Enfoque.** Primero dos funciones, después la abstracción (5.2, «la misma estructura, cambia una
-  parte»). El recuadro Haskell/ML va aquí.
-- **Diagramas.** Mermaid o tabla de la agenda en cada paso (profundidad frente a anchura, lado a
-  lado); DOT de `rumania-noroeste` con las ciudades numeradas en el orden de visita de cada una.
-
-### 7.5 La ruta más corta con tope de tierra (1 h 55)
-
-- **Supone.** 7.1–7.4, 5.3 (`sort` con un comparador), 5.4.
-- **Contenido.** Con la agenda ordenada por longitud (el camino parcial más corto primero), el
-  primer camino que llega al destino es el más corto: es la búsqueda de costo uniforme, que se
-  explica sin nombrar a Dijkstra más que en una nota. El tope de tierra se respeta descartando al
-  extender todo camino que lo pasa. Por qué ahora no se pueden descartar las ciudades ya visitadas
-  por otro camino: uno más largo con menos tierra puede ser el único que llega (un contraejemplo en
-  `rumania-noroeste`: de `arad` a `rimnicu-vilcea` por `sibiu` directo, con tierra, o dando la
-  vuelta por `zerind` y `oradea`); se descartan solo los ciclos del propio camino. Es
-  `FRSF-guia2-ej33` con los datos de la Guía 2 reemplazados por el mapa de Rumania.
-- **Ejemplos `texto`.** `7-5-agenda-ordenada` (la combinación que inserta en orden de longitud, con
-  `sort` y un comparador; la ruta más corta sin tope, con la agenda paso a paso; el contraejemplo de
-  los visitados con tope).
-- **★.** 7-5-01 (`ruta-mas-corta`: origen, destino, tope y mapa, la ruta o `#f`, escrita con la
-  `busqueda` de 7.4 y una combinación nueva; más `informe-de-ruta`, que devuelve
-  `(ruta km tierra)`).
-- **Verificar.** `PP` sobre los cuatro mapas y varios topes: el resultado es un recorrido válido
-  (7.2), va del origen al destino, su tierra no pasa el tope, y su longitud es la de
-  `ruta-por-fuerza-bruta` (7.3, en `;;; pruebas`); si la fuerza bruta da `#f`, también la
-  búsqueda. Pruebas fijas para los casos con una sola ruta posible. `F13` (en la práctica 7-5-04):
-  cuántos caminos saca de la agenda, contra cuántos genera la fuerza bruta.
-- **Enfoque.** El cambio es una combinación nueva de agenda; `busqueda` no se toca. Se cierra la
-  idea de 5.2 y de la 5.9: el orden en que se prueban las opciones es un parámetro.
-- **Diagramas.** DOT de `rumania` con la ruta más corta sin tope y la ruta con tope, en dos colores.
-
-### 7.6 Un flujo de caminos ordenados por longitud (optativa, 1 h 15)
-
-- **Supone.** 7.5, 6.2 y 6.3 (`cabeza`, `cola`, `primeros`, `filtrar-flujo`).
-- **Contenido.** La misma agenda ordenada, pero en lugar de parar en el primer camino que sirve,
-  entrega todos, uno por uno, como un flujo: los caminos sin ciclos desde una ciudad, en orden de
-  longitud. La ruta de 7.5 es el primer elemento del flujo filtrado por destino y tope. Con caminos
-  que pueden repetir ciudades, el flujo es infinito y sigue sirviendo para tomar los primeros: una
-  pregunta sin respuesta (`filtrar-flujo` con un predicado que nada cumple) no termina.
-- **Ejemplos `texto`.** `7-6-flujo-de-caminos` (`caminos-por-longitud`, con la agenda como
-  argumento de un auxiliar que devuelve `(cons camino (delay …))`; `(primeros 5 …)` desde una ciudad
-  de `rumania-noroeste`).
-- **★.** Ninguno (etapa optativa).
-- **Verificar** (en la práctica 7-6-01 y 7-6-02). Las longitudes de `(primeros n …)` no decrecen;
-  el primero filtrado coincide con 7.5 en los cuatro mapas; una fila `predecir` con `no-termina`.
-- **Enfoque.** Separar «generar en orden» de «elegir» (6.3), como la criba.
-- **Diagramas.** Ninguno.
+**Plan, horas y decisiones.** El contenido de cada etapa y las horas de las semanas 5 y 6 están en
+la portada del capítulo (`docs/parte-1/capitulo-07-rutas-en-un-mapa/index.md`) y en
+`plan/parte-1.md` («Capítulos 7 a 10»): el núcleo, las secciones 7.1 a 7.5, lleva unas 7 h 25 (2 h
+de lectura, 6 ★ en 5 h 10 y 15 min de práctica sugerida) y ocupa el lugar de la práctica sugerida
+de esas dos semanas; la etapa optativa suma 1 h 15. Los nombres que fija el capítulo (las barreras
+del tramo y del mapa, `crea-tramo`, `tramo-destino`, `tramo-km`, `tramo-tierra`, `tramos-desde`,
+`ciudades`, `vecinas`; las de la carretera, `crea-carretera` y sus selectores; `recorrido-valido?`,
+`longitud-del-recorrido`, `tierra-del-recorrido`, `sin-ciclos?`; `caminos-sin-ciclos`,
+`ruta-por-fuerza-bruta`; `busqueda`, `en-profundidad`, `en-anchura`, `orden-de-visita`;
+`por-longitud`, `busqueda-sin-ciclos`, `ruta-mas-corta`, `informe-de-ruta`; `caminos-por-longitud`)
+están en el texto de cada sección, y los tipos nuevos de las firmas (`ciudad`, `tramo`, `mapa`,
+`carretera`, `recorrido`, `agenda`), en «Firmas» de `docs/notacion.md`. Las decisiones del autor y
+los valores por omisión están en `plan/parte-1.md` («Decisiones» y «Decisiones pendientes de
+confirmar», Capítulos 7 a 10 y Capítulo 7). Las correcciones que el borrador de este catálogo pidió
+a los bancos y al plan ya están aplicadas; el borrador completo, con el plan de secciones, está en
+`.progreso/respaldo/borrador-capitulo-07.al-cerrar.md`, que no se versiona.
 
 ## 7.1 El mapa como dato
 
@@ -363,49 +169,6 @@ Semana 5: 7.1 a 7.3 (unas 3 h 35). Semana 6: 7.4 y 7.5 (unas 3 h 40). La portada
 
 ## Fuera del capítulo 7
 
-Ninguna fuente destinada al capítulo 7 sale de él: las seis de los bancos y `FRSF-guia2-ej33` están
-en las tablas de arriba, y llega una del capítulo 8 (`DP-ej-grafo-y-o`, en 7-4-06). Las fuentes de la sección 5.A de `cursos-anteriores.md` que ya cataloga el
-capítulo 4 (`MIT-P3-1`, `TEC-EX-26`, `HtDP2e-mp-29.1`, `61A-LIB-maze`, `FRSF-parcial-1C2023-ej4`,
-L-99 P81 y P87) y el índice de páginas `P3-5a`–`d` (5-6-22) se citan con «véase».
-
-| fuente | motivo | destino |
-|---|---|---|
-
-## Correcciones a los bancos
-
-Aplicadas el 15 de diciembre de 2026 (y, a pedido del autor, un banco nuevo: `aima.md`, con `AIMA-3-rumania` en `I 7`, acreditado en 7-1-mapa).
-
-- `mit-6001.md`, `P3-2a`: el «duplicado de» dice `P87`, que es el recorrido en profundidad de L-99
-  (4-7-profundidad); la búsqueda genérica con la agenda como parámetro no tiene duplicado. Proponer
-  «afín a P87 (4.7)». **Aplicado (15/12/2026).**
-- `mit-6001.md`, `P3-6a`–`c`: la ubicación `I 7` es correcta; agregar en la descripción que se
-  hacen sobre la búsqueda genérica de `P3-2a` (hoy no lo dice) y que el índice de `P3-5` está en
-  5-6-22. **Aplicado (15/12/2026).**
-- `cursos-anteriores.md`, sección 4.7 (tabla): la fila «Búsqueda genérica: el orden en que se arma
-  la agenda decide…» (ejemplo, `MIT-P3-1`, `P3-2a`, `P3-2b`) quedó repartida entre 4-7-07 (la línea
-  que cambia) y el ★ 7-4-01 (la función genérica). Anotarlo en esa fila. **Aplicado (15/12/2026)**, en la columna «Adaptación» de esa fila.
-
-## Cambios propuestos al plan
-
-Aplicados el 15 de diciembre de 2026 en `plan/parte-1.md` (los valores por omisión, en «Decisiones pendientes de confirmar», Capítulos 7 a 10).
-
-1. **Tabla «Capítulos 7 a 10», fila del 7.** Agregar «5.1–5.3» a «Supone», o decir que cada
-   «Supone» incluye lo que suponen esas secciones: la búsqueda genérica recibe procedimientos y
-   `sort` recibe un comparador (5.3). La parte optativa supone 6.2 y 6.3, no solo 6.3. **Aplicado (15/12/2026):** la fila dice «3.9, 4.1, 4.7, 5.1–5.6 (6.2 y 6.3 para lo opcional)», y el párrafo previo, que cada «Supone» incluye lo que suponen esas secciones.
-2. **Etapas del 7:** 7.1 el mapa, 7.2 recorridos, 7.3 todos los caminos (fuerza bruta), 7.4 una
-   búsqueda y dos agendas, 7.5 la ruta más corta con tope, 7.6 optativa (flujo). El «Contenido» de la
-   tabla puede citarlas. **Aplicado (15/12/2026)**, en la lista «Etapas» debajo de la tabla.
-3. **Presupuesto de los proyectos** (los cuatro capítulos): el núcleo, de 7 a 8 h, ocupa el lugar
-   de la práctica sugerida de las semanas 5 y 6; la etapa optativa suma 1 a 2 h; la práctica del
-   capítulo queda fuera de las 11 h. Agregarlo a «Presupuesto de tiempo por capítulo». **Aplicado (15/12/2026)**, en «Presupuesto de tiempo por capítulo» y en «Decisiones», «Proyectos».
-4. **Roles en los capítulos de proyecto:** un ★ es una etapa del proyecto (varias funciones con
-   Verificar), y una etapa optativa no tiene ★, como la 3.10. Agregarlo a «Decisiones». **Aplicado (15/12/2026)**, en «Decisiones», «Proyectos».
-5. **Formato `PP` (prueba por propiedad):** las pruebas ocultas definen una solución de referencia
-   (la fuerza bruta de 7.3) y comparan propiedades del resultado. No necesita herramienta: es Scheme
-   en `;;; pruebas`. Nombrarlo en «Decisiones» junto a los formatos de `cursos-anteriores.md`,
-   sección 3. **Aplicado (15/12/2026)**, en «Decisiones», «Proyectos».
-6. **El mapa de Rumania de AIMA** (decisión del autor, 15/12/2026, en lugar del valor por omisión
-   de este borrador, pueblos inventados): ver «Datos». **Aplicado (15/12/2026)** en «Decisiones»,
-   «Licencia» (la excepción deliberada a los datos nuevos), en la fila del 7 de la tabla, en la
-   primera viñeta de «Decisiones pendientes de confirmar», Capítulos 7 a 10, en el banco nuevo
-   `aima.md` y en `plan/bibliografia.md`.
+Ninguna fuente destinada al capítulo 7 sale de él: las seis de `mit-6001.md`, `AIMA-3-rumania` y
+`FRSF-guia2-ej33` están en las tablas de arriba, y `DP-ej-grafo-y-o`, que llegó del capítulo 8, en
+7-4-06. Ninguna fila de los bancos tiene el capítulo 7 como ubicación secundaria.

@@ -85,22 +85,22 @@
       ]
     },
     "#requisitos-del-navegador": {
-      "hash": "13dd67e1c730c5",
+      "hash": "19dd73107b6b42",
       "words": [
         "navegador compatible",
+        "no anda el código",
+        "no se ejecuta el bloque",
         "webassembly",
-        "webassembly gc",
+        "wasm gc",
         "chrome",
-        "edge",
         "firefox",
         "safari",
-        "versión del navegador",
-        "no funciona el botón ejecutar",
-        "los bloques no andan"
+        "edge",
+        "versión del navegador"
       ],
       "questions": [
-        "¿qué navegador necesito para ejecutar los bloques?",
-        "¿por qué no se ejecuta el código en mi navegador?"
+        "¿qué navegador necesito para ejecutar los ejemplos?",
+        "¿por qué no funcionan los bloques de código en mi navegador?"
       ]
     },
     "asistente.html": {
@@ -267,28 +267,28 @@
       "questions": ["¿qué significa theta de n?", "¿qué pasa con los pasos de cada orden cuando el dato se duplica?"]
     },
     "notacion.html#firmas": {
-      "hash": "13a8511bf8c147",
+      "hash": "0c8a94022f6ad7",
       "words": [
-        "tipos de las firmas",
-        "qué significa firma",
-        "signature",
-        "tipo de dato de una función",
+        "tipo de lo que recibe y devuelve",
+        "comentario de tipo",
+        "firma de una función",
+        "type signature",
+        "tipos de datos del curso",
         "lista-de",
-        "par-de",
         "o-falso",
-        "promesa-de",
-        "secuencia-de",
-        "flujo",
-        "término lambda",
-        "booleano-codificado",
-        "numeral",
-        "par-codificado-de",
-        "tabla-de"
+        "tabla-de",
+        "conjunto-de",
+        "arbol-de",
+        "natural-positivo",
+        "par-de",
+        "vector-de",
+        "procedimiento sin argumentos",
+        "s-expresion"
       ],
       "questions": [
-        "¿qué significa (lista-de t) en una firma?",
-        "¿qué tipos se usan en los comentarios de firma?",
-        "¿cómo se escribe la firma de una promesa, un flujo o un término lambda?"
+        "¿cómo se escribe la firma de un procedimiento?",
+        "¿qué significa (o-falso t) o (lista-de t) en una firma?",
+        "¿qué tipos se usan en los comentarios de firma?"
       ]
     },
     "notacion.html#valores": {
@@ -305,27 +305,26 @@
       "questions": ["¿qué significa e ⇒ v?", "¿cómo se escribe el valor de una expresión en el curso?"]
     },
     "parte-1/": {
-      "hash": "16b68e8d98c32a",
+      "hash": "0ed7b04d594012",
       "words": [
         "programación funcional pura",
-        "paradigma funcional",
+        "contenido de la parte i",
+        "lista de capítulos",
         "funciones puras",
         "transparencia referencial",
         "recursión",
         "funciones de orden superior",
         "evaluación diferida",
         "cálculo lambda",
-        "demostraciones por inducción",
+        "inducción",
         "proyectos integradores",
         "elegir un proyecto",
-        "lista de capítulos",
-        "plan de la cursada",
-        "functional programming"
+        "cronograma por semana"
       ],
       "questions": [
-        "¿qué temas cubre la parte i?",
-        "¿cuántas semanas dura la parte i?",
-        "¿cuándo empieza el proyecto integrador?"
+        "¿qué temas cubre la parte i del curso?",
+        "¿cuántas semanas dura y qué capítulo va en cada una?",
+        "¿qué proyecto integrador puedo elegir y cuándo empieza?"
       ]
     },
     "parte-1/#reglas-de-la-parte-i": {
@@ -12253,6 +12252,1247 @@
         "¿cómo demuestro por inducción que factorial calcula n!?",
         "¿cómo compruebo una propiedad para todos los naturales hasta n?",
         "¿cómo se usa la hipótesis inductiva en la rama recursiva del if?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/": {
+      "hash": "0c6324afa73061",
+      "words": [
+        "proyecto de búsqueda",
+        "ruta más corta entre ciudades",
+        "mapa de rumania",
+        "de arad a bucarest",
+        "kilómetros de tierra",
+        "tope de tierra",
+        "búsqueda en profundidad",
+        "búsqueda en anchura",
+        "agenda de caminos",
+        "búsqueda de orden superior",
+        "mejor primero",
+        "aima",
+        "guía 2 ejercicio 33",
+        "etapas del proyecto",
+        "shortest path"
+      ],
+      "questions": ["¿cómo se trabaja un proyecto integrador por etapas?"]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/#ejercicios": {
+      "hash": "1f79c16333161d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/#lo-que-supone": {
+      "hash": "15d0a2fccfe1bd",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/#objetivos-del-capitulo": {
+      "hash": "009cacbf4a3c83",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/#resumen": {
+      "hash": "1b922bb89fb5c3",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/#secciones": {
+      "hash": "1e51f9197d941a",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/#temas-que-se-retoman": {
+      "hash": "14b6a1c2e99193",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-1.html": {
+      "hash": "175e8194158752",
+      "words": [
+        "ejercicios del mapa",
+        "práctica del mapa como dato",
+        "variaciones de la primera etapa",
+        "ejercicios de grafos con pesos",
+        "barreras del tramo",
+        "crea-tramo",
+        "tramos-desde",
+        "vecinas"
+      ],
+      "questions": [
+        "¿dónde hay más ejercicios sobre el mapa de rumania?",
+        "¿qué ejercicios de la práctica 7.1 conviene hacer si sobra tiempo?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-1.html#dificultad-1": {
+      "hash": "0fb836ce737edd",
+      "words": [
+        "mapa a lista de carreteras",
+        "cada carretera una sola vez",
+        "sacar duplicados de aristas",
+        "lista de aristas",
+        "edge list",
+        "carreteras-del-mapa",
+        "crea-carretera",
+        "filtrar",
+        "vuelta del registro de carreteras"
+      ],
+      "questions": [
+        "¿cómo obtengo la lista de carreteras de un mapa sin repetirlas?",
+        "¿cómo paso de una lista de adyacencia a una lista de aristas?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-1.html#dificultad-2": {
+      "hash": "150329d6f427b5",
+      "words": [
+        "agregar una carretera",
+        "quitar una carretera",
+        "asfaltar una carretera",
+        "devolver un mapa nuevo",
+        "sin modificar el mapa",
+        "inmutable",
+        "mapa-con-carretera",
+        "mapa-sin-carretera",
+        "mapa-asfaltado",
+        "sobrescrita",
+        "con-tramo",
+        "tramo-entre",
+        "borrar arista del grafo"
+      ],
+      "questions": [
+        "¿cómo agrego o borro una carretera del mapa sin cambiar el original?",
+        "¿cómo dejo una carretera sin tierra en las dos filas?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-2.html": {
+      "hash": "010d66bf50cd3e",
+      "words": [
+        "ejercicios de recorridos",
+        "práctica del proyecto de rutas",
+        "variaciones de la segunda etapa",
+        "recorrido lista de ciudades",
+        "mapa como tabla de filas",
+        "tramo destino km tierra",
+        "barreras del mapa",
+        "mapa de rumania"
+      ],
+      "questions": [
+        "¿dónde hay más ejercicios sobre recorridos del mapa?",
+        "¿qué ejercicios de recorridos conviene hacer si sobra tiempo?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-2.html#dificultad-1": {
+      "hash": "1f33b3856df09d",
+      "words": [
+        "predecir el valor",
+        "adivinar resultado",
+        "validez de un recorrido",
+        "longitud de un recorrido",
+        "tierra de un recorrido",
+        "recorrido-valido?",
+        "longitud-del-recorrido",
+        "tierra-del-recorrido",
+        "sin-ciclos?"
+      ],
+      "questions": [
+        "¿qué devuelve recorrido-valido? con estos recorridos?",
+        "¿cómo practico predecir la longitud y la tierra de un recorrido?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-2.html#dificultad-2": {
+      "hash": "07a8263c1a151e",
+      "words": [
+        "tiempo de viaje",
+        "horas de un recorrido",
+        "velocidad media",
+        "tramo más lento",
+        "asfalto y tierra",
+        "racionales exactos",
+        "fracciones sin redondeo",
+        "horas-del-tramo",
+        "velocidad-media",
+        "horas-del-recorrido",
+        "tramo-mas-lento",
+        "plegar-izquierda",
+        "tramos-del-recorrido"
+      ],
+      "questions": [
+        "¿cómo calculo cuántas horas lleva un recorrido si por tierra se va más despacio?",
+        "¿cómo encuentro el tramo con menor velocidad media?",
+        "¿por qué usar racionales exactos para comparar velocidades?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-3.html": {
+      "hash": "091a930397acb7",
+      "words": [
+        "ejercicios de caminos",
+        "práctica de fuerza bruta",
+        "variaciones de la tercera etapa",
+        "k rutas más cortas",
+        "camino sin ciclos",
+        "mapa como tabla de filas",
+        "mapa de rumania"
+      ],
+      "questions": [
+        "¿dónde hay más ejercicios sobre todos los caminos de un mapa?",
+        "¿qué ejercicios de caminos conviene hacer si sobra tiempo?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-3.html#dificultad-1": {
+      "hash": "06c493b41bb92b",
+      "words": [
+        "contar caminos",
+        "cuántos caminos hay",
+        "predecir el valor",
+        "verdadero o falso",
+        "contar por partes",
+        "orden alfabético de vecinas",
+        "caminos-sin-ciclos",
+        "rumania-centro"
+      ],
+      "questions": [
+        "¿cómo cuento los caminos entre dos ciudades sin perderme?",
+        "¿cuántos caminos da caminos-sin-ciclos en cada mapa?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-3.html#dificultad-2": {
+      "hash": "154a0aa29dbd7c",
+      "words": [
+        "pasar por una ciudad",
+        "evitar una ciudad",
+        "carretera cortada",
+        "fábrica de predicados",
+        "combinar predicados",
+        "función que devuelve un predicado",
+        "predicado y",
+        "pasa-por",
+        "evita",
+        "y-tambien",
+        "caminos-que-cumplen",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo filtro los caminos que pasan por una ciudad y evitan otra?",
+        "¿cómo escribo una función que devuelve un predicado?",
+        "¿cómo combino dos predicados en uno?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-3.html#dificultad-3": {
+      "hash": "1ab1e63d7f9ff1",
+      "words": [
+        "ruta con menos tierra",
+        "tope de kilómetros",
+        "comparación como argumento",
+        "mejor elemento según un criterio",
+        "desempate por segunda medida",
+        "orden lexicográfico",
+        "min by",
+        "comparator",
+        "mejor-segun",
+        "comparador-por",
+        "ruta-con-menos-tierra"
+      ],
+      "questions": [
+        "¿cómo busco la ruta con menos tierra que no pasa de cierto largo?",
+        "¿cómo paso la comparación como argumento para elegir el mejor?",
+        "¿cómo desempato por una segunda medida?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-4.html": {
+      "hash": "0940b5c4eac926",
+      "words": [
+        "ejercicios de búsqueda",
+        "práctica de agendas",
+        "variaciones de la búsqueda genérica",
+        "camino parcial al revés",
+        "combinación de caminos nuevos",
+        "profundidad y anchura",
+        "ejercicios optativos del proyecto",
+        "mapa de rumania"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios sobre búsqueda en profundidad y en anchura?",
+        "¿qué ejercicios de la búsqueda genérica conviene hacer si sobra tiempo?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-4.html#dificultad-1": {
+      "hash": "1dd0c42921efd1",
+      "words": [
+        "predecir la ruta",
+        "predecir el orden de visita",
+        "verdadero o falso",
+        "seguir la agenda en papel",
+        "busqueda",
+        "orden-de-visita",
+        "en-profundidad",
+        "en-anchura",
+        "vecinas en orden alfabético",
+        "rumania-centro"
+      ],
+      "questions": [
+        "¿qué ruta da la búsqueda en profundidad y cuál la de anchura?",
+        "¿cómo practico a predecir el orden en que se visitan las ciudades?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-4.html#dificultad-2": {
+      "hash": "1aa3ee6ea7f4ed",
+      "words": [
+        "páginas web que se enlazan",
+        "grafo dirigido",
+        "enlaces con dirección",
+        "menos clics",
+        "buscar palabra en un sitio",
+        "menciona?",
+        "camino-a-la-palabra",
+        "paginas-con",
+        "reutilizar busqueda sin cambiarla",
+        "valor-de",
+        "tabla de enlaces",
+        "búsqueda el mejor primero",
+        "best-first search",
+        "agenda nueva sin tocar busqueda"
+      ],
+      "questions": [
+        "¿cómo uso la misma búsqueda en una red de páginas en lugar de un mapa?",
+        "¿cómo llego con la menor cantidad de clics a una página que tiene una palabra?",
+        "¿cómo escribo otra combinación sin tocar la búsqueda?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-4.html#dificultad-3": {
+      "hash": "0bad54f66aeff3",
+      "words": [
+        "profundización iterativa",
+        "iterative deepening",
+        "profundidad con límite",
+        "depth-limited search",
+        "límite de tramos",
+        "extensiones-sin-ciclos",
+        "exploracion-con-limite",
+        "ruta-por-profundizacion",
+        "sacados-por-profundizacion",
+        "contar caminos sacados",
+        "evitar ciclos en el camino",
+        "problemas que se descomponen",
+        "grafo y-o"
+      ],
+      "questions": [
+        "¿cómo busco en profundidad sin pasar de cierta cantidad de tramos?",
+        "¿qué es la profundización iterativa y por qué da la ruta con menos tramos?",
+        "¿por qué no sirve la lista de visitadas con un límite de profundidad?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-5.html": {
+      "hash": "14f0706edf9af7",
+      "words": [
+        "ejercicios de ruta más corta",
+        "práctica del tope de tierra",
+        "topes cada vez más bajos",
+        "cambiar el costo",
+        "costo distinto de kilómetros",
+        "variaciones de la quinta etapa",
+        "agenda ordenada"
+      ],
+      "questions": [
+        "¿dónde hay ejercicios sobre la ruta más corta con tope?",
+        "¿qué ejercicio de la ruta más corta conviene hacer en la semana?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-5.html#dificultad-1": {
+      "hash": "1ab02dcdaa8697",
+      "words": [
+        "predecir el valor de una búsqueda",
+        "tope de tierra",
+        "lista de visitadas",
+        "búsqueda que pierde rutas",
+        "ruta más corta con tope",
+        "siempre, a veces o nunca",
+        "ruta-con-visitadas",
+        "rumania-noroeste",
+        "visited set",
+        "qué cambia al agregar un tope"
+      ],
+      "questions": [
+        "¿por qué la lista de visitadas pierde rutas cuando hay un tope?",
+        "¿qué cambia en la búsqueda al agregar un tope de tierra?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-5.html#dificultad-2": {
+      "hash": "0ebcdd649e3cc1",
+      "words": [
+        "ruta más rápida",
+        "menor tiempo de viaje",
+        "velocidad en asfalto y tierra",
+        "costo de cada tramo",
+        "búsqueda de costo uniforme",
+        "uniform cost search",
+        "dijkstra",
+        "ordenar la agenda por costo",
+        "función de costo como argumento",
+        "costo-del-recorrido",
+        "ruta-de-menor-costo",
+        "ruta-mas-rapida",
+        "horas-del-tramo",
+        "busqueda",
+        "por-longitud"
+      ],
+      "questions": [
+        "¿cómo encuentro la ruta que lleva menos horas y no menos kilómetros?",
+        "¿cómo cambio la búsqueda para que minimice otro costo?",
+        "¿cómo paso la función de costo como argumento a la búsqueda?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-5.html#dificultad-3": {
+      "hash": "1d355c7ca40af4",
+      "words": [
+        "contar caminos generados",
+        "cuánto trabaja la búsqueda",
+        "comparar con la fuerza bruta",
+        "poda por dominancia",
+        "descartar caminos peores",
+        "mismo extremo menos km y tierra",
+        "pruning",
+        "eficiencia de la búsqueda",
+        "fuerza-bruta-contada",
+        "ruta-mas-corta-contada",
+        "ruta-mas-corta-podada",
+        "extensiones-sin-ciclos",
+        "caminos-con-recorrido",
+        "alguno?"
+      ],
+      "questions": [
+        "¿cuántos caminos parciales arma la búsqueda comparada con la fuerza bruta?",
+        "¿cómo podo caminos que llegan a la misma ciudad gastando más?",
+        "¿cómo cuento el trabajo que hace una búsqueda?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/practica-7-6.html": {
+      "hash": "04e26499221825",
+      "words": [
+        "filtrar un flujo finito",
+        "filtro que sabe que el flujo termina",
+        "rutas en orden de longitud",
+        "las k rutas más cortas",
+        "ruta más corta con flujos",
+        "cabeza de la lista vacía",
+        "filtrar-flujo",
+        "rutas-en-orden",
+        "k-mas-cortas",
+        "ruta-mas-corta",
+        "primeros",
+        "caminos-por-longitud",
+        "cabeza",
+        "cola",
+        "stream filter"
+      ],
+      "questions": [
+        "¿cómo filtro un flujo que puede acabarse?",
+        "¿cómo obtengo las k rutas más cortas a partir del flujo de caminos?",
+        "¿por qué el filtro de 6-3-07 falla con un flujo que se acaba?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1.html": {
+      "hash": "00521cd5d4f375",
+      "words": [
+        "representar un mapa en scheme",
+        "mapa como dato",
+        "grafo con dos pesos",
+        "carreteras con kilómetros",
+        "kilómetros de tierra",
+        "aristas con datos",
+        "grafo ponderado",
+        "weighted graph",
+        "esconder la representación del mapa",
+        "primera etapa del proyecto",
+        "map",
+        "filtrar",
+        "plegados"
+      ],
+      "questions": [
+        "¿cómo escribo un mapa de carreteras como una lista?",
+        "¿cómo guardo los kilómetros y la tierra de cada carretera?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1.html#del-registro-de-carreteras-al-mapa": {
+      "hash": "17b418a431ff53",
+      "words": [
+        "armar el mapa desde carreteras",
+        "cada carretera una sola vez",
+        "registro de carreteras",
+        "construir lista de adyacencia",
+        "plegado",
+        "fold",
+        "plegar-derecha",
+        "crea-carretera",
+        "carretera-desde",
+        "carretera-hasta",
+        "sobrescrita",
+        "con-tramo",
+        "agregar un tramo"
+      ],
+      "questions": [
+        "¿cómo armo el mapa a partir de una lista de carreteras con un plegado?",
+        "¿cómo agrego un tramo a la fila de una ciudad sin modificar la tabla?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1.html#el-mapa-de-rumania": {
+      "hash": "0fe87079f7874e",
+      "words": [
+        "mapa de rumania",
+        "russell y norvig",
+        "aima",
+        "artificial intelligence a modern approach",
+        "romania_map",
+        "aima-python",
+        "arad a bucarest",
+        "ciudades como símbolos",
+        "kilómetros de tierra",
+        "rumania-noroeste",
+        "mapa con ciclos",
+        "ruta por fagaras"
+      ],
+      "questions": [
+        "¿de dónde sale el mapa de rumania del proyecto?",
+        "¿cómo se escriben las ciudades en el mapa?",
+        "¿qué mapas usan el texto y las pruebas?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1.html#la-primera-etapa": {
+      "hash": "09da58bb136d0e",
+      "words": [
+        "primera etapa del proyecto",
+        "tramo entre dos ciudades",
+        "kilómetros entre ciudades",
+        "vecinas sin tierra",
+        "suma de la tierra",
+        "mapa bien formado",
+        "tramo-entre",
+        "km-entre",
+        "vecinas-sin-tierra",
+        "tierra-total-desde",
+        "filtrar",
+        "todos?",
+        "plegar-derecha",
+        "devolver #f si no hay"
+      ],
+      "questions": [
+        "¿cómo busco el tramo que une dos ciudades o devuelvo #f?",
+        "¿cómo sumo la tierra de las carreteras que salen de una ciudad?",
+        "¿cómo compruebo que un mapa está bien formado?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1.html#lo-que-viene": {
+      "hash": "1e5c95817c2766",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1.html#por-que-esconder-la-representacion": {
+      "hash": "0df93942d0c8fc",
+      "words": [
+        "esconder la representación",
+        "barrera de abstracción",
+        "abstracción de datos",
+        "data abstraction",
+        "octavo mandamiento",
+        "the little schemer",
+        "funciones auxiliares",
+        "cambiar la representación",
+        "selectores en lugar de cadr",
+        "código legible",
+        "tramo-km"
+      ],
+      "questions": [
+        "¿por qué usar selectores en vez de car y cadr?",
+        "¿cómo cambio la forma de guardar los datos sin romper el resto del programa?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-1.html#un-mapa-como-tabla": {
+      "hash": "0043dbc4664bf5",
+      "words": [
+        "mapa como tabla",
+        "lista de adyacencia",
+        "grafo no dirigido",
+        "tramo destino km tierra",
+        "registro con tres campos",
+        "una fila por ciudad",
+        "constructor y selectores",
+        "crea-tramo",
+        "tramo-destino",
+        "tramo-km",
+        "tramo-tierra",
+        "tramos-desde",
+        "ciudades",
+        "vecinas",
+        "valor-de"
+      ],
+      "questions": [
+        "¿cómo represento un grafo con pesos como lista de adyacencia?",
+        "¿cómo obtengo las ciudades vecinas y los tramos que salen de una ciudad?",
+        "¿por qué cada carretera aparece dos veces en el mapa?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2.html": {
+      "hash": "1b93d075aff7d8",
+      "words": [
+        "recorrido del mapa",
+        "ruta como lista de ciudades",
+        "comprobar una ruta válida",
+        "longitud de una ruta",
+        "kilómetros de un recorrido",
+        "tierra de un recorrido",
+        "pares consecutivos",
+        "ciudades repetidas",
+        "camino en un grafo",
+        "path",
+        "segunda etapa del proyecto"
+      ],
+      "questions": [
+        "¿cómo sé si una lista de ciudades es un recorrido válido del mapa?",
+        "¿cómo calculo cuántos kilómetros y cuánta tierra tiene una ruta?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2.html#la-segunda-etapa": {
+      "hash": "1d546e957280f0",
+      "words": [
+        "validar un recorrido",
+        "ciudades unidas por tramos",
+        "longitud y tierra",
+        "recorrido sin ciudades repetidas",
+        "segunda etapa del proyecto",
+        "recorrido-valido?",
+        "longitud-del-recorrido",
+        "tierra-del-recorrido",
+        "sin-ciclos?",
+        "todos?",
+        "plegar-derecha",
+        "pares-consecutivos",
+        "tramo-entre"
+      ],
+      "questions": [
+        "¿cómo compruebo que un recorrido es un camino del mapa?",
+        "¿cómo escribo recorrido-valido? con todos? sobre los pares consecutivos?",
+        "¿cómo sumo la tierra de un recorrido con un plegado?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2.html#lo-que-viene": {
+      "hash": "1ee1c4f4686d4e",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2.html#longitud-y-tierra": {
+      "hash": "0b40831eb27fcb",
+      "words": [
+        "sumar los kilómetros",
+        "distancia total de una ruta",
+        "kilómetros de tierra",
+        "suma con un plegado",
+        "fold",
+        "reduce",
+        "longitud de un camino",
+        "kilómetros de #f da error",
+        "recorrido válido",
+        "recorrido-valido?"
+      ],
+      "questions": [
+        "¿cómo sumo los kilómetros de todos los tramos de un recorrido?",
+        "¿por qué da error la longitud de un recorrido que no es válido?",
+        "¿cuánto mide un recorrido de una sola ciudad?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2.html#recorridos-con-ciclos": {
+      "hash": "13026ac73ad742",
+      "words": [
+        "ciudad repetida",
+        "recorrido que vuelve al inicio",
+        "ciclo en un recorrido",
+        "elementos repetidos en una lista",
+        "sin duplicados",
+        "camino simple",
+        "cycle",
+        "memq",
+        "visitados"
+      ],
+      "questions": [
+        "¿cómo sé si un recorrido pasa dos veces por la misma ciudad?",
+        "¿por qué un recorrido con ciclos nunca es el más corto?",
+        "¿cómo detecto un elemento repetido en una lista?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2.html#un-recorrido-y-sus-pares": {
+      "hash": "16e3075981ad92",
+      "words": [
+        "cada elemento con el siguiente",
+        "pares consecutivos",
+        "pares de elementos vecinos",
+        "recorrido como lista de ciudades",
+        "tramos de un recorrido",
+        "ventana deslizante",
+        "pairwise",
+        "zip con la cola",
+        "pares-consecutivos",
+        "tramo-entre",
+        "cadr",
+        "map",
+        "list"
+      ],
+      "questions": [
+        "¿cómo armo los pares de cada elemento con el que le sigue en una lista?",
+        "¿cuántos pares consecutivos tiene una lista de n elementos?",
+        "¿cómo saco los tramos de un recorrido de ciudades?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3.html": {
+      "hash": "0ae3f72089eb35",
+      "words": [
+        "todas las maneras de ir",
+        "listar todos los caminos",
+        "ruta más corta con tope",
+        "recorridos infinitos",
+        "camino sin ciclos",
+        "tachar y elegir",
+        "all paths",
+        "camino simple"
+      ],
+      "questions": [
+        "¿cómo encuentro todas las rutas entre dos ciudades?",
+        "¿por qué alcanza con los caminos que no repiten ciudades?",
+        "¿por qué los recorridos entre dos ciudades son infinitos?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3.html#caminos-sin-ciclos": {
+      "hash": "1bc53d24859a63",
+      "words": [
+        "caminos entre dos nodos",
+        "buscar caminos en un grafo",
+        "lista de visitados",
+        "avanzar de vecina en vecina",
+        "juntar los caminos",
+        "backtracking",
+        "all simple paths",
+        "vecinas",
+        "caminos-sin-ciclos",
+        "caminos-con-recorrido",
+        "tramos-desde",
+        "map"
+      ],
+      "questions": [
+        "¿cómo genero todos los caminos sin ciclos entre dos ciudades?",
+        "¿cómo evito volver a una ciudad ya visitada al buscar caminos?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3.html#cuantos-caminos-hay": {
+      "hash": "13a7220068927a",
+      "words": [
+        "cantidad de caminos",
+        "explosión combinatoria",
+        "no escala",
+        "crecimiento exponencial",
+        "cuadrícula de calles",
+        "ciclos multiplican caminos",
+        "costo de la fuerza bruta",
+        "scalability",
+        "cantidad de candidatos"
+      ],
+      "questions": [
+        "¿cuántos caminos sin ciclos puede tener un mapa?",
+        "¿por qué la fuerza bruta no escala?",
+        "¿cuándo deja de servir generar todos los caminos?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3.html#el-arbol-de-caminos-parciales": {
+      "hash": "16d18045103f8f",
+      "words": [
+        "árbol de búsqueda",
+        "camino parcial",
+        "extensiones de un camino",
+        "callejón sin salida",
+        "volver atrás",
+        "backtracking",
+        "traza de la búsqueda",
+        "sin deshacer pasos",
+        "valores que no cambian",
+        "caminos-con-recorrido"
+      ],
+      "questions": [
+        "¿cómo vuelve atrás la búsqueda sin ninguna instrucción?",
+        "¿qué forma tiene el árbol de caminos parciales?",
+        "¿por qué no hay que deshacer la lista de visitados?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3.html#generar-filtrar-y-elegir": {
+      "hash": "0e0fc6fcfc458d",
+      "words": [
+        "generar y probar",
+        "fuerza bruta",
+        "brute force",
+        "generate and test",
+        "elegir el mejor",
+        "quedarse con el más corto",
+        "tope de tierra",
+        "no hay ruta devuelve #f",
+        "caminos-sin-ciclos",
+        "filtrar",
+        "plegado",
+        "longitud-del-recorrido",
+        "tierra-del-recorrido"
+      ],
+      "questions": [
+        "¿cómo elijo la ruta más corta entre todas las que cumplen una condición?",
+        "¿qué es resolver un problema por fuerza bruta?",
+        "¿por qué es fácil convencerse de que la fuerza bruta es correcta?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3.html#la-tercera-etapa": {
+      "hash": "17819083867957",
+      "words": [
+        "ruta más corta con tope",
+        "caminos con poca tierra",
+        "el más corto de todos",
+        "empate gana el primero",
+        "tercera etapa del proyecto",
+        "ninguna ruta devuelve #f",
+        "caminos-con-tope",
+        "mas-corto",
+        "ruta-por-fuerza-bruta",
+        "filtrar",
+        "plegado",
+        "caminos-sin-ciclos"
+      ],
+      "questions": [
+        "¿cómo escribo la ruta más corta que no pasa un tope de tierra?",
+        "¿cómo elijo el camino de menor longitud con un plegado?",
+        "¿qué devuelve la ruta de una ciudad a ella misma?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3.html#lo-que-viene": {
+      "hash": "01bf94da0db310",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4.html": {
+      "hash": "0398150dfffe46",
+      "words": [
+        "parar en el primer camino",
+        "lista de pendientes",
+        "agenda de búsqueda",
+        "búsqueda en profundidad",
+        "búsqueda en anchura",
+        "dfs",
+        "bfs",
+        "depth-first",
+        "breadth-first",
+        "una búsqueda para las dos",
+        "función como argumento"
+      ],
+      "questions": [
+        "¿cómo busco una ruta sin generar todos los caminos?",
+        "¿qué cambia entre buscar en profundidad y en anchura?",
+        "¿cómo escribo una sola búsqueda que sirva para profundidad y anchura?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4.html#la-agenda": {
+      "hash": "12219fbf586cde",
+      "words": [
+        "agenda",
+        "caminos pendientes por explorar",
+        "lista de ciudades visitadas",
+        "visitar cada ciudad una vez",
+        "extensiones de un camino",
+        "camino parcial",
+        "frontera de búsqueda",
+        "frontier",
+        "búsqueda en un grafo",
+        "graph search",
+        "en profundidad",
+        "en anchura",
+        "pendientes como dato",
+        "descartar ciudad ya visitada",
+        "no hay ruta"
+      ],
+      "questions": [
+        "¿cómo guardo los caminos que todavía tengo que explorar?",
+        "¿para qué sirve la lista de ciudades visitadas en una búsqueda?",
+        "¿qué es la agenda de una búsqueda?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4.html#la-agenda-paso-a-paso": {
+      "hash": "11bb567be8ade4",
+      "words": [
+        "traza de la agenda",
+        "orden de visita",
+        "profundidad contra anchura",
+        "dfs",
+        "bfs",
+        "pila",
+        "cola",
+        "stack",
+        "queue",
+        "camino a ciudad ya visitada",
+        "descartar camino",
+        "cond",
+        "seguir la búsqueda a mano"
+      ],
+      "questions": ["¿cómo cambia la agenda paso a paso en cada búsqueda?"]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4.html#la-cuarta-etapa": {
+      "hash": "1abfaa86b69aef",
+      "words": [
+        "busqueda",
+        "en-profundidad",
+        "en-anchura",
+        "orden-de-visita",
+        "búsqueda genérica",
+        "combinación de agendas",
+        "extensiones",
+        "extremo",
+        "objetivo predicado",
+        "ciudades alcanzables",
+        "recorrido de un grafo",
+        "graph traversal",
+        "proyecto rutas",
+        "ruta o #f"
+      ],
+      "questions": [
+        "¿cómo escribo busqueda con una combinación y un objetivo?",
+        "¿cómo obtengo las ciudades en el orden en que las visita la búsqueda?",
+        "¿qué pide la cuarta etapa del proyecto de rutas?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4.html#la-linea-que-cambia-como-argumento": {
+      "hash": "1a954b3761e571",
+      "words": [
+        "búsqueda genérica",
+        "combinación como argumento",
+        "pasar una función como parámetro",
+        "función de orden superior",
+        "higher-order function",
+        "abstraer la parte que cambia",
+        "objetivo como predicado",
+        "append",
+        "lambda",
+        "eq?",
+        "igual-a",
+        "busqueda",
+        "maybe",
+        "haskell",
+        "#f si no hay ruta"
+      ],
+      "questions": [
+        "¿cómo escribo una sola búsqueda que sirva para profundidad y anchura?",
+        "¿cómo busco una ciudad que cumpla una condición en lugar de un destino fijo?",
+        "¿cómo se escribe la búsqueda genérica en haskell?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4.html#lo-que-viene": {
+      "hash": "1545dd5a414a40",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4.html#que-encuentra-cada-una": {
+      "hash": "0d3f5d698e9b79",
+      "words": [
+        "ruta con menos tramos",
+        "menor cantidad de tramos",
+        "búsqueda en anchura",
+        "búsqueda en profundidad",
+        "breadth-first search",
+        "depth-first search",
+        "cola fifo",
+        "orden de las vecinas",
+        "ruta mala en profundidad",
+        "tramos no es kilómetros",
+        "caminos sacados de la agenda",
+        "comparar con fuerza bruta"
+      ],
+      "questions": [
+        "¿por qué la búsqueda en anchura da la ruta con menos tramos?",
+        "¿la búsqueda en profundidad da la ruta más corta?",
+        "¿qué búsqueda trabaja menos para encontrar una ruta?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html": {
+      "hash": "0913a0e1dd72b5",
+      "words": [
+        "ruta más corta",
+        "camino mínimo",
+        "shortest path",
+        "tope de kilómetros de tierra",
+        "restricción en la ruta",
+        "primer camino que llega",
+        "visitadas dejan de servir",
+        "agenda ordenada",
+        "pregunta del proyecto",
+        "mapa de rumania"
+      ],
+      "questions": [
+        "¿cómo encuentro la ruta más corta sin pasar de cierta cantidad de tierra?",
+        "¿qué falta en la búsqueda de 7.4 para dar la ruta más corta?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html#el-tope-de-tierra": {
+      "hash": "07d5eeeff3bdc9",
+      "words": [
+        "tope de tierra",
+        "restricción sobre el camino",
+        "descartar caminos sobre el tope",
+        "visitadas pierden la ruta",
+        "#f aunque hay ruta",
+        "respuesta equivocada",
+        "busqueda-sin-ciclos",
+        "extensiones-sin-ciclos",
+        "evitar ciclos sin visitadas",
+        "tierra que queda al camino",
+        "estado del camino"
+      ],
+      "questions": [
+        "¿por qué la búsqueda con visitadas no encuentra la ruta con tope de tierra?",
+        "¿dónde pongo el tope, en el objetivo o en la combinación?",
+        "¿cómo arreglo la búsqueda para que respete el tope?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html#la-agenda-ordenada-por-longitud": {
+      "hash": "096e6d74deeae7",
+      "words": [
+        "ordenar la agenda por kilómetros",
+        "agenda ordenada por longitud",
+        "cola de prioridad",
+        "priority queue",
+        "por-longitud",
+        "sort",
+        "el más corto primero",
+        "barreras del mapa",
+        "tramo-km",
+        "tramo-tierra",
+        "vecinas",
+        "valor-de",
+        "contraejemplo de las visitadas"
+      ],
+      "questions": [
+        "¿cómo hago que la búsqueda saque primero el camino más corto?",
+        "¿cómo ordeno los caminos de la agenda por kilómetros?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html#la-agenda-paso-a-paso": {
+      "hash": "0eb29c8feb6425",
+      "words": [
+        "traza de la agenda ordenada",
+        "longitud de cada camino",
+        "kilómetros acumulados",
+        "ciudades visitadas paso a paso",
+        "camino más corto sale primero",
+        "importa la longitud, no tramos",
+        "seguir la búsqueda a mano"
+      ],
+      "questions": ["¿cómo cambia la agenda ordenada por kilómetros en cada paso?"]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html#la-quinta-etapa": {
+      "hash": "12cf6f7b668b5b",
+      "words": [
+        "por-longitud-con-tope",
+        "busqueda-sin-ciclos",
+        "ruta-mas-corta",
+        "informe-de-ruta",
+        "combinación con tope",
+        "ruta km y tierra",
+        "función que devuelve una función",
+        "proyecto rutas",
+        "ruta o #f",
+        "comparar con fuerza bruta"
+      ],
+      "questions": [
+        "¿cómo escribo ruta-mas-corta con un tope de tierra?",
+        "¿cómo devuelvo la ruta con sus kilómetros y su tierra?",
+        "¿qué pide la quinta etapa del proyecto de rutas?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html#las-rutas-en-el-mapa": {
+      "hash": "1a4be321b826f5",
+      "words": [
+        "ruta de arad a bucharest",
+        "ruta con y sin tope",
+        "dibujo de las rutas",
+        "tope distinto, ruta distinta",
+        "418 km",
+        "607 km",
+        "comparar rutas en el mapa"
+      ],
+      "questions": ["¿qué ruta perdía la búsqueda con visitadas?"]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html#lo-que-viene": {
+      "hash": "0703933c007388",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5.html#por-que-el-primero-que-llega-es-el-mas-corto": {
+      "hash": "182fb36d5f2562",
+      "words": [
+        "búsqueda de costo uniforme",
+        "uniform cost search",
+        "dijkstra",
+        "algoritmo de dijkstra",
+        "camino mínimo",
+        "costos no negativos",
+        "por qué es correcta",
+        "demostración de correctitud",
+        "costo negativo",
+        "descartar visitadas sin perder nada"
+      ],
+      "questions": [
+        "¿por qué el primer camino que llega al destino es el más corto?",
+        "¿qué relación tiene esta búsqueda con el algoritmo de dijkstra?",
+        "¿por qué no sirve con costos negativos?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html": {
+      "hash": "04c7dca2440484",
+      "words": [
+        "flujo de caminos",
+        "caminos en orden de longitud",
+        "generar y después elegir",
+        "separar generar de elegir",
+        "las tres rutas más cortas",
+        "stream",
+        "lazy evaluation",
+        "evaluación perezosa",
+        "agenda ordenada",
+        "etapa optativa",
+        "caminos sin ciclos desde una ciudad",
+        "criba de eratóstenes"
+      ],
+      "questions": [
+        "¿cómo junto la fuerza bruta y la búsqueda con agenda usando flujos?",
+        "¿cómo obtengo las k rutas más cortas sin escribir otra búsqueda?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html#el-flujo-de-caminos": {
+      "hash": "1efddea4c3ff78",
+      "words": [
+        "flujo de caminos desde una ciudad",
+        "caminos ordenados por longitud",
+        "ejemplo del flujo de caminos",
+        "mapa de rumania",
+        "barrera del tramo",
+        "tramo-entre",
+        "tramos-desde",
+        "vecinas",
+        "valor-de",
+        "crea-tramo",
+        "tramo-km",
+        "tramo-tierra",
+        "caminos-por-longitud",
+        "filtrar",
+        "stream of paths"
+      ],
+      "questions": [
+        "¿cómo se escribe el flujo de caminos que salen de una ciudad?",
+        "¿cómo se representa el mapa con tramos de km y tierra?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html#el-flujo-paso-a-paso": {
+      "hash": "09df16667cae54",
+      "words": [
+        "traza del flujo",
+        "agenda en cada paso",
+        "tabla de la agenda",
+        "qué camino entrega cada par",
+        "cuándo se calcula la cola",
+        "evaluación bajo demanda",
+        "agenda vacía",
+        "cabeza",
+        "cola",
+        "caminos-por-longitud",
+        "trace",
+        "paso a paso"
+      ],
+      "questions": ["¿qué agenda tiene cada par del flujo de caminos?", "¿cuándo se calcula cada elemento del flujo?"]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html#elegir-del-flujo": {
+      "hash": "1e64def89928d3",
+      "words": [
+        "filtrar el flujo",
+        "primeros k de un flujo",
+        "las k rutas más cortas",
+        "ruta más corta como cabeza del filtro",
+        "el filtro conserva el orden",
+        "cuánto cuesta el flujo",
+        "comparar con la fuerza bruta",
+        "no hay ruta",
+        "listas perezosas en haskell",
+        "take",
+        "filter",
+        "sin delay ni force",
+        "fn () =>",
+        "filtro sobre stream"
+      ],
+      "questions": [
+        "¿por qué el primer camino del flujo filtrado es la ruta más corta?",
+        "¿cuántos caminos arma el flujo comparado con la fuerza bruta?",
+        "¿cómo se escribe el flujo de caminos en haskell o ml?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html#generar-en-orden-elegir-despues": {
+      "hash": "0c15009b31914c",
+      "words": [
+        "quitar la pregunta de la búsqueda",
+        "entregar cada camino al salir",
+        "resto prometido",
+        "flujo que se acaba",
+        "flujo finito",
+        "flujo vacío",
+        "fin del flujo",
+        "stream finito",
+        "lazy",
+        "agenda que no se calcula todavía",
+        "'()",
+        "delay",
+        "force"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre un flujo de caminos y uno infinito?",
+        "¿cómo termina un flujo que se acaba?",
+        "¿por qué conviene un flujo en lugar de una lista de caminos?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html#la-etapa-optativa": {
+      "hash": "1ca6a7d2fc0e54",
+      "words": [
+        "etapa optativa",
+        "sin ejercicios imprescindibles",
+        "práctica 7-6-01",
+        "práctica 7-6-02",
+        "qué comprueba verificar",
+        "rutas en orden",
+        "k rutas más cortas",
+        "flujo de recorridos",
+        "filtro para flujo que se acaba",
+        "ejercicios optativos"
+      ],
+      "questions": [
+        "¿qué ejercicios tiene la etapa optativa del capítulo 7?",
+        "¿qué comprueba verificar en las rutas del flujo?"
+      ]
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html#lo-que-viene": {
+      "hash": "16787f88b4d076",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6.html#un-flujo-que-no-se-acaba": {
+      "hash": "0b3417780effd9",
+      "words": [
+        "flujo infinito de recorridos",
+        "recorridos con ciclos",
+        "volver a una ciudad visitada",
+        "ir y volver por una carretera",
+        "filtro que no termina",
+        "buscar para siempre",
+        "no se puede responder no hay",
+        "bucle infinito",
+        "infinite stream",
+        "no termina",
+        "extensiones-sin-ciclos",
+        "mapa finito flujo infinito"
+      ],
+      "questions": [
+        "¿por qué el flujo de recorridos es infinito si el mapa es finito?",
+        "¿por qué un filtro sobre un flujo infinito puede no terminar?"
       ]
     }
   }
