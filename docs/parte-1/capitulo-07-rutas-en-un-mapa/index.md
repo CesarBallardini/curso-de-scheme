@@ -112,8 +112,9 @@ referencia de todos modos.
 - [7.3 Todos los caminos](./seccion-7-3.md): todos los caminos sin ciclos entre dos ciudades, con
   el recorrido como argumento; el árbol de caminos parciales; la ruta más corta que no pasa el tope
   de tierra, por fuerza bruta: generar, filtrar y elegir; cuántos caminos hay, y por qué no escala.
-- 7.4 Una búsqueda, dos agendas (en preparación): la agenda de caminos parciales; profundidad y
-  anchura como una sola búsqueda de orden superior que recibe cómo combinar la agenda.
+- [7.4 Una búsqueda, dos agendas](./seccion-7-4.md): la agenda de caminos parciales y la lista de
+  ciudades visitadas; la profundidad y la anchura, que difieren en una línea; qué ruta encuentra
+  cada una; una sola búsqueda de orden superior que recibe el objetivo y cómo combinar la agenda.
 - 7.5 La ruta más corta con tope de tierra (en preparación): la agenda ordenada por longitud; el
   tope de tierra, y por qué con él no se descartan las ciudades ya visitadas.
 - 7.6 Un flujo de caminos ordenados por longitud (optativa, en preparación): la misma agenda, pero

@@ -810,6 +810,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "7.4 Una búsqueda, dos agendas",
+                link: "/parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4",
+                items: [
+                  {
+                    text: "Práctica 7.4",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/practica-7-4",
+                  },
+                  {
+                    text: "Soluciones 7.4",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/soluciones-7-4",
+                  },
+                ],
+              },
             ],
           },
         ],
