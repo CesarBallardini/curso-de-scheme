@@ -3,8 +3,8 @@ prev:
   text: "7.3 Todos los caminos"
   link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-3
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "7.5 La ruta más corta con tope de tierra"
+  link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5
 ---
 
 # 7.4 Una búsqueda, dos agendas

@@ -24,6 +24,8 @@ export default defineConfig(
       "reports/**",
       ".stryker-tmp/**",
       "tests/fixtures/**",
+      // Git-ignored progress notes, where agents may leave scratch scripts.
+      ".progreso/**",
     ],
   },
   js.configs.recommended,

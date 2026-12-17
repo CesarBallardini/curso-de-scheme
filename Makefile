@@ -44,6 +44,10 @@ UV := uv run --frozen
 ROOT := $(shell pwd -W 2>/dev/null || pwd)
 ifeq ($(OS),Windows_NT)
 DOCKER_USER :=
+# The containers print UTF-8 (the ✓ and ✗ of the reports); a Windows console
+# in its DOS code page shows them as Γ£ô and Γ£û. chcp sets the console's
+# code page to UTF-8 for this window, from now on.
+CONSOLE_UTF8 := $(shell chcp.com 65001 >/dev/null 2>&1)
 else
 DOCKER_USER := --user $(shell id -u):$(shell id -g)
 endif
@@ -277,13 +281,15 @@ pre-commit-branch: ## pre-commit over the files the branch changes against PR_BA
 
 # The Ejemplos workflow runs on main only, so pr-check runs its steps (lint,
 # typecheck, coverage in place of unit, unit-hoot, ejemplos, ejercicios,
-# unit-racket, racket) before a pull request, plus pre-commit-branch and docs.
+# unit-racket, racket) before a pull request, plus pre-commit-branch, docs and
+# asistente-claves (a report: how many sections need new keywords, never a
+# failure).
 # pre-commit-branch goes first; the rest are independent and run in parallel,
 # since ejercicios, unit-racket and racket take about four minutes each, in
 # one process. --output-sync prints each target's output whole, as it ends.
-PR_CHECK_TARGETS := lint typecheck coverage unit-hoot ejemplos ejercicios unit-racket racket docs
+PR_CHECK_TARGETS := lint typecheck coverage unit-hoot ejemplos ejercicios unit-racket racket docs asistente-claves
 
-pr-check: pre-commit-branch ## Before a pull request: pre-commit-branch, then in parallel the steps of the Ejemplos workflow (main only) and docs
+pr-check: pre-commit-branch ## Before a pull request: pre-commit-branch, then in parallel the steps of the Ejemplos workflow (main only), docs and asistente-claves
 	@$(MAKE) --no-print-directory -j --output-sync=target $(PR_CHECK_TARGETS)
 
 ## --- Cleaning --------------------------------------------------------------
