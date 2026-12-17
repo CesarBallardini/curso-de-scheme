@@ -7,8 +7,8 @@ con la herramienta de términos, los botones de las columnas en la barra de nave
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
-`main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6,
-escrita y verificada en `feat/seccion-7-6`, a la espera del commit.
+`main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
+(`f724bc7`); el cierre del capítulo 7, hecho en `docs/cierre-capitulo-07`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -97,7 +97,7 @@ alternativas; unas 11 h 50 en la semana (4 h 30 de lectura, 3 h 20 de ★, 4 h d
 
 **Hecho (15/12/2026, `602c091`): el plan y el catálogo de los capítulos 7 a 10**,
 en `docs/plan-capitulos-7-a-10`, notas `.progreso/plan-capitulos-7-a-10.md` y
-`.progreso/reconciliar-capitulos-7-a-10.md` (las dos `Done`): `borrador-capitulo-07.md` a
+`.progreso/reconciliar-capitulos-7-a-10.md` (las dos `Done`): `borrador-capitulo-07.md` (hoy `capitulo-07.md`) a
 `borrador-capitulo-10.md`, cada uno con su plan de secciones (una etapa del proyecto por sección;
 núcleo de 7 a 8 h en lugar de la práctica sugerida de las semanas 5 y 6; etapas optativas sin ★)
 y una fila por fuente. Reconciliados: «Capítulos 7 a 10» con «Supone» y «Etapas» de cada
@@ -195,7 +195,7 @@ ahora cada evaluación tarda menos de 2,1 s (antes, hasta 12 s). De la práctica
 (con el tiempo de 7-2-03), `ruta-sin-tope`. Sin desvíos de R5RS. `make check` y `make bdd`
 pasan. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
 
-**Hecho (17/12/2026), a la espera del commit: la 7.6** «Un flujo de caminos ordenados por
+**Hecho (17/12/2026, `f724bc7`): la 7.6** «Un flujo de caminos ordenados por
 longitud» (optativa, sin ★), la sexta etapa, en `feat/seccion-7-6`, notas
 `.progreso/seccion-7-6.md` (`Done`): 1 ejemplo (`7-6-flujo-de-caminos`: `caminos-por-longitud`,
 el flujo de los caminos sin ciclos en orden de longitud, que calcula solo los que se le piden), 2
@@ -206,13 +206,22 @@ filas), 4 alternativas, un DOT, un recuadro de Haskell. Cada evaluación de Veri
 R5RS. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
 confirmar», Capítulo 7, sección 7.6.
 
-**Siguiente, después del commit de la 7.6:** el cierre del capítulo 7, en la rama
-`docs/cierre-capitulo-07`, con `.progreso/pedido-cierre.md` (notas
-`.progreso/cierre-capitulo-07.md`): `## Ejercicios`, `## Resumen` y `## Temas que se retoman` en
-`index.md`; `borrador-capitulo-07.md` pasa a `capitulo-07.md`; los tipos del proyecto (ciudad,
-tramo, mapa, carretera, recorrido, agenda) en «Firmas» de `docs/notacion.md`; y las palabras clave
-del asistente (unas 60 secciones, unos 100 000 tokens de agentes). Luego los capítulos 8, 9 y 10 en
-ese orden, cada sección en su rama `feat/seccion-N-M`, con `.progreso/pedido-seccion.md`.
+**Hecho (17/12/2026), a la espera del commit: el cierre del capítulo 7**, en
+`docs/cierre-capitulo-07`, con `.progreso/pedido-cierre.md`, notas
+`.progreso/cierre-capitulo-07.md` (`Done`): `## Ejercicios`, `## Resumen` y `## Temas que se
+retoman` en `index.md`; el catálogo pasa a `capitulo-07.md` (respaldo del borrador en
+`.progreso/respaldo/`), y `make catalogo` lo hace cumplir; 8 filas nuevas en «Firmas» de
+`docs/notacion.md`; palabras clave del asistente para 72 secciones (4 agentes, notas
+`.progreso/cierre-07-claves-{a,b,c,d}.md`; `make asistente-claves`: 699 secciones, 0 sin palabras
+clave al día). El capítulo: 7 ejemplos, 29 ejercicios (6 ★, 23 de práctica), 41 alternativas;
+núcleo de unas 7 h 25. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones
+pendientes de confirmar», Capítulo 7, cierre.
+
+**Siguiente, después del commit del cierre:** el capítulo 8, «Una base de datos», sección por
+sección (8.1 a 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
+`.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`; la
+8.1, «Los registros y la base», escribe también la portada del capítulo. Luego su cierre y los
+capítulos 9 y 10.
 
 ## Marco
 
@@ -266,7 +275,7 @@ Cada ejercicio se resuelve en el navegador con **Ejecutar** y **Verificar**.
 semana 5 y sigue en la 6, y su **núcleo, de 7 a 8 h**, ocupa el lugar de la práctica sugerida de
 esas dos semanas (4 h cada una), así que la semana de quien hace el proyecto sigue en 11 h ± 1.
 Cada etapa optativa suma de 1 a 2 h; la práctica del capítulo del proyecto queda fuera de las 11 h.
-Núcleo y optativas de cada uno: 7, 7 h 15 y 1 h 15; 8, 7 h 50 y unas 2 h (1 h 05 y 55 min); 9,
+Núcleo y optativas de cada uno: 7, 7 h 25 (al cerrarlo; 7 h 15 en el plan) y 1 h 15; 8, 7 h 50 y unas 2 h (1 h 05 y 55 min); 9,
 7 h 50 y 3 h (1 h 15 y 1 h 45); 10, 7 h 25 y 1 h 50.
 
 **Todo ejercicio tiene solución, toda solución tiene pruebas unitarias y las pasa en la CI.** Las
@@ -520,8 +529,9 @@ curso.
 
 El alcance y las fuentes de cada uno están en
 [cursos-anteriores.md](cursos-anteriores.md), sección 5; el plan de cada capítulo (etapas,
-pruebas de Verificar, horas, una fila por fuente) está en `catalogo-parte-1/borrador-capitulo-07.md`,
-`-08.md`, `-09.md` y `borrador-capitulo-10.md` (15/12/2026). Cada «Supone» incluye lo que suponen
+pruebas de Verificar, horas, una fila por fuente) está en `catalogo-parte-1/borrador-capitulo-08.md`,
+`-09.md` y `borrador-capitulo-10.md` (15/12/2026); el del capítulo 7, cerrado, en
+`catalogo-parte-1/capitulo-07.md`, y su plan de secciones en la portada del capítulo. Cada «Supone» incluye lo que suponen
 esas secciones (los capítulos 1 a 3 y, para los que suponen 5.4–5.6, también 5.1–5.3: la búsqueda
 recibe procedimientos y `sort` un comparador).
 
@@ -552,6 +562,23 @@ recibe procedimientos y `sort` un comparador).
   5.6. Para «Temas que se retoman», al cerrarlo: la evaluación paso a paso de 10.3 es la reducción
   de 6.5 sobre otro lenguaje; las clausuras de 10.6 vuelven en el evaluador con entornos de la
   Parte III; la aplicación por sustitución de `10-6-por-sustitucion` es el reductor del capítulo 9.
+
+**Capítulo 7: presupuesto.** Lectura real de las secciones (al escribirlas o, donde sus notas no
+la dan, a unas 110 palabras de prosa por minuto): 7.1 22 min, 7.2 16, 7.3 23, 7.4 30, 7.5 30 y
+7.6 23 (el plan preveía 20, 15, 20, 30, 25 y 25). Los ★ quedan con el tiempo del plan: 1 h 05 los
+dos de la 7.1, 45 min, 50 min, 1 h 15 y 1 h 15. Semana 5, 7.1 a 7.3: unas 3 h 40 (1 h de lectura y
+2 h 40 de ★). Semana 6, 7.4 y 7.5: unas 3 h 45 (1 h de lectura, 2 h 30 de ★ y 15 min de 7-5-02).
+Núcleo: unas 7 h 25, en el lugar de las 8 h de práctica sugerida de las dos semanas. La 7.6,
+optativa: 23 min de lectura y 50 min de 7-6-01, 1 h 15.
+
+**Capítulo 7: cerrado el 17/12/2026.** 7 ejemplos y 29 ejercicios: 6 ★, las etapas, al final del
+texto de 7.1 a 7.5, y 23 de práctica, con 41 soluciones alternativas. Cada página de práctica
+nombra los que más enseñan; solo 7-5-02 entra en la semana. La portada lleva `## Ejercicios`,
+`## Resumen` y `## Temas que se retoman` (los capítulos 8, 9 y 10 y las Partes III y IV: registros
+y tablas, la anchura del grafo de reducción, la pila de la posfija, las colas y los flujos de
+SICP, el `amb` y la vuelta atrás del Prolog). Los tipos del proyecto están en «Firmas» de
+`docs/notacion.md`. El catálogo es `catalogo-parte-1/capitulo-07.md`, que `make catalogo` hace
+cumplir.
 
 El núcleo del proyecto 8 es la biblioteca. La planilla de notas y el torneo, los parciales de FRBA,
 la carrera de chocobos (`MK-CH-1..11`, reescrita con otro dominio, ciclistas por etapas, y datos
@@ -1221,7 +1248,8 @@ cuyos catálogos ya se cerraron, están solo aquí.
       destinos con respaldo en el plan o en los bancos, y las macros higiénicas sin ubicarlas, porque
       su lugar sigue abierto.
 - **Capítulos 7 a 10** (plan y catálogo, 15/12/2026, modo autónomo; detalles en
-  `catalogo-parte-1/borrador-capitulo-07.md` a `borrador-capitulo-10.md`):
+  `catalogo-parte-1/borrador-capitulo-08.md` a `borrador-capitulo-10.md`, y
+  `catalogo-parte-1/capitulo-07.md` desde el cierre del capítulo 7):
   - **Decisión del autor (15/12/2026), no un valor por omisión:** los mapas del capítulo 7 son el
     de Rumania de AIMA con los datos de aima-python (ver «Licencia» en «Decisiones»): `rumania` (las
     20 ciudades, el de los ★), `rumania-noroeste` (6 ciudades, el del texto) y, solo en las
@@ -1333,3 +1361,15 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - Verificar no recorre el flujo entero en los mapas grandes (unos 2 s en Hoot): las listas
     completas y los `#f` se prueban en el noroeste y el este;
   - un recuadro de Haskell: la lista perezosa de caminos, con `sortOn`, sin `delay`.
+- **Capítulo 7, cierre** (17/12/2026):
+  - la lectura de 7.1, 7.2, 7.3 y 7.6 se estima a unas 110 palabras de prosa por minuto, como en el
+    cierre del capítulo 5, porque sus notas no la dan (22, 16, 23 y 23 min); la de 7.4 y 7.5 es la
+    que anotaron (30 y 30); los ★ conservan el tiempo del plan. El núcleo queda en 7 h 25;
+  - `## Ejercicios` lista los 6 ★ y, de cada página de práctica, los que su introducción nombra
+    como los que más enseñan; dice que solo 7-5-02 entra en la semana;
+  - «Temas que se retoman» solo nombra destinos con respaldo en este plan, en `plan/README.md` y en
+    los borradores de los capítulos 8 a 10; los grafos Y/O de 7-4-06 se relacionan con el Prolog
+    de la Parte IV (los objetivos de una cláusula, un nodo Y; las cláusulas de un predicado, un
+    nodo O), una lectura propia;
+  - «Firmas» suma, además de los tipos del proyecto, los de dos prácticas (`pagina`, `palabra`,
+    `sitio` de 7-4-03; `problema`, `conector` de 7-4-06), como el capítulo 6 sumó los de la suya.

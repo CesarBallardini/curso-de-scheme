@@ -29,10 +29,10 @@ los cita y se sigue su enfoque, y no se los reproduce (ver `libros/README.md`).
 ## Estado
 
 Está construida la infraestructura (fase A): el sitio, los bloques ejecutables, la biblioteca del curso,
-los verificadores y la integración continua. El texto está en preparación: los capítulos 1 a 6 de la
-Parte I están escritos y cerrados, cada uno con su catálogo. Los capítulos 7 a 10, los proyectos,
-están planificados, con su catálogo en borrador, y sus secciones se publican a medida que se
-escriben.
+los verificadores y la integración continua. El texto está en preparación: los capítulos 1 a 7 de la
+Parte I están escritos y cerrados, cada uno con su catálogo (el 7 es el primero de los cuatro
+proyectos). Los capítulos 8 a 10, los otros proyectos, están planificados, con su catálogo en
+borrador, y sus secciones se publican a medida que se escriben.
 El plan del curso está en `plan/`.
 
 | Parte | Tema | Fuentes principales |

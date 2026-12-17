@@ -146,6 +146,14 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `(lista-codificada-de a)` | las listas hechas de pares y booleanos codificados, con elementos de tipo `a` (ejercicio 6-6-08) |
 | `arbol-de-tres-variantes`, `binario-codificado`, `entero-codificado`, `cadena-codificada`, `racional-codificado` | otros datos codificados con pares y booleanos codificados, uno por ejercicio de la práctica de la sección 6.6 (6-6-13 a 6-6-17) |
 | `(par-por-mensajes-de a b)`, `(lista-por-mensajes-de a)` | un par, o una lista, hechos de procedimientos que reciben un mensaje y responden con una componente (ejercicio 6-6-07) |
+| `ciudad` | una ciudad de un mapa: un símbolo en minúsculas, como `arad` o `rimnicu-vilcea`, que se compara con `eq?` (sección 7.1) |
+| `tramo` | una carretera vista desde una de sus puntas: el registro `(destino km tierra)`, con la ciudad de llegada, el largo en kilómetros y cuántos de ellos son de tierra (sección 7.1) |
+| `mapa` | una fila `(ciudad tramo …)` por ciudad, con cada carretera en las filas de sus dos puntas; es `(tabla-de ciudad (lista-de tramo))` (sección 7.1) |
+| `carretera` | una carretera del registro con que se arma un mapa: `(desde hasta km tierra)` (sección 7.1) |
+| `recorrido` | una lista no vacía de ciudades, de la primera a la última; un camino es un recorrido que no repite ciudades (secciones 7.2 y 7.3) |
+| `agenda` | los caminos parciales que faltan explorar en una búsqueda, cada uno una lista de ciudades al revés, con su extremo adelante; es `(lista-de (lista-de ciudad))` (sección 7.4) |
+| `pagina`, `palabra`, `sitio` | las páginas y las palabras de un sitio, símbolos, y el sitio, una fila `(pagina enlace …)` por página; es `(tabla-de pagina (lista-de pagina))` (ejercicio 7-4-03) |
+| `problema`, `conector` | un problema de un grafo Y/O, un símbolo, y su conector, `(tipo hijo …)`, con el tipo `y` u `o`; allí `grafo` es una fila `(problema tipo hijo …)` por problema que se parte (ejercicio 7-4-06) |
 | `punto`, `empleado`, `figura`, … | los registros y los tipos con variantes que define cada programa, con el nombre de su etiqueta o del tipo (sección 4.1) |
 
 Una letra minúscula, como `t` o `a`, está en lugar de cualquier tipo: `(lista-de a) -> natural`
