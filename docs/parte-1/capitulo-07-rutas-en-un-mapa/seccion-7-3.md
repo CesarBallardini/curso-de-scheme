@@ -3,8 +3,8 @@ prev:
   text: "7.2 Recorridos"
   link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-2
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "7.4 Una búsqueda, dos agendas"
+  link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4
 ---
 
 # 7.3 Todos los caminos

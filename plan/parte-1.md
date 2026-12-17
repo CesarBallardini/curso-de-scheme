@@ -7,7 +7,8 @@ con la herramienta de términos, los botones de las columnas en la barra de nave
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
-`main` (`3bc3025`); la 7.3, escrita y verificada en `feat/seccion-7-3`, a la espera del commit.
+`main` (`3bc3025`) y la 7.3 (`d4a8921`); la 7.4, escrita en `feat/seccion-7-4`, a la espera de
+`make bdd`, `make check` y el commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -154,7 +155,7 @@ nuevo, `map-largos-distintos` (`map` con listas de largos distintos: Hoot corta 
 Racket da error), explicado en la página y sin bloque que lo ejecute. `make check` y `make bdd`
 pasan. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
 
-**Hecho (16/12/2026), a la espera del commit: la 7.3** «Todos los caminos», la tercera etapa, en
+**Hecho (16/12/2026, `d4a8921`): la 7.3** «Todos los caminos», la tercera etapa, en
 `feat/seccion-7-3`, notas `.progreso/seccion-7-3.md` (`Done`): 1 ejemplo (`7-3-caminos`), 5
 ejercicios (1 ★, 7-3-01, y 4 de práctica; 7-3-02 es una tabla de 12 filas `predecir` y 4
 `clasificar`), 10 alternativas y 3 diagramas DOT; lectura, unos 21 min. Desde aquí un camino es un
@@ -167,7 +168,20 @@ submapas y, en prosa, con los caminos de esquina a esquina de una cuadrícula. S
 `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
 confirmar», Capítulo 7.
 
-**Siguiente, después del commit:** 7.4 a 7.6 y el cierre del capítulo 7 (cada sección en su rama
+**Escrita (16/12/2026), a la espera de `make bdd`, `make check` y el commit: la 7.4** «Una
+búsqueda, dos agendas», la cuarta etapa, en `feat/seccion-7-4`, notas `.progreso/seccion-7-4.md`
+(terminan en `Next:`: la memoria de la computadora cortó `make bdd` durante la construcción del
+sitio; pasan `ejemplos`, `ejercicios`, `pureza`, `parte-1`, `racket` y `lint`): 1 ejemplo
+(`7-4-dos-busquedas`), 6 ejercicios (1 ★, 7-4-01, y 5 de práctica), 9 alternativas y 7 diagramas
+DOT; lectura, unos 30 min. Nombres que fija para 7.5 y 7.6: un camino parcial se guarda al revés
+y `extremo` es su `car`; `(extensiones camino mapa visitadas)`;
+`(busqueda inicio objetivo? combinacion mapa)`, que da la ruta o `#f`, con `objetivo?` sobre la
+ciudad; las combinaciones `en-profundidad` y `en-anchura`; `orden-de-visita`; de la práctica,
+`por-estimacion`, `ruta-mejor-primero`, `extensiones-sin-ciclos`, `exploracion-con-limite`,
+`ruta-por-profundizacion`, `resoluble?`, `plan-de-solucion` e `insumos-del-plan`. Sin desvíos de
+R5RS. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
+
+**Siguiente, después del commit:** 7.5, 7.6 y el cierre del capítulo 7 (cada sección en su rama
 `feat/seccion-7-M`, con `.progreso/pedido-seccion.md`); luego los capítulos 8, 9 y 10 en ese
 orden.
 
@@ -1249,3 +1263,17 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - la parte F18 de 7-3-05 se llama `comparador-por`; 7-3-04 pide además
     `ordenados-por-longitud`;
   - Verificar compara `caminos-con-tope` como conjunto, sin fijar el orden.
+- **Capítulo 7, sección 7.4** (16/12/2026):
+  - la 7.5 da una variante de `busqueda` que descarta solo los ciclos del propio camino
+    (`extensiones-sin-ciclos`, de 7-4-05): `busqueda` visita cada ciudad una vez, y con tope de
+    tierra hay que conservar la ciudad a la que se llega por un camino más largo con menos tierra;
+  - el objetivo es un predicado sobre la ciudad, no sobre el camino;
+  - `agenda`, `(lista-de (lista-de ciudad))`, entra a «Firmas» al cerrar el capítulo;
+  - 7-4-05 (profundidad con límite) no usa `busqueda`: con la lista de visitadas compartida
+    pierde rutas, y la solución lo muestra;
+  - los grafos Y/O de 7-4-06 no consumen recursos (un insumo usado en dos ramas se lista dos
+    veces; la solución nombra la ambigüedad); la solución principal es la recursión con `todos?`
+    y `alguno?`, y la agenda, la alternativa `con-agenda`;
+  - el ejemplo arma la agenda con `car`, `cdr` y `append`, como 4-7-07, sin la barrera de cola;
+  - `por-estimacion` (7-4-04) es una fábrica que recibe la tabla de estimaciones; las distancias
+    en línea recta a `bucharest` son las de aima-python, y las de `arad`, dato del curso.
