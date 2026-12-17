@@ -7,8 +7,8 @@ con la herramienta de términos, los botones de las columnas en la barra de nave
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
-`main` (`3bc3025`), la 7.3 (`d4a8921`) y la 7.4 (`964f604`); la 7.5, escrita y
-verificada en `feat/seccion-7-5`, a la espera del commit.
+`main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6,
+escrita y verificada en `feat/seccion-7-6`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -180,7 +180,7 @@ ciudad; las combinaciones `en-profundidad` y `en-anchura`; `orden-de-visita`; de
 `ruta-por-profundizacion`, `resoluble?`, `plan-de-solucion` e `insumos-del-plan`. Sin desvíos de
 R5RS. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
 
-**Hecho (17/12/2026), a la espera del commit: la 7.5** «La ruta más corta con tope de tierra», la
+**Hecho (17/12/2026, `24b4c74`): la 7.5** «La ruta más corta con tope de tierra», la
 quinta etapa, en `feat/seccion-7-5`, notas `.progreso/seccion-7-5.md` (`Done`): 1 ejemplo
 (`7-5-agenda-ordenada`: la combinación `por-longitud`, con la `busqueda` de la 7.4 sin cambios, da
 la ruta de 418 km), 5 ejercicios (1 ★, 7-5-01, y 4 de práctica; 7-5-02 es una tabla de 14 filas
@@ -195,9 +195,24 @@ ahora cada evaluación tarda menos de 2,1 s (antes, hasta 12 s). De la práctica
 (con el tiempo de 7-2-03), `ruta-sin-tope`. Sin desvíos de R5RS. `make check` y `make bdd`
 pasan. Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 7.
 
-**Siguiente, después del commit:** la 7.6 (optativa) y el cierre del capítulo 7 (cada sección en su rama
-`feat/seccion-7-M`, con `.progreso/pedido-seccion.md`); luego los capítulos 8, 9 y 10 en ese
-orden.
+**Hecho (17/12/2026), a la espera del commit: la 7.6** «Un flujo de caminos ordenados por
+longitud» (optativa, sin ★), la sexta etapa, en `feat/seccion-7-6`, notas
+`.progreso/seccion-7-6.md` (`Done`): 1 ejemplo (`7-6-flujo-de-caminos`: `caminos-por-longitud`,
+el flujo de los caminos sin ciclos en orden de longitud, que calcula solo los que se le piden), 2
+ejercicios de práctica (7-6-01, `rutas-en-orden`, `k-mas-cortas` y `ruta-mas-corta` sobre el
+flujo, 56 pruebas; 7-6-02, el generador `recorridos-por-longitud`, 19 pruebas y una tabla de 11
+filas), 4 alternativas, un DOT, un recuadro de Haskell. Cada evaluación de Verificar tarda menos de
+2,8 s en Hoot (las listas completas y los `#f` se prueban en los mapas chicos). Sin desvíos de
+R5RS. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
+confirmar», Capítulo 7, sección 7.6.
+
+**Siguiente, después del commit de la 7.6:** el cierre del capítulo 7, en la rama
+`docs/cierre-capitulo-07`, con `.progreso/pedido-cierre.md` (notas
+`.progreso/cierre-capitulo-07.md`): `## Ejercicios`, `## Resumen` y `## Temas que se retoman` en
+`index.md`; `borrador-capitulo-07.md` pasa a `capitulo-07.md`; los tipos del proyecto (ciudad,
+tramo, mapa, carretera, recorrido, agenda) en «Firmas» de `docs/notacion.md`; y las palabras clave
+del asistente (unas 60 secciones, unos 100 000 tokens de agentes). Luego los capítulos 8, 9 y 10 en
+ese orden, cada sección en su rama `feat/seccion-N-M`, con `.progreso/pedido-seccion.md`.
 
 ## Marco
 
@@ -1306,3 +1321,15 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - 7-5-03 suma `costo-del-recorrido`; 7-5-05 resuelve `ruta-sin-tope` con `busqueda` y
     `por-longitud` (la alternativa usa `ruta-mas-corta` con un tope enorme);
   - sin recuadro de Haskell (el plan pone uno solo, en la 7.4).
+- **Capítulo 7, sección 7.6** (17/12/2026):
+  - el ejemplo escribe `caminos-por-longitud` (las dos filas del catálogo la tenían), así que
+    7-6-01 la da hecha y pide el `filtrar-flujo` que sirve con un flujo que se acaba,
+    `rutas-en-orden`, `k-mas-cortas` (la de 7-3-04) y `ruta-mas-corta` (la de 7-5-01); el
+    generador que escribe el estudiante es el de 7-6-02, `recorridos-por-longitud`;
+  - el flujo de caminos sin ciclos se acaba en `'()`, y el `primeros` de la 7.6 cambia el de la
+    6.3 en dos cosas: da los que hay si el flujo se acaba, y no fuerza la cola después del último
+    pedido (cada par es un paso de la búsqueda, y el par de más podía recorrer el flujo entero);
+  - los caminos del flujo van del origen al extremo, y el destino se pregunta con `ultimo` (3-2-10);
+  - Verificar no recorre el flujo entero en los mapas grandes (unos 2 s en Hoot): las listas
+    completas y los `#f` se prueban en el noroeste y el este;
+  - un recuadro de Haskell: la lista perezosa de caminos, con `sortOn`, sin `delay`.

@@ -3,8 +3,8 @@ prev:
   text: "7.4 Una búsqueda, dos agendas"
   link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-4
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "7.6 Un flujo de caminos ordenados por longitud"
+  link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6
 ---
 
 # 7.5 La ruta más corta con tope de tierra

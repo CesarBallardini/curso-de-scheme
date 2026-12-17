@@ -838,6 +838,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "7.6 Un flujo de caminos ordenados por longitud",
+                link: "/parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-6",
+                items: [
+                  {
+                    text: "Práctica 7.6",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/practica-7-6",
+                  },
+                  {
+                    text: "Soluciones 7.6",
+                    link: "/parte-1/capitulo-07-rutas-en-un-mapa/soluciones-7-6",
+                  },
+                ],
+              },
             ],
           },
         ],
