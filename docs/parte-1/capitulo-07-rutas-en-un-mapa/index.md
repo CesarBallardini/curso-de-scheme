@@ -118,8 +118,10 @@ referencia de todos modos.
 - [7.5 La ruta más corta con tope de tierra](./seccion-7-5.md): la agenda ordenada por longitud,
   con la misma búsqueda; por qué el primer camino que llega es el más corto; el tope de tierra, y
   por qué con él no se descartan las ciudades ya visitadas, sino solo los ciclos de cada camino.
-- 7.6 Un flujo de caminos ordenados por longitud (optativa, en preparación): la misma agenda, pero
-  entregando los caminos de a uno, como un flujo.
+- [7.6 Un flujo de caminos ordenados por longitud](./seccion-7-6.md) (optativa): la misma agenda
+  ordenada, sin detenerse, entrega todos los caminos sin ciclos de a uno, en orden de longitud,
+  como un flujo que se acaba; elegir es filtrar, y la ruta de la 7.5 es el primero del flujo
+  filtrado; los recorridos que repiten ciudades, un flujo que no se acaba.
 
 <!-- Al cerrar el capítulo van aquí ## Ejercicios, ## Resumen y ## Temas que se retoman. -->
 
