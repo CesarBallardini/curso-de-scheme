@@ -16,7 +16,9 @@ async function messages(code: string, filePath: string): Promise<string[]> {
   return (result?.messages ?? []).map((m) => m.message);
 }
 
-describe("the dependency rule", () => {
+// The first lint loads the parser and the boundaries plugin: 6.3 s under
+// make pr-check's parallel load (2026-12-18), past Vitest's 5 s default.
+describe("the dependency rule", { timeout: 30_000 }, () => {
   it.each([
     ["src/core/x.ts", 'import { a } from "../ports/sources.ts";', "The core depends on nothing outward."],
     ["src/core/x.ts", 'import { a } from "../../adapters/fs/repository.ts";', "The core depends on nothing outward."],
