@@ -9,8 +9,8 @@ La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
-documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3, escrita y verificada en
-`feat/seccion-8-3`, a la espera del commit.
+documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4, escrita y
+verificada en `feat/seccion-8-4`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -245,7 +245,7 @@ de texto. Verificar tarda a lo sumo 1,4 s por evaluación. Sin desvíos de R5RS.
 de `make bdd`). Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 8,
 sección 8.2.
 
-**Hecho (18/12/2026), a la espera del commit: la 8.3** «Consultas que devuelven consultas», la
+**Hecho (18/12/2026, `0ed452b`): la 8.3** «Consultas que devuelven consultas», la
 tercera etapa, en `feat/seccion-8-3`, notas `.progreso/seccion-8-3.md` (`Done`): 1 ejemplo
 (`8-3-fabricas-de-consultas`: las fábricas de criterios `del-genero`, `con-autor`,
 `publicado-antes-de` (estricto) y `del-socio`, el combinador `o-bien` y una tubería armada con
@@ -258,8 +258,26 @@ soluciones-5-5. Verificar tarda a lo sumo 1,2 s por evaluación. Sin desvíos de
 pasa (35 escenarios); `make check` completo no se corrió (lo corre el autor). Los valores por
 omisión, en «Decisiones pendientes de confirmar», Capítulo 8, sección 8.3.
 
-**Siguiente, después del commit de la 8.3:** la 8.4, «Un álgebra relacional», en
-`feat/seccion-8-4`, y después el resto del capítulo 8, «Una base de datos», sección por sección
+**Hecho (18/12/2026), a la espera del commit: la 8.4** «Un álgebra relacional», la cuarta
+etapa, en `feat/seccion-8-4`, notas `.progreso/seccion-8-4.md` (`Done`): 1 ejemplo
+(`8-4-tablas-con-esquema`), 6 ejercicios (2 ★, 8-4-01 y 8-4-02, y 4 de práctica, uno de ellos una
+tabla `clasificar`), 7 alternativas, 2 Mermaid (el árbol de la consulta «títulos por socio» y un
+`erDiagram` en las soluciones) y el recuadro Haskell/ML del capítulo. Fija la tabla
+`(esquema fila …)` (la forma de 5-6-35) con la barrera `crea-tabla`, `tabla-esquema`,
+`tabla-filas`; `esquema-de-libros`, `-socios`, `-prestamos` y `tabla-de-libros`, `-socios`,
+`-prestamos`; `(posicion-de-columna nombre esquema)`, `(valor-en-columna nombre esquema fila)`;
+los criterios de fila reciben `(esquema fila)` (`columna-igual-a`); las operaciones
+`(seleccion-de-filas criterio tabla)`, `(proyeccion-de-columnas nombres tabla)` (orden de la
+tabla, repeticiones conservadas), `(union-de-tablas t1 t2)` (sin repetidas) y
+`(reunion nombre t1 t2)`; los errores `columna-inexistente`, `esquemas-distintos`,
+`faltan-columnas`; las consultas `prestamos-completos`, `titulos-por-socio` y
+`titulos-leidos-en`. Verificar tarda a lo sumo 1,7 s por evaluación. Sin desvíos de R5RS.
+`make bdd` pasa (35 escenarios); `make check` completo no se corrió (lo corre el autor). La
+página lleva unos 30 min de lectura, contra 25 del plan. Los valores por omisión, en «Decisiones
+pendientes de confirmar», Capítulo 8, sección 8.4.
+
+**Siguiente, después del commit de la 8.4:** la 8.5, «Resúmenes y agrupamientos», en
+`feat/seccion-8-5`, y después el resto del capítulo 8, «Una base de datos», sección por sección
 (hasta la 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
 `.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`. Luego su cierre y los
 capítulos 9 y 10.
@@ -1473,3 +1491,36 @@ cuyos catálogos ya se cerraron, están solo aquí.
     el tiro `(0 0 0)`; un palo recibe al jugador entero; los números son propios; `palos-utiles` y
     `palo-mas-util` reciben la bolsa de palos (el parcial usa una lista global); las apuestas del
     parcial no entran (son un ranking, de la 8.5).
+- **Capítulo 8, sección 8.4** (18/12/2026):
+  - una tabla es `(esquema fila …)`, la forma de 5-6-35, detrás de la barrera `crea-tabla`,
+    `tabla-esquema` y `tabla-filas`; el esquema tiene solo los nombres de las columnas, y los
+    predicados de cada columna de HtDP van en una lista aparte (`filas-validas?`);
+  - las tablas de la biblioteca se arman con los selectores (`tabla-de-libros`, `tabla-de-socios`,
+    `tabla-de-prestamos`), aunque hoy la fila sea igual al registro, para respetar la barrera de
+    la 8.1; los esquemas usan los nombres de los campos de los constructores, así que préstamos
+    comparte `codigo` con libros y `numero` con socios;
+  - un criterio de fila recibe `(esquema fila)`, en el orden de `(valor-en-columna nombre esquema
+    fila)`; la fábrica `columna-igual-a` (con `equal?`) es del ejemplo;
+  - `proyeccion-de-columnas` deja las columnas en el orden de la tabla (como 5-6-35 y HtDP) y una
+    fila por fila, sin quitar las repetidas (como el `SELECT` de SQL); `union-de-tablas` no deja
+    ninguna fila repetida, ni siquiera de una misma tabla; quitar repetidas es unir con la tabla
+    vacía del mismo esquema. **Confirmado por el autor (18/12/2026).**
+  - `reunion` recibe el nombre de la columna primero, y su esquema es el de la primera tabla seguido
+    del de la segunda sin la columna; se supone que no comparten otro nombre;
+  - la «parte A» con lista de booleanos de HtDP2e-ej-405 que pedía la fila de 8-4-01 va como
+    alternativa `con-marcas`: 5-6-35 ya la pidió como ejercicio. **Confirmado por el autor
+    (18/12/2026).**
+  - 8-4-02 agrega `prestamos-completos` (la tabla de las dos reuniones, con su esquema fijo) y
+    `titulos-leidos-en`, para usar las cuatro operaciones; `titulos-por-socio` da una fila por
+    préstamo, abierto o no, y un socio sin préstamos no aparece (la reunión externa no entra).
+    **Confirmado por el autor (18/12/2026)**, con un aviso: un recuadro `::: warning` en la
+    sección, una línea en la lista de consultas, el enunciado del ejercicio y la solución;
+  - 8-4-03 cuenta las posiciones calculadas con `posiciones-contadas`, dada; la versión con las
+    posiciones afuera las calcula aunque la tabla no tenga filas;
+  - 8-4-04: si un nombre no es una columna, `columna-inexistente`, aunque también falten columnas;
+    la ambigüedad de HtDP (la lista nombra menos columnas) se resuelve con dos funciones,
+    `reordenada` (`faltan-columnas`) y `proyeccion-en-orden` (deja afuera las otras);
+  - 8-4-05: los talles abarcan los dos extremos; una prenda desconocida o sin talle para el cliente
+    no va en la factura; los precios son por prenda, no por talle;
+  - la página lleva unas 4000 palabras con sus tablas, unos 30 min de lectura contra los 25 del
+    plan. **Confirmado por el autor (18/12/2026).**

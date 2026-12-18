@@ -115,8 +115,9 @@ referencia de todos modos.
 - [8.3 Consultas que devuelven consultas](./seccion-8-3.md): criterios como valores, hechos por
   fábricas y juntados con `o-bien`, `y-tambien` y `todos-los-criterios`; elegir filas, elegir la
   columna y resumir como piezas de una tubería, y la consulta entera armada con `componer`.
-- 8.4 Un álgebra relacional (en preparación): la biblioteca como tablas con esquema; seleccionar,
-  proyectar, unir y reunir.
+- [8.4 Un álgebra relacional](./seccion-8-4.md): la biblioteca como tablas con esquema, y una
+  función definida por extensión como una relación; seleccionar, proyectar, unir y reunir, cuatro
+  operaciones que devuelven tablas; qué títulos se llevó cada socio, con dos reuniones.
 - 8.5 Resúmenes y agrupamientos (en preparación): agrupar con un plegado, contar por grupo, el
   ranking con un desempate, y el informe del mes.
 - 8.6 La pregunta sobre una lista infinita (en preparación): un flujo de pedidos de préstamo que no
