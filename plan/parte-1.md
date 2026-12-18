@@ -2,6 +2,18 @@
 
 ## Próximo paso
 
+**Para seguir (desde el 19/12/2026), en este orden:**
+
+1. **La 8.4, en `feat/seccion-8-4`** (commit `de7024e` y el de estos pasos): falta el push, el
+   pull request y la fusión.
+2. **Segunda pasada de pruebas, tipos y documentos** (pedido del autor, 18/12/2026, repetido
+   después de la 8.4), en su rama `chore/pruebas-tipos-y-docs-2`, que el autor crea desde `main`
+   ya con la 8.4. El coordinador lanza un agente con `.progreso/pedido-pruebas-tipos-y-docs-2.md`
+   (notas `.progreso/pruebas-tipos-y-docs-2.md`).
+3. **La 8.5, «Resúmenes y agrupamientos»**, en `feat/seccion-8-5`, con
+   `.progreso/pedido-seccion.md` como la 8.3 y la 8.4 (notas `.progreso/seccion-8-5.md`).
+   Después 8.6, las optativas 8.7 y 8.8, el cierre del capítulo 8, y los capítulos 9 y 10.
+
 **Estado al 18/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
@@ -276,7 +288,8 @@ tabla, repeticiones conservadas), `(union-de-tablas t1 t2)` (sin repetidas) y
 página lleva unos 30 min de lectura, contra 25 del plan. Los valores por omisión, en «Decisiones
 pendientes de confirmar», Capítulo 8, sección 8.4.
 
-**Siguiente, después del commit de la 8.4:** la 8.5, «Resúmenes y agrupamientos», en
+**Siguiente, después del commit de la 8.4:** la segunda pasada de pruebas, tipos y documentos
+(`chore/pruebas-tipos-y-docs-2`); luego la 8.5, «Resúmenes y agrupamientos», en
 `feat/seccion-8-5`, y después el resto del capítulo 8, «Una base de datos», sección por sección
 (hasta la 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
 `.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`. Luego su cierre y los
