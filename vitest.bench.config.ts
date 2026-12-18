@@ -1,4 +1,4 @@
-// Benchmarks (make bench, make bench-baseline): bench/*.bench.ts, run one
+// Benchmarks (make bench, make bench-baseline): tests/bench/*.bench.ts, run one
 // file at a time so that the measurements do not compete for the CPU.
 
 import { defineConfig } from "vitest/config";
@@ -8,7 +8,7 @@ export default defineConfig({
     name: "bench",
     environment: "node",
     include: [],
-    benchmark: { enabled: true, include: ["bench/**/*.bench.ts"] },
+    benchmark: { enabled: true, include: ["tests/bench/**/*.bench.ts"] },
     fileParallelism: false,
     testTimeout: 600_000,
     hookTimeout: 120_000,

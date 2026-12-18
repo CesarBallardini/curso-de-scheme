@@ -7,7 +7,7 @@ import { finding, type Rule } from "./rule.ts";
 
 // Stryker disable all: the two lists below are data, not logic. Mutating a
 // name to "" only proves no unit test spells it out again; instead
-// tests/hoot/r5rs-names.hoot.test.ts checks every name against runner.wasm.
+// tests/core/checks/r5rs.hoot.test.ts checks every name against runner.wasm.
 /** R5RS syntactic keywords (sections 4 and 5 of the report). */
 export const R5RS_SYNTAX: readonly string[] = [
   "quote",

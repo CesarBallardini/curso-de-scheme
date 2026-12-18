@@ -2,7 +2,7 @@
 // project's Spanish stemmer, the list the search engines use. Data, kept out
 // of mutation testing like the R5RS name lists.
 
-// Stryker disable all: a list of words is data; tests/core/assistant.test.ts
+// Stryker disable all: a list of words is data; tests/core/assistant/
 // checks the words the search relies on.
 
 export const SPANISH_STOP_WORDS: readonly string[] = (

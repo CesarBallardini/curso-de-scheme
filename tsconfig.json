@@ -29,15 +29,6 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": [
-    "src",
-    "tests",
-    "features",
-    "bench",
-    "docs/.vitepress/**/*.ts",
-    "docs/.vitepress/**/*.mts",
-    "docs/.vitepress/**/*.vue",
-    "*.ts"
-  ],
+  "include": ["src", "src/**/*.vue", "tests", "docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.mts", "*.ts"],
   "exclude": ["node_modules", "docs/.vitepress/cache", "docs/.vitepress/dist", "tests/fixtures"]
 }

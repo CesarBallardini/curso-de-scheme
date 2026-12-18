@@ -1,4 +1,4 @@
-# Benchmarks (bench/*.bench.ts): what Hoot costs a student (cold start, a
+# Benchmarks (tests/bench/*.bench.ts): what Hoot costs a student (cold start, a
 # run, an example, an exercise, deep recursion, a long loop) and what the
 # checkers and the Markdown plugin cost the build. Timings on a shared runner
 # vary from run to run, so nothing fails on them: the results are uploaded as

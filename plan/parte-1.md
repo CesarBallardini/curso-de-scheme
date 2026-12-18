@@ -2,14 +2,15 @@
 
 ## Próximo paso
 
-**Estado al 17/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+**Estado al 18/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
-(`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2, escrita y verificada en
-`feat/seccion-8-2`, a la espera del commit.
+(`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
+documentos (`a3e6c2a`); `tests/` refleja a `src/` en `refactor/arbol-de-pruebas`. Sigue la 8.3
+«Consultas que devuelven consultas» en `feat/seccion-8-3`.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -62,7 +63,7 @@ pedido del autor: todos los combinadores con nombre (I, K, KI, S, B, C, W, ω, �
 tabla, `6-7-combinadores` y 6-7-09; el orden normal en R5RS demorando argumentos
 (`6-7-orden-normal`); el recuadro «Esto no es R5RS: Racket con `#lang lazy`», que muestra
 `ejemplos/capitulo-06/6-7-perezoso.rkt` con `<<<`, probado en `make unit-racket`
-(`tests/racket/lazy-example.racket.test.ts`; la imagen de Racket suma el paquete `lazy`). Lectura,
+(`tests/ejemplos/capitulo-06/6-7-perezoso.racket.test.ts`; la imagen de Racket suma el paquete `lazy`). Lectura,
 unos 38 min. Para «Temas que se retoman», al cierre: la fábrica autoaplicada y Y → el reductor
 del capítulo 9; el orden normal demorado y `#lang lazy` → el intérprete perezoso de la Parte III
 (SICP 4.2); los combinadores → la Parte IV.
@@ -1105,7 +1106,7 @@ cuyos catálogos ya se cerraron, están solo aquí.
     salvo en un carácter, en una cadena o en un comentario (`src/core/sexp/backslash.ts`); lo
     pegado conserva sus barras; los demás bloques no cambian; η y δ quedan para cuando una sección los
     necesite; los escenarios BDD de las tablas de términos, escritos con `@todo` contra la ★
-    6-4-03 y la 6-6-09 en `features/predecir.feature`, quedaron activos al escribir esas secciones
+    6-4-03 y la 6-6-09 en `tests/bdd/predecir.feature`, quedaron activos al escribir esas secciones
     (`673402f`, `98857c0`);
   - solo 2 ★ en 6.8 (30 min; la semana suma 15 ★ y 3 h 20), contra «a lo sumo una docena»; las otras
     47 demostraciones van a la práctica;
@@ -1223,7 +1224,7 @@ cuyos catálogos ya se cerraron, están solo aquí.
       `numeral`, `natural-codificado`, `(lista-codificada-de a)`, `binario-codificado`,
       `cadena-codificada`, `entero-codificado`, `racional-codificado`, `arbol-de-tres-variantes`,
       `(par-por-mensajes-de a b)`, `(lista-por-mensajes-de a)`; 6-6-09 tiene la tabla `beta` primero
-      (su fila 1, el DOS como SUCESOR del UNO, es la del escenario de `features/predecir.feature`,
+      (su fila 1, el DOS como SUCESOR del UNO, es la del escenario de `tests/bdd/predecir.feature`,
       sin `@todo`) y los pasos y las formas normales bajo `alfa`; 6-6-12 no pide la suma (ya está en
       el ejemplo 6-6-numerales); 6-6-10 trunca la resta en cero; 6-6-11 llama `resto-de-division`
       al resto (por `resto` de las listas); 6-6-14 pide las dos comparaciones y deja fuera la resta,

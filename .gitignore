@@ -29,7 +29,7 @@ spikes/minischeme/webracket/
 coverage/
 reports/
 .stryker-tmp/
-features/capturas/
+tests/bdd/capturas/
 # A decoy the repository adapter's tests need: it proves node_modules is skipped.
 !tests/fixtures/repo/docs/node_modules/
 

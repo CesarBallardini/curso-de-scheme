@@ -1,6 +1,6 @@
 // Loads something the first time it is needed, and tries again on the next
 // call when an attempt failed. The assistant's panel loads its code this way
-// (docs/.vitepress/theme/PreguntarAlCurso.vue): a chunk that could not be
+// (src/adapters/vitepress/theme/PreguntarAlCurso.vue): a chunk that could not be
 // fetched, because the network dropped or a new deploy replaced it, is
 // fetched again on the next click instead of leaving the button dead.
 

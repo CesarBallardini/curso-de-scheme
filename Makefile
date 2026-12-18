@@ -142,7 +142,7 @@ mutation: ## Mutation testing with StrykerJS over src/, from scratch (half an ho
 mutation-incremental: ## Mutation testing reusing reports/stryker-incremental.json (only what changed)
 	$(NODE) npx stryker run
 
-bench: ## Run the benchmarks of bench/, side by side with reports/bench/baseline/ when it exists
+bench: ## Run the benchmarks of tests/bench/, side by side with reports/bench/baseline/ when it exists
 	$(NODE) npx vitest run --config vitest.bench.config.ts
 
 bench-baseline: DOCKER_ENV = -e BENCH_BASELINE=1
@@ -151,7 +151,7 @@ bench-baseline: ## Run the benchmarks and keep their results as the baseline (re
 
 ## --- Browser ---------------------------------------------------------------
 
-bdd: docs ## Build the site and run the Gherkin features of features/ in Chromium (make bdd f=features/detener.feature)
+bdd: docs ## Build the site and run the Gherkin features of tests/bdd/ in Chromium (make bdd f=tests/bdd/detener.feature)
 	$(BROWSER) sh tools/run-bdd.sh $(f)
 
 navegador: bdd ## Same as make bdd
@@ -297,7 +297,7 @@ pr-check: pre-commit-branch ## Before a pull request: pre-commit-branch, then in
 ## --- Cleaning --------------------------------------------------------------
 
 clean: ## Remove the built site, the caches and the reports
-	rm -rf docs/.vitepress/dist docs/.vitepress/cache coverage reports/mutation .stryker-tmp features/capturas
+	rm -rf docs/.vitepress/dist docs/.vitepress/cache coverage reports/mutation .stryker-tmp tests/bdd/capturas
 
 clean-all: clean ## Also remove node_modules, .venv and the saved baselines (reports/)
 	rm -rf node_modules .venv reports

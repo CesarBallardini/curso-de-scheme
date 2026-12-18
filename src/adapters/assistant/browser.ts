@@ -1,6 +1,6 @@
 // The assistant on the page, a composition root: the Web Worker search,
 // Chrome's Prompt API, sessionStorage and the use cases, wired together for
-// the panel (docs/.vitepress/theme/PreguntarAlCurso.vue).
+// the panel (src/adapters/vitepress/theme/PreguntarAlCurso.vue).
 
 import { AskQuestion, ForgetQuestions } from "../../application/ask-question.ts";
 import { Conversation } from "../../core/assistant/conversation.ts";

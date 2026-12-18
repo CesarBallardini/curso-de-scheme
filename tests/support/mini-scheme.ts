@@ -2,7 +2,7 @@
 // integers, strings, quote, define, if, delay, +, -, *, =, car, the course's probar
 // forms and one loop that never ends, `(let loop () (loop))`. It honours the
 // SchemeEvaluator and Stoppable contract like the real adapter does
-// (tests/contract/evaluator-contract.ts).
+// (tests/ports/scheme-evaluator.contract.ts).
 
 import type { Evaluation, FormResult } from "../../src/core/results/evaluation.ts";
 import { readScheme, type Datum } from "../../src/core/sexp/reader.ts";

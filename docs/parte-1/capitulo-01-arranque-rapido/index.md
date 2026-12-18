@@ -62,7 +62,7 @@ Si una forma da un error, en lugar de su valor aparece la explicación, precedid
 formas que siguen no se evalúan. Para verlo, se puede agregar `(car '())` entre las dos formas del
 bloque y ejecutar otra vez. **Restaurar** devuelve el bloque a su código original.
 
-<!-- features/*.feature usan el bloque 1 de esta página para Ejecutar, Detener y Restaurar, y
+<!-- tests/bdd/*.feature usan el bloque 1 de esta página para Ejecutar, Detener y Restaurar, y
 comprueban que no tiene Verificar. Verificar se prueba en practica-1-5.md, cuyo bloque 1 es el
 ejercicio 1-5-01. -->
 
