@@ -3,8 +3,8 @@ prev:
   text: "Capítulo 8 — Una base de datos"
   link: /parte-1/capitulo-08-una-base-de-datos/
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "8.2 Consultas con orden superior"
+  link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-2
 ---
 
 # 8.1 Los registros y la base

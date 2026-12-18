@@ -874,6 +874,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "8.2 Consultas con orden superior",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-2",
+                items: [
+                  {
+                    text: "Práctica 8.2",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-2",
+                  },
+                  {
+                    text: "Soluciones 8.2",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-2",
+                  },
+                ],
+              },
             ],
           },
         ],
