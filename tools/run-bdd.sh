@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the browser features (features/*.feature) against the built site:
+# Runs the browser features (tests/bdd/*.feature) against the built site:
 # serves docs/.vitepress/dist with `vitepress preview` and runs Vitest with
 # vitest.bdd.config.ts. `make bdd` calls it inside the Playwright image, after
 # `make docs`. Arguments go to Vitest (a feature file, -t "<scenario>").

@@ -18,6 +18,7 @@
     "!src/adapters/assistant/worker.ts",
     "!src/adapters/vitepress/assistant-index.ts",
     "!src/adapters/vitepress/course-sections.ts",
+    "!src/adapters/vitepress/theme/**",
     "!src/core/search/terms.ts"
   ],
   "ignorePatterns": [

@@ -73,10 +73,8 @@ make                # la lista de objetivos, con una línea cada uno
 ```text
 docs/                       el sitio (VitePress)
   .vitepress/config.mts     configuración: idioma, base, barra lateral, búsqueda, el plugin del curso
-  .vitepress/theme/         el tema: EjecutorScheme.vue (el bloque ejecutable), EjecutorTerminos.vue
-                            (el mismo bloque con el botón λ, para el código con λ), el editor CodeMirror,
-                            PredecirValor.vue (las tablas de predecir, clasificar y escribir), los botones
-                            de las columnas, el panel «Preguntar al curso», los diagramas de Mermaid
+  .vitepress/theme/index.ts la entrada del tema que lee VitePress: reexporta el de
+                            src/adapters/vitepress/theme/
   public/hoot/              runner.wasm y los archivos de Hoot que sirve el sitio (make hoot)
   public/fuentes/juliamono/ la fuente del código, JuliaMono, y su licencia
   parte-1/capitulo-NN-*/    index.md (la portada del capítulo) y, por sección, seccion-N-M.md (el
@@ -85,10 +83,20 @@ ejemplos/capitulo-NN/       N-M-nombre.scm: los ejemplos del texto, con su valor
 ejercicios/capitulo-NN/     N-M-KK-nombre.scm: enunciado, solución y pruebas de cada ejercicio
 hoot/                       runner.scm, prelude.scm (la biblioteca), Dockerfile, build.sh, hoot.lock.json
 racket/                     runner.rkt y shims.rkt: el mismo curso en Racket 9.0 con R5RS (make racket)
-src/                        las herramientas, en TypeScript (ver «Arquitectura»)
-tests/                      pruebas unitarias, de contrato, de Hoot y de Racket (Vitest); tests/fixtures/
-features/                   especificaciones Gherkin en castellano y sus pasos (features/pasos/)
-bench/                      mediciones de rendimiento (Vitest)
+src/                        las herramientas y el tema del sitio, en TypeScript (ver «Arquitectura»)
+  adapters/vitepress/theme/ el tema: EjecutorScheme.vue (el bloque ejecutable), EjecutorTerminos.vue
+                            (el mismo bloque con el botón λ, para el código con λ), el editor CodeMirror,
+                            PredecirValor.vue (las tablas de predecir, clasificar y escribir), los botones
+                            de las columnas, el panel «Preguntar al curso», los diagramas de Mermaid
+tests/                      las pruebas, en un árbol espejo de src/: la de src/X/Y.ts es tests/X/Y.test.ts
+                            (Vitest); el sufijo dice quién la corre: .test.ts (make unit), .hoot.test.ts
+                            (make unit-hoot) y .racket.test.ts (make unit-racket)
+  ports/                    las pruebas de contrato de cada puerto (*.contract.ts)
+  hoot/                     las de hoot/ (la biblioteca del curso, la lista de comprobación del runner)
+  ejemplos/                 las de los ejemplos que no son R5RS (6-7-perezoso.rkt)
+  support/, fixtures/       los dobles y los archivos de prueba
+  bdd/                      especificaciones Gherkin en castellano y sus pasos (tests/bdd/pasos/)
+  bench/                    mediciones de rendimiento (Vitest)
 plan/                       el plan del curso, los inventarios de ejercicios de las fuentes y el
                             registro de desvíos respecto de R5RS (desvios-r5rs.md)
 libros/                     los libros de referencia (no se versionan; ver libros/README.md)
@@ -301,7 +309,7 @@ digraph {
 El estilo (`BOX_AND_POINTER_STYLE` en `src/core/diagrams/dot-style.ts`) fija el resto: el punto en la
 cola de cada flecha, el tamaño de las mitades, la separación entre pares y la fuente. No se usa
 `shape=record`: Graphviz pierde la flecha entre dos registros vecinos de una misma fila, justo la
-flecha del `cdr` de una lista. `tests/adapters/site-build.test.ts` construye este ejemplo y los de
+flecha del `cdr` de una lista. `tests/adapters/vitepress/site-build.test.ts` construye este ejemplo y los de
 `docs/notacion.md`, y comprueba que el dibujo tiene una flecha por cada `->` del código y un trazo
 por cada ⏚.
 
@@ -401,15 +409,15 @@ flowchart LR
   línea de comandos.
 - Las raíces de composición, donde se construyen los adaptadores, son los programas de
   `src/adapters/cli/`, `src/adapters/markdown-it/course-plugin.ts` (que usa
-  `docs/.vitepress/config.mts`), el tema (`docs/.vitepress/theme/index.ts`) y el asistente
+  `docs/.vitepress/config.mts`), el tema (`src/adapters/vitepress/theme/index.ts`, que `docs/.vitepress/theme/index.ts` reexporta) y el asistente
   (`src/adapters/assistant/browser.ts` en la página y `worker.ts` en su Web Worker).
 
 La regla de dependencias está escrita en `eslint.boundaries.ts` (`no-restricted-imports` por directorio)
 y `tests/architecture.test.ts` comprueba que rechaza una importación hacia afuera. El núcleo y los
 casos de uso se prueban con dobles (`tests/support/`). Las pruebas de contrato se ejecutan contra el
 doble y contra los adaptadores reales, de modo que el doble se comporta como ellos:
-`tests/contract/evaluator-contract.ts` contra el doble en memoria, `runner.wasm` y Racket, y
-`tests/contract/sources-contract.ts` contra `MemorySources` y los archivos de `tests/fixtures/repo`.
+`tests/ports/scheme-evaluator.contract.ts` contra el doble en memoria, `runner.wasm` y Racket, y
+`tests/ports/sources.contract.ts` contra `MemorySources` y los archivos de `tests/fixtures/repo`.
 
 Los tipos son estrictos (`tsconfig.json`: `strict`, `noUncheckedIndexedAccess`,
 `exactOptionalPropertyTypes`, `noImplicitReturns`, `noUnusedLocals`, `noUnusedParameters`, entre
@@ -596,7 +604,7 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | `make pureza` | la Parte I no tiene efectos laterales |
 | `make parte-1` | el código ejecutable de la Parte I usa solo R5RS, la biblioteca del curso y los nombres que define, y no usa `do`, `for-each`, `eval` ni macros; un bloque sin ejecutar puede usar cualquier nombre |
 | `make catalogo` | el catálogo de ejercicios contra los archivos, las páginas y los inventarios de fuentes |
-| `make bdd` (o `make navegador`) | construye el sitio y ejecuta `features/` en Chromium |
+| `make bdd` (o `make navegador`) | construye el sitio y ejecuta `tests/bdd/` en Chromium |
 | `make hoot`, `make hoot-check` | compila el runtime; lo compara con `hoot/hoot.lock.json` |
 | `make docs`, `make docs-serve`, `make docs-preview` | construye el sitio; lo sirve con recarga; sirve la construcción |
 | `make coverage` | cobertura de las pruebas unitarias en `coverage/` |
@@ -636,7 +644,7 @@ Además, fuera de `make check`:
 - **Mutación** (`make mutation`): StrykerJS 10.1.1 con el corredor de Vitest y el verificador de tipos
   de TypeScript, sobre los mismos archivos que la cobertura. El puntaje medido es 89 % (18/12/2026)
   y `break` en `stryker.config.json` es 82. Las listas de nombres de R5RS quedan fuera de la
-  mutación: son datos, y `tests/hoot/r5rs-names.hoot.test.ts` las compara con `runner.wasm`. La
+  mutación: son datos, y `tests/core/checks/r5rs.hoot.test.ts` las compara con `runner.wasm`. La
   corrida completa tarda unos 40 minutos; la incremental, unos 10 si su archivo
   (`reports/stryker-incremental.json`) es reciente.
 - **Rendimiento** (`make bench`): el arranque en frío de Hoot, una ejecución, un ejemplo, un ejercicio,

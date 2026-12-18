@@ -61,7 +61,7 @@ export default defineConfig(
     languageOptions: { parserOptions: { parser: tseslint.parser } },
   },
   {
-    files: ["tests/**/*.ts", "features/**/*.ts", "bench/**/*.ts"],
+    files: ["tests/**/*.ts"],
     rules: {
       // Test doubles and step definitions build values loosely on purpose.
       "@typescript-eslint/no-non-null-assertion": "off",

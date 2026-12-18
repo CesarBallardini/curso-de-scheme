@@ -2,7 +2,7 @@
 
     uv run --frozen --group fuentes python -I tools/font-unicode-range.py FONT [CHARS]
 
-The site declares JuliaMono twice under one family (docs/.vitepress/theme/fuentes.css): the
+The site declares JuliaMono twice under one family (src/adapters/vitepress/theme/fuentes.css): the
 author's Latin subset with a unicode-range equal to its cmap, and the full font for the rest, so
 a page downloads the full font only when it shows a character the subset lacks. Run this on the
 Latin file after a JuliaMono upgrade and paste its output into that unicode-range. With CHARS, it

@@ -31,6 +31,9 @@ export default defineConfig({
         "src/adapters/assistant/worker.ts",
         "src/adapters/vitepress/assistant-index.ts",
         "src/adapters/vitepress/course-sections.ts",
+        // The site's theme (Vue components and the editor): exercised by the
+        // BDD features in a browser.
+        "src/adapters/vitepress/theme/**",
       ],
       reporter: ["text", "html", "lcov"],
       reportsDirectory: "coverage",

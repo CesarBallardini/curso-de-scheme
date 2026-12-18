@@ -1,4 +1,4 @@
-// Browser features (make bdd): the Spanish Gherkin of features/ run by
+// Browser features (make bdd): the Spanish Gherkin of tests/bdd/ run by
 // QuickPickle and @quickpickle/playwright against the built site, which
 // `vitepress preview` serves at http://localhost:4173/curso-de-scheme/.
 // Kept apart from vitest.config.ts so that make unit stays fast.
@@ -17,7 +17,7 @@ export default defineConfig({
       worldConfig: {
         host: "http://localhost",
         port,
-        screenshotDir: "features/capturas",
+        screenshotDir: "tests/bdd/capturas",
         defaultTimeout: 30_000,
       },
     }),
@@ -25,12 +25,12 @@ export default defineConfig({
   test: {
     name: "bdd",
     environment: "node",
-    include: ["features/**/*.feature"],
+    include: ["tests/bdd/**/*.feature"],
     setupFiles: [
-      "features/pasos/registro.ts",
-      "features/pasos/bloques.ts",
-      "features/pasos/sitio.ts",
-      "features/pasos/predecir.ts",
+      "tests/bdd/pasos/registro.ts",
+      "tests/bdd/pasos/bloques.ts",
+      "tests/bdd/pasos/sitio.ts",
+      "tests/bdd/pasos/predecir.ts",
     ],
     // One browser page per scenario, one feature file at a time: the site's
     // workers each start their own runner.wasm.
