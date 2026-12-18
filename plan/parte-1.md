@@ -8,7 +8,8 @@ con la herramienta de términos, los botones de las columnas en la barra de nave
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
-(`f724bc7`); el cierre del capítulo 7, hecho en `docs/cierre-capitulo-07`, a la espera del commit.
+(`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1, escrita y verificada en
+`feat/seccion-8-1`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -206,7 +207,7 @@ filas), 4 alternativas, un DOT, un recuadro de Haskell. Cada evaluación de Veri
 R5RS. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
 confirmar», Capítulo 7, sección 7.6.
 
-**Hecho (17/12/2026), a la espera del commit: el cierre del capítulo 7**, en
+**Hecho (17/12/2026, `a7e647a`): el cierre del capítulo 7**, en
 `docs/cierre-capitulo-07`, con `.progreso/pedido-cierre.md`, notas
 `.progreso/cierre-capitulo-07.md` (`Done`): `## Ejercicios`, `## Resumen` y `## Temas que se
 retoman` en `index.md`; el catálogo pasa a `capitulo-07.md` (respaldo del borrador en
@@ -217,7 +218,20 @@ clave al día). El capítulo: 7 ejemplos, 29 ejercicios (6 ★, 23 de práctica)
 núcleo de unas 7 h 25. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones
 pendientes de confirmar», Capítulo 7, cierre.
 
-**Siguiente, después del commit del cierre:** el capítulo 8, «Una base de datos», sección por
+**Hecho (17/12/2026), a la espera del commit: la 8.1** «Los registros y la base», la primera
+etapa del proyecto «Una base de datos», en `feat/seccion-8-1`, notas `.progreso/seccion-8-1.md`
+(`Done`), con la portada del capítulo 8: 1 ejemplo (`8-1-biblioteca`), 4 ejercicios (1 ★, 8-1-01,
+y 3 de práctica), 5 alternativas, un `erDiagram` de Mermaid. Fija, para el resto del capítulo, los
+registros sin etiqueta `(crea-libro codigo titulo autor anio genero)`, `(crea-socio numero nombre
+barrio)`, `(crea-prestamo codigo numero salida devolucion)` (devolución `#f` mientras está
+abierto) y `(crea-base libros socios prestamos)`, con un selector por campo; las bases
+`biblioteca-del-barrio`, `biblioteca-escolar` y `biblioteca-popular` (esta, oculta en las
+pruebas); las consultas reciben la clave primero y la lista que recorren al final, y solo las que
+cruzan dos listas reciben la base. Verificar tarda a lo sumo 1,2 s por evaluación. Sin desvíos de
+R5RS. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
+confirmar», Capítulo 8, sección 8.1.
+
+**Siguiente, después del commit de la 8.1:** el resto del capítulo 8, «Una base de datos», sección por
 sección (8.1 a 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
 `.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`; la
 8.1, «Los registros y la base», escribe también la portada del capítulo. Luego su cierre y los
@@ -1373,3 +1387,23 @@ cuyos catálogos ya se cerraron, están solo aquí.
     nodo O), una lectura propia;
   - «Firmas» suma, además de los tipos del proyecto, los de dos prácticas (`pagina`, `palabra`,
     `sitio` de 7-4-03; `problema`, `conector` de 7-4-06), como el capítulo 6 sumó los de la suya.
+- **Capítulo 8, sección 8.1** (17/12/2026):
+  - los registros no llevan etiqueta (como el tramo de la 7.1 y el TP3 de la cátedra): un libro es
+    `(codigo titulo autor anio genero)`, un socio `(numero nombre barrio)`, un préstamo
+    `(codigo numero salida devolucion)`, y un registro es una fila de las tablas de la 8.4 tal cual;
+    el precio, que un selector de otro registro no da error, es la trampa de 8-1-02;
+  - los códigos de libro y los números de socio son naturales (101…, 201…, 301… y 1…, 11…, 51…,
+    distintos en cada base); los autores, los géneros (`novela`, `cuentos`, `poemas`, `ensayo`,
+    `teatro`, `historieta`) y los barrios, símbolos sin tilde; los días, del 1 al 365;
+  - las bases se escriben con los constructores, no como listas citadas;
+  - las consultas reciben la clave primero y la lista que recorren al final
+    (`(libros-de-autor autor libros)`), y solo las que cruzan dos listas reciben la base
+    (`titulos-prestados-a`, del ejemplo);
+  - `el-mas-antiguo` de la lista vacía es `#f`; el empate se lo lleva el primero (`<=`);
+  - la auxiliar `prestamo-abierto?` va en la solución de 8-1-01 y se da en 8-1-04;
+  - 8-1-03: «por debajo del punto de pedido» es menor estricto (como Michaelson), y la entrada de un
+    artículo que no está se descarta;
+  - 8-1-04: el préstamo nuevo va al final de la lista, y `con-prestamo` de un libro prestado
+    devuelve `ya-estaba-prestado`, simétrico del `no-estaba-prestado` del catálogo;
+  - los tipos `libro`, `socio`, `prestamo`, `base` y `dia` van a «Firmas» de `docs/notacion.md` al
+    cierre del capítulo.

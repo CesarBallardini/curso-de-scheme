@@ -854,6 +854,28 @@ export default defineConfig({
               },
             ],
           },
+          {
+            text: "Capítulo 8 — Una base de datos",
+            link: "/parte-1/capitulo-08-una-base-de-datos/",
+            // One entry per section, linking to its page (seccion-8-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "8.1 Los registros y la base",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-1",
+                items: [
+                  {
+                    text: "Práctica 8.1",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-1",
+                  },
+                  {
+                    text: "Soluciones 8.1",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-1",
+                  },
+                ],
+              },
+            ],
+          },
         ],
       },
       { text: "Notación del curso", link: "/notacion" },

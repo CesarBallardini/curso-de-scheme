@@ -3,8 +3,8 @@ prev:
   text: "7.5 La ruta más corta con tope de tierra"
   link: /parte-1/capitulo-07-rutas-en-un-mapa/seccion-7-5
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "Capítulo 8 — Una base de datos"
+  link: /parte-1/capitulo-08-una-base-de-datos/
 ---
 
 # 7.6 Un flujo de caminos ordenados por longitud
