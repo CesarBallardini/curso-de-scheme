@@ -8,8 +8,8 @@ con la herramienta de términos, los botones de las columnas en la barra de nave
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
-(`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1, escrita y verificada en
-`feat/seccion-8-1`, a la espera del commit.
+(`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2, escrita y verificada en
+`feat/seccion-8-2`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -218,7 +218,7 @@ clave al día). El capítulo: 7 ejemplos, 29 ejercicios (6 ★, 23 de práctica)
 núcleo de unas 7 h 25. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones
 pendientes de confirmar», Capítulo 7, cierre.
 
-**Hecho (17/12/2026), a la espera del commit: la 8.1** «Los registros y la base», la primera
+**Hecho (17/12/2026, `1cbed74`): la 8.1** «Los registros y la base», la primera
 etapa del proyecto «Una base de datos», en `feat/seccion-8-1`, notas `.progreso/seccion-8-1.md`
 (`Done`), con la portada del capítulo 8: 1 ejemplo (`8-1-biblioteca`), 4 ejercicios (1 ★, 8-1-01,
 y 3 de práctica), 5 alternativas, un `erDiagram` de Mermaid. Fija, para el resto del capítulo, los
@@ -231,7 +231,20 @@ cruzan dos listas reciben la base. Verificar tarda a lo sumo 1,2 s por evaluaci�
 R5RS. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
 confirmar», Capítulo 8, sección 8.1.
 
-**Siguiente, después del commit de la 8.1:** el resto del capítulo 8, «Una base de datos», sección por
+**Hecho (17/12/2026), a la espera del commit: la 8.2** «Consultas con orden superior», la
+segunda etapa, en `feat/seccion-8-2`, notas `.progreso/seccion-8-2.md` (`Done`): 1 ejemplo
+(`8-2-consultas`: las consultas de la 8.1 reescritas con orden superior, con el mismo nombre y los
+mismos argumentos, y cinco nuevas), 3 ejercicios (1 ★, 8-2-01, y 2 de práctica), 7 alternativas,
+sin diagramas (tablas y dos bloques `sin-ejecutar` lado a lado). Fija las consultas generales en
+el orden de una tubería, criterio, selector y lista: `atributo-de-los-que-cumplen`,
+`cantidad-que-cumplen`, `el-mayor-segun` (`#f` si la lista está vacía), `promedio-de-anios`
+(exacto) y `socios-con-prestamos-abiertos` (registros). Cumple la promesa de 4-1-26 con un bloque
+de texto. Verificar tarda a lo sumo 1,4 s por evaluación. Sin desvíos de R5RS. `make bdd` pasa;
+`make check` pasó todo salvo `docs`, cortado por falta de memoria (`docs` ya había pasado dentro
+de `make bdd`). Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 8,
+sección 8.2.
+
+**Siguiente, después del commit de la 8.2:** el resto del capítulo 8, «Una base de datos», sección por
 sección (8.1 a 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
 `.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`; la
 8.1, «Los registros y la base», escribe también la portada del capítulo. Luego su cierre y los
@@ -1407,3 +1420,24 @@ cuyos catálogos ya se cerraron, están solo aquí.
     devuelve `ya-estaba-prestado`, simétrico del `no-estaba-prestado` del catálogo;
   - los tipos `libro`, `socio`, `prestamo`, `base` y `dia` van a «Firmas» de `docs/notacion.md` al
     cierre del capítulo.
+- **Capítulo 8, sección 8.2** (17/12/2026):
+  - cada bloque trae `filtrar`, `alguno?`, `todos?` y los plegados del capítulo 5, marcados
+    «dadas», y usa el `map` de R5RS (como 5-6-registros), no `mapeo`;
+  - las consultas generales reciben sus funciones en el orden de la tubería, criterio y después
+    selector, con la lista al final: `(atributo-de-los-que-cumplen criterio selector registros)`,
+    como CA-7.24 y como la `consulta` que planea la 8.3;
+  - `promedio-de-anios` es exacto (puede ser una fracción, `7963/4`), y `el-mayor-segun` de la
+    lista vacía es `#f`, como `el-mas-antiguo`;
+  - `socios-con-prestamos-abiertos` devuelve registros de socio, en el orden de la lista de socios;
+  - CA-7.22 d (`movies-with-actor`, con `member`) se adapta como `libros-de-autores`, con `memq`,
+    porque los títulos son cadenas y los libros no tienen un campo que sea una lista;
+  - las referencias recursivas de las pruebas ocultas llevan el prefijo `prueba-`, como en el
+    capítulo 7, para no pisar los nombres del estudiante;
+  - la promesa de 4-1-26 se cumple en el texto, con un bloque sin ejecutar de sus cuatro consultas
+    (`agrupadas-por-album` con `map` y `sin-repetidos`), sin ejercicio nuevo;
+  - 8-2-02: el alumno es un símbolo (el apellido) en lugar de la lista de nombres de la cátedra;
+    aprobado con al menos el 60 %; el promedio de un ejercicio cuenta 0 a quien no lo tiene; el
+    más difícil es el de menor promedio relativo al máximo; se omiten el `'error` del ítem b
+    (total mayor que el máximo) y `filtraPlanilla` (ítem d, que es de la 8.3);
+  - 8-2-03: las horas son minutos desde el comienzo del viaje; `paso-por?` mira solo orígenes y
+    destinos de vuelos; `nombres-que-cumplen-todos` con la lista vacía de criterios da todos.

@@ -109,8 +109,9 @@ referencia de todos modos.
   su barrera, y la base como un registro de tres listas; la regla de oro; las primeras consultas
   con recursión, con los moldes «buscar», «filtrar» y «máximo»; prestar y devolver construyen una
   base nueva.
-- 8.2 Consultas con orden superior (en preparación): las consultas de la 8.1 con `filtrar`, `map` y
-  plegados: elegir filas, elegir columnas y resumir.
+- [8.2 Consultas con orden superior](./seccion-8-2.md): las consultas de la 8.1 otra vez, sin
+  recursión: elegir filas es `filtrar`, elegir columnas es `map` con un selector y resumir es un
+  plegado; las dos versiones, lado a lado, y consultas que reciben el criterio y el selector.
 - 8.3 Consultas que devuelven consultas (en preparación): criterios como valores, fábricas de
   criterios y de consultas, y consultas armadas con `componer`.
 - 8.4 Un álgebra relacional (en preparación): la biblioteca como tablas con esquema; seleccionar,
