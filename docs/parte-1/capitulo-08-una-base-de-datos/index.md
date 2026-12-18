@@ -112,8 +112,9 @@ referencia de todos modos.
 - [8.2 Consultas con orden superior](./seccion-8-2.md): las consultas de la 8.1 otra vez, sin
   recursión: elegir filas es `filtrar`, elegir columnas es `map` con un selector y resumir es un
   plegado; las dos versiones, lado a lado, y consultas que reciben el criterio y el selector.
-- 8.3 Consultas que devuelven consultas (en preparación): criterios como valores, fábricas de
-  criterios y de consultas, y consultas armadas con `componer`.
+- [8.3 Consultas que devuelven consultas](./seccion-8-3.md): criterios como valores, hechos por
+  fábricas y juntados con `o-bien`, `y-tambien` y `todos-los-criterios`; elegir filas, elegir la
+  columna y resumir como piezas de una tubería, y la consulta entera armada con `componer`.
 - 8.4 Un álgebra relacional (en preparación): la biblioteca como tablas con esquema; seleccionar,
   proyectar, unir y reunir.
 - 8.5 Resúmenes y agrupamientos (en preparación): agrupar con un plegado, contar por grupo, el
