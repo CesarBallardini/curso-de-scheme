@@ -26,14 +26,14 @@ import {
   scoreBlindSet,
   assistantIndex,
   type BlindScore,
-  type KeywordsFile,
 } from "../../core/assistant/keywords.ts";
 import type { Location } from "../../core/assistant/model.ts";
+import { isRecordOf, isString } from "../../core/guards.ts";
 import { createSearch } from "../../core/assistant/ranking.ts";
 import type { Section } from "../../core/assistant/sections.ts";
 import { createTokenizer } from "../../core/assistant/text.ts";
 import { spanish } from "../assistant/spanish.ts";
-import { KEYWORDS_PATH, readKeywords } from "../vitepress/assistant-index.ts";
+import { KEYWORDS_PATH, readKeywords, readKeywordsFile } from "../vitepress/assistant-index.ts";
 import { courseSections } from "../vitepress/course-sections.ts";
 
 const root = process.cwd();
@@ -56,7 +56,15 @@ const write = (path: string, text: string): void => {
   mkdirSync(join(path, ".."), { recursive: true });
   writeFileSync(path, text);
 };
-const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
+/** A JSON file the command reads, checked against the shape it must have. */
+function readJson<T>(path: string, guard: (value: unknown) => value is T, what: string): T {
+  const value: unknown = JSON.parse(readFileSync(path, "utf8"));
+  if (!guard(value)) throw new Error(`${path}: not ${what}`);
+  return value;
+}
+
+/** A blind set's truth.json (question id to location) or out.json (question id to question). */
+const isStringMap = (value: unknown): value is Readonly<Record<string, string>> => isRecordOf(value, isString);
 
 async function sections(): Promise<Section[]> {
   return courseSections(await resolveConfig(join(root, "docs"), "build", "production"));
@@ -103,7 +111,7 @@ async function exportInputs(): Promise<number> {
 
 async function merge(): Promise<number> {
   const keywordsPath = values.keywords ?? join(root, KEYWORDS_PATH);
-  const stored = existsSync(keywordsPath) ? (readJson(keywordsPath) as KeywordsFile).sections : {};
+  const stored = existsSync(keywordsPath) ? readKeywordsFile(keywordsPath).sections : {};
   const state = keywordState(await sections(), stored);
   const answersDir = join(work, "out");
   const answers = (existsSync(answersDir) ? readdirSync(answersDir) : [])
@@ -136,7 +144,7 @@ async function blind(): Promise<number> {
   const stored = readKeywords(root).sections;
   const state = keywordState(matching(await sections()), stored);
   const exclude = new Set<Location>(
-    values.exclude.flatMap((path) => Object.values(readJson(path) as Record<string, Location>)),
+    values.exclude.flatMap((path) => Object.values(readJson(path, isStringMap, "a truth.json of a blind set"))),
   );
   const seed = Number(values.seed);
   const set = blindSet(state, stored, { count: Number(values.count), seed, exclude });
@@ -161,9 +169,9 @@ async function evaluate(): Promise<number> {
     console.error("evaluate needs the directory of a blind set");
     return 2;
   }
-  const truth = readJson(join(setDirectory, "truth.json")) as Record<string, Location>;
-  const queries = readJson(join(setDirectory, "out.json")) as Record<string, string>;
-  const keywords = values.keywords === undefined ? readKeywords(root) : (readJson(values.keywords) as KeywordsFile);
+  const truth = readJson(join(setDirectory, "truth.json"), isStringMap, "a map of question ids to locations");
+  const queries = readJson(join(setDirectory, "out.json"), isStringMap, "a map of question ids to questions");
+  const keywords = values.keywords === undefined ? readKeywords(root) : readKeywordsFile(values.keywords);
   const { index } = assistantIndex(await sections(), keywords.sections);
   const tokenizer = createTokenizer(spanish);
   console.log(`${basename(setDirectory)}: ${String(Object.keys(truth).length)} questions`);

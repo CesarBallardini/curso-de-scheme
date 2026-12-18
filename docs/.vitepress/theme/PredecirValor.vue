@@ -16,7 +16,13 @@ import { countForms } from "../../../src/core/exercise/tests.ts";
 import { compareValues, outcomeText, readAnswer } from "../../../src/core/predict/answer.ts";
 import { decodeChoices, decodeText } from "../../../src/core/predict/choices.ts";
 import type { Comparison } from "../../../src/core/predict/predict-file.ts";
-import type { PredictRowView, PredictView, TableView, WriteRowView } from "../../../src/core/predict/view.ts";
+import {
+  isPredictView,
+  type PredictRowView,
+  type PredictView,
+  type TableView,
+  type WriteRowView,
+} from "../../../src/core/predict/view.ts";
 import { evaluatorKey } from "./evaluator-key.ts";
 
 const props = defineProps<{
@@ -35,7 +41,11 @@ interface Fila {
   valor: string;
 }
 
-const view = JSON.parse(decodeURIComponent(props.datos)) as PredictView;
+const view = ((): PredictView => {
+  const decoded: unknown = JSON.parse(decodeURIComponent(props.datos));
+  if (!isPredictView(decoded)) throw new Error("PredecirValor: datos is not a PredictView");
+  return decoded;
+})();
 const evaluator = inject(evaluatorKey, null);
 const options = { timeoutMs: PREDICT_TIMEOUT_MS };
 

@@ -170,7 +170,7 @@ describe("the search box", () => {
     path: `/x/${relativePath}`,
     relativePath,
     cleanUrls: false,
-    frontmatter,
+    ...(frontmatter === undefined ? {} : { frontmatter }),
   });
 
   it("reads words without accents, and indexes no stop words", () => {

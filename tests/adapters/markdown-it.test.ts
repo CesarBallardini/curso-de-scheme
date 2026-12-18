@@ -73,6 +73,14 @@ describe("the scheme fence", () => {
     expect(decode(html, "codigo")).toEqual(["(+ 1 2)\n"]);
   });
 
+  it("stays static after a closed contraejemplo box nested in an open one", () => {
+    const html = render(
+      ":::: contraejemplo\n::: contraejemplo\nadentro\n:::\n\n```scheme\n(set! x 1)\n```\n::::\n\n```scheme\n(+ 1 2)\n```\n",
+    );
+    expect(html).toContain('<code class="language-scheme">(set! x 1)');
+    expect(decode(html, "codigo")).toEqual(["(+ 1 2)\n"]);
+  });
+
   it("leaves other languages alone", () => {
     const html = render("```haskell\ndoble :: Int -> Int\n```\n");
     expect(html).toContain('<code class="language-haskell">');

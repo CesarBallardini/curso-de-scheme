@@ -43,6 +43,17 @@ export default defineConfig(
     },
     rules: {
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: false }],
+      // Beyond strictTypeChecked: each one cost at most two fixes when it was turned on.
+      "@typescript-eslint/switch-exhaustiveness-check": ["error", { considerDefaultExhaustiveForUnions: true }],
+      "@typescript-eslint/strict-boolean-expressions": "error",
+      "@typescript-eslint/prefer-readonly": "error",
+      "@typescript-eslint/require-array-sort-compare": ["error", { ignoreStringArrays: true }],
+      "@typescript-eslint/explicit-module-boundary-types": "error",
+      // An object literal cast to a type skips the checks of its fields: declare it with the type.
+      "@typescript-eslint/consistent-type-assertions": [
+        "error",
+        { assertionStyle: "as", objectLiteralTypeAssertions: "never" },
+      ],
     },
   },
   {
@@ -54,6 +65,7 @@ export default defineConfig(
     rules: {
       // Test doubles and step definitions build values loosely on purpose.
       "@typescript-eslint/no-non-null-assertion": "off",
+      "@typescript-eslint/consistent-type-assertions": ["error", { assertionStyle: "as" }],
     },
   },
   boundaries,

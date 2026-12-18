@@ -36,14 +36,17 @@ export class MemorySources implements ExerciseSource, ExampleSource, PageSource,
   }
 
   pages(prefix = "docs/"): SourceFile[] {
-    return this.under(prefix, ".md");
+    // As on disk: build output and dependencies are not pages.
+    return this.under("docs/", ".md").filter(
+      (file) => file.path.startsWith(prefix) && !/\/(\.vitepress|public|node_modules)\//.test(file.path),
+    );
   }
 
   catalogues(): CatalogueFile[] {
-    return this.under("plan/catalogo-parte-1/", ".md").map((file) => ({
-      ...file,
-      chapter: Number(/capitulo-(\d+)\.md$/.exec(file.path)?.[1]),
-    }));
+    return this.under("plan/catalogo-parte-1/", ".md").flatMap((file) => {
+      const match = /^plan\/catalogo-parte-1\/capitulo-(\d+)\.md$/.exec(file.path);
+      return match === null ? [] : [{ ...file, chapter: Number(match[1]) }];
+    });
   }
 
   inventories(): SourceFile[] {
@@ -63,10 +66,13 @@ export class MemorySources implements ExerciseSource, ExampleSource, PageSource,
   }
 
   private under(prefix: string, ext: string, filter?: string): SourceFile[] {
-    return [...this.files.entries()]
-      .filter(([path]) => path.startsWith(prefix) && path.endsWith(ext))
-      .filter(([path]) => filter === undefined || path.includes(filter))
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([path, text]) => ({ path, text }));
+    return (
+      [...this.files.entries()]
+        .filter(([path]) => path.startsWith(prefix) && path.endsWith(ext))
+        .filter(([path]) => filter === undefined || path.includes(filter))
+        // By code unit, as readdirSync(...).sort() orders the files on disk.
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([path, text]) => ({ path, text }))
+    );
   }
 }

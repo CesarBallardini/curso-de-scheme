@@ -45,6 +45,28 @@ describe("Conversation", () => {
     ]);
     expect(conversation.records).toEqual([good]);
   });
+  it("restores an exchange only when every field the panel reads has its type", () => {
+    const section = { location: "a", title: "A", score: 1, position: 0, members: ["a"] };
+    const full: Answer = {
+      sections: [section],
+      passages: [{ ...passage("A", "a"), segments: [["a", true]] }],
+      covered: true,
+      terms: ["a"],
+    };
+    const good = { question: "¿uno?", answer: full, written: "Texto [1]." };
+    const conversation = new Conversation([
+      good,
+      { ...good, written: 5 },
+      { ...good, answer: { ...full, sections: [null] } },
+      { ...good, answer: { ...full, sections: [{ ...section, members: "a" }] } },
+      { ...good, answer: { ...full, passages: [{ ...passage("A", "a"), code: "no" }] } },
+      { ...good, answer: { ...full, passages: [{ ...passage("A", "a"), segments: [["a"]] }] } },
+      { ...good, answer: { ...full, covered: undefined } },
+      { ...good, answer: { ...full, terms: [1] } },
+      [good],
+    ]);
+    expect(conversation.records).toEqual([good]);
+  });
 });
 
 describe("written answers", () => {

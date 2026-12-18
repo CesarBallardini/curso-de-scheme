@@ -3,8 +3,9 @@
 // computes them), and the right options of the classifications and the
 // answers of the «escribir» rows encoded.
 
+import { isArrayOf, isBoolean, isFields, isNumber, isString } from "../guards.ts";
 import { encodeChoices, encodeText } from "./choices.ts";
-import type { Comparison, PredictFile } from "./predict-file.ts";
+import { COMPARISONS, type Comparison, type PredictFile } from "./predict-file.ts";
 
 /** A row of the session the evaluator replays: see application/predict.ts. */
 export interface SessionRow {
@@ -76,6 +77,65 @@ export interface PredictView {
   readonly tablas: readonly TableView[];
   /** The number of questions, for «k de n». */
   readonly preguntas: number;
+}
+function isNullableNumber(value: unknown): value is number | null {
+  return value === null || isNumber(value);
+}
+
+function isComparison(value: unknown): value is Comparison | null {
+  return value === null || COMPARISONS.some((comparison) => comparison === value);
+}
+
+function isSessionRow(value: unknown): value is SessionRow {
+  return isFields(value) && isString(value.source) && isBoolean(value.definicion);
+}
+
+function isPredictRowView(value: unknown): value is PredictRowView {
+  return isFields(value) && isNullableNumber(value.n) && isNumber(value.paso) && isString(value.html);
+}
+
+function isClassifyRowView(value: unknown): value is ClassifyRowView {
+  return (
+    isFields(value) && isNumber(value.n) && (value.texto === null || isString(value.texto)) && isString(value.html)
+  );
+}
+
+function isWriteRowView(value: unknown): value is WriteRowView {
+  return (
+    isFields(value) &&
+    isNumber(value.n) &&
+    isString(value.pedido) &&
+    isNumber(value.paso) &&
+    isArrayOf(value.clave, isNumber)
+  );
+}
+
+function isTableView(value: unknown): value is TableView {
+  if (!isFields(value) || !isString(value.prosa)) return false;
+  switch (value.tipo) {
+    case "predecir":
+      return isComparison(value.comparar) && isArrayOf(value.filas, isPredictRowView);
+    case "clasificar":
+      return isArrayOf(value.opciones, isString) && isString(value.clave) && isArrayOf(value.filas, isClassifyRowView);
+    case "escribir":
+      return isComparison(value.comparar) && isArrayOf(value.filas, isWriteRowView);
+    default:
+      return false;
+  }
+}
+
+/** The view as a page carries it (src/adapters/markdown-it/predict-tags.ts), checked. */
+export function isPredictView(value: unknown): value is PredictView {
+  return (
+    isFields(value) &&
+    isString(value.enunciado) &&
+    isString(value.contexto) &&
+    isFields(value.sesion) &&
+    isString(value.sesion.contexto) &&
+    isArrayOf(value.sesion.rows, isSessionRow) &&
+    isArrayOf(value.tablas, isTableView) &&
+    isNumber(value.preguntas)
+  );
 }
 
 /** @param highlight turns Scheme code into the page's highlighted HTML */

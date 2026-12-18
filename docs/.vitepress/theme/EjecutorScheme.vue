@@ -16,8 +16,8 @@ import { evaluatorKey, type PageEvaluator } from "./evaluator-key.ts";
 const props = defineProps<{
   /** The code, URI-encoded (see src/adapters/markdown-it/editor-tag.ts). */
   codigo: string;
-  /** The hidden tests, URI-encoded; only exercises have them. */
-  pruebas?: string;
+  /** The hidden tests, URI-encoded; only exercises have them (EjecutorTerminos passes its own, maybe undefined). */
+  pruebas?: string | undefined;
   /** Loads extensions for the editor, on the client only, as the editor mounts. */
   extensiones?: () => Promise<readonly Extension[]>;
 }>();

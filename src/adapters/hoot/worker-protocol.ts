@@ -3,7 +3,7 @@
 // worker side of the protocol, shared by both hosts.
 
 import { decodeReply, hootString } from "./protocol.ts";
-import type { ReflectModule, SchemeProcedure } from "./reflect.js";
+import type { ReflectModule, SchemeClass, SchemeProcedure } from "./reflect.js";
 
 export type ToWorker =
   | { readonly type: "init"; readonly location: string; readonly prelude: string }
@@ -15,19 +15,41 @@ export type FromWorker =
   | { readonly type: "result"; readonly id: number; readonly reply: string }
   | { readonly type: "crash"; readonly id: number; readonly message: string };
 
+/** An object or a class (reflect.js's Scheme is one) with the method `name`. */
+function hasMethod(value: unknown, name: string): boolean {
+  return (
+    (typeof value === "object" || typeof value === "function") &&
+    value !== null &&
+    typeof Reflect.get(value, name) === "function"
+  );
+}
+
+function isSchemeClass(value: unknown): value is SchemeClass {
+  return hasMethod(value, "load_main");
+}
+
+function isSchemeProcedure(value: unknown): value is SchemeProcedure {
+  return hasMethod(value, "call");
+}
+
 /** Evaluates reflect.js's text as a CommonJS module, without touching globals. */
 export function evaluateReflect(text: string, nodeRequire?: (id: string) => unknown): ReflectModule {
-  const exports = {} as ReflectModule;
+  const exports: { Scheme?: unknown } = {};
   // reflect.js is a classic script that fills `exports` when it exists.
   // eslint-disable-next-line @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call
   new Function("exports", "require", text)(exports, nodeRequire);
-  return exports;
+  const { Scheme } = exports;
+  if (!isSchemeClass(Scheme)) throw new Error("reflect.js did not define Scheme.load_main");
+  return { Scheme };
 }
 
 async function startRunner(reflect: ReflectModule, location: string, prelude: string): Promise<SchemeProcedure> {
-  const [run, loadPrelude] = (await reflect.Scheme.load_main(`${location}/runner.wasm`, {
+  const [run, loadPrelude] = await reflect.Scheme.load_main(`${location}/runner.wasm`, {
     reflect_wasm_dir: location,
-  })) as [SchemeProcedure, SchemeProcedure];
+  });
+  if (!isSchemeProcedure(run) || !isSchemeProcedure(loadPrelude)) {
+    throw new Error("runner.wasm did not return its two procedures, run and the prelude's loader");
+  }
   const loaded = decodeReply(hootString(loadPrelude.call(prelude)[0]));
   if (loaded.status === "error") throw new Error(`course library (prelude.scm): ${loaded.message}`);
   return run;

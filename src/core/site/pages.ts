@@ -35,11 +35,14 @@ export function servedPage(relativePath: string): string {
   return relativePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, ".html");
 }
 
+/** Array.isArray narrows a readonly array to any[]; this keeps its items' type. */
+function isList<T>(value: readonly T[] | object): value is readonly T[] {
+  return Array.isArray(value);
+}
+
 function entries(sidebar: SidebarConfig): readonly SidebarEntry[] {
-  if (Array.isArray(sidebar)) return sidebar as readonly SidebarEntry[];
-  return Object.values(sidebar).flatMap((value) =>
-    Array.isArray(value) ? (value as readonly SidebarEntry[]) : [{ ...(value as { items: readonly SidebarEntry[] }) }],
-  );
+  if (isList(sidebar)) return sidebar;
+  return Object.values(sidebar).flatMap((value) => (isList(value) ? value : [value]));
 }
 
 /** Every page the sidebar links to, as page keys, in the order it shows them, each once. */

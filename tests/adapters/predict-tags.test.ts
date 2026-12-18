@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { exerciseDirectives } from "../../src/adapters/markdown-it/directives.ts";
 import { paragraphs } from "../../src/adapters/markdown-it/predict-tags.ts";
 import { schemeMarkdown } from "../../src/adapters/markdown-it/plugin.ts";
-import type { PredictView } from "../../src/core/predict/view.ts";
+import { isPredictView, type PredictView } from "../../src/core/predict/view.ts";
 import { MemorySources } from "../support/memory-sources.ts";
 
 const TABLES = `; fuentes: X
@@ -52,7 +52,10 @@ function render(markdown: string, highlight?: (code: string) => string): string 
 function viewOf(html: string): PredictView {
   const encoded = /<PredecirValor datos="([^"]*)" \/>/.exec(html)?.[1];
   if (encoded === undefined) throw new Error(`no PredecirValor in ${html}`);
-  return JSON.parse(decodeURIComponent(encoded)) as PredictView;
+  // The component checks what it decodes with the same guard.
+  const view: unknown = JSON.parse(decodeURIComponent(encoded));
+  if (!isPredictView(view)) throw new Error(`not a PredictView: ${JSON.stringify(view)}`);
+  return view;
 }
 
 describe("::: predecir", () => {
@@ -128,6 +131,31 @@ describe("::: solucion for a file with tables", () => {
     expect(() => render("::: solucion 1-1-01 otra\n:::\n")).toThrow(
       "::: solucion 1-1-01 otra: the exercise has no code, so no alternativa",
     );
+  });
+});
+
+describe("isPredictView", () => {
+  const view = viewOf(render("::: predecir 1-1-01\n:::\n"));
+  const [predecir, clasificar, escribir] = view.tablas;
+
+  it("accepts the view of every kind of table, as the page carries it", () => {
+    expect(view.tablas.map((t) => t.tipo)).toEqual(["predecir", "clasificar", "escribir"]);
+  });
+
+  it.each([
+    ["not an object", null],
+    ["no session", { ...view, sesion: null }],
+    ["a session row without definicion", { ...view, sesion: { ...view.sesion, rows: [{ source: "x" }] } }],
+    ["an unknown kind of table", { ...view, tablas: [{ ...predecir, tipo: "adivinar" }] }],
+    ["an unknown comparison", { ...view, tablas: [{ ...predecir, comparar: "gama" }] }],
+    ["a classification without its key", { ...view, tablas: [{ ...clasificar, clave: undefined }] }],
+    [
+      "an escribir row with a key of text",
+      { ...view, tablas: [{ ...escribir, filas: [{ n: 1, pedido: "", paso: 0, clave: "x" }] }] },
+    ],
+    ["a count of questions in text", { ...view, preguntas: "4" }],
+  ])("refuses %s", (_, value) => {
+    expect(isPredictView(value)).toBe(false);
   });
 });
 

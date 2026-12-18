@@ -130,9 +130,7 @@ export const DEVIATION_RULES: readonly DeviationRule[] = [
   {
     // R5RS 6.1 and 4.1.2: literal strings with the same text may or may not be eqv?.
     clave: "cadenas-literales",
-    matches: (d) => {
-      return data(d.form).some((datum) => datum.kind === "string") && uses(d.form, EQV_FORMS);
-    },
+    matches: (d) => data(d.form).some((datum) => datum.kind === "string") && uses(d.form, EQV_FORMS),
   },
   {
     // R5RS 6.2.3: complex numbers are optional; Racket keeps 2+3i exact, Hoot makes it 2.0+3.0i.

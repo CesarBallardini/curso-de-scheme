@@ -37,6 +37,9 @@ enlaces, sin respuesta escrita.
 - Una pregunta formulada con palabras muy distintas de las del curso puede no encontrar la sección
   que la responde; reformularla con otras palabras suele bastar.
 - El panel no resuelve ejercicios: indica las secciones donde se explica lo necesario.
+- Si el panel no puede cargar el curso (por ejemplo, porque el sitio se actualizó mientras la página
+  estaba abierta), lo dice; recargar la página suele resolverlo, y también se puede volver a abrir el
+  panel para reintentar.
 
 ## Privacidad
 

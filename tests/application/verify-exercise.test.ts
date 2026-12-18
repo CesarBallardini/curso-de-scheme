@@ -43,6 +43,13 @@ describe("verifyExercise", () => {
     const verification = await verifyExercise(new MiniScheme(), student, PRUEBAS);
     expect(verification.tests.map((t) => t.description)).toEqual(["cero", "uno", "tres"]);
   });
+  it("runs code that does not read, and counts none of its forms as the student's", async () => {
+    const scheme = new MiniScheme();
+    const verification = await verifyExercise(scheme, "(define (doble n)", PRUEBAS);
+    expect(verification.problem?.status).toBe("error");
+    expect(verification.tests).toEqual([]);
+    expect(verification.notRun).toBe(3);
+  });
 
   it("stops a student's code that never ends", async () => {
     const verification = await verifyExercise(new MiniScheme(), "(let loop () (loop))", PRUEBAS, { timeoutMs: 10 });

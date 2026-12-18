@@ -86,7 +86,7 @@ ejercicios/capitulo-NN/     N-M-KK-nombre.scm: enunciado, solución y pruebas de
 hoot/                       runner.scm, prelude.scm (la biblioteca), Dockerfile, build.sh, hoot.lock.json
 racket/                     runner.rkt y shims.rkt: el mismo curso en Racket 9.0 con R5RS (make racket)
 src/                        las herramientas, en TypeScript (ver «Arquitectura»)
-tests/                      pruebas unitarias, de contrato y de Hoot (Vitest); tests/fixtures/
+tests/                      pruebas unitarias, de contrato, de Hoot y de Racket (Vitest); tests/fixtures/
 features/                   especificaciones Gherkin en castellano y sus pasos (features/pasos/)
 bench/                      mediciones de rendimiento (Vitest)
 plan/                       el plan del curso, los inventarios de ejercicios de las fuentes y el
@@ -328,7 +328,10 @@ de la página, en modo claro y en modo oscuro.
   soluciones no se indexan. En Chrome, si el modelo de lenguaje integrado del navegador ya está en el
   equipo (Prompt API), agrega una respuesta escrita con citas a los fragmentos. El índice,
   `asistente/indice.json`, se escribe al construir el sitio (`src/adapters/vitepress/`), y las palabras
-  clave están en `tools/assistant/keywords.json` (ver `tools/assistant/README.md`).
+  clave están en `tools/assistant/keywords.json` (ver `tools/assistant/README.md`). El panel se abre
+  antes de cargar su código: si la carga falla (una página vieja que pide un archivo que una
+  publicación nueva reemplazó), lo dice, y el próximo clic vuelve a intentarlo
+  (`src/adapters/assistant/retrying-loader.ts`).
 - **Fórmulas y diagramas, sin CDN**: KaTeX compone las fórmulas al construir y su hoja de estilos va con
   el sitio; Mermaid se carga desde el propio sitio solo en las páginas que tienen un diagrama; Graphviz
   (WebAssembly) dibuja los `dot` al construir.
@@ -351,18 +354,20 @@ flowchart LR
   subgraph conductores[Adaptadores conductores]
     cli[src/adapters/cli<br/>make ejemplos, pureza, …]
     vue[EjecutorScheme.vue<br/>y el tema]
+    asis[PreguntarAlCurso.vue<br/>assistant/browser.ts]
     mdit[src/adapters/markdown-it<br/>make docs]
   end
   subgraph app[src/application]
-    casos[verificar un ejercicio,<br/>ejecutar ejemplos y ejercicios,<br/>aplicar reglas, revisar el catálogo,<br/>comparar Hoot con Racket]
+    casos[verificar un ejercicio,<br/>ejecutar ejemplos y ejercicios,<br/>aplicar reglas, revisar el catálogo,<br/>comparar Hoot con Racket,<br/>preguntar al curso]
   end
   subgraph core[src/core: funciones puras]
     nucleo[lector de S-expresiones, reglas,<br/>formato de ejercicios, mensajes]
   end
   subgraph puertos[src/ports]
     p1[SchemeEvaluator, Stoppable]
-    p2[ExerciseSource, ExampleSource,<br/>PageSource, PlanSource]
+    p2[ExerciseSource, ExampleSource,<br/>PageSource, PlanSource, FileExistence]
     p3[Reporter]
+    p4[SearchService, AnswerWriter,<br/>ConversationStore, ExchangeView]
   end
   subgraph conducidos[Adaptadores conducidos]
     hn[hoot-node<br/>worker_threads]
@@ -370,9 +375,11 @@ flowchart LR
     hw[hoot-worker<br/>Web Worker]
     fs[fs: archivos del repositorio]
     rep[reporters: consola, JSON]
+    as[assistant: Web Worker,<br/>Prompt API, sessionStorage]
   end
   cli --> casos
   vue --> casos
+  asis --> casos
   mdit --> nucleo
   casos --> nucleo
   casos --> puertos
@@ -381,6 +388,7 @@ flowchart LR
   hw -.implementa.-> p1
   fs -.implementa.-> p2
   rep -.implementa.-> p3
+  as -.implementa.-> p4
 ```
 
 - `src/core`: funciones puras (el lector de S-expresiones, las reglas de pureza y de R5RS, el formato
@@ -388,16 +396,28 @@ flowchart LR
 - `src/ports`: las interfaces que necesitan los casos de uso.
 - `src/application`: los casos de uso, que reciben sus puertos como parámetros.
 - `src/adapters`: Hoot bajo Node y en el navegador, Racket como proceso hijo, el sistema de
-  archivos, markdown-it, los reporteros y la línea de comandos.
+  archivos, markdown-it, Graphviz, los ganchos de VitePress (el índice del asistente y el orden de
+  la búsqueda), el asistente (su Web Worker, la Prompt API y `sessionStorage`), los reporteros y la
+  línea de comandos.
 - Las raíces de composición, donde se construyen los adaptadores, son los programas de
-  `src/adapters/cli/`, `src/adapters/markdown-it/course-plugin.ts` y el tema
-  (`docs/.vitepress/theme/index.ts`).
+  `src/adapters/cli/`, `src/adapters/markdown-it/course-plugin.ts` (que usa
+  `docs/.vitepress/config.mts`), el tema (`docs/.vitepress/theme/index.ts`) y el asistente
+  (`src/adapters/assistant/browser.ts` en la página y `worker.ts` en su Web Worker).
 
 La regla de dependencias está escrita en `eslint.boundaries.ts` (`no-restricted-imports` por directorio)
 y `tests/architecture.test.ts` comprueba que rechaza una importación hacia afuera. El núcleo y los
-casos de uso se prueban con dobles (`tests/support/`). Las pruebas de contrato
-(`tests/contract/evaluator-contract.ts`) se ejecutan contra el doble en memoria, contra `runner.wasm` y
-contra Racket, de modo que el doble se comporta como los adaptadores reales.
+casos de uso se prueban con dobles (`tests/support/`). Las pruebas de contrato se ejecutan contra el
+doble y contra los adaptadores reales, de modo que el doble se comporta como ellos:
+`tests/contract/evaluator-contract.ts` contra el doble en memoria, `runner.wasm` y Racket, y
+`tests/contract/sources-contract.ts` contra `MemorySources` y los archivos de `tests/fixtures/repo`.
+
+Los tipos son estrictos (`tsconfig.json`: `strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`, `noImplicitReturns`, `noUnusedLocals`, `noUnusedParameters`, entre
+otras) y ESLint suma a `strictTypeChecked` reglas como `switch-exhaustiveness-check` y
+`strict-boolean-expressions`. Lo que llega de afuera (la conversación guardada en `sessionStorage`,
+el índice del asistente, los archivos JSON, la respuesta de Racket, los datos de un componente) no se
+convierte con un `as`: se comprueba con una guarda de tipo (`src/core/guards.ts`,
+`src/core/assistant/validation.ts`) y lo que no tiene la forma esperada se descarta o es un error.
 
 ### SOLID, en la medida justa
 
@@ -405,7 +425,7 @@ contra Racket, de modo que el doble se comporta como los adaptadores reales.
 |---|---|
 | Responsabilidad única | cada módulo tiene un motivo para cambiar: el lector no conoce las reglas, las reglas no conocen los archivos, los mensajes no conocen Vue |
 | Abierto/cerrado | las reglas (`PURITY_RULES`, `R5RS_RULES`), los reporteros y las directivas de Markdown son listas registradas: una regla o un recuadro nuevo se agrega sin tocar el código que los recorre |
-| Sustitución de Liskov | las pruebas de contrato: el doble en memoria, `runner.wasm` y Racket cumplen las mismas ocho propiedades de `SchemeEvaluator` |
+| Sustitución de Liskov | las pruebas de contrato: el doble en memoria, `runner.wasm` y Racket cumplen las mismas ocho propiedades de `SchemeEvaluator`, y `MemorySources` se comporta como los archivos del repositorio |
 | Segregación de interfaces | `SchemeEvaluator` está separado de `Stoppable` y `Closable`; hay un puerto por tipo de fuente (ejercicios, ejemplos, páginas, plan) |
 | Inversión de dependencias | el núcleo y los casos de uso dependen solo de los puertos; los adaptadores se construyen solo en las raíces de composición |
 
@@ -614,10 +634,11 @@ Además, fuera de `make check`:
 - **Cobertura** (`make coverage`): v8 sobre `src/` (salvo las interfaces y las raíces de composición).
   Los umbrales de `vitest.config.ts` están apenas por debajo de lo medido.
 - **Mutación** (`make mutation`): StrykerJS 10.1.1 con el corredor de Vitest y el verificador de tipos
-  de TypeScript, sobre los mismos archivos que la cobertura. El puntaje medido es 84 % y `break` en
-  `stryker.config.json` es 82. Las listas de nombres de R5RS quedan fuera de la mutación: son datos, y
-  `tests/hoot/r5rs-names.hoot.test.ts` las compara con `runner.wasm`. La corrida completa tarda unos
-  40 minutos; la incremental, unos 10.
+  de TypeScript, sobre los mismos archivos que la cobertura. El puntaje medido es 89 % (18/12/2026)
+  y `break` en `stryker.config.json` es 82. Las listas de nombres de R5RS quedan fuera de la
+  mutación: son datos, y `tests/hoot/r5rs-names.hoot.test.ts` las compara con `runner.wasm`. La
+  corrida completa tarda unos 40 minutos; la incremental, unos 10 si su archivo
+  (`reports/stryker-incremental.json`) es reciente.
 - **Rendimiento** (`make bench`): el arranque en frío de Hoot, una ejecución, un ejemplo, un ejercicio,
   la recursión profunda, un ciclo de 10⁶ pasos, todo el corpus, los verificadores y el plugin de
   Markdown. `make bench-baseline` guarda cada resultado en `reports/bench/baseline/` y `make bench`

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ExchangeState } from "../../src/adapters/assistant/exchange-state.ts";
 import { fetchIndex, type Fetch } from "../../src/adapters/assistant/index-source.ts";
 import {
+  isLanguageModelApi,
   PromptApiWriter,
   type LanguageModelApi,
   type PromptSession,
@@ -111,6 +112,30 @@ describe("fetchIndex", () => {
     await expect(fetchIndex("/i.json", fetcher(true, { version: 99, chunks: [] }))).rejects.toThrow(
       `index version 99, expected ${String(INDEX_VERSION)}`,
     );
+  });
+  it("refuses an index of this version whose chunks lack their fields, or that is not an object", async () => {
+    const bad = { version: INDEX_VERSION, chunks: [{ location: "", title: "T" }] };
+    await expect(fetchIndex("/i.json", fetcher(true, bad))).rejects.toThrow("/i.json: not an index of the course");
+    await expect(fetchIndex("/i.json", fetcher(true, "<html>"))).rejects.toThrow(
+      `index version undefined, expected ${String(INDEX_VERSION)}`,
+    );
+  });
+});
+
+describe("isLanguageModelApi", () => {
+  it("accepts a function with both methods, as Chrome's class is, and a plain object with them", () => {
+    // Chrome's window.LanguageModel is a class: a function with static methods.
+    const LanguageModel = Object.assign(() => undefined, { availability: vi.fn(), create: vi.fn() });
+    expect(isLanguageModelApi(LanguageModel)).toBe(true);
+    expect(isLanguageModelApi({ availability: vi.fn(), create: vi.fn() })).toBe(true);
+  });
+
+  it("refuses anything else", () => {
+    expect(isLanguageModelApi(undefined)).toBe(false);
+    expect(isLanguageModelApi(null)).toBe(false);
+    expect(isLanguageModelApi("LanguageModel")).toBe(false);
+    expect(isLanguageModelApi({ availability: vi.fn() })).toBe(false);
+    expect(isLanguageModelApi({ availability: vi.fn(), create: "x" })).toBe(false);
   });
 });
 

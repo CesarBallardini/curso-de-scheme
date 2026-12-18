@@ -152,6 +152,8 @@ describe("ids", () => {
 describe("countTests and countForms", () => {
   it("count the top-level probar forms", () => {
     expect(countTests('(probar "a" 1 1) (define x 1) (probar-aprox "b" 1 1 0) (probar-error "c" (car 1))')).toBe(3);
+    // Neither atoms, nor a quoted form, nor a list whose head is not a symbol.
+    expect(countTests(`probar 42 "probar" '(probar "x" 1 1) ((probar "y" 1 1))`)).toBe(0);
   });
 
   it("count top-level forms, or null when the text does not read", () => {
