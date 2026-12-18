@@ -902,6 +902,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "8.4 Un álgebra relacional",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-4",
+                items: [
+                  {
+                    text: "Práctica 8.4",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-4",
+                  },
+                  {
+                    text: "Soluciones 8.4",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-4",
+                  },
+                ],
+              },
             ],
           },
         ],
