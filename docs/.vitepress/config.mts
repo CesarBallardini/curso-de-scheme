@@ -888,6 +888,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "8.3 Consultas que devuelven consultas",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-3",
+                items: [
+                  {
+                    text: "Práctica 8.3",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-3",
+                  },
+                  {
+                    text: "Soluciones 8.3",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-3",
+                  },
+                ],
+              },
             ],
           },
         ],

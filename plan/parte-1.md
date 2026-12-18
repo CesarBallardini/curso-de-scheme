@@ -9,8 +9,8 @@ La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
-documentos (`a3e6c2a`); `tests/` refleja a `src/` en `refactor/arbol-de-pruebas`. Sigue la 8.3
-«Consultas que devuelven consultas» en `feat/seccion-8-3`.
+documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3, escrita y verificada en
+`feat/seccion-8-3`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -232,7 +232,7 @@ cruzan dos listas reciben la base. Verificar tarda a lo sumo 1,2 s por evaluaci�
 R5RS. `make check` y `make bdd` pasan. Los valores por omisión, en «Decisiones pendientes de
 confirmar», Capítulo 8, sección 8.1.
 
-**Hecho (17/12/2026), a la espera del commit: la 8.2** «Consultas con orden superior», la
+**Hecho (17/12/2026, `eb092d7`): la 8.2** «Consultas con orden superior», la
 segunda etapa, en `feat/seccion-8-2`, notas `.progreso/seccion-8-2.md` (`Done`): 1 ejemplo
 (`8-2-consultas`: las consultas de la 8.1 reescritas con orden superior, con el mismo nombre y los
 mismos argumentos, y cinco nuevas), 3 ejercicios (1 ★, 8-2-01, y 2 de práctica), 7 alternativas,
@@ -245,10 +245,23 @@ de texto. Verificar tarda a lo sumo 1,4 s por evaluación. Sin desvíos de R5RS.
 de `make bdd`). Los valores por omisión, en «Decisiones pendientes de confirmar», Capítulo 8,
 sección 8.2.
 
-**Siguiente, después del commit de la 8.2:** el resto del capítulo 8, «Una base de datos», sección por
-sección (8.1 a 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
-`.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`; la
-8.1, «Los registros y la base», escribe también la portada del capítulo. Luego su cierre y los
+**Hecho (18/12/2026), a la espera del commit: la 8.3** «Consultas que devuelven consultas», la
+tercera etapa, en `feat/seccion-8-3`, notas `.progreso/seccion-8-3.md` (`Done`): 1 ejemplo
+(`8-3-fabricas-de-consultas`: las fábricas de criterios `del-genero`, `con-autor`,
+`publicado-antes-de` (estricto) y `del-socio`, el combinador `o-bien` y una tubería armada con
+`seccion-izquierda` y `componer`), 4 ejercicios (1 ★, 8-3-01, y 3 de práctica), 6 alternativas, un
+Mermaid de la tubería. Fija `(seleccion criterio)`, `(proyeccion selector)`, `(y-tambien c1 c2)`,
+`(todos-los-criterios criterios)` (la lista vacía acepta todo) y `(consulta registros-de criterio
+selector resumen)`, que devuelve la función de la base al resultado. Cumple las promesas de 8.1,
+8.2, soluciones-8-2 (`filtraPlanilla`, como `alumnos-con-condicion`, en un bloque de texto) y
+soluciones-5-5. Verificar tarda a lo sumo 1,2 s por evaluación. Sin desvíos de R5RS. `make bdd`
+pasa (35 escenarios); `make check` completo no se corrió (lo corre el autor). Los valores por
+omisión, en «Decisiones pendientes de confirmar», Capítulo 8, sección 8.3.
+
+**Siguiente, después del commit de la 8.3:** la 8.4, «Un álgebra relacional», en
+`feat/seccion-8-4`, y después el resto del capítulo 8, «Una base de datos», sección por sección
+(hasta la 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
+`.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`. Luego su cierre y los
 capítulos 9 y 10.
 
 ## Marco
@@ -1442,3 +1455,21 @@ cuyos catálogos ya se cerraron, están solo aquí.
     (total mayor que el máximo) y `filtraPlanilla` (ítem d, que es de la 8.3);
   - 8-2-03: las horas son minutos desde el comienzo del viaje; `paso-por?` mira solo orígenes y
     destinos de vuelos; `nombres-que-cumplen-todos` con la lista vacía de criterios da todos.
+- **Capítulo 8, sección 8.3** (18/12/2026):
+  - `consulta` recibe cuatro funciones en el orden de la tubería, `(consulta registros-de criterio
+    selector resumen)`, con `registros-de` igual a `base-libros`, `base-socios` o `base-prestamos`:
+    el catálogo nombraba tres (criterio, selector y resumen), y la cuarta hace falta para que la
+    función que devuelve reciba la base, como dice la fila; para no resumir, el resumen es
+    `(lambda (valores) valores)` (la identidad es de la 5.7, que el capítulo no supone);
+  - el ejemplo define las fábricas `del-genero`, `con-autor`, `publicado-antes-de` (estricto) y
+    `del-socio`, y el combinador `o-bien`, y arma la tubería con `seccion-izquierda` y `componer`;
+    no define `seleccion`, `proyeccion`, `y-tambien`, `todos-los-criterios` ni `consulta`, que son
+    el ★ (la fila del catálogo ponía `y-tambien`, `seleccion` y `proyeccion` en el ejemplo);
+  - la promesa de `filtraPlanilla` (ítem d del parcial de 2022) se cumple en el texto, con un bloque
+    sin ejecutar, `alumnos-con-condicion`, nombrada por su valor;
+  - 8-3-02: el texto de un artículo es una lista de símbolos; «palabras en común» cuenta palabras
+    distintas; `con-la-palabra` usa `memq` (un valor verdadero que no es `#t`);
+  - 8-3-03: un obstáculo devuelve el tiro que sigue o el símbolo `detenido`, y el hoyo superado deja
+    el tiro `(0 0 0)`; un palo recibe al jugador entero; los números son propios; `palos-utiles` y
+    `palo-mas-util` reciben la bolsa de palos (el parcial usa una lista global); las apuestas del
+    parcial no entran (son un ranking, de la 8.5).
