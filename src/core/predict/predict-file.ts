@@ -104,6 +104,10 @@ export const PREDICT_SECTIONS = ["contexto", "predecir", "clasificar", "escribir
 export type PredictSectionName = (typeof PREDICT_SECTIONS)[number];
 
 export const PREDICT_MARKER = /^;;;\s*(contexto|predecir|clasificar|escribir)\s*$/;
+
+function isPredictSectionName(name: string | undefined): name is PredictSectionName {
+  return PREDICT_SECTIONS.some((section) => section === name);
+}
 const ARROW = /^⇒\s*(.*)$/;
 const OPCIONES = /^opciones:\s*(.*)$/;
 const PEDIDO = /^\?\s*(.*)$/;
@@ -156,8 +160,8 @@ export function parsePredictSections(
   const sections: Section[] = [];
   for (let index = first; index < lines.length; index++) {
     const line = lines[index] ?? "";
-    const name = PREDICT_MARKER.exec(line)?.[1] as PredictSectionName | undefined;
-    if (name !== undefined) {
+    const name = PREDICT_MARKER.exec(line)?.[1];
+    if (isPredictSectionName(name)) {
       sections.push({ name, start: index + 2, body: [] });
     } else if (line.startsWith(";;;")) {
       throw new PredictFormatError(

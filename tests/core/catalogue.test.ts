@@ -65,6 +65,15 @@ describe("parseCatalogue", () => {
     });
     expect([...accountedSources(catalogue)].sort()).toEqual(["C311-a0-3", "FRBA-G1-E6", "TSPL-2.9"]);
   });
+  it("reads a row shorter than its header as empty cells, and skips an empty fuera cell", () => {
+    const text =
+      "| id | rol | título | fuentes | archivo | dif. |\n|---|---|---|---|---|---|\n| 1-1-01 | ★ |\n\n" +
+      "| fuente | motivo | destino |\n|---|---|---|\n|\n| `X-1` | otro tema |\n";
+    expect(parseCatalogue(text)).toEqual({
+      rows: [{ id: "1-1-01", rol: "★", titulo: "", fuentes: [], archivo: "", line: 3 }],
+      fuera: ["X-1"],
+    });
+  });
 });
 
 describe("inventories", () => {
@@ -103,6 +112,12 @@ describe("inventories", () => {
       { id: "L99-P01", chapter: 1 },
       { id: "L99-P54A", chapter: 4 },
     ]);
+  });
+  it("skips rows shorter than the column that places them", () => {
+    expect(parseInventory("| id | x | Ubicación |\n|---|---|---|\n| A-1 |\n| A-2 | x | I-3.1 |\n")).toEqual([
+      { id: "A-2", chapter: 3 },
+    ]);
+    expect(parseL99("| Problema | Sección |\n|---|---|\n| P01 |\n|\n")).toEqual([]);
   });
 });
 

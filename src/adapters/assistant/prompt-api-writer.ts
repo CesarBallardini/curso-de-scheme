@@ -19,6 +19,19 @@ export interface LanguageModelApi {
   availability(options: object): Promise<string>;
   create(options: object): Promise<PromptSession>;
 }
+/**
+ * Whether `value` looks like the Prompt API: Chrome's window.LanguageModel is
+ * a class with the static methods `availability` and `create`.
+ */
+export function isLanguageModelApi(value: unknown): value is LanguageModelApi {
+  if ((typeof value !== "object" && typeof value !== "function") || value === null) return false;
+  return (
+    "availability" in value &&
+    typeof value.availability === "function" &&
+    "create" in value &&
+    typeof value.create === "function"
+  );
+}
 
 export class PromptApiWriter implements AnswerWriter {
   readonly #api: LanguageModelApi | undefined;

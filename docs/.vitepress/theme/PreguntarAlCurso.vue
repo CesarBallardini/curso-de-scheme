@@ -3,6 +3,10 @@
 // dialog where questions are asked. The panel draws the exchanges; the use
 // cases, the search in a Web Worker and the browser's model come from
 // src/adapters/assistant/browser.ts, loaded the first time the panel opens.
+// The panel opens before that code loads, so that a failure to load it (a
+// chunk a new deploy replaced, a dropped network, a Worker the browser
+// refuses) shows its message instead of leaving the button dead; the next
+// click tries again.
 // The theme's Layout keeps this component across page changes, so the
 // conversation outlives navigation; sessionStorage keeps it across reloads.
 
@@ -11,6 +15,7 @@ import { nextTick, reactive, ref, toRaw } from "vue";
 import type { Location, Passage, Segment } from "../../../src/core/assistant/model.ts";
 import type { CourseAssistant } from "../../../src/adapters/assistant/browser.ts";
 import { ExchangeState } from "../../../src/adapters/assistant/exchange-state.ts";
+import { RetryingLoader } from "../../../src/adapters/assistant/retrying-loader.ts";
 
 const NAME = "Preguntar al curso";
 const NOT_COVERED = "El curso no parece tratar esta pregunta. Las secciones más cercanas son:";
@@ -23,12 +28,11 @@ const input = ref<HTMLInputElement | null>(null);
 const question = ref("");
 const status = ref<"cargando" | "listo" | "no-disponible">("cargando");
 const exchanges = ref<ExchangeState[]>([]);
-let assistant: CourseAssistant | null = null;
 
-async function open(): Promise<void> {
-  if (assistant === null) {
+const loader = new RetryingLoader<CourseAssistant>(
+  async () => {
     const { createCourseAssistant } = await import("../../../src/adapters/assistant/browser.ts");
-    assistant = createCourseAssistant(withBase("/"), {
+    const created = createCourseAssistant(withBase("/"), {
       onReady: () => {
         status.value = "listo";
       },
@@ -36,14 +40,33 @@ async function open(): Promise<void> {
         status.value = "no-disponible";
       },
     });
-    assistant.search.start();
-    exchanges.value = assistant.conversation.records.map((record) => reactive(ExchangeState.restored(record)));
-  }
+    created.search.start();
+    exchanges.value = created.conversation.records.map((record) => reactive(ExchangeState.restored(record)));
+    return created;
+  },
+  (error) => {
+    status.value = "no-disponible";
+    console.error(`${NAME}: no se pudo cargar el asistente.`, error);
+  },
+);
+
+/** The assistant, loaded now unless it already was; null when it could not be loaded. */
+function loaded(): Promise<CourseAssistant | null> {
+  // After a failed attempt the panel says so; a new attempt says it is loading again.
+  if (loader.value === null) status.value = "cargando";
+  return loader.load();
+}
+
+async function open(): Promise<void> {
   dialog.value?.showModal();
   input.value?.focus();
+  await loaded();
 }
 
 async function ask(): Promise<void> {
+  if (question.value.trim() === "") return;
+  // A question asked while the panel is still loading waits for it.
+  const assistant = await loaded();
   const text = question.value.trim();
   if (text === "" || assistant === null) return;
   question.value = "";
@@ -54,21 +77,22 @@ async function ask(): Promise<void> {
 }
 
 function remove(exchange: ExchangeState): void {
-  if (exchange.record !== null) assistant?.forgetQuestions.one(toRaw(exchange.record));
+  if (exchange.record !== null) loader.value?.forgetQuestions.one(toRaw(exchange.record));
   exchanges.value = exchanges.value.filter((e) => e !== exchange);
   input.value?.focus();
 }
 
 function clear(): void {
-  assistant?.forgetQuestions.all();
+  loader.value?.forgetQuestions.all();
   exchanges.value = [];
   input.value?.focus();
 }
 
 /** A click on the backdrop or on a link closes the panel; the link then does its navigation. */
 function clicked(event: MouseEvent): void {
-  const target = event.target as Element | null;
-  if (target === dialog.value || target?.closest("a") != null) dialog.value?.close();
+  const target = event.target instanceof Element ? event.target : null;
+  if (target === null) return;
+  if (target === dialog.value || target.closest("a") !== null) dialog.value?.close();
 }
 
 function link(location: Location): string {

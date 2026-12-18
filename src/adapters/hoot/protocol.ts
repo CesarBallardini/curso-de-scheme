@@ -2,6 +2,7 @@
 // character and its text: "v" a written value, "o" captured output, "e" an
 // error (the run stops there), "f" the end of one top-level form.
 
+import { isFields } from "../../core/guards.ts";
 import type { Evaluation, FormResult } from "../../core/results/evaluation.ts";
 
 const SEPARATOR = "\u001e";
@@ -33,7 +34,12 @@ export interface HootString {
   readonly reflector: { string_value(value: unknown): string };
 }
 
+function isHootString(value: unknown): value is HootString {
+  return isFields(value) && isFields(value.reflector) && typeof value.reflector.string_value === "function";
+}
+
 export function hootString(value: unknown): string {
   if (typeof value === "string") return value;
-  return (value as HootString).reflector.string_value(value);
+  if (isHootString(value)) return value.reflector.string_value(value);
+  throw new TypeError(`runner.wasm returned ${String(value)}, not a string`);
 }

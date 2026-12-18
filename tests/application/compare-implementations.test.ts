@@ -180,6 +180,22 @@ describe("compareImplementations", () => {
       "ejercicios/capitulo-01/1-1-02-tablas.scm": ["line 5: Racket: ;;; contexto: error: malo"],
     });
   });
+  it("stops the escribir rows at a context that fails in one implementation only", async () => {
+    const racket = scheme(undefined, (source) =>
+      source.startsWith("(define x 5)") ? { status: "error", forms: [], output: "", message: "malo" } : null,
+    );
+    const report = await run(
+      {
+        "plan/desvios-r5rs.md": REGISTRY(""),
+        "ejercicios/capitulo-01/1-1-02-escribir.scm":
+          "; fuentes: X\n;;; contexto\n(define x 5)\n;;; escribir\n; ? Seis.\n(+ x 1)\n; ? Siete.\n(+ x 2)\n",
+      },
+      { hoot: scheme(), racket },
+    );
+    expect(problems(report)).toEqual({
+      "ejercicios/capitulo-01/1-1-02-escribir.scm": ["line 6: Racket: ;;; contexto: error: malo"],
+    });
+  });
 
   it("reports a file that does not read", async () => {
     const report = await run(

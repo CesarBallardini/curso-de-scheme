@@ -162,6 +162,20 @@ Then("los resultados están en el orden de la barra lateral", async (world: Play
 
 // The assistant.
 
+/** The chunk the panel imports on its first opening (src/adapters/assistant/browser.ts), as Vite names it. */
+const ASSISTANT_CHUNK = /\/assets\/chunks\/browser\.[\w-]+\.js$/;
+
+Given("que el navegador no puede descargar el código del asistente", async (world: PlaywrightWorld) => {
+  // As when a new deploy has replaced the chunk the page asks for, or the network drops.
+  await world.page.route(ASSISTANT_CHUNK, (route) => route.abort());
+});
+
+Then("el panel dice {string}", async (world: PlaywrightWorld, text: string) => {
+  const panel = world.page.getByRole("dialog", { name: "Preguntar al curso" });
+  await expect.poll(() => panel.isVisible()).toBe(true);
+  await expect.poll(() => panel.getByRole("status").innerText()).toBe(text);
+});
+
 When("se pregunta al curso {string}", async (world: PlaywrightWorld, question: string) => {
   await world.page.getByRole("button", { name: "Preguntar al curso", exact: true }).click();
   await world.page.locator("#asistente-pregunta").fill(question);

@@ -195,8 +195,10 @@ asistente-evaluar: ## Score the assistant's search on a blind set, without and w
 
 ## --- Reference books (libros/README.md) ------------------------------------
 
-libros: libro-maclennan libro-simply-scheme libro-tspl4 libro-htdp libro-little-schemer libro-concrete-abstractions libro-articulos libro-sicp libro-drawing-programs libro-michaelson libro-felleisen-flatt-pllc \
-        libro-rojas-lambda libro-barendregt-barendsen libro-call-by-need libro-tapl libro-tapl-5-2-scan libro-plai ## Regenerate the Markdown versions of the reference books
+# On one line with its ## description, so that make help lists it.
+BOOKS := libro-maclennan libro-simply-scheme libro-tspl4 libro-htdp libro-little-schemer libro-concrete-abstractions libro-articulos libro-sicp libro-drawing-programs libro-michaelson libro-felleisen-flatt-pllc \
+         libro-rojas-lambda libro-barendregt-barendsen libro-call-by-need libro-tapl libro-tapl-5-2-scan libro-plai
+libros: $(BOOKS) ## Regenerate the Markdown versions of every reference book below
 
 MACLENNAN_DJVU := Functional Programming/Functional programming  practice and theory (Bruce J MacLennan) (z-library.sk, 1lib.sk, z-lib.sk).djvu
 

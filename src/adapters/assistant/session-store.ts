@@ -21,7 +21,7 @@ export class SessionStore implements ConversationStore {
   load(): readonly unknown[] {
     try {
       const stored: unknown = JSON.parse(this.#storage().getItem(CONVERSATION_KEY) ?? "[]");
-      return Array.isArray(stored) ? (stored as unknown[]) : [];
+      return Array.isArray(stored) ? stored : [];
     } catch {
       return [];
     }

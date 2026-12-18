@@ -18,3 +18,9 @@ Característica: Preguntar al curso
     Cuando se pregunta al curso "¿Cómo se dibuja la lista vacía?"
     Entonces la respuesta escrita dice "Se dibuja con ⏚"
     Y la cita "[1]" enlaza el fragmento 1 de la respuesta
+
+  Escenario: Si el código del asistente no se puede descargar, el panel lo dice
+    Dado que el navegador no puede descargar el código del asistente
+    Y que se abre la página del sitio ""
+    Cuando se presiona el botón "Preguntar al curso"
+    Entonces el panel dice "No se pudo cargar el curso. Recargar la página puede resolverlo."

@@ -18,6 +18,7 @@ interface Env {
 
 export async function courseSections(site: SiteConfig): Promise<Section[]> {
   const md = await createMarkdownRenderer(site.srcDir, site.markdown, site.site.base, site.logger);
+  // VitePress types the theme's configuration as any.
   const sidebar = (site.site.themeConfig as { sidebar?: SidebarConfig }).sidebar ?? [];
   const place = placeOf(sidebarOrder(sidebar));
   const pages = [...site.pages].sort().sort((a, b) => place(servedPage(a)) - place(servedPage(b)));

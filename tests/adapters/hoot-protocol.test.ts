@@ -41,14 +41,24 @@ describe("hootString", () => {
     const mutable = { reflector: { string_value: (value: unknown) => (value === mutable ? "y" : "") } };
     expect(hootString(mutable)).toBe("y");
   });
+
+  it("refuses anything else", () => {
+    expect(() => hootString(7)).toThrow("runner.wasm returned 7, not a string");
+    expect(() => hootString({ reflector: {} })).toThrow(TypeError);
+  });
 });
 
 describe("evaluateReflect", () => {
   it("runs the script with its own exports and require", () => {
     const require = vi.fn(() => "fs");
-    const module = evaluateReflect("exports.Scheme = { kind: require('fs') };", require);
-    expect(module.Scheme).toEqual({ kind: "fs" });
+    const module = evaluateReflect("exports.Scheme = { kind: require('fs'), load_main() {} };", require);
+    expect(module.Scheme).toMatchObject({ kind: "fs" });
     expect(require).toHaveBeenCalledWith("fs");
+  });
+
+  it("accepts a class with a static load_main, and refuses a script that defines no Scheme", () => {
+    expect(typeof evaluateReflect("exports.Scheme = class { static load_main() {} };").Scheme).toBe("function");
+    expect(() => evaluateReflect("exports.Otro = 1;")).toThrow("reflect.js did not define Scheme.load_main");
   });
 });
 
@@ -128,5 +138,17 @@ describe("workerHandler", () => {
         { type: "fatal", message: "texto" },
       ]),
     );
+  });
+  it("reports a runner.wasm that does not return its two procedures as fatal", async () => {
+    const posted: FromWorker[] = [];
+    const handle = workerHandler(
+      () => Promise.resolve({ Scheme: { load_main: () => Promise.resolve([1]) } }),
+      (m) => posted.push(m),
+    );
+    handle({ type: "init", location: "/hoot", prelude: "" });
+    await settle();
+    expect(posted).toEqual([
+      { type: "fatal", message: "runner.wasm did not return its two procedures, run and the prelude's loader" },
+    ]);
   });
 });

@@ -3,6 +3,7 @@
 // (tools/assistant/README.md) and stored with a hash of the section they were
 // written for. The index carries them as one more field of each chunk.
 
+import { isArrayOf, isFields, isRecordOf, isString } from "../guards.ts";
 import type { AssistantIndex, Chunk, Location } from "./model.ts";
 import { KEYWORD_SEPARATOR } from "./ranking.ts";
 import { pack, sectionChunks, sectionText, type Section } from "./sections.ts";
@@ -136,17 +137,22 @@ export function normalizeEntries(items: readonly string[], limit: number): strin
   return out.slice(0, limit);
 }
 
-function strings(value: unknown): string[] | null {
-  return Array.isArray(value) && value.every((item) => typeof item === "string") ? value : null;
-}
-
 /** An agent's entry if it has the expected shape: lists of strings under "words" and "questions". */
 export function asAnswer(value: unknown): AgentAnswer | null {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
-  const { words, questions } = value as Record<string, unknown>;
-  const w = strings(words);
-  const q = strings(questions);
-  return w === null || q === null ? null : { words: w, questions: q };
+  if (!isFields(value)) return null;
+  const { words, questions } = value;
+  return isArrayOf(words, isString) && isArrayOf(questions, isString) ? { words, questions } : null;
+}
+
+function isKeywordEntry(value: unknown): value is KeywordEntry {
+  return (
+    isFields(value) && isString(value.hash) && isArrayOf(value.words, isString) && isArrayOf(value.questions, isString)
+  );
+}
+
+/** tools/assistant/keywords.json as read from disk: refused, with null, unless every entry has its fields. */
+export function asKeywordsFile(value: unknown): KeywordsFile | null {
+  return isFields(value) && isRecordOf(value.sections, isKeywordEntry) ? { sections: value.sections } : null;
 }
 
 export interface AnswerFile {
@@ -184,7 +190,7 @@ export function mergeAnswers(
       problems.push(`${file.name}: not valid JSON (${String(error)})`);
       continue;
     }
-    if (typeof entries !== "object" || entries === null || Array.isArray(entries)) {
+    if (!isFields(entries)) {
       problems.push(`${file.name}: not a JSON object`);
       continue;
     }

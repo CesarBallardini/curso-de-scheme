@@ -34,9 +34,9 @@ export default defineConfig({
       ],
       reporter: ["text", "html", "lcov"],
       reportsDirectory: "coverage",
-      // Measured 2026-12-01: 99.1 % statements, 89.3 % branches, 99.6 %
-      // functions, 99.9 % lines. Set slightly below, so a drop is noticed.
-      thresholds: { statements: 98, branches: 88, functions: 98, lines: 99 },
+      // Measured 2026-12-18: 99.42 % statements, 93.96 % branches, 99.86 %
+      // functions, 99.87 % lines. Set slightly below, so a drop is noticed.
+      thresholds: { statements: 99, branches: 93, functions: 99, lines: 99.5 },
     },
   },
 });

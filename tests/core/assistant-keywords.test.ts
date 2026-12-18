@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   asAnswer,
+  asKeywordsFile,
   assistantIndex,
   blindSet,
   HOME_LABEL,
@@ -137,6 +138,16 @@ describe("the agents' answers", () => {
     expect(asAnswer([])).toBeNull();
     expect(asAnswer(null)).toBeNull();
     expect(asAnswer("a")).toBeNull();
+  });
+  it("reads a keywords file only when every entry has its hash, words and questions", () => {
+    const entry = { hash: "00ff", words: ["lista"], questions: ["¿qué es?"] };
+    expect(asKeywordsFile({ sections: { "a/#b": entry } })).toEqual({ sections: { "a/#b": entry } });
+    expect(asKeywordsFile({ sections: {} })).toEqual({ sections: {} });
+    expect(asKeywordsFile({ sections: { "a/#b": { ...entry, hash: 1 } } })).toBeNull();
+    expect(asKeywordsFile({ sections: { "a/#b": { ...entry, words: "lista" } } })).toBeNull();
+    expect(asKeywordsFile({ sections: [] })).toBeNull();
+    expect(asKeywordsFile({})).toBeNull();
+    expect(asKeywordsFile(null)).toBeNull();
   });
 
   it("merges the answers for the sections each file lists, and reports the rest", () => {

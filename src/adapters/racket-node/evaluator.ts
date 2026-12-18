@@ -9,7 +9,8 @@ import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
-import type { Evaluation } from "../../core/results/evaluation.ts";
+import { isArrayOf, isFields, isString } from "../../core/guards.ts";
+import type { Evaluation, FormResult } from "../../core/results/evaluation.ts";
 import type { Closable, EvaluateOptions, SchemeEvaluator, Stoppable } from "../../ports/scheme-evaluator.ts";
 
 export interface RacketNodeOptions {
@@ -91,7 +92,15 @@ class RacketNodeEvaluator implements SchemeEvaluator, Stoppable, Closable {
       // A dead process: its "exit" or "error" event settles the request.
     });
     createInterface({ input: child.stdout }).on("line", (line) => {
-      if (this.child === child) this.finish(reply(line, this.current?.request.timeoutMs ?? 0));
+      if (this.child !== child) return;
+      const evaluation = parseReply(line, this.current?.request.timeoutMs ?? 0);
+      if (evaluation !== null) {
+        this.finish(evaluation);
+        return;
+      }
+      // A line that is not a reply: the runner is out of step with its requests.
+      this.kill();
+      this.finish({ status: "interrupted", reason: "unavailable", detail: `racket/runner.rkt replied: ${line}` });
     });
     child.on("error", (error) => {
       if (this.child !== child) return;
@@ -135,10 +144,29 @@ function timeout(timeoutMs: number): Interruption {
   return { status: "interrupted", reason: "timeout", detail: `${String(timeoutMs / 1000)} s` };
 }
 
-/** The runner's reply, with the detail of a timeout filled in as Hoot's adapter does. */
-function reply(line: string, timeoutMs: number): Evaluation {
-  const evaluation = JSON.parse(line) as Evaluation;
-  return evaluation.status === "interrupted" ? timeout(timeoutMs) : evaluation;
+function isFormResult(value: unknown): value is FormResult {
+  return isFields(value) && isArrayOf(value.values, isString) && isString(value.output);
+}
+
+/**
+ * The runner's reply line, with the detail of a timeout filled in as Hoot's
+ * adapter does; null when the line is not a reply of the shape the runner's
+ * header gives.
+ */
+export function parseReply(line: string, timeoutMs: number): Evaluation | null {
+  let value: unknown;
+  try {
+    value = JSON.parse(line);
+  } catch {
+    return null;
+  }
+  if (!isFields(value)) return null;
+  if (value.status === "interrupted") return timeout(timeoutMs);
+  const { status, forms, output, message } = value;
+  if (!isArrayOf(forms, isFormResult)) return null;
+  if (status === "ok") return { status, forms };
+  if (status === "error" && isString(output) && isString(message)) return { status, forms, output, message };
+  return null;
 }
 
 export function createRacketNodeEvaluator(options: RacketNodeOptions = {}): SchemeEvaluator & Stoppable & Closable {

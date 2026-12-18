@@ -5,7 +5,7 @@
 import { AskQuestion, ForgetQuestions } from "../../application/ask-question.ts";
 import { Conversation } from "../../core/assistant/conversation.ts";
 import type { FromSearchWorker } from "./protocol.ts";
-import { PromptApiWriter, type LanguageModelApi } from "./prompt-api-writer.ts";
+import { isLanguageModelApi, PromptApiWriter } from "./prompt-api-writer.ts";
 import { SessionStore } from "./session-store.ts";
 import { WorkerSearch, type SearchChannel, type SearchStatus } from "./worker-search.ts";
 
@@ -43,7 +43,8 @@ export function createCourseAssistant(base: string, status: SearchStatus): Cours
   const store = new SessionStore(() => window.sessionStorage);
   const conversation = new Conversation(store.load());
   // window.LanguageModel exists only in a browser that ships the Prompt API.
-  const writer = new PromptApiWriter((window as { LanguageModel?: LanguageModelApi }).LanguageModel);
+  const api: unknown = "LanguageModel" in window ? window.LanguageModel : undefined;
+  const writer = new PromptApiWriter(isLanguageModelApi(api) ? api : undefined);
   return {
     conversation,
     search,

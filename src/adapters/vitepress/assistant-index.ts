@@ -6,15 +6,23 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { VitePlugin } from "./vite-plugin.ts";
 import type { SiteConfig } from "vitepress";
-import { assistantIndex, type KeywordsFile } from "../../core/assistant/keywords.ts";
+import { asKeywordsFile, assistantIndex, type KeywordsFile } from "../../core/assistant/keywords.ts";
 import { courseSections } from "./course-sections.ts";
 
 export const INDEX_PATH = "asistente/indice.json";
 export const KEYWORDS_PATH = "tools/assistant/keywords.json";
 
+/** A keywords file; one of another shape is an error, not an index without keywords. */
+export function readKeywordsFile(path: string): KeywordsFile {
+  const file = asKeywordsFile(JSON.parse(readFileSync(path, "utf8")));
+  if (file === null)
+    throw new Error(`${path}: not a keywords file: { "sections": { <location>: { hash, words, questions } } }`);
+  return file;
+}
+
 export function readKeywords(root: string): KeywordsFile {
   const path = join(root, KEYWORDS_PATH);
-  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as KeywordsFile) : { sections: {} };
+  return existsSync(path) ? readKeywordsFile(path) : { sections: {} };
 }
 
 async function indexJson(site: SiteConfig, root: string): Promise<{ json: string; chunks: number; outdated: number }> {
