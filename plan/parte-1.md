@@ -4,18 +4,17 @@
 
 **Para seguir (desde el 21/12/2026), en este orden:**
 
-1. **La 8.5, en `feat/seccion-8-5`**, escrita y verificada (notas `.progreso/seccion-8-5.md`,
-   `Done`): falta el commit, el push, el pull request y la fusión.
-2. **Tercera pasada de pruebas, tipos y documentos** (pedido del autor, 21/12/2026, durante la
-   8.5), en su rama `chore/pruebas-tipos-y-docs-3`, que el autor crea desde `main` ya con la 8.5.
-   El coordinador lanza un agente con `.progreso/pedido-pruebas-tipos-y-docs-3.md` (notas
-   `.progreso/pruebas-tipos-y-docs-3.md`).
-3. **La 8.6, «La pregunta sobre una lista infinita»** (ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-6`, con
-   `.progreso/pedido-seccion.md` (notas `.progreso/seccion-8-6.md`). Usa los nombres que fija la
-   8.5: `agrupados-por`, `resumen-por-grupo`, `conteo-por`, `ranking-de-socios`,
-   `libros-nunca-prestados`, `vencidos`, `informe-del-mes`. Después las optativas 8.7 y 8.8, el
-   cierre del capítulo 8, y los capítulos 9 y 10.
+1. **Tercera pasada de pruebas, tipos y documentos**, en `chore/pruebas-tipos-y-docs-3` (notas
+   `.progreso/pruebas-tipos-y-docs-3.md`, `Done`), con la fila de la Parte IV de la portada y sus
+   ideas en `plan/README.md` (pedido del autor, 21/12/2026): falta el commit, el push, el pull
+   request y la fusión.
+2. **La 8.6, «La pregunta sobre una lista infinita»** (ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-6`, que el autor crea
+   desde `main` ya con la tercera pasada, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-8-6.md`). Usa los nombres que fija la 8.5: `agrupados-por`,
+   `resumen-por-grupo`, `conteo-por`, `ranking-de-socios`, `libros-nunca-prestados`, `vencidos`,
+   `informe-del-mes`. Después las optativas 8.7 y 8.8, el cierre del capítulo 8, y los capítulos 9
+   y 10.
 
 **Estado al 21/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
@@ -25,8 +24,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
-(`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`). La 8.5, escrita y verificada
-en `feat/seccion-8-5`, a la espera del commit.
+(`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`).
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por

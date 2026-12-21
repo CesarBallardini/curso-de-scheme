@@ -121,6 +121,13 @@ describe("the exercise directives", () => {
     expect(decode(titled, "codigo")).toEqual(["(define (doble n) (+ n n))\n"]);
   });
 
+  it("a directive nested in one of the same name closes with its own argument", () => {
+    const html = render(":::: solucion 1-5-01 con-suma\n::: solucion 1-5-01 otra\n:::\n::::\n");
+    expect(html.indexOf('id="solucion-1-5-01-con-suma"')).toBeLessThan(html.indexOf('id="solucion-1-5-01-otra"'));
+    // The inner block closes first: its editor comes first.
+    expect(decode(html, "codigo")).toEqual(["(define (doble n) (- (* 3 n) n))\n", "(define (doble n) (+ n n))\n"]);
+  });
+
   it.each([
     [
       "::: solucion 1-5-01 nada\n:::\n",

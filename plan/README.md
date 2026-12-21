@@ -41,7 +41,7 @@ Otros documentos de esta carpeta:
   fuentes a un ítem del curso, con su rol (ejemplo en el texto, ★ o práctica). `make catalogo`
   comprueba que no falte ninguno.
 
-## Estado (20/12/2026)
+## Estado (21/12/2026)
 
 - **Decidido:**
   - **Entorno de ejecución:** Guile Hoot 0.9.0.
@@ -58,7 +58,7 @@ Otros documentos de esta carpeta:
 - **Escrito:** los capítulos 1 a 7 de la Parte I, cerrados, cada uno con su catálogo
   (`catalogo-parte-1/capitulo-01.md` a `capitulo-07.md`); el 7 es el primero de los proyectos.
   Los capítulos 8 a 10, los otros tres proyectos, están planificados (`borrador-capitulo-08.md` a
-  `-10.md`) y se escriben una sección a la vez (del 8 están escritas la 8.1 a la 8.4); lo que
+  `-10.md`) y se escriben una sección a la vez (del 8 están escritas la 8.1 a la 8.5); lo que
   sigue está en «Próximo paso» de [parte-1.md](parte-1.md).
 
 ## Hilo conductor
@@ -125,11 +125,15 @@ Ideas generales, por capítulo de SICP:
 Ideas generales:
 
 - **Estilo de paso de continuaciones (CPS)**: transformar a mano funciones recursivas a CPS; la
-  continuación como "el resto del cálculo"; CPS y recursión de cola.
+  continuación como "el resto del cálculo"; CPS y recursión de cola. Los colectores de *The Little
+  Schemer* (cap. 8) como primer paso.
 - **`call/cc`**: salidas tempranas, generadores, corrutinas (Fixnum Days cap. 13, *Jumps*), motores
   (cap. 15, *Engines*). `dynamic-wind`.
 - **No determinismo**: el operador `amb` con `call/cc` (Fixnum Days cap. 14) y el evaluador `amb` de
-  SICP 4.3; acertijos lógicos con vuelta atrás.
+  SICP 4.3; búsqueda con vuelta atrás: acertijos lógicos, las ocho reinas.
+- **Lógica proposicional**: un resolvedor SAT con vuelta atrás y continuaciones de éxito y de
+  fracaso, que retoma la búsqueda por fuerza bruta de 5-9-23 (`satisfacible?`), y el algoritmo de
+  Wang para decidir fórmulas (MacLennan).
 - **Un ejemplo de Prolog**: un intérprete pequeño de cláusulas de Horn en Scheme, con unificación
   (MacLennan 5.10) y vuelta atrás con continuaciones de éxito y de fracaso; el sistema de consultas
   de SICP 4.4 queda como contraste. Se conecta con el curso de Prolog. **Dos versiones** (decisión
@@ -150,6 +154,8 @@ Ideas generales:
   Hoot; Racket lo lee con una tabla de lectura (`#p`), para que `make racket` compare. La otra
   opción probada, agregar `read-hash-extend` a la copia de Hoot, solo hace falta si los
   estudiantes escriben sus propias macros de lectura.
+- **Máquinas abstractas** (Felleisen y Flatt): CC, SCC, CK y CEK; la continuación como pila de
+  marcos, `call/cc` en la CEK y excepciones con manejadores (la máquina CCH).
 - **Trampolines**: recursión de cola en un anfitrión que no la tiene; un intérprete trampolinado;
   relación con CPS.
 - El entorno de ejecución del sitio tiene que soportar `call/cc` reentrante: es un criterio de la

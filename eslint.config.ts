@@ -59,6 +59,13 @@ export default defineConfig(
       "@typescript-eslint/consistent-type-exports": "error",
       "@typescript-eslint/no-import-type-side-effects": "error",
       "@typescript-eslint/no-useless-default-assignment": "error",
+      // Turned on 2026-12-21 with no finding, or one fix in the tests.
+      "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/default-param-last": "error",
+      "@typescript-eslint/no-loop-func": "error",
+      eqeqeq: "error",
+      "no-implicit-coercion": "error",
+      "no-param-reassign": "error",
     },
   },
   {
@@ -80,6 +87,8 @@ export default defineConfig(
       "vue/no-unused-properties": "error",
       "vue/no-unused-refs": "error",
       "vue/prefer-use-template-ref": "error",
+      "vue/no-undef-properties": "error",
+      "vue/no-unused-emit-declarations": "error",
     },
   },
   {
