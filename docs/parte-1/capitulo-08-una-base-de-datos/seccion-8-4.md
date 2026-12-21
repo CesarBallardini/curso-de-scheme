@@ -3,8 +3,8 @@ prev:
   text: "8.3 Consultas que devuelven consultas"
   link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-3
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "8.5 Resúmenes y agrupamientos"
+  link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-5
 ---
 
 # 8.4 Un álgebra relacional

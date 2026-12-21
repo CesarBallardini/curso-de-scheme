@@ -118,8 +118,8 @@ referencia de todos modos.
 - [8.4 Un álgebra relacional](./seccion-8-4.md): la biblioteca como tablas con esquema, y una
   función definida por extensión como una relación; seleccionar, proyectar, unir y reunir, cuatro
   operaciones que devuelven tablas; qué títulos se llevó cada socio, con dos reuniones.
-- 8.5 Resúmenes y agrupamientos (en preparación): agrupar con un plegado, contar por grupo, el
-  ranking con un desempate, y el informe del mes.
+- [8.5 Resúmenes y agrupamientos](./seccion-8-5.md): agrupar con un plegado en una tabla de pares,
+  contar, sumar y promediar por grupo, el ranking con un desempate fijado, y el informe del mes.
 - 8.6 La pregunta sobre una lista infinita (en preparación): un flujo de pedidos de préstamo que no
   se acaba, y qué consultas terminan sobre él.
 - 8.7 Preguntas en castellano (optativa, en preparación): patrones con comodines y acciones que
