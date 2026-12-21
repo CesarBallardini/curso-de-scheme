@@ -6,7 +6,7 @@ import { parseInventory, parseL99, partOneChapter } from "../../src/core/catalog
 import { parseTables, splitRow } from "../../src/core/catalog/markdown-table.ts";
 import { applyRules } from "../../src/core/checks/apply-rules.ts";
 import { PURITY_RULES } from "../../src/core/checks/purity-rules.ts";
-import { ExerciseFormatError, parseExerciseFile, splitSources } from "../../src/core/exercise/exercise-file.ts";
+import { parseExerciseFile, splitSources, type ExerciseFormatError } from "../../src/core/exercise/exercise-file.ts";
 import { exampleIdOf, exerciseIdOf, isExampleId, isExerciseId } from "../../src/core/exercise/ids.ts";
 import { codeBlocks, directiveUses } from "../../src/core/markdown/blocks.ts";
 

@@ -20,7 +20,7 @@ Haskell o en ML.
 | [I](./parte-1/) | Programación funcional pura: transparencia referencial, recursión, orden superior, datos como listas, evaluación diferida, cálculo lambda e inducción | En preparación |
 | II | Basada en *Simply Scheme* | Pendiente |
 | III | Basada en *Structure and Interpretation of Computer Programs* | Pendiente |
-| IV | Scheme avanzado: continuaciones, no determinismo, trampolines | Pendiente |
+| IV | Scheme avanzado: estilo de paso de continuaciones (CPS) y colectores; `call/cc`, con salidas tempranas, generadores, corrutinas y motores; búsqueda con vuelta atrás y no determinismo con `amb` (acertijos lógicos, las ocho reinas); un resolvedor SAT y el algoritmo de Wang para la lógica proposicional; un Prolog pequeño con unificación; las máquinas abstractas CK y CEK, con excepciones; trampolines | Pendiente |
 
 La Parte I ocupa **seis semanas**, un capítulo por semana, con una dedicación estimada de 10 a 12
 horas semanales. Usa solo Scheme R5RS y nada con efectos laterales: ningún programa imprime,
