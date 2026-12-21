@@ -209,11 +209,12 @@ primer intento usa lo que ya está escrito:
   (primeros n (filtrar-flujo (mascota-criterio m) juguetes)))
 ```
 
-Da bien los primeros tres, cinco o seis, pero «los primeros siete» no termina: a tango le gustan
-exactamente siete juguetes de la fábrica, los que pesan hasta 280 gramos, y `primeros`, el de la
-sección 6.3, pide la cola del séptimo antes de llamarse con `n` igual a 0. El filtro busca un octavo
-juguete de hasta 300 gramos, y no hay: el octavo pesa 320, y los que siguen, más. La recursión que
-pregunta primero por `n` no pide nada después del enésimo:
+Es una solución correcta, y **Verificar** la acepta: da bien los primeros tres, cinco o seis. Tiene
+un caso en el que no termina, «los primeros siete»: a tango le gustan exactamente siete juguetes de
+la fábrica, los que pesan hasta 280 gramos, y `primeros`, el de la sección 6.3, pide la cola del
+séptimo antes de llamarse con `n` igual a 0. El filtro busca un octavo juguete de hasta 300 gramos,
+y no hay: el octavo pesa 320, y los que siguen, más. La recursión que pregunta primero por `n` no
+pide nada después del enésimo, y termina también en ese caso:
 
 ::: solucion 8-6-03
 :::
@@ -221,12 +222,14 @@ pregunta primero por `n` no pide nada después del enésimo:
 **Las tablas.** La tabla de los siete juguetes compara la solución con la versión que usa `primeros`
 de la sección 6.3: la misma pregunta, con la misma respuesta, termina en una y no en la otra.
 
-**Ambigüedades.** «Sin buscar ninguno después del enésimo» solo se nota cuando hay justo `n`: con
-más, las dos versiones dan lo mismo, y con menos, ninguna termina.
+**Ambigüedades.** El enunciado no dice qué pasa cuando el flujo tiene justo `n` juguetes que le
+gustan a la mascota. Solo ahí las dos versiones se distinguen: con más, dan lo mismo, y con menos,
+ninguna termina.
 
-**Lo que Verificar no ve.** Que `mas-exigente` use `y-tambien`. Las pruebas comprueban que no busca
-uno de más con un flujo corto cuyo tercer elemento es un error: la versión con `primeros` falla esa
-prueba con el error, en lugar de no terminar.
+**Lo que Verificar no ve.** Que `mas-exigente` use `y-tambien`, y que `primeros-compatibles` no
+busque un juguete de más: las pruebas no tienen un flujo con justo `n` juguetes compatibles, así que
+la versión con `primeros` de la sección 6.3 las pasa. La tabla de los siete juguetes muestra la
+diferencia.
 
 **Otras soluciones.** `mas-exigente` con una `lambda` que pregunta los dos criterios;
 `tras-la-rutina` con recursión; y `primeros-compatibles` con otro `primeros`, `primeros-justos`, que

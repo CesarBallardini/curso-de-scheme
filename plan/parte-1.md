@@ -1586,8 +1586,9 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - 8-6-02 (FRBA-P2019 Thanos): pociones de una alquimista en lugar de gemas, y un cofre que es un
     flujo; el «chasquido» del parcial no entra;
   - 8-6-03 (FRBA-P2025 Perruna): mascotas con su criterio en el registro; «juego mutuo»,
-    «¿rutina exigente?» y «el mejor juguete» no entran; `primeros-compatibles` no busca uno de
-    más (con justo n compatibles termina; la versión con `primeros` de la 6.3 no, y una fila
-    `predecir` lo muestra);
+    «¿rutina exigente?» y «el mejor juguete» no entran; `primeros-compatibles` con `primeros` de
+    la 6.3 es correcta y pasa Verificar (decisión del autor, 21/12/2026: no se exige no buscar uno
+    de más, porque castigaba la herramienta del curso); la solución no busca uno de más, y una
+    fila `predecir` muestra que con justo n compatibles la versión con `primeros` no termina;
   - sin recuadro Haskell (el catálogo pone el único del capítulo en la 8.4) y sin diagramas; la
     página lleva unas 2600 palabras, unos 25 min de lectura con el ejemplo, como el plan.

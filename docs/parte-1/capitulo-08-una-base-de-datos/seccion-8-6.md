@@ -180,7 +180,8 @@ sea 0 y no vaya a usarla. Sobre un flujo de pedidos no importa: siempre hay un p
 flujo filtrado sí: `(primeros 2 (filtrar-flujo criterio pedidos))`, cuando solo dos pedidos cumplen
 el criterio, pide la cola del segundo, y el filtro busca un tercero que no existe. La consulta pide
 dos y tiene dos, pero no termina. La sección 6.3 mostró el mismo efecto con un elemento que da
-error, en `inversos`. El ejercicio 8-6-03 escribe una consulta que no busca uno de más.
+error, en `inversos`. La solución del ejercicio 8-6-03 muestra una consulta que no busca uno de
+más.
 
 ## La sexta etapa
 

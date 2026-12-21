@@ -69,8 +69,7 @@ es blando si `n` es par. Trae también tres tareas para una rutina, funciones de
   criterio nuevo; lo demás no cambia;
 - `tras-la-rutina`, la mascota después de hacer las tareas de una lista, en su orden;
 - `primeros-compatibles`, los primeros `n` juguetes de un flujo que le gustan a la mascota, en una
-  lista, sin buscar ninguno después del enésimo: si el flujo tiene justo `n` juguetes que le gustan,
-  la consulta termina igual.
+  lista.
 
 A tango le gustan los juguetes de hasta 300 gramos: los primeros tres de la fábrica son la soga de
 40 gramos, el disco de 80 y el peluche de 120, y en toda la fábrica hay siete. **Verificar** prueba

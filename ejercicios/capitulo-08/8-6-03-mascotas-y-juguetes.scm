@@ -142,9 +142,7 @@
   ...)
 
 ; D. primeros-compatibles: los primeros n juguetes de un flujo que le
-;    gustan a la mascota, en una lista, sin buscar ninguno después del
-;    enésimo: si el flujo tiene justo n juguetes que le gustan, la
-;    consulta termina igual.
+;    gustan a la mascota, en una lista.
 ;    (primeros-compatibles 3 (car mascotas-de-la-plaza) (fabrica-desde 1))
 ;    ; ⇒ ((soga 40 #f) (disco 80 #t) (peluche 120 #f))
 ; firma: natural mascota (flujo-de juguete) -> (lista-de juguete)
@@ -451,12 +449,6 @@
 ; A qué juguetes de la lista le dice que sí.
 (define (prueba-gustos m)
   (map (mascota-criterio m) (list pelota soga hueso peluche disco)))
-; Un flujo de dos juguetes y un error: una consulta que pide el tercero
-; calcula de más.
-(define prueba-corto
-  (cons (crea-juguete 'globo 10 #t)
-        (delay (cons (crea-juguete 'cubo 20 #f)
-                     (delay (car '()))))))
 (probar "A: le gusta: adelante" (prueba-vista (con-juguete disco (car mascotas-de-la-plaza))) '(tango 70 ((disco 150 #f) (pelota 120 #f))))
 (probar "A: no le gusta: la misma mascota" (prueba-vista (con-juguete hueso (car mascotas-de-la-plaza))) '(tango 70 ((pelota 120 #f))))
 (probar "A: la primera de luna" (prueba-vista (con-juguete peluche (cadr mascotas-de-la-plaza))) '(luna 40 ((peluche 90 #t))))
@@ -486,7 +478,6 @@
 (probar "D: simon, el primero blando y liviano" (primeros-compatibles 1 (caddr mascotas-del-refugio) (fabrica-desde 1)) '((disco 80 #t)))
 (probar "D: frida, el primero" (primeros-compatibles 1 (cadr mascotas-del-refugio) (fabrica-desde 1)) '((soga 40 #f)))
 (probar "D: cero juguetes" (primeros-compatibles 0 (car mascotas-de-la-plaza) (fabrica-desde 1)) '())
-(probar "D: no calcula de más" (car (primeros-compatibles 1 (cadr mascotas-de-la-plaza) prueba-corto)) '(globo 10 #t))
 ;;; contexto
 ; Los juguetes, las mascotas, la fábrica y la solución de este
 ; ejercicio.
