@@ -1,7 +1,9 @@
 // The contract every SchemeEvaluator + Stoppable adapter honours. The same
-// suite runs against the in-memory fake (fake.contract.test.ts, fast) and
-// against runner.wasm under Node (hoot-node.hoot.test.ts); the browser
-// adapter shares the worker evaluator and is covered by the BDD features.
+// suite runs against the in-memory fake (tests/support/mini-scheme.test.ts,
+// fast), against runner.wasm under Node
+// (tests/adapters/hoot-node/evaluator.hoot.test.ts) and against Racket
+// (tests/adapters/racket-node/evaluator.racket.test.ts); the browser adapter
+// shares the worker evaluator and is covered by the BDD features.
 
 import { afterAll, describe, expect, it } from "vitest";
 import type { SchemeEvaluator, Stoppable } from "../../src/ports/scheme-evaluator.ts";

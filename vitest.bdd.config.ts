@@ -19,6 +19,11 @@ export default defineConfig({
         port,
         screenshotDir: "tests/bdd/capturas",
         defaultTimeout: 30_000,
+        // Navigation has a limit of its own, 3 s by default, which a page
+        // with a large payload (a solutions page is over 300 KB, Mermaid and
+        // the full font load after it) can pass: page.goto and
+        // waitForLoadState in every step use this one.
+        navigationTimeout: 30_000,
       },
     }),
   ],

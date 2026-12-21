@@ -3,7 +3,7 @@
 // then the SVG, drawn again when the page switches between light and dark.
 
 import { useData } from "vitepress";
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref, useTemplateRef, watch } from "vue";
 
 const props = defineProps<{
   /** The diagram's source, URI-encoded (src/adapters/markdown-it/diagrams.ts). */
@@ -12,7 +12,7 @@ const props = defineProps<{
 
 const source = decodeURIComponent(props.codigo);
 const { isDark } = useData();
-const host = ref<HTMLElement | null>(null);
+const host = useTemplateRef<HTMLElement>("host");
 const drawn = ref(false);
 const failure = ref("");
 

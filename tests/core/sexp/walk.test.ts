@@ -70,6 +70,20 @@ describe("walkCode", () => {
     expect(references("(case x ((a b) 1) (else y))")).toEqual(["case", "x", "y"]);
   });
 
+  // A student's code may be malformed: the walker skips the parts that have
+  // the wrong shape instead of failing, and the evaluator reports the error.
+  it.each([
+    ["(let)", ["let"]],
+    ["(let (y) 1)", ["let"]],
+    ["(do i)", ["do"]],
+    ["(do (x) y)", ["do"]],
+    ["(case)", ["case"]],
+    ["(case x y)", ["case", "x"]],
+  ])("skips the malformed parts of %s", (source, expected) => {
+    expect(visits(source).filter((v) => v.startsWith("binding:"))).toEqual([]);
+    expect(references(source)).toEqual(expected);
+  });
+
   it("skips macro definitions and binds their names", () => {
     const source = "(define-syntax mio (syntax-rules () ((_ a) (set! a 1))))";
     expect(references(source)).toEqual(["define-syntax"]);

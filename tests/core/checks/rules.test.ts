@@ -49,6 +49,7 @@ describe("the purity rules", () => {
     ["(case 1 ((1) 2 3))", "body"],
     ["(let* ((a 1)) a a)", "body"],
     ["(letrec ((a 1)) a a)", "body"],
+    ["(letrec* ((a 1)) a a)", "body"],
     ["(let loop ((i 0)) i i)", "body"],
     ["(lambda (x))", "body"],
   ])("reject %s", (source, rule) => {
@@ -64,6 +65,17 @@ describe("the purity rules", () => {
 
   it("reports a read error as a finding, with its line", () => {
     expect(findings("(a)\n(b")).toEqual(["2:read"]);
+  });
+
+  it("lets a rule's own failure through: only a read error becomes a finding", () => {
+    const broken = {
+      id: "broken",
+      description: "a rule with a bug",
+      check: () => {
+        throw new RangeError("bug in the rule");
+      },
+    };
+    expect(() => applyRules({ label: "x", source: "(a)" }, [broken])).toThrow("bug in the rule");
   });
 
   it("shifts line numbers by the unit's offset", () => {

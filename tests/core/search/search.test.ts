@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { inCourseOrder } from "../../../src/core/search/course-order.ts";
 import { isSearchable } from "../../../src/core/search/searchable.ts";
 import { indexTerm, queryTerm } from "../../../src/core/search/terms.ts";
-import { type SidebarConfig } from "../../../src/core/site/pages.ts";
+import type { SidebarConfig } from "../../../src/core/site/pages.ts";
 
 const sidebar: SidebarConfig = [
   { link: "/" },

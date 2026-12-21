@@ -11,7 +11,7 @@
 // conversation outlives navigation; sessionStorage keeps it across reloads.
 
 import { withBase } from "vitepress";
-import { nextTick, reactive, ref, toRaw } from "vue";
+import { nextTick, reactive, ref, toRaw, useTemplateRef } from "vue";
 import type { Location, Passage, Segment } from "../../../core/assistant/model.ts";
 import type { CourseAssistant } from "../../assistant/browser.ts";
 import { ExchangeState } from "../../assistant/exchange-state.ts";
@@ -23,8 +23,8 @@ const NOTHING_FOUND =
   "No se encontró ninguna sección del curso para esta pregunta. Puede ayudar escribirla con otras palabras.";
 const WRITTEN_NOTE = "Texto generado por el modelo del navegador; puede equivocarse. La sección enlazada es la fuente.";
 
-const dialog = ref<HTMLDialogElement | null>(null);
-const input = ref<HTMLInputElement | null>(null);
+const dialog = useTemplateRef<HTMLDialogElement>("dialog");
+const input = useTemplateRef<HTMLInputElement>("input");
 const question = ref("");
 const status = ref<"cargando" | "listo" | "no-disponible">("cargando");
 const exchanges = ref<ExchangeState[]>([]);

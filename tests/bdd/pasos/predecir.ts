@@ -9,8 +9,6 @@ import { Given, Then, When } from "quickpickle";
 import { expect } from "vitest";
 
 const BASE_PATH = "/curso-de-scheme/";
-/** Longer than QuickPickle's 3 s navigation default: a solutions page is over 300 KB. */
-const PAGE_TIMEOUT_MS = 30_000;
 /** Long enough for the first check of a page: it downloads and starts Hoot. */
 const VERDICT_TIMEOUT_MS = 30_000;
 
@@ -43,7 +41,7 @@ Given("que el navegador prefiere el tema {string}", async (world: PlaywrightWorl
 });
 
 Given("que se abre la práctica {string}", async (world: PlaywrightWorld, path: string) => {
-  await world.page.goto(new URL(BASE_PATH + path, world.baseUrl).toString(), { timeout: PAGE_TIMEOUT_MS });
+  await world.page.goto(new URL(BASE_PATH + path, world.baseUrl).toString());
   await world.page.waitForLoadState("networkidle");
   // The page is interactive once Vue has hydrated it: the editors mount only then.
   if ((await world.page.locator(".ejecutor-scheme").count()) > 0) {

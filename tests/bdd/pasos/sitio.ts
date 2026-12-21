@@ -11,8 +11,6 @@ import { expect } from "vitest";
 const BASE_PATH = "/curso-de-scheme/";
 const SIDEBAR = ".VPSidebar";
 const OUTLINE = ".VPDoc .aside";
-/** Longer than QuickPickle's 3 s navigation default: Mermaid and the full font are large. */
-const PAGE_TIMEOUT_MS = 30_000;
 
 /** The requests of each scenario's page, from the moment a step starts recording them. */
 const requests = new WeakMap<PlaywrightWorld, Request[]>();
@@ -32,8 +30,8 @@ const fileName = (request: Request): string => new URL(request.url()).pathname.s
 
 async function open(world: PlaywrightWorld, path: string): Promise<void> {
   // A page with diagrams loads Mermaid after the page itself: wait for the network to go quiet.
-  await world.page.goto(new URL(BASE_PATH + path, world.baseUrl).toString(), { timeout: PAGE_TIMEOUT_MS });
-  await world.page.waitForLoadState("networkidle", { timeout: PAGE_TIMEOUT_MS });
+  await world.page.goto(new URL(BASE_PATH + path, world.baseUrl).toString());
+  await world.page.waitForLoadState("networkidle");
   await world.page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
 

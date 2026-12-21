@@ -30,6 +30,10 @@ describe("decodeReply", () => {
     expect(decodeReply("")).toEqual({ status: "ok", forms: [] });
   });
 
+  it("skips an item with a tag it does not know", () => {
+    expect(decodeReply(["v1", "x?", "f"].join(RS))).toEqual({ status: "ok", forms: [{ values: ["1"], output: "" }] });
+  });
+
   it("keeps values that contain newlines", () => {
     expect(decodeReply(`v"a\nb"${RS}f`)).toEqual({ status: "ok", forms: [{ values: ['"a\nb"'], output: "" }] });
   });
