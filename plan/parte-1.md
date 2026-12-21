@@ -4,17 +4,13 @@
 
 **Para seguir (desde el 21/12/2026), en este orden:**
 
-1. **Tercera pasada de pruebas, tipos y documentos**, en `chore/pruebas-tipos-y-docs-3` (notas
-   `.progreso/pruebas-tipos-y-docs-3.md`, `Done`), con la fila de la Parte IV de la portada y sus
-   ideas en `plan/README.md` (pedido del autor, 21/12/2026): falta el commit, el push, el pull
-   request y la fusión.
-2. **La 8.6, «La pregunta sobre una lista infinita»** (ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-6`, que el autor crea
-   desde `main` ya con la tercera pasada, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-8-6.md`). Usa los nombres que fija la 8.5: `agrupados-por`,
-   `resumen-por-grupo`, `conteo-por`, `ranking-de-socios`, `libros-nunca-prestados`, `vencidos`,
-   `informe-del-mes`. Después las optativas 8.7 y 8.8, el cierre del capítulo 8, y los capítulos 9
-   y 10.
+1. **La 8.6, en `feat/seccion-8-6`**, escrita y verificada (notas `.progreso/seccion-8-6.md`,
+   `Done`): falta el commit, el push, el pull request y la fusión.
+2. **La 8.7, «Preguntas en castellano»** (optativa; ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-7`, que el autor crea
+   desde `main` ya con la 8.6, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-8-7.md`). Después la optativa 8.8, el cierre del capítulo 8, y los
+   capítulos 9 y 10.
 
 **Estado al 21/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
@@ -24,7 +20,8 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
-(`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`).
+(`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`). La 8.6,
+escrita y verificada en `feat/seccion-8-6`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1569,3 +1566,28 @@ cuyos catálogos ya se cerraron, están solo aquí.
     (`turbo` y `carga`, F18; `turbo` sin nafta suficiente deja el auto igual); la pregunta de la
     lista infinita va en la solución, con un enlace a la 8.6;
   - la página lleva unas 2800 palabras, unos 20 min de lectura, como el plan; sin diagramas.
+- **Capítulo 8, sección 8.6** (21/12/2026):
+  - un pedido es un préstamo que sale ese día y no volvió, `(crea-prestamo codigo numero dia #f)`,
+    sin una clase de registro nueva: así sirven sin cambios `del-socio` (8.3) y
+    `del-libro-prestado` y `conteo-por` (8.5);
+  - el flujo es `(pedidos-desde dia semilla b)`, no `(pedidos-desde semilla)` como decía el
+    catálogo: el día es el del primer pedido y la base da los socios y los libros; sortea el socio
+    y después el libro con `elegido-al-azar` de la 3.7 (con `list-ref`, que da lo mismo que su
+    `k-esimo`), un pedido por día; los días siguen contando pasado el 365 (sin calendario, como
+    la 8.1);
+  - los flujos son los de la 6.3 con sus nombres (`cabeza`, `cola`, `primeros`, `mapa-flujo`) y
+    `filtrar-flujo` del ejercicio 6-3-07, sin caso `'()`; `primeros` pide la cola del último
+    antes de parar, y la página lo explica en «Uno de más»;
+  - el ★ 8-6-01 pide `pedidos-que-cumplen`, `primer-dia-en-que`, `primeros-pedidos-de`,
+    `pedidos-hasta` (se detiene en el primer pedido de un día posterior: el filtro no sabe que
+    los días crecen) y `conteo-hasta` (el conteo de la 8.5 sobre ese principio finito), más una
+    tabla `clasificar` (termina / no-termina) y una `predecir` con una fila `promesa` y dos
+    `no-termina`, con el flujo armado en la fila para que la memoria no crezca;
+  - 8-6-02 (FRBA-P2019 Thanos): pociones de una alquimista en lugar de gemas, y un cofre que es un
+    flujo; el «chasquido» del parcial no entra;
+  - 8-6-03 (FRBA-P2025 Perruna): mascotas con su criterio en el registro; «juego mutuo»,
+    «¿rutina exigente?» y «el mejor juguete» no entran; `primeros-compatibles` no busca uno de
+    más (con justo n compatibles termina; la versión con `primeros` de la 6.3 no, y una fila
+    `predecir` lo muestra);
+  - sin recuadro Haskell (el catálogo pone el único del capítulo en la 8.4) y sin diagramas; la
+    página lleva unas 2600 palabras, unos 25 min de lectura con el ejemplo, como el plan.

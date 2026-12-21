@@ -3,8 +3,8 @@ prev:
   text: "8.4 Un álgebra relacional"
   link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-4
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "8.6 La pregunta sobre una lista infinita"
+  link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-6
 ---
 
 # 8.5 Resúmenes y agrupamientos
