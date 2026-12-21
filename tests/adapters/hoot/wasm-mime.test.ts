@@ -27,6 +27,10 @@ describe("isWasmResponse", () => {
   ])("%j -> %j", (type, expected) => {
     expect(isWasmResponse(response(type))).toBe(expected);
   });
+
+  it("refuses a response with no content-type at all", () => {
+    expect(isWasmResponse(new Response(new Uint8Array([0, 97, 115, 109])))).toBe(false);
+  });
 });
 
 describe("installWasmMimeFallback", () => {

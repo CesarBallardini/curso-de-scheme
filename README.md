@@ -409,8 +409,9 @@ flowchart LR
   línea de comandos.
 - Las raíces de composición, donde se construyen los adaptadores, son los programas de
   `src/adapters/cli/`, `src/adapters/markdown-it/course-plugin.ts` (que usa
-  `docs/.vitepress/config.mts`), el tema (`src/adapters/vitepress/theme/index.ts`, que `docs/.vitepress/theme/index.ts` reexporta) y el asistente
-  (`src/adapters/assistant/browser.ts` en la página y `worker.ts` en su Web Worker).
+  `docs/.vitepress/config.mts`), el tema (`src/adapters/vitepress/theme/index.ts`, que
+  `docs/.vitepress/theme/index.ts` reexporta) y el asistente (`src/adapters/assistant/browser.ts` en
+  la página y `worker.ts` en su Web Worker).
 
 La regla de dependencias está escrita en `eslint.boundaries.ts` (`no-restricted-imports` por directorio)
 y `tests/architecture.test.ts` comprueba que rechaza una importación hacia afuera. El núcleo y los
@@ -421,8 +422,10 @@ doble y contra los adaptadores reales, de modo que el doble se comporta como ell
 
 Los tipos son estrictos (`tsconfig.json`: `strict`, `noUncheckedIndexedAccess`,
 `exactOptionalPropertyTypes`, `noImplicitReturns`, `noUnusedLocals`, `noUnusedParameters`, entre
-otras) y ESLint suma a `strictTypeChecked` reglas como `switch-exhaustiveness-check` y
-`strict-boolean-expressions`. Lo que llega de afuera (la conversación guardada en `sessionStorage`,
+otras) y ESLint suma a `strictTypeChecked` reglas como `switch-exhaustiveness-check`,
+`strict-boolean-expressions` y `strict-void-return`. Los componentes del tema son
+`<script setup lang="ts">`, con las propiedades y los eventos declarados por tipo, referencias tipadas
+y `useTemplateRef` para las de la plantilla (reglas de `eslint-plugin-vue`). Lo que llega de afuera (la conversación guardada en `sessionStorage`,
 el índice del asistente, los archivos JSON, la respuesta de Racket, los datos de un componente) no se
 convierte con un `as`: se comprueba con una guarda de tipo (`src/core/guards.ts`,
 `src/core/assistant/validation.ts`) y lo que no tiene la forma esperada se descarta o es un error.
@@ -639,12 +642,15 @@ minutos y corre en CI con cada pull request.
 
 Además, fuera de `make check`:
 
-- **Cobertura** (`make coverage`): v8 sobre `src/` (salvo las interfaces y las raíces de composición).
+- **Cobertura** (`make coverage`): v8 sobre `src/`, salvo las interfaces, las raíces de composición y
+  el tema del sitio, que prueban los programas de `make` y las especificaciones de `make bdd`.
   Los umbrales de `vitest.config.ts` están apenas por debajo de lo medido.
 - **Mutación** (`make mutation`): StrykerJS 10.1.1 con el corredor de Vitest y el verificador de tipos
   de TypeScript, sobre los mismos archivos que la cobertura. El puntaje medido es 89 % (18/12/2026)
-  y `break` en `stryker.config.json` es 82. Las listas de nombres de R5RS quedan fuera de la
-  mutación: son datos, y `tests/core/checks/r5rs.hoot.test.ts` las compara con `runner.wasm`. La
+  y `break` en `stryker.config.json` es 82. Las listas de nombres de R5RS y las palabras vacías del
+  asistente quedan fuera de la mutación: son datos, y `tests/core/checks/r5rs.hoot.test.ts` compara
+  las primeras con `runner.wasm`; también `src/core/search/terms.ts`, cuyas funciones viajan al
+  navegador como texto y no pueden llamar a Stryker. La
   corrida completa tarda unos 40 minutos; la incremental, unos 10 si su archivo
   (`reports/stryker-incremental.json`) es reciente.
 - **Rendimiento** (`make bench`): el arranque en frío de Hoot, una ejecución, un ejemplo, un ejercicio,

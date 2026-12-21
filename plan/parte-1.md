@@ -682,6 +682,8 @@ capítulo), para que la CI avise si uno de los dos cambia.
   - Pureza (`make pureza`): una lista de formas prohibidas y un solo cuerpo.
   - Cobertura del catálogo (`make catalogo`).
   - Valores `; ⇒` de los ejemplos y pruebas de las soluciones (`make test`).
+  - Los mismos programas en Racket 9.0 con R5RS (`make racket`): toda diferencia con Hoot es un
+    desvío registrado en [desvios-r5rs.md](desvios-r5rs.md).
 - **Entorno de ejecución: Guile Hoot 0.9.0, fijado**
   ([comparativa-runtimes.md](comparativa-runtimes.md)):
   - Números exactos grandes y racionales.

@@ -23,8 +23,6 @@ const originals = new WeakMap<PlaywrightWorld, readonly string[]>();
 /** Long enough for the first run of a page: it downloads and starts Hoot. */
 const RESULT_TIMEOUT_MS = 30_000;
 const BASE_PATH = "/curso-de-scheme/";
-/** Longer than QuickPickle's 3 s navigation default: a solutions page is over 300 KB. */
-const PAGE_TIMEOUT_MS = 30_000;
 
 function block(world: PlaywrightWorld, index: number): Locator {
   return world.page.locator(".ejecutor-scheme").nth(index - 1);
@@ -51,7 +49,7 @@ async function waitForLine(world: PlaywrightWorld, index: number, text: string):
 }
 
 Given("que se abre la página {string}", async (world: PlaywrightWorld, path: string) => {
-  await world.page.goto(new URL(BASE_PATH + path, world.baseUrl).toString(), { timeout: PAGE_TIMEOUT_MS });
+  await world.page.goto(new URL(BASE_PATH + path, world.baseUrl).toString());
   // The editors mount on the client; until then the block shows a plain <pre>.
   await world.page.locator(".ejecutor-scheme .cm-content").first().waitFor({ state: "visible" });
   const blocks = await world.page.locator(".ejecutor-scheme").count();

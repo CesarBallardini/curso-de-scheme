@@ -86,6 +86,9 @@ describe("the rules of the known deviations", () => {
     expect(claves(values("#f", "#t", { form: '(string=? "Hola" "hola")' }))).toEqual([]);
     expect(claves(values("#f", "#t", { form: "(char=? #\\H #\\h)" }))).toEqual([]);
     expect(claves(values("#f", "#t", { form: "(eq? 'Hola" }))).toEqual([]);
+    // Nested data are searched too: a vector, and the tail of a dotted pair.
+    expect(claves(values("#f", "#t", { form: "(equal? '#(Hola) '#(hola))" }))).toEqual(["mayusculas"]);
+    expect(claves(values("#f", "#t", { form: "(equal? '(a . Hola) '(a . hola))" }))).toEqual(["mayusculas"]);
   });
 
   it("cadenas-literales: a literal string compared with eqv?, memv, assv or case", () => {

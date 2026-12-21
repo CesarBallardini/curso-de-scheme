@@ -192,6 +192,19 @@ describe("WorkerEvaluator", () => {
     expect(channels).toHaveLength(2);
   });
 
+  it("reports a prelude that fails with a value that is not an Error", async () => {
+    const offline = new WorkerEvaluator({
+      spawn: () => new FakeChannel(),
+      location: "/hoot",
+      // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
+      prelude: () => Promise.reject("sin red"),
+      defaultTimeoutMs: 5000,
+    });
+    const result = offline.evaluate("x");
+    await flush();
+    expect(await result).toEqual({ status: "interrupted", reason: "unavailable", detail: "sin red" });
+  });
+
   it("reports a worker that cannot start as unavailable", async () => {
     const result = evaluator.evaluate("x");
     await flush();

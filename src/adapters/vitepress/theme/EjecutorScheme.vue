@@ -7,7 +7,7 @@
 // editor, and editor extensions through `extensiones`.
 
 import type { Extension } from "@codemirror/state";
-import { inject, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
+import { inject, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue";
 import { verifyExercise } from "../../../application/verify-exercise.ts";
 import { evaluationLines, verificationLines, type Line } from "../../../core/results/messages.ts";
 import type { EditorHandle } from "./editor.ts";
@@ -30,7 +30,7 @@ defineSlots<{
 const original = decodeURIComponent(props.codigo);
 const tests = props.pruebas === undefined ? null : decodeURIComponent(props.pruebas);
 const evaluator = inject(evaluatorKey, null);
-const host = ref<HTMLElement | null>(null);
+const host = useTemplateRef<HTMLElement>("host");
 const editor = shallowRef<EditorHandle | null>(null);
 const lines = ref<readonly Line[]>([]);
 const running = ref(false);

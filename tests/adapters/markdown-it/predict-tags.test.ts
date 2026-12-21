@@ -146,6 +146,8 @@ describe("isPredictView", () => {
     ["not an object", null],
     ["no session", { ...view, sesion: null }],
     ["a session row without definicion", { ...view, sesion: { ...view.sesion, rows: [{ source: "x" }] } }],
+    ["a table that is not an object", { ...view, tablas: [null] }],
+    ["a table without its prose", { ...view, tablas: [{ ...predecir, prosa: undefined }] }],
     ["an unknown kind of table", { ...view, tablas: [{ ...predecir, tipo: "adivinar" }] }],
     ["an unknown comparison", { ...view, tablas: [{ ...predecir, comparar: "gama" }] }],
     ["a classification without its key", { ...view, tablas: [{ ...clasificar, clave: undefined }] }],

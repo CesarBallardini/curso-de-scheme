@@ -54,11 +54,33 @@ export default defineConfig(
         "error",
         { assertionStyle: "as", objectLiteralTypeAssertions: "never" },
       ],
+      // Turned on 2026-12-20 with no finding in src/, or one fix.
+      "@typescript-eslint/strict-void-return": "error",
+      "@typescript-eslint/consistent-type-exports": "error",
+      "@typescript-eslint/no-import-type-side-effects": "error",
+      "@typescript-eslint/no-useless-default-assignment": "error",
     },
   },
   {
     files: ["**/*.vue"],
     languageOptions: { parserOptions: { parser: tseslint.parser } },
+    rules: {
+      // The theme's components are typed Composition API: <script setup lang="ts">,
+      // props and emits declared by type, typed refs, template refs by useTemplateRef.
+      "vue/block-lang": ["error", { script: { lang: "ts" } }],
+      "vue/component-api-style": ["error", ["script-setup"]],
+      "vue/define-props-declaration": ["error", "type-based"],
+      "vue/define-emits-declaration": ["error", "type-based"],
+      "vue/require-typed-ref": "error",
+      "vue/require-typed-object-prop": "error",
+      "vue/require-explicit-emits": "error",
+      "vue/require-explicit-slots": "error",
+      "vue/no-required-prop-with-default": "error",
+      "vue/no-ref-object-reactivity-loss": "error",
+      "vue/no-unused-properties": "error",
+      "vue/no-unused-refs": "error",
+      "vue/prefer-use-template-ref": "error",
+    },
   },
   {
     files: ["tests/**/*.ts"],
@@ -66,6 +88,8 @@ export default defineConfig(
       // Test doubles and step definitions build values loosely on purpose.
       "@typescript-eslint/no-non-null-assertion": "off",
       "@typescript-eslint/consistent-type-assertions": ["error", { assertionStyle: "as" }],
+      // Expression-bodied callbacks such as `() => log.push(x)` are the doubles' idiom.
+      "@typescript-eslint/strict-void-return": "off",
     },
   },
   boundaries,
