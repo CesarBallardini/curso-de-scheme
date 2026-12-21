@@ -916,6 +916,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "8.5 Resúmenes y agrupamientos",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-5",
+                items: [
+                  {
+                    text: "Práctica 8.5",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-5",
+                  },
+                  {
+                    text: "Soluciones 8.5",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-5",
+                  },
+                ],
+              },
             ],
           },
         ],

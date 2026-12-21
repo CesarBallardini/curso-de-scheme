@@ -2,27 +2,31 @@
 
 ## Próximo paso
 
-**Para seguir (desde el 19/12/2026), en este orden:**
+**Para seguir (desde el 21/12/2026), en este orden:**
 
-1. **La 8.4, en `feat/seccion-8-4`** (commit `de7024e` y el de estos pasos): falta el push, el
-   pull request y la fusión.
-2. **Segunda pasada de pruebas, tipos y documentos** (pedido del autor, 18/12/2026, repetido
-   después de la 8.4), en su rama `chore/pruebas-tipos-y-docs-2`, que el autor crea desde `main`
-   ya con la 8.4. El coordinador lanza un agente con `.progreso/pedido-pruebas-tipos-y-docs-2.md`
-   (notas `.progreso/pruebas-tipos-y-docs-2.md`).
-3. **La 8.5, «Resúmenes y agrupamientos»**, en `feat/seccion-8-5`, con
-   `.progreso/pedido-seccion.md` como la 8.3 y la 8.4 (notas `.progreso/seccion-8-5.md`).
-   Después 8.6, las optativas 8.7 y 8.8, el cierre del capítulo 8, y los capítulos 9 y 10.
+1. **La 8.5, en `feat/seccion-8-5`**, escrita y verificada (notas `.progreso/seccion-8-5.md`,
+   `Done`): falta el commit, el push, el pull request y la fusión.
+2. **Tercera pasada de pruebas, tipos y documentos** (pedido del autor, 21/12/2026, durante la
+   8.5), en su rama `chore/pruebas-tipos-y-docs-3`, que el autor crea desde `main` ya con la 8.5.
+   El coordinador lanza un agente con `.progreso/pedido-pruebas-tipos-y-docs-3.md` (notas
+   `.progreso/pruebas-tipos-y-docs-3.md`).
+3. **La 8.6, «La pregunta sobre una lista infinita»** (ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-6`, con
+   `.progreso/pedido-seccion.md` (notas `.progreso/seccion-8-6.md`). Usa los nombres que fija la
+   8.5: `agrupados-por`, `resumen-por-grupo`, `conteo-por`, `ranking-de-socios`,
+   `libros-nunca-prestados`, `vencidos`, `informe-del-mes`. Después las optativas 8.7 y 8.8, el
+   cierre del capítulo 8, y los capítulos 9 y 10.
 
-**Estado al 18/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+**Estado al 21/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
 Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5d7e`). La 7.2 en
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
-documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4, escrita y
-verificada en `feat/seccion-8-4`, a la espera del commit.
+documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
+(`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`). La 8.5, escrita y verificada
+en `feat/seccion-8-5`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1539,3 +1543,31 @@ cuyos catálogos ya se cerraron, están solo aquí.
     no va en la factura; los precios son por prenda, no por talle;
   - la página lleva unas 4000 palabras con sus tablas, unos 30 min de lectura contra los 25 del
     plan. **Confirmado por el autor (18/12/2026).**
+- **Capítulo 8, sección 8.5** (21/12/2026):
+  - agrupar es `(agrupados-por clave-de registros)`: un plegado a derecha que llena una tabla de
+    pares de la 3.9, `(clave . registros)`, con `valor-de` y `sobrescrita`; cada grupo queda en el
+    orden de la lista, y el orden de los grupos es el que deja el plegado, que la página dice que
+    no responde nada; `(resumen-por-grupo resumen grupos)` cambia cada grupo por su resumen;
+  - la clave de un préstamo por un dato de su libro sale de la fábrica `(del-libro-prestado
+    selector b)`, del ejemplo; los promedios por grupo son racionales exactos (`35/3`);
+  - el ★ 8-5-01 pide `(conteo-por clave-de registros)` (orden de los pares libre: Verificar lo
+    compara como conjunto), `(ranking-de-socios prestamos)` (pares `(numero . cantidad)` de los
+    socios que aparecen, desempate por número menor; los socios sin préstamos no aparecen),
+    `(libros-nunca-prestados libros prestamos)` (los códigos, en el orden de los libros),
+    `(vencidos plazo hoy prestamos)` (abiertos con `(- hoy salida)` mayor que el plazo, estricto) e
+    `(informe-del-mes desde hasta plazo b)`: la lista de cuatro resultados, los tres primeros
+    sobre los préstamos que salieron en el período (los dos días incluidos) y los vencidos sobre
+    toda la base el día `hasta`;
+  - 8-5-02 (FRSF-recup-2C2022-ej4): fútbol en lugar de rugby, como dice el catálogo; quedan la
+    parte a (ganados por fecha) y la d como `invictos` de equipos (un equipo que solo empató es
+    invicto); las partes b y c (los jugadores de un partido, los partidos ganados por un jugador)
+    son cruces de listas de la 8.1 a la 8.4, no resúmenes, y no entran; la tabla desempata por
+    puntos, diferencia y nombre;
+  - 8-5-03 (MK-CH-1..11): ciclistas y etapas con una fórmula propia de tiempo entera (`quotient`);
+    `mejor-segun` con empate para el primero; «carrera pareja» como `(<= (* 10 b) (* 11 a))`, sin
+    dividir; el podio desempata por nombre y `mas-etapas-ganadas` también;
+  - 8-5-04 (FRBA-P resto): los dos parciales del catálogo con dominios propios, una liga de
+    fantasía (a lo sumo tres jugadores por club) y una carrera de autos con trucos como funciones
+    (`turbo` y `carga`, F18; `turbo` sin nafta suficiente deja el auto igual); la pregunta de la
+    lista infinita va en la solución, con un enlace a la 8.6;
+  - la página lleva unas 2800 palabras, unos 20 min de lectura, como el plan; sin diagramas.
