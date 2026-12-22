@@ -47,7 +47,7 @@
 ; (dado): el túnel con rampa lo supera un tiro rasante de precisión
 ; mayor que 85, que sale con el doble de velocidad, precisión 100 y
 ; altura 0.
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (tunel-con-rampa t)
   (if (and (= (tiro-altura t) 0) (> (tiro-precision t) 85))
       (crea-tiro (* 2 (tiro-velocidad t)) 100 0)
@@ -98,11 +98,11 @@
 ;    quieto: (0 0 0).
 ;    ((laguna 2) (crea-tiro 90 47 3)) ; ⇒ (90 47 1)
 ;    (hoyo (crea-tiro 30 100 0))      ; ⇒ detenido
-; firma: natural -> (tiro -> (o tiro simbolo))
+; firma: natural -> (tiro -> (tiro o simbolo))
 (define (laguna largo)
   ...)
 
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (hoyo t)
   ...)
 
@@ -110,7 +110,7 @@
 ;    el obstáculo, en el orden de la lista.
 ;    (map (lambda (palo) (palo rocio)) (palos-utiles rocio hoyo palos))
 ;    ; ⇒ ((12 190 0) (10 95 0))
-; firma: jugador (tiro -> (o tiro simbolo)) (lista-de (jugador -> tiro))
+; firma: jugador (tiro -> (tiro o simbolo)) (lista-de (jugador -> tiro))
 ;        -> (lista-de (jugador -> tiro))
 (define (palos-utiles jugador obstaculo palos)
   ...)
@@ -126,7 +126,7 @@
 (define (tomados-mientras p l)
   ...)
 
-; firma: tiro (lista-de (tiro -> (o tiro simbolo))) -> natural
+; firma: tiro (lista-de (tiro -> (tiro o simbolo))) -> natural
 (define (obstaculos-superados tiro obstaculos)
   ...)
 
@@ -135,7 +135,7 @@
 ;    supone que la lista de palos no está vacía.
 ;    ((palo-mas-util tomas (list (laguna 2) (laguna 3)) palos) tomas)
 ;    ; ⇒ (90 20 3)
-; firma: jugador (lista-de (tiro -> (o tiro simbolo))) (lista-de (jugador -> tiro))
+; firma: jugador (lista-de (tiro -> (tiro o simbolo))) (lista-de (jugador -> tiro))
 ;        -> (jugador -> tiro)
 (define (palo-mas-util jugador obstaculos palos)
   ...)
@@ -182,7 +182,7 @@
 ; (dado): el túnel con rampa lo supera un tiro rasante de precisión
 ; mayor que 85, que sale con el doble de velocidad, precisión 100 y
 ; altura 0.
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (tunel-con-rampa t)
   (if (and (= (tiro-altura t) 0) (> (tiro-precision t) 85))
       (crea-tiro (* 2 (tiro-velocidad t)) 100 0)
@@ -223,7 +223,7 @@
 (define palos
   (cons putter (cons madera (map hierro '(1 2 3 4 5 6 7 8 9 10)))))
 
-; firma: natural -> (tiro -> (o tiro simbolo))
+; firma: natural -> (tiro -> (tiro o simbolo))
 (define (laguna largo)
   (lambda (t)
     (if (and (> (tiro-velocidad t) 70)
@@ -233,7 +233,7 @@
                    (quotient (tiro-altura t) largo))
         'detenido)))
 
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (hoyo t)
   (if (and (<= 6 (tiro-velocidad t) 25)
            (= (tiro-altura t) 0)
@@ -242,11 +242,11 @@
       'detenido))
 
 ; supera?: si el obstáculo deja pasar el tiro.
-; firma: (tiro -> (o tiro simbolo)) tiro -> booleano
+; firma: (tiro -> (tiro o simbolo)) tiro -> booleano
 (define (supera? obstaculo tiro)
   (not (eq? (obstaculo tiro) 'detenido)))
 
-; firma: jugador (tiro -> (o tiro simbolo)) (lista-de (jugador -> tiro))
+; firma: jugador (tiro -> (tiro o simbolo)) (lista-de (jugador -> tiro))
 ;        -> (lista-de (jugador -> tiro))
 (define (palos-utiles jugador obstaculo palos)
   (filtrar (lambda (palo) (supera? obstaculo (palo jugador))) palos))
@@ -260,7 +260,7 @@
 ; El tiro cambia de un obstáculo al siguiente, así que la recursión lleva
 ; el tiro nuevo: no alcanza con preguntar a cada obstáculo por el tiro
 ; del principio.
-; firma: tiro (lista-de (tiro -> (o tiro simbolo))) -> natural
+; firma: tiro (lista-de (tiro -> (tiro o simbolo))) -> natural
 (define (obstaculos-superados tiro obstaculos)
   (if (null? obstaculos)
       0
@@ -271,7 +271,7 @@
 
 ; El mayor según la cantidad de obstáculos que supera el tiro del palo:
 ; el-mayor-segun ya se queda con el primero en un empate.
-; firma: jugador (lista-de (tiro -> (o tiro simbolo))) (lista-de (jugador -> tiro))
+; firma: jugador (lista-de (tiro -> (tiro o simbolo))) (lista-de (jugador -> tiro))
 ;        -> (jugador -> tiro)
 (define (palo-mas-util jugador obstaculos palos)
   (el-mayor-segun (lambda (palo) (obstaculos-superados (palo jugador) obstaculos))
@@ -319,7 +319,7 @@
 ; (dado): el túnel con rampa lo supera un tiro rasante de precisión
 ; mayor que 85, que sale con el doble de velocidad, precisión 100 y
 ; altura 0.
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (tunel-con-rampa t)
   (if (and (= (tiro-altura t) 0) (> (tiro-precision t) 85))
       (crea-tiro (* 2 (tiro-velocidad t)) 100 0)
@@ -360,7 +360,7 @@
 (define palos
   (cons putter (cons madera (map hierro '(1 2 3 4 5 6 7 8 9 10)))))
 
-; firma: natural -> (tiro -> (o tiro simbolo))
+; firma: natural -> (tiro -> (tiro o simbolo))
 (define (laguna largo)
   (lambda (t)
     (if (and (> (tiro-velocidad t) 70)
@@ -370,7 +370,7 @@
                    (quotient (tiro-altura t) largo))
         'detenido)))
 
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (hoyo t)
   (if (and (<= 6 (tiro-velocidad t) 25)
            (= (tiro-altura t) 0)
@@ -379,11 +379,11 @@
       'detenido))
 
 ; supera?: si el obstáculo deja pasar el tiro.
-; firma: (tiro -> (o tiro simbolo)) tiro -> booleano
+; firma: (tiro -> (tiro o simbolo)) tiro -> booleano
 (define (supera? obstaculo tiro)
   (not (eq? (obstaculo tiro) 'detenido)))
 
-; firma: jugador (tiro -> (o tiro simbolo)) (lista-de (jugador -> tiro))
+; firma: jugador (tiro -> (tiro o simbolo)) (lista-de (jugador -> tiro))
 ;        -> (lista-de (jugador -> tiro))
 (define (palos-utiles jugador obstaculo palos)
   (filtrar (lambda (palo) (supera? obstaculo (palo jugador))) palos))
@@ -396,7 +396,7 @@
 
 ; Los resultados de los obstáculos, uno tras otro: cada uno recibe el
 ; que dejó el anterior, y después de un detenido todos son detenido.
-; firma: tiro (lista-de (tiro -> (o tiro simbolo))) -> (lista-de (o tiro simbolo))
+; firma: tiro (lista-de (tiro -> (tiro o simbolo))) -> (lista-de (tiro o simbolo))
 (define (resultados tiro obstaculos)
   (if (null? obstaculos)
       '()
@@ -407,14 +407,14 @@
 
 ; Los obstáculos superados son los resultados del principio que no son
 ; detenido.
-; firma: tiro (lista-de (tiro -> (o tiro simbolo))) -> natural
+; firma: tiro (lista-de (tiro -> (tiro o simbolo))) -> natural
 (define (obstaculos-superados tiro obstaculos)
   (length (tomados-mientras (lambda (r) (not (eq? r 'detenido)))
                             (resultados tiro obstaculos))))
 
 ; El mayor según la cantidad de obstáculos que supera el tiro del palo:
 ; el-mayor-segun ya se queda con el primero en un empate.
-; firma: jugador (lista-de (tiro -> (o tiro simbolo))) (lista-de (jugador -> tiro))
+; firma: jugador (lista-de (tiro -> (tiro o simbolo))) (lista-de (jugador -> tiro))
 ;        -> (jugador -> tiro)
 (define (palo-mas-util jugador obstaculos palos)
   (el-mayor-segun (lambda (palo) (obstaculos-superados (palo jugador) obstaculos))
@@ -462,7 +462,7 @@
 ; (dado): el túnel con rampa lo supera un tiro rasante de precisión
 ; mayor que 85, que sale con el doble de velocidad, precisión 100 y
 ; altura 0.
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (tunel-con-rampa t)
   (if (and (= (tiro-altura t) 0) (> (tiro-precision t) 85))
       (crea-tiro (* 2 (tiro-velocidad t)) 100 0)
@@ -503,7 +503,7 @@
 (define palos
   (cons putter (cons madera (map hierro '(1 2 3 4 5 6 7 8 9 10)))))
 
-; firma: natural -> (tiro -> (o tiro simbolo))
+; firma: natural -> (tiro -> (tiro o simbolo))
 (define (laguna largo)
   (lambda (t)
     (if (and (> (tiro-velocidad t) 70)
@@ -513,7 +513,7 @@
                    (quotient (tiro-altura t) largo))
         'detenido)))
 
-; firma: tiro -> (o tiro simbolo)
+; firma: tiro -> (tiro o simbolo)
 (define (hoyo t)
   (if (and (<= 6 (tiro-velocidad t) 25)
            (= (tiro-altura t) 0)
@@ -522,11 +522,11 @@
       'detenido))
 
 ; supera?: si el obstáculo deja pasar el tiro.
-; firma: (tiro -> (o tiro simbolo)) tiro -> booleano
+; firma: (tiro -> (tiro o simbolo)) tiro -> booleano
 (define (supera? obstaculo tiro)
   (not (eq? (obstaculo tiro) 'detenido)))
 
-; firma: jugador (tiro -> (o tiro simbolo)) (lista-de (jugador -> tiro))
+; firma: jugador (tiro -> (tiro o simbolo)) (lista-de (jugador -> tiro))
 ;        -> (lista-de (jugador -> tiro))
 (define (palos-utiles jugador obstaculo palos)
   (filtrar (lambda (palo) (supera? obstaculo (palo jugador))) palos))
@@ -540,7 +540,7 @@
 ; El tiro cambia de un obstáculo al siguiente, así que la recursión lleva
 ; el tiro nuevo: no alcanza con preguntar a cada obstáculo por el tiro
 ; del principio.
-; firma: tiro (lista-de (tiro -> (o tiro simbolo))) -> natural
+; firma: tiro (lista-de (tiro -> (tiro o simbolo))) -> natural
 (define (obstaculos-superados tiro obstaculos)
   (if (null? obstaculos)
       0
@@ -551,7 +551,7 @@
 
 ; Con recursión, sin el-mayor-segun: el mejor del resto se compara con
 ; el primero, que gana los empates (>=).
-; firma: jugador (lista-de (tiro -> (o tiro simbolo))) (lista-de (jugador -> tiro))
+; firma: jugador (lista-de (tiro -> (tiro o simbolo))) (lista-de (jugador -> tiro))
 ;        -> (jugador -> tiro)
 (define (palo-mas-util jugador obstaculos palos)
   (if (null? (cdr palos))

@@ -226,7 +226,7 @@
 ;    (reordenada '(barrio nombre)
 ;                (tabla-de-socios (base-socios biblioteca-del-barrio)))
 ;    ; ⇒ faltan-columnas
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (reordenada nombres tabla)
   ...)
 
@@ -238,7 +238,7 @@
 ;                         (tabla-de-socios (base-socios biblioteca-del-barrio)))
 ;    ; ⇒ ((nombre numero) ("Ana Lucero" 1) ("Bruno Acosta" 2)
 ;    ;    ("Carla Benítez" 3) ("Diego Funes" 4))
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-en-orden nombres tabla)
   ...)
 ;;; solucion
@@ -455,7 +455,7 @@
 
 ; Las columnas nombradas, en el orden de la lista. Las posiciones se
 ; buscan una vez, antes de recorrer las filas (ejercicio 8-4-03).
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-en-orden nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -469,7 +469,7 @@
 
 ; Reordenar es proyectar en orden cuando la lista nombra todas las
 ; columnas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (reordenada nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (cond ((not (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres))
@@ -691,7 +691,7 @@
 
 ; Cada fila nueva pregunta por cada nombre con valor-en-columna: más
 ; corta, y busca las posiciones una vez por fila.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-en-orden nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -702,7 +702,7 @@
                          (tabla-filas tabla)))
         'columna-inexistente)))
 
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (reordenada nombres tabla)
   (let ((resultado (proyeccion-en-orden nombres tabla)))
     (cond ((symbol? resultado) resultado)

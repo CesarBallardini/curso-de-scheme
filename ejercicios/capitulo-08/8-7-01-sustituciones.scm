@@ -159,13 +159,13 @@
 ; Del ejemplo 8-7-patrones (dadas): las palabras de un título como
 ; cadena, la fábrica con-titulo, la barrera de las reglas y las tres
 ; reglas de una base.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))
@@ -248,7 +248,7 @@
 ;    (unico-elemento '(ferreyra))       ; ⇒ ferreyra
 ;    (unico-elemento '())               ; ⇒ ()
 ;    (unico-elemento '(ibarra molina))  ; ⇒ (ibarra molina)
-; firma: (lista-de a) -> (o a (lista-de a))
+; firma: (lista-de a) -> (a o (lista-de a))
 (define (unico-elemento l)
   ...)
 
@@ -420,13 +420,13 @@
 ; Del ejemplo 8-7-patrones (dadas): las palabras de un título como
 ; cadena, la fábrica con-titulo, la barrera de las reglas y las tres
 ; reglas de una base.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))
@@ -533,7 +533,7 @@
 ;    (unico-elemento '(ferreyra))       ; ⇒ ferreyra
 ;    (unico-elemento '())               ; ⇒ ()
 ;    (unico-elemento '(ibarra molina))  ; ⇒ (ibarra molina)
-; firma: (lista-de a) -> (o a (lista-de a))
+; firma: (lista-de a) -> (a o (lista-de a))
 (define (unico-elemento l)
   (if (and (pair? l) (null? (cdr l)))
       (car l)
@@ -712,13 +712,13 @@
 ; Del ejemplo 8-7-patrones (dadas): las palabras de un título como
 ; cadena, la fábrica con-titulo, la barrera de las reglas y las tres
 ; reglas de una base.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))
@@ -837,7 +837,7 @@
 ;    (unico-elemento '(ferreyra))       ; ⇒ ferreyra
 ;    (unico-elemento '())               ; ⇒ ()
 ;    (unico-elemento '(ibarra molina))  ; ⇒ (ibarra molina)
-; firma: (lista-de a) -> (o a (lista-de a))
+; firma: (lista-de a) -> (a o (lista-de a))
 (define (unico-elemento l)
   (if (and (pair? l) (null? (cdr l)))
       (car l)
@@ -1016,13 +1016,13 @@
 ; Del ejemplo 8-7-patrones (dadas): las palabras de un título como
 ; cadena, la fábrica con-titulo, la barrera de las reglas y las tres
 ; reglas de una base.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))
@@ -1130,7 +1130,7 @@
 ;    (unico-elemento '(ferreyra))       ; ⇒ ferreyra
 ;    (unico-elemento '())               ; ⇒ ()
 ;    (unico-elemento '(ibarra molina))  ; ⇒ (ibarra molina)
-; firma: (lista-de a) -> (o a (lista-de a))
+; firma: (lista-de a) -> (a o (lista-de a))
 (define (unico-elemento l)
   (cond ((null? l) l)
         ((null? (cdr l)) (car l))

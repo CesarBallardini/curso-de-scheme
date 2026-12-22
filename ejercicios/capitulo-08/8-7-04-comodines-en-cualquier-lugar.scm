@@ -160,13 +160,13 @@
 
 ; Del ejemplo 8-7-patrones (dadas): las palabras de un título como
 ; cadena, con-titulo, la barrera de las reglas, respuesta y sesion.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))
@@ -237,7 +237,7 @@
          (coincide? (cdr patron) (cdr pregunta)))
         (else #f)))
 
-; firma: patron (lista-de palabra) -> (lista-de (o palabra (lista-de palabra)))
+; firma: patron (lista-de palabra) -> (lista-de (palabra o (lista-de palabra)))
 (define (sustituciones patron pregunta)
   (cond ((null? patron) '())
         ((eq? (car patron) '...) (list pregunta))
@@ -273,7 +273,7 @@
 ;    (juegos-de-sustituciones '(que ((libro fue escrito) (libros fueron escritos)) por ...)
 ;                             '(que libros fueron escritos por ibarra))
 ;    ; ⇒ (((libros fueron escritos) (ibarra)))
-; firma: patron (lista-de palabra) -> (lista-de (lista-de (o palabra (lista-de palabra))))
+; firma: patron (lista-de palabra) -> (lista-de (lista-de (palabra o (lista-de palabra))))
 (define (juegos-de-sustituciones patron pregunta)
   ...)
 
@@ -460,13 +460,13 @@
 
 ; Del ejemplo 8-7-patrones (dadas): las palabras de un título como
 ; cadena, con-titulo, la barrera de las reglas, respuesta y sesion.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))
@@ -542,7 +542,7 @@
          (coincide? (cdr patron) (cdr pregunta)))
         (else #f)))
 
-; firma: patron (lista-de palabra) -> (lista-de (o palabra (lista-de palabra)))
+; firma: patron (lista-de palabra) -> (lista-de (palabra o (lista-de palabra)))
 (define (sustituciones patron pregunta)
   (cond ((null? patron) '())
         ((eq? (car patron) '...)
@@ -588,7 +588,7 @@
 ;    (juegos-de-sustituciones '(que ((libro fue escrito) (libros fueron escritos)) por ...)
 ;                             '(que libros fueron escritos por ibarra))
 ;    ; ⇒ (((libros fueron escritos) (ibarra)))
-; firma: patron (lista-de palabra) -> (lista-de (lista-de (o palabra (lista-de palabra))))
+; firma: patron (lista-de palabra) -> (lista-de (lista-de (palabra o (lista-de palabra))))
 ; Si un elemento es un comodín de frases: una lista de listas.
 ; firma: elemento -> booleano
 (define (frase? elemento)
@@ -841,13 +841,13 @@
 
 ; Del ejemplo 8-7-patrones (dadas): las palabras de un título como
 ; cadena, con-titulo, la barrera de las reglas, respuesta y sesion.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))
@@ -915,7 +915,7 @@
 (define (coincide? patron pregunta)
   (pair? (juegos-de-sustituciones patron pregunta)))
 
-; firma: patron (lista-de palabra) -> (lista-de (o palabra (lista-de palabra)))
+; firma: patron (lista-de palabra) -> (lista-de (palabra o (lista-de palabra)))
 (define (sustituciones patron pregunta)
   (car (juegos-de-sustituciones patron pregunta)))
 
@@ -954,7 +954,7 @@
 ;    (juegos-de-sustituciones '(que ((libro fue escrito) (libros fueron escritos)) por ...)
 ;                             '(que libros fueron escritos por ibarra))
 ;    ; ⇒ (((libros fueron escritos) (ibarra)))
-; firma: patron (lista-de palabra) -> (lista-de (lista-de (o palabra (lista-de palabra))))
+; firma: patron (lista-de palabra) -> (lista-de (lista-de (palabra o (lista-de palabra))))
 ; Sin auxiliares para el ... y las frases: un plegado sobre las
 ; maneras de cubrir el principio de la pregunta. Cada manera es un par
 ; (sustitución . resto de la pregunta); sustitución es #f para una
@@ -968,7 +968,7 @@
 (define (de-uno-a n)
   (if (= n 0) '() (append (de-uno-a (- n 1)) (list n))))
 
-; firma: elemento (lista-de palabra) -> (lista-de par)
+; firma: elemento (lista-de palabra) -> (lista-de manera)
 (define (maneras elemento pregunta)
   (cond ((eq? elemento '...)
          (map (lambda (k) (cons (primeros k pregunta) (sin-los-primeros k pregunta)))

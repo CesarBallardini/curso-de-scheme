@@ -72,7 +72,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -93,7 +93,7 @@
 
 ; Para cada fila de t1, una fila nueva por cada fila de t2 que coincide
 ; con ella en la columna: la de t1 seguida de la de t2 sin esa celda.
-; firma: simbolo tabla tabla -> (o tabla simbolo)
+; firma: simbolo tabla tabla -> (tabla o simbolo)
 (define (reunion nombre t1 t2)
   (let ((k1 (posicion-de-columna nombre (tabla-esquema t1)))
         (k2 (posicion-de-columna nombre (tabla-esquema t2))))
@@ -155,7 +155,7 @@
 ;    abarca.
 ;    (talle-para 'pecho 95 talles)                 ; ⇒ m
 ;    (talle-para 'cuello 44 talles)                ; ⇒ sin-talle
-; firma: simbolo natural tabla -> (o valor simbolo)
+; firma: simbolo natural tabla -> (valor o simbolo)
 (define (talle-para medida valor talles)
   ...)
 
@@ -260,7 +260,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -281,7 +281,7 @@
 
 ; Para cada fila de t1, una fila nueva por cada fila de t2 que coincide
 ; con ella en la columna: la de t1 seguida de la de t2 sin esa celda.
-; firma: simbolo tabla tabla -> (o tabla simbolo)
+; firma: simbolo tabla tabla -> (tabla o simbolo)
 (define (reunion nombre t1 t2)
   (let ((k1 (posicion-de-columna nombre (tabla-esquema t1)))
         (k2 (posicion-de-columna nombre (tabla-esquema t2))))
@@ -338,7 +338,7 @@
                 (cuello 44)
                 (cintura 90))))
 
-; firma: simbolo natural tabla -> (o valor simbolo)
+; firma: simbolo natural tabla -> (valor o simbolo)
 (define (talle-para medida valor talles)
   (let ((abarcan (seleccion-de-filas
                   (lambda (esquema fila)
@@ -465,7 +465,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -486,7 +486,7 @@
 
 ; Para cada fila de t1, una fila nueva por cada fila de t2 que coincide
 ; con ella en la columna: la de t1 seguida de la de t2 sin esa celda.
-; firma: simbolo tabla tabla -> (o tabla simbolo)
+; firma: simbolo tabla tabla -> (tabla o simbolo)
 (define (reunion nombre t1 t2)
   (let ((k1 (posicion-de-columna nombre (tabla-esquema t1)))
         (k2 (posicion-de-columna nombre (tabla-esquema t2))))
@@ -543,7 +543,7 @@
                 (cuello 44)
                 (cintura 90))))
 
-; firma: simbolo natural tabla -> (o valor simbolo)
+; firma: simbolo natural tabla -> (valor o simbolo)
 (define (talle-para medida valor talles)
   (let ((abarcan (seleccion-de-filas
                   (lambda (esquema fila)
@@ -570,7 +570,7 @@
 
 ; La celda de una columna en la primera fila que tiene un valor en
 ; otra, o #f si no hay ninguna: una búsqueda, como valor-de de la 3.9.
-; firma: simbolo simbolo valor tabla -> (o valor falso)
+; firma: simbolo simbolo valor tabla -> (o-falso valor)
 (define (dato-de columna clave valor tabla)
   (let ((filas (tabla-filas (seleccion-de-filas (columna-igual-a clave valor) tabla))))
     (if (null? filas)

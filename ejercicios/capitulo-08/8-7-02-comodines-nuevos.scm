@@ -205,7 +205,7 @@
 ;    ; ⇒ (libros salieron 1984)
 ;    (sustituciones '(_ escribio ...) '(quien escribio noches de laguna))
 ;    ; ⇒ (quien (noches de laguna))
-; firma: patron (lista-de palabra) -> (lista-de (o palabra (lista-de palabra)))
+; firma: patron (lista-de palabra) -> (lista-de (palabra o (lista-de palabra)))
 (define (sustituciones patron pregunta)
   ...)
 
@@ -441,7 +441,7 @@
 ;    ; ⇒ (libros salieron 1984)
 ;    (sustituciones '(_ escribio ...) '(quien escribio noches de laguna))
 ;    ; ⇒ (quien (noches de laguna))
-; firma: patron (lista-de palabra) -> (lista-de (o palabra (lista-de palabra)))
+; firma: patron (lista-de palabra) -> (lista-de (palabra o (lista-de palabra)))
 ; Si un elemento del patrón es un comodín de una palabra.
 ; firma: elemento -> booleano
 (define (comodin? elemento)
@@ -688,7 +688,7 @@
 ;    ; ⇒ (libros salieron 1984)
 ;    (sustituciones '(_ escribio ...) '(quien escribio noches de laguna))
 ;    ; ⇒ (quien (noches de laguna))
-; firma: patron (lista-de palabra) -> (lista-de (o palabra (lista-de palabra)))
+; firma: patron (lista-de palabra) -> (lista-de (palabra o (lista-de palabra)))
 (define (sustituciones patron pregunta)
   (cond ((null? patron) '())
         ((eq? (car patron) '...) (list pregunta))
@@ -912,7 +912,7 @@
 ; firma: patron (lista-de palabra) -> booleano
 ; Un solo recorrido, como coincidencia de 8-7-01: #f si no coinciden,
 ; o la lista de sustituciones.
-; firma: patron (lista-de palabra) -> (o-falso (lista-de (o palabra (lista-de palabra))))
+; firma: patron (lista-de palabra) -> (o-falso (lista-de (palabra o (lista-de palabra))))
 (define (coincidencia patron pregunta)
   (cond ((null? patron) (if (null? pregunta) '() #f))
         ((null? pregunta) #f)
@@ -930,7 +930,7 @@
 
 ; La palabra que cubre el primer comodín, delante de las sustituciones
 ; del resto, si el resto coincide.
-; firma: patron (lista-de palabra) -> (o-falso (lista-de (o palabra (lista-de palabra))))
+; firma: patron (lista-de palabra) -> (o-falso (lista-de (palabra o (lista-de palabra))))
 (define (con-sustitucion patron pregunta)
   (let ((resto (coincidencia (cdr patron) (cdr pregunta))))
     (and resto (cons (car pregunta) resto))))
@@ -947,7 +947,7 @@
 ;    ; ⇒ (libros salieron 1984)
 ;    (sustituciones '(_ escribio ...) '(quien escribio noches de laguna))
 ;    ; ⇒ (quien (noches de laguna))
-; firma: patron (lista-de palabra) -> (lista-de (o palabra (lista-de palabra)))
+; firma: patron (lista-de palabra) -> (lista-de (palabra o (lista-de palabra)))
 (define (sustituciones patron pregunta)
   (coincidencia patron pregunta))
 

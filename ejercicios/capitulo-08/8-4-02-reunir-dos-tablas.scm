@@ -228,7 +228,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -248,7 +248,7 @@
         ((pertenece? (car filas) (cdr filas)) (sin-repetidas (cdr filas)))
         (else (cons (car filas) (sin-repetidas (cdr filas))))))
 
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   (if (equal? (tabla-esquema t1) (tabla-esquema t2))
       (crea-tabla (tabla-esquema t1)
@@ -267,7 +267,7 @@
 ;             (crea-tabla '(y clave) '((p 1) (q 3) (r 1))))
 ;    ; ⇒ ((clave x y) (1 a p) (1 a r) (1 c p) (1 c r)),
 ;    ;   con las filas en cualquier orden
-; firma: simbolo tabla tabla -> (o tabla simbolo)
+; firma: simbolo tabla tabla -> (tabla o simbolo)
 (define (reunion nombre t1 t2)
   ...)
 
@@ -530,7 +530,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -550,7 +550,7 @@
         ((pertenece? (car filas) (cdr filas)) (sin-repetidas (cdr filas)))
         (else (cons (car filas) (sin-repetidas (cdr filas))))))
 
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   (if (equal? (tabla-esquema t1) (tabla-esquema t2))
       (crea-tabla (tabla-esquema t1)
@@ -566,7 +566,7 @@
 
 ; Para cada fila de t1, una fila nueva por cada fila de t2 que coincide
 ; con ella en la columna: la de t1 seguida de la de t2 sin esa celda.
-; firma: simbolo tabla tabla -> (o tabla simbolo)
+; firma: simbolo tabla tabla -> (tabla o simbolo)
 (define (reunion nombre t1 t2)
   (let ((k1 (posicion-de-columna nombre (tabla-esquema t1)))
         (k2 (posicion-de-columna nombre (tabla-esquema t2))))
@@ -834,7 +834,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -854,7 +854,7 @@
         ((pertenece? (car filas) (cdr filas)) (sin-repetidas (cdr filas)))
         (else (cons (car filas) (sin-repetidas (cdr filas))))))
 
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   (if (equal? (tabla-esquema t1) (tabla-esquema t2))
       (crea-tabla (tabla-esquema t1)
@@ -885,7 +885,7 @@
       (append (pares-de-una-fila (car filas1) k1 filas2 k2)
               (filas-reunidas (cdr filas1) k1 filas2 k2))))
 
-; firma: simbolo tabla tabla -> (o tabla simbolo)
+; firma: simbolo tabla tabla -> (tabla o simbolo)
 (define (reunion nombre t1 t2)
   (let ((k1 (posicion-de-columna nombre (tabla-esquema t1)))
         (k2 (posicion-de-columna nombre (tabla-esquema t2))))
@@ -1144,7 +1144,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -1164,7 +1164,7 @@
         ((pertenece? (car filas) (cdr filas)) (sin-repetidas (cdr filas)))
         (else (cons (car filas) (sin-repetidas (cdr filas))))))
 
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   (if (equal? (tabla-esquema t1) (tabla-esquema t2))
       (crea-tabla (tabla-esquema t1)
@@ -1180,7 +1180,7 @@
 
 ; Para cada fila de t1, una fila nueva por cada fila de t2 que coincide
 ; con ella en la columna: la de t1 seguida de la de t2 sin esa celda.
-; firma: simbolo tabla tabla -> (o tabla simbolo)
+; firma: simbolo tabla tabla -> (tabla o simbolo)
 (define (reunion nombre t1 t2)
   (let ((k1 (posicion-de-columna nombre (tabla-esquema t1)))
         (k2 (posicion-de-columna nombre (tabla-esquema t2))))
