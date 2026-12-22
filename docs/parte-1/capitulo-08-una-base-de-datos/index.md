@@ -123,8 +123,9 @@ referencia de todos modos.
 - [8.6 La pregunta sobre una lista infinita](./seccion-8-6.md): los pedidos de préstamo como un
   flujo que no se acaba, sorteados con una semilla; qué consultas terminan sobre él y por qué, y
   los resúmenes de la 8.5 sobre los pedidos hasta un día.
-- 8.7 Preguntas en castellano (optativa, en preparación): patrones con comodines y acciones que
-  consultan la base.
+- [8.7 Preguntas en castellano](./seccion-8-7.md) (optativa): preguntas escritas como listas de
+  palabras, respondidas por reglas que juntan un patrón con comodines y una acción que consulta la
+  base; una sesión es la lista de las respuestas, con `no-se` y `no-entiendo`.
 - 8.8 Índices por clave (optativa, en preparación): un índice sobre un árbol rojinegro, por título y
   por autor.
 

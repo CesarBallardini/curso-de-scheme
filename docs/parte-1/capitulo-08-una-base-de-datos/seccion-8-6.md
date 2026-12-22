@@ -3,8 +3,8 @@ prev:
   text: "8.5 Resúmenes y agrupamientos"
   link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-5
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "8.7 Preguntas en castellano"
+  link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-7
 ---
 
 # 8.6 La pregunta sobre una lista infinita

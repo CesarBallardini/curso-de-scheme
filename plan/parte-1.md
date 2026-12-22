@@ -2,17 +2,17 @@
 
 ## Próximo paso
 
-**Para seguir (desde el 21/12/2026), en este orden:**
+**Para seguir (desde el 22/12/2026), en este orden:**
 
-1. **La 8.6, en `feat/seccion-8-6`**, escrita y verificada (notas `.progreso/seccion-8-6.md`,
-   `Done`): falta el commit, el push, el pull request y la fusión.
-2. **La 8.7, «Preguntas en castellano»** (optativa; ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-7`, que el autor crea
-   desde `main` ya con la 8.6, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-8-7.md`). Después la optativa 8.8, el cierre del capítulo 8, y los
-   capítulos 9 y 10.
+1. **La 8.7, en `feat/seccion-8-7`**, escrita y verificada (notas `.progreso/seccion-8-7.md`,
+   `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
+   fusión.
+2. **La 8.8, «Índices por clave»** (optativa; ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-8`, que el autor crea
+   desde `main` ya con la 8.7, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-8-8.md`). Después el cierre del capítulo 8, y los capítulos 9 y 10.
 
-**Estado al 21/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+**Estado al 22/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
@@ -20,8 +20,8 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 `main` (`3bc3025`), la 7.3 (`d4a8921`), la 7.4 (`964f604`) y la 7.5 (`24b4c74`); la 7.6
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
-(`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`). La 8.6,
-escrita y verificada en `feat/seccion-8-6`, a la espera del commit.
+(`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
+La 8.6 (`4354b42`). La 8.7, escrita y verificada en `feat/seccion-8-7`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1592,3 +1592,31 @@ cuyos catálogos ya se cerraron, están solo aquí.
     fila `predecir` muestra que con justo n compatibles la versión con `primeros` no termina;
   - sin recuadro Haskell (el catálogo pone el único del capítulo en la 8.4) y sin diagramas; la
     página lleva unas 2600 palabras, unos 25 min de lectura con el ejemplo, como el plan.
+- **Capítulo 8, sección 8.7** (21/12/2026, optativa):
+  - una pregunta es una lista de símbolos en minúsculas y sin tildes, con números para los años; los
+    títulos de la base son cadenas, y la acción las compara juntando las palabras con `texto-de` y
+    `string-ci=?` (forma nueva del ejemplo, R5RS 6.3.5); un título con tilde no se puede nombrar
+    en una pregunta y responde `no-se`, y la página lo dice como límite;
+  - una regla (el par patrón–acción) es un registro sin etiqueta, `(crea-regla patron accion)`,
+    `regla-patron`, `regla-accion`; las reglas se arman por base, `(reglas-de b)`, para probar con
+    las tres bases; `(respuesta pregunta reglas)` y `(sesion preguntas reglas)`;
+  - el `...` cubre una palabra o más; responde la primera regla que coincide, aunque dé `no-se`
+    (como *Concrete Abstractions*); un resultado `'()` es `no-se`, cualquier otro valor (lista o
+    número) es la respuesta; una regla sin comodín tiene una acción sin parámetros;
+  - el ejemplo trae `coincide?` y `sustituciones` (el bloque del catálogo los pone ahí y `respuesta`
+    los necesita), así que 8-7-01 pide `coincidencia`, que hace las dos cosas en un recorrido
+    (`#f` o las sustituciones), y reescribe `respuesta` con ella; `(quien se llevo ...)` da los
+    nombres uno por préstamo; `unico-elemento` de la lista vacía es la lista vacía (para `no-se`) y
+    de dos o más, la lista entera;
+  - los comodines de lista entran en 8-7-02, con `_` y los predicados (patrones con predicado
+    armados con `list`); 8-7-03 compara años con `en`, `desde`, `hasta`, `antes de` y `despues de`
+    (dos patrones, porque «antes» y «después» llevan `de`), quita los artículos el, la, los, las,
+    un, una, unos y unas en cualquier lugar, y en «reglas propias» las pruebas solo hacen las
+    preguntas del enunciado, para no castigar reglas más generales;
+  - 8-7-04: un `...` en cualquier lugar (el propuesto trae las versiones de 8-7-02 para cambiar),
+    los juegos de sustituciones y el comodín de frases en una misma función, y una respuesta sin
+    `coincide?` que junta con `append` las respuestas de todos los juegos; juegos y respuestas de
+    varios juegos se comparan como conjuntos;
+  - sin bucle lector, sin recuadro Haskell y sin diagramas; un párrafo propio, «¿Entiende?», sobre
+    la prueba de Turing y la habitación china (el recuadro del libro, con otras palabras); la página
+    lleva unas 2300 palabras, unos 25 min de lectura con el ejemplo, como el plan.
