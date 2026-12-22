@@ -120,8 +120,9 @@ referencia de todos modos.
   operaciones que devuelven tablas; qué títulos se llevó cada socio, con dos reuniones.
 - [8.5 Resúmenes y agrupamientos](./seccion-8-5.md): agrupar con un plegado en una tabla de pares,
   contar, sumar y promediar por grupo, el ranking con un desempate fijado, y el informe del mes.
-- 8.6 La pregunta sobre una lista infinita (en preparación): un flujo de pedidos de préstamo que no
-  se acaba, y qué consultas terminan sobre él.
+- [8.6 La pregunta sobre una lista infinita](./seccion-8-6.md): los pedidos de préstamo como un
+  flujo que no se acaba, sorteados con una semilla; qué consultas terminan sobre él y por qué, y
+  los resúmenes de la 8.5 sobre los pedidos hasta un día.
 - 8.7 Preguntas en castellano (optativa, en preparación): patrones con comodines y acciones que
   consultan la base.
 - 8.8 Índices por clave (optativa, en preparación): un índice sobre un árbol rojinegro, por título y

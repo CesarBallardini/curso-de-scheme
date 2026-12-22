@@ -930,6 +930,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "8.6 La pregunta sobre una lista infinita",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-6",
+                items: [
+                  {
+                    text: "Práctica 8.6",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-6",
+                  },
+                  {
+                    text: "Soluciones 8.6",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-6",
+                  },
+                ],
+              },
             ],
           },
         ],
