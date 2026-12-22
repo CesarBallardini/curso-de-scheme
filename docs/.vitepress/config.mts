@@ -944,6 +944,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "8.7 Preguntas en castellano",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-7",
+                items: [
+                  {
+                    text: "Práctica 8.7",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-7",
+                  },
+                  {
+                    text: "Soluciones 8.7",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-7",
+                  },
+                ],
+              },
             ],
           },
         ],
