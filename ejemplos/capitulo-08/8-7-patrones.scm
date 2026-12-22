@@ -104,13 +104,13 @@
 ; Los títulos de la base son cadenas. Para comparar un título con las
 ; palabras de una pregunta, las palabras se juntan en una cadena, con
 ; un espacio entre cada dos. Una palabra puede ser un número.
-; firma: (o simbolo numero) -> cadena
+; firma: (simbolo o numero) -> cadena
 (define (texto-de-palabra p)
   (if (number? p)
       (number->string p)
       (symbol->string p)))
 
-; firma: (lista-de (o simbolo numero)) -> cadena
+; firma: (lista-de (simbolo o numero)) -> cadena
 (define (texto-de palabras)
   (if (null? (cdr palabras))
       (texto-de-palabra (car palabras))

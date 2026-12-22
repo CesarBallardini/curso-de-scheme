@@ -55,11 +55,11 @@ Otros documentos de esta carpeta:
   bloques ejecutables, la biblioteca del curso, los verificadores, la comparación con Racket 9.0,
   las pruebas (unitarias, de Hoot, de Racket, Gherkin en Chromium, cobertura, mutación y
   rendimiento) y la CI. El `README.md` del repositorio lo describe; `make check` lo verifica.
-- **Escrito:** los capítulos 1 a 7 de la Parte I, cerrados, cada uno con su catálogo
-  (`catalogo-parte-1/capitulo-01.md` a `capitulo-07.md`); el 7 es el primero de los proyectos.
-  Los capítulos 8 a 10, los otros tres proyectos, están planificados (`borrador-capitulo-08.md` a
-  `-10.md`) y se escriben una sección a la vez (del 8 están escritas la 8.1 a la 8.5); lo que
-  sigue está en «Próximo paso» de [parte-1.md](parte-1.md).
+- **Escrito:** los capítulos 1 a 8 de la Parte I, cerrados, cada uno con su catálogo
+  (`catalogo-parte-1/capitulo-01.md` a `capitulo-08.md`); el 7 y el 8 son los dos primeros
+  proyectos. Los capítulos 9 y 10, los otros dos, están planificados (`borrador-capitulo-09.md` y
+  `-10.md`) y se escriben una sección a la vez; lo que sigue está en «Próximo paso» de
+  [parte-1.md](parte-1.md).
 
 ## Hilo conductor
 

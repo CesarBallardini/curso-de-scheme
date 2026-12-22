@@ -244,7 +244,7 @@
 ;    (proyeccion-de-columnas '(titulo editorial)
 ;                            (tabla-de-libros (base-libros biblioteca-del-barrio)))
 ;    ; ⇒ columna-inexistente
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   ...)
 
@@ -259,7 +259,7 @@
 ;    (union-de-tablas (tabla-de-libros (base-libros biblioteca-del-barrio))
 ;                     (tabla-de-socios (base-socios biblioteca-del-barrio)))
 ;    ; ⇒ esquemas-distintos
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   ...)
 ;;; solucion
@@ -490,7 +490,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -510,7 +510,7 @@
         ((pertenece? (car filas) (cdr filas)) (sin-repetidas (cdr filas)))
         (else (cons (car filas) (sin-repetidas (cdr filas))))))
 
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   (if (equal? (tabla-esquema t1) (tabla-esquema t2))
       (crea-tabla (tabla-esquema t1)
@@ -750,7 +750,7 @@
         ((car marcas) (cons (car fila) (fila-filtrada (cdr fila) (cdr marcas))))
         (else (fila-filtrada (cdr fila) (cdr marcas)))))
 
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -768,7 +768,7 @@
         ((pertenece? (car filas) (cdr filas)) (sin-repetidas (cdr filas)))
         (else (cons (car filas) (sin-repetidas (cdr filas))))))
 
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   (if (equal? (tabla-esquema t1) (tabla-esquema t2))
       (crea-tabla (tabla-esquema t1)
@@ -1002,7 +1002,7 @@
 
 ; Las columnas que quedan, en el orden de la tabla; cada fila nueva
 ; tiene sus celdas.
-; firma: (lista-de simbolo) tabla -> (o tabla simbolo)
+; firma: (lista-de simbolo) tabla -> (tabla o simbolo)
 (define (proyeccion-de-columnas nombres tabla)
   (let ((esquema (tabla-esquema tabla)))
     (if (todos? (lambda (nombre) (pertenece? nombre esquema)) nombres)
@@ -1016,7 +1016,7 @@
 
 ; Cada fila se agrega delante de las que quedaron del resto, salvo que
 ; ya esté entre ellas.
-; firma: tabla tabla -> (o tabla simbolo)
+; firma: tabla tabla -> (tabla o simbolo)
 (define (union-de-tablas t1 t2)
   (if (equal? (tabla-esquema t1) (tabla-esquema t2))
       (crea-tabla (tabla-esquema t1)

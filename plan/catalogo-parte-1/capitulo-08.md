@@ -1,56 +1,73 @@
-# Catálogo del capítulo 8 — Una base de datos (borrador)
+# Catálogo del capítulo 8 — Una base de datos
 
-Este archivo planea el proyecto del capítulo 8 y decide, para cada ítem fuente destinado al
-capítulo, en qué ítem del curso se convierte. Es la entrada de quienes escriban las secciones (una
-etapa del proyecto por sección). Lleva el prefijo `borrador-` para que `make catalogo` no lo haga
-cumplir hasta que el capítulo esté escrito; después se renombra a `capitulo-08.md`.
+Este archivo decide, para cada ítem fuente del capítulo 8, el segundo de los cuatro proyectos
+integradores, en qué ítem del curso se convierte, y `make catalogo` lo hace cumplir contra los
+archivos y las páginas.
 
 **Fuentes.** Las filas de `plan/banco-de-ejercicios/*.md` cuya ubicación empieza con `I 8` o `I-8`
 (48: 26 de `concrete-abstractions.md`, 7 de `cursos-en-castellano.md`, 6 de `drawing-programs.md`,
-7 de `htdp-indiana.md` y 2 de `michaelson.md`; eran 49 hasta que `DP-ej-grafo-y-o` pasó a `I 7` el
-15/12/2026), las filas «Fuera» de los catálogos cerrados que
+7 de `htdp-indiana.md` y 2 de `michaelson.md`), las filas «Fuera» de los catálogos cerrados que
 mandan aquí (una del capítulo 4, `FRSF-tp3-2C2025-C-1..9`; siete del capítulo 5, los parciales de
-FRBA, `MK-CH-1..11` y `FRBA08-G5-2`/`3`; una del capítulo 6, `HtDP2e-ej-403`…`411`), y el material
+FRBA, `MK-CH-1..11` y `FRBA08-G5-2`/`3`; una del capítulo 6, `HtDP2e-ej-403`…`411`) y el material
 de FRSF de [cursos-anteriores.md](../cursos-anteriores.md), sección 5.B (ids `FRSF-…`, que
-`make catalogo` no exige). Todas las fuentes de los bancos que mandan esas filas «Fuera» ya están
-entre las 49. [L-99](../l-99.md) no asigna ningún problema a este capítulo. Fuentes de 5.B ya
+`make catalogo` no exige). Todas las fuentes de los bancos que mandan esas filas «Fuera» están
+entre las 48. [L-99](../l-99.md) no asigna ningún problema a este capítulo. Las fuentes de 5.B ya
 catalogadas en otros capítulos (`FRSF-parcial-2C2022-ej4a` en 3-4-11, `FRSF-tp3-2C2025-C-3` en
-3-2-buscar-un-registro, `FRSF-tp3-2C2025-C-9` en 5-4-05, la generalización de la inserción con
-comparador y clave de *Concrete Abstractions* en 5-1-29, el árbol rojinegro en 4-3-12) se citan en
-las notas con «véase», sin volver a acreditarlas.
+3-2-buscar-un-registro, `FRSF-tp3-2C2025-C-9` en 5-4-05, la inserción con comparador y clave de
+*Concrete Abstractions* en 5-1-29 y el árbol rojinegro en 4-3-12) se citan en las notas con
+«véase», sin volver a acreditarlas.
+
+**Los datos.** El núcleo es propio: una biblioteca popular con libros, socios y préstamos
+inventados, títulos y autores ficticios y símbolos sin tildes. Tres bases:
+`biblioteca-del-barrio` (8 libros, 4 socios, 10 préstamos), la del texto; `biblioteca-escolar`
+(15 libros, 7 socios, 25 préstamos, con préstamos abiertos, libros nunca prestados y un socio sin
+préstamos), la de los ★; y `biblioteca-popular` (12 libros, 5 socios, 18 préstamos, con un empate
+en cada ranking), que solo aparece en las pruebas ocultas. Los días son números del 1 al 365, sin
+fechas, y siguen contando en el flujo de pedidos de la 8.6. Las fuentes dan el álgebra relacional
+(HtDP), los otros dominios de la práctica (FRSF, FRBA, `MK-CH`, *Drawing Programs*, Michaelson),
+siempre con datos propios, y las dos etapas optativas (*Concrete Abstractions*, caps. 7 y 13).
 
 **Roles.**
 
-- `texto`: ejemplo trabajado en `seccion-8-M.md`, explicado a fondo (qué calcula, cada forma nueva,
-  una traza de la consulta, variaciones). Archivo `ejemplos/capitulo-08/8-M-<nombre>.scm`, con
-  `; ⇒ v` después de cada forma.
-- `★`: una etapa del proyecto, en `seccion-8-M.md`: las funciones que el proyecto necesita, con
-  Verificar. Hacer los ★ de 8.1 a 8.6 es hacer el proyecto.
-- `práctica`: variaciones, otros dominios y ampliaciones de la etapa, en `practica-8-M.md`, por
-  dificultad. No hacen falta para seguir.
-- Las etapas optativas (8.7 y 8.8) no tienen ★, como la 3.10: su línea principal es práctica.
+- `texto`: ejemplo trabajado en la página de su sección (`seccion-8-M.md`), explicado a fondo (qué
+  calcula, cada forma nueva, una traza de la consulta, variaciones). Archivo
+  `ejemplos/capitulo-08/8-M-<nombre>.scm`, con `; ⇒ v` después de cada forma.
+- `★`: una etapa del proyecto, al final de la página de su sección: varias funciones, con
+  Verificar, y escritas en el bloque, en su versión de referencia y marcadas «dadas», las de las
+  etapas anteriores que usa. Hacer los ★ de 8.1 a 8.6 es hacer el proyecto.
+- `práctica`: otros dominios y ampliaciones de la etapa, en `practica-8-M.md`, por dificultad. No
+  hacen falta para seguir, y quedan fuera del tiempo de la semana.
+- Las etapas optativas, la 8.7 y la 8.8, no tienen ★, como la 3.10: su línea principal es la
+  práctica 8-7-01 y 8-8-01.
 
 **Ids y archivos.** Los ejemplos se llaman `8-M-<nombre>`; los ejercicios, `8-M-KK`, primero los ★
-y después la práctica de dificultad (1) a (3), con archivo
-`ejercicios/capitulo-08/8-M-KK-<nombre>.scm`. Páginas en
+y después la práctica, con archivo `ejercicios/capitulo-08/8-M-KK-<nombre>.scm`. Páginas en
 `docs/parte-1/capitulo-08-una-base-de-datos/`. Nombres en castellano, kebab-case y ASCII.
 
-**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero; «—» marca un
-ítem propio, sin fuente. Las `notas` dicen la adaptación (versión pura, datos propios, otro
-dominio), lo que el ítem supone y el **formato de respuesta**: `F1` (escribir una definición, el
-formato por omisión), `F15` (dos representaciones, las mismas pruebas), `F18` (una función que
-devuelve una función: Verificar comprueba primero que el resultado sea un procedimiento y después lo
-aplica), `F13` (contar pasos), `predecir`, `clasificar`, `escribir` (las tablas de filas, nunca
-`respuesta-N`), `PP` (**prueba por propiedad**: las pruebas ocultas definen una solución de
-referencia y comparan con ella, o comprueban una propiedad del resultado, en lugar de fijar el valor
-exacto).
+**Columnas.** `fuentes` lista todos los ids fundidos en el ítem, el principal primero, y coincide
+con la cabecera `; fuentes:` del archivo; «—» marca un ítem propio, sin fuente. Las `notas` dicen
+la adaptación (versión pura, datos propios, otro dominio), lo que el ítem supone y el **formato de
+respuesta**:
 
-**Conteos.** 48 ids fuente de los bancos (todos los del extracto, ninguno de L-99), todos en filas
-del catálogo; `DP-ej-grafo-y-o`, que el banco ubicaba aquí, queda en «Fuera» como registro (el banco
-dice `I 7` desde el 15/12/2026); además, 5 ids de FRSF. 38 ítems del
-curso: 8 ejemplos `texto`, 7 ★ y 23 de práctica. El núcleo es propio (la biblioteca); las fuentes
-dan el álgebra relacional (HtDP), los otros dominios de la práctica (FRSF, FRBA, `MK-CH`, *Drawing
-Programs*, Michaelson) y las dos etapas optativas (*Concrete Abstractions*, caps. 7 y 13).
+- `F1`: escribir una definición, con pruebas ocultas y Verificar. Es el formato por omisión.
+- `F18`: una función que devuelve una función; Verificar comprueba primero que el resultado sea un
+  procedimiento y después lo aplica.
+- `F13`: contar pasos, con funciones que devuelven la cuenta junto con el resultado.
+- `predecir`, `clasificar`, `escribir`: las tablas de filas con corrección inmediata, nunca
+  `respuesta-N`. Una respuesta de `predecir` es el valor como lo escribe el intérprete o una de
+  las palabras `error`, `no-termina`, `procedimiento`, `promesa` y `nada`.
+- `PP`: **prueba por propiedad**. Las pruebas ocultas definen una solución de referencia y comparan
+  con ella, o comprueban una propiedad del resultado, en lugar de fijar el valor exacto. Donde el
+  orden de un resultado no es parte del enunciado (las filas de una reunión, los grupos, los
+  registros de una clave), lo comparan como conjunto; donde lo es (un ranking), el enunciado fija
+  el desempate.
+
+Un archivo puede mezclar el trío de código (`propuesto`, `solucion`, `pruebas`) con tablas: el
+ejercicio conserva su id.
+
+**Conteos.** 38 ítems del curso: 8 ejemplos `texto`, 7 ★ y 23 de práctica, con 44 soluciones
+alternativas. Las filas acreditan los 48 ids fuente de los bancos con ubicación en el capítulo 8,
+como comprueba `make catalogo`, y 5 ids de FRSF. Ninguno sale del capítulo.
 
 | Sección | texto | ★ | práctica | ids fuente |
 |---|---|---|---|---|
@@ -62,248 +79,34 @@ Programs*, Michaelson) y las dos etapas optativas (*Concrete Abstractions*, caps
 | 8.6 La pregunta sobre una lista infinita | 1 | 1 | 2 | 2 |
 | 8.7 Preguntas en castellano (optativa) | 1 | 0 | 4 | 17 |
 | 8.8 Índices por clave (optativa) | 1 | 0 | 2 | 5 |
-| **Total** | **8** | **7** | **23** | **48** (y 1 en «Fuera», ya `I 7`) |
+| **Total** | **8** | **7** | **23** | **48** (más 5 de FRSF) |
 
-## Plan de secciones
+**Notas «Escrito».** La nota de cada ítem empieza por lo que el plan pedía y sigue, desde
+«Escrito (fecha)», con lo que se escribió: nombres de las funciones, datos, tablas, alternativas y
+la medida de Verificar. Si las dos partes difieren, vale la segunda. Los títulos de la columna
+`título` son los de la página.
 
-### El capítulo en una página
-
-- **Qué es.** El proyecto de las consultas, el que más se parece al examen de la cátedra: el Ej. 4
-  de los parciales de FRSF (35 puntos) procesa registros de un dominio (una planilla de notas, un
-  torneo, una biblioteca, unos almacenes) con funciones de primer orden y de orden superior. El
-  dominio del núcleo es **una biblioteca popular**: libros, socios y préstamos, tres clases de
-  registro que se cruzan. Las consultas crecen en cuatro escalones: con recursión, con `filtrar`,
-  `map` y plegados, armadas por funciones que devuelven funciones, y como una pequeña álgebra
-  relacional (seleccionar, proyectar, unir, reunir). Al final, la pregunta que pide la 6.3: los
-  pedidos de préstamo que siguen llegando, como una lista infinita.
-- **Lo que prometió el capítulo 5.** La 5.9 y la portada del capítulo 5 presentan este proyecto
-  así: registros de un dominio (un torneo, una biblioteca, una planilla de notas) con el formato del
-  ejercicio 4 de FRSF; consultas de primer orden y de orden superior; consultas armadas por
-  funciones que devuelven funciones; seleccionar, proyectar y unir; y una pregunta final sobre una
-  lista infinita, que espera a la 6.3. El plan lo cumple tal cual: la biblioteca es el dominio del
-  núcleo, y la planilla y el torneo son prácticas (8-2-02, 8-5-02).
-- **Supone.** Las secciones 3.9 (tablas), 4.1 (registros: constructor, selectores, «cambiar un
-  campo es construir otro registro») y 5.3 a 5.6 (secciones y fábricas, `filtrar`, `alguno?`,
-  `todos?`, `componer`, los plegados, `sort` con un comparador), con lo que esas secciones suponen
-  (capítulos 1 a 3, 5.1 y 5.2). La etapa 8.6, la última del núcleo, supone además 6.2 y 6.3
-  (`delay`, `force`, `cabeza`, `cola`, `primeros`, `filtrar-flujo`) y la biblioteca del curso
-  (`aleatorio`). La etapa optativa 8.8 supone 4.3 (4-3-12, el árbol rojinegro puro) y 5-1-29.
-  Nada de 5.7 a 5.9.
-- **Etapas.** 8.1 los registros y la base; 8.2 consultas con orden superior; 8.3 consultas que
-  devuelven consultas; 8.4 un álgebra relacional; 8.5 resúmenes y agrupamientos; 8.6 la pregunta
-  sobre una lista infinita; 8.7 (optativa) preguntas en castellano; 8.8 (optativa) índices por
-  clave. Cada etapa usa las anteriores, y su archivo las trae hechas (ver «Etapas encadenadas»).
-- **Datos.** Tres bases propias de una biblioteca (libros, socios y préstamos inventados, títulos
-  y autores ficticios, sin tildes en los símbolos): `biblioteca-del-barrio` (8 libros, 4 socios, 10
-  préstamos, la del texto), `biblioteca-escolar` (15 libros, 7 socios, 25 préstamos, con préstamos
-  abiertos, libros nunca prestados y un socio sin préstamos, la de los ★) y `biblioteca-popular`
-  (12 libros, 5 socios, 18 préstamos, con un empate en cada ranking y un libro de autor repetido),
-  que solo aparece en las pruebas ocultas. Los días son números de día del año, sin fechas: el
-  cálculo de fechas no es tema del proyecto.
-- **Representación.** Cada registro es una lista con su barrera de 4.1: `(crea-libro codigo titulo
-  autor anio genero)`, `(crea-socio numero nombre barrio)` y `(crea-prestamo codigo numero salida
-  devolucion)`, con `devolucion` igual a `#f` mientras el libro no volvió; selectores `libro-…`,
-  `socio-…`, `prestamo-…`. La base es un registro de tres listas, `(crea-base libros socios
-  prestamos)`. Los títulos y los nombres son cadenas; los autores y los géneros, símbolos. Desde
-  8.4 la misma información se ve como **tablas con esquema** (`(esquema fila …)`, una fila por
-  registro), la representación de HtDP, y una función pasa de una a otra.
-- **Etapas encadenadas.** Cada bloque es autocontenido, así que el `propuesto` de la etapa k trae,
-  marcadas con un comentario «de la etapa j, dada», las funciones de las etapas anteriores que usa,
-  en su versión de referencia: quien no terminó una etapa sigue igual, y quien prefiere la suya la
-  pega encima. Las bases van en el `propuesto` (las dos visibles) y en `;;; pruebas` (las tres).
-- **Cómo verifica.** Pruebas fijas sobre `biblioteca-del-barrio` y `biblioteca-escolar`, y las
-  mismas preguntas sobre `biblioteca-popular`, definida solo en `;;; pruebas`. Las fábricas de
-  consultas (8.3) se comprueban con `F18`. Donde el orden del resultado no es parte del enunciado
-  (las filas de una reunión, los grupos), las pruebas comparan como conjuntos (`PP`); donde lo es
-  (un ranking), el enunciado fija el desempate. Una base vacía y un socio sin préstamos en cada
-  etapa.
-- **Recuadro «La misma idea en Haskell / ML»** (uno, en 8.4): las listas por comprensión como
-  consultas, `[titulo l | l <- libros, autor l == autorBuscado]`, con un registro `data Libro =
-  Libro { titulo :: String, … }`; la reunión como una comprensión con dos generadores y una
-  condición, que es la forma del `SELECT … FROM … WHERE` de SQL.
-
-### Presupuesto
-
-El proyecto se elige en la semana 5 y sigue en la 6 (decisión «Semana 6» de `plan/parte-1.md`).
-**Propuesta:** el núcleo (8.1 a 8.6) lleva unas **7 h 50**, que ocupan el lugar de la práctica
-sugerida de esas dos semanas (4 h cada una), así que la semana de quien hace el proyecto sigue en
-11 h ± 1; cada etapa optativa suma alrededor de 1 h. La práctica de este capítulo (los otros
-dominios) queda fuera del presupuesto.
-
-| Sección | Lectura | ★ | Práctica sugerida | Total |
-|---|---|---|---|---|
-| 8.1 Los registros y la base | 20 min | 45 min (1) | — | 1 h 05 |
-| 8.2 Consultas con orden superior | 20 min | 50 min (1) | — | 1 h 10 |
-| 8.3 Consultas que devuelven consultas | 25 min | 50 min (1) | — | 1 h 15 |
-| 8.4 Un álgebra relacional | 25 min | 1 h 30 (2) | — | 1 h 55 |
-| 8.5 Resúmenes y agrupamientos | 20 min | 45 min (1) | — | 1 h 05 |
-| 8.6 La pregunta sobre una lista infinita | 25 min | 55 min (1) | — | 1 h 20 |
-| **Núcleo** | **2 h 15** | **5 h 35 (7)** | **—** | **7 h 50** |
-| 8.7 Preguntas en castellano (optativa) | 25 min | — | 40 min (8-7-01) | 1 h 05 |
-| 8.8 Índices por clave (optativa) | 20 min | — | 35 min (8-8-01) | 55 min |
-
-Semana 5: 8.1 a 8.3 (unas 3 h 30). Semana 6: 8.4 a 8.6 (unas 4 h 20; 8.6 después de leer la 6.3).
-La portada lo dice así.
-
-### 8.1 Los registros y la base (1 h 05)
-
-- **Supone.** 3.2 (buscar un registro por su clave, 3-2-buscar-un-registro), 3.9, 4.1.
-- **Contenido.** Tres clases de registro con su barrera, y la «regla de oro» de la cátedra: un
-  selector por campo, y nunca `car` ni `cadr` fuera de la barrera. La base como registro de tres
-  listas. Las primeras consultas con recursión, en el formato del Ej. 4: cada consulta es una
-  función de la base (o de una de sus listas) con su firma y su propósito. Un préstamo abierto
-  tiene `#f` en la devolución. Registrar o cerrar un préstamo devuelve una base nueva (4.1).
-- **Ejemplos `texto`.** `8-1-biblioteca` (las barreras, `biblioteca-del-barrio`, `libro-de-codigo`
-  con recursión y `#f` si no está, los préstamos de un socio; Mermaid de las tres clases de registro
-  y cómo se cruzan por el código y el número).
-- **★.** 8-1-01 (consultas de primer orden: `socio-de-numero`, `prestamos-abiertos`,
-  `libros-de-autor`, `prestado?`, `el-mas-antiguo`, todas con recursión, sin orden superior).
-- **Verificar.** Cada consulta sobre las tres bases, con un código o un número que no está (`#f` o
-  `'()`, como diga el enunciado), una base sin préstamos, un socio sin préstamos y un empate en el
-  más antiguo (el primero en la lista, fijado en el enunciado).
-- **Enfoque.** Diseño en cuatro pasos sobre la lista de registros (el molde «máximo» y el molde
-  «filtrar» de la cátedra, 2.4 de `cursos-anteriores.md`). Las mismas consultas vuelven en 8.2 con
-  orden superior: la comparación es el corazón de esa sección.
-- **Diagramas.** Mermaid `erDiagram` (o un `flowchart` si el `erDiagram` no se lee bien en el sitio)
-  con libros, socios y préstamos.
-
-### 8.2 Consultas con orden superior (1 h 10)
-
-- **Supone.** 8.1, 5.4 (`filtrar`, `alguno?`, `todos?`), 5.6 (plegados; 5-6-registros).
-- **Contenido.** Las consultas de 8.1 rehechas con `filtrar`, `map` y plegados: elegir filas es
-  `filtrar`, elegir columnas es `map` de un selector, resumir es un plegado. Una consulta que recibe
-  el selector como argumento (los títulos, los autores o los años de los libros que cumplen algo).
-  Promedio y máximo con plegados; el máximo «según» un criterio.
-- **Ejemplos `texto`.** `8-2-consultas` (los libros de un año, de un autor y de un género con
-  `filtrar`; los títulos de los que cumplen un predicado con `filtrar` y `map`; la misma consulta
-  escrita con recursión al lado, comparando cuánto se lee cada una; véase 5-6-registros).
-- **★.** 8-2-01 (`atributo-de-los-que-cumplen`, `cantidad-que-cumplen`, `promedio-de-anios`,
-  `el-mayor-segun` y `socios-con-prestamos-abiertos`, sin recursión explícita).
-- **Verificar.** Las mismas bases; la versión con orden superior da lo mismo que la de recursión de
-  8.1 (dada en las pruebas, `PP`); `promedio-de-anios` de una lista vacía da `#f` (como
-  HtDP2e-ej-143, enunciado).
-- **Enfoque.** La tabla de equivalencias recursión ↔ orden superior de la cátedra (Formato 9 de
-  `cursos-anteriores.md`, sin la restricción de forma, que Verificar no mira: lo dice la solución).
-- **Diagramas.** Ninguno: una tabla de tres columnas (consulta, con recursión, con orden superior).
-
-### 8.3 Consultas que devuelven consultas (1 h 15)
-
-- **Supone.** 8.2, 5.3 (fábricas, secciones), 5.5 (`componer`).
-- **Contenido.** Criterios como valores: fábricas de predicados (`con-autor`, `del-genero`,
-  `publicado-antes-de`, sin `?` en el nombre, como `mayor-que` de 5.3) y combinadores de criterios
-  (`y-tambien`, `o-bien`, `todos-los-criterios` de una lista). Una consulta como función: `seleccion`
-  recibe un criterio y devuelve la función que filtra una lista; `proyeccion` recibe un selector y
-  devuelve la función que lo aplica a cada registro; `componer` las encadena. Es el Ej. 3 de los
-  parciales (`filtraPlanilla`, `los-que-cumplen`) aplicado al dominio del Ej. 4.
-- **Ejemplos `texto`.** `8-3-fabricas-de-consultas` (las fábricas, una consulta armada como
-  composición, y la misma consulta pedida de tres maneras; Mermaid de la tubería
-  seleccionar → proyectar → resumir).
-- **★.** 8-3-01 (`seleccion`, `proyeccion`, `y-tambien`, `todos-los-criterios`, `consulta`, que
-  recibe un criterio, un selector y un resumen y devuelve la función de la base al resultado).
-- **Verificar.** `F18` en cada fábrica: el resultado es un procedimiento, y aplicado a las tres
-  bases da lo mismo que la consulta escrita a mano de 8.2 (`PP`); `todos-los-criterios` de la lista
-  vacía acepta todo (enunciado).
-- **Enfoque.** Del primer orden al orden superior en tres pasos, como 5.2: dos consultas parecidas,
-  la parte que cambia, la función que la recibe.
-- **Diagramas.** El Mermaid de la tubería.
-
-### 8.4 Un álgebra relacional (1 h 55)
-
-- **Supone.** 8.3, 3.8 (conjuntos: unión sin repetidos), 5.4–5.6.
-- **Contenido.** La misma biblioteca vista como **tablas con esquema**: una tabla es su esquema (la
-  lista de los nombres de columna) y sus filas (listas de valores en ese orden); una función pasa la
-  lista de registros a la tabla. Una función definida por extensión es una relación (el modelo de
-  *Drawing Programs*). Cuatro operaciones que devuelven tablas: seleccionar (las filas que cumplen
-  un criterio sobre columnas nombradas), proyectar (algunas columnas), unir (dos tablas del mismo
-  esquema, sin filas repetidas) y reunir (las filas de dos tablas que coinciden en una columna, una
-  fila por par). Con ellas, «qué títulos tiene cada socio» es una reunión de préstamos con libros y
-  con socios, y una proyección.
-- **Ejemplos `texto`.** `8-4-tablas-con-esquema` (la tabla de libros con su esquema;
-  `posicion-de-columna` y `valor-en-columna`; el paso de registros a tabla; la relación como función
-  por extensión y la vuelta; los resultados mostrados como tablas Markdown en la página).
-- **★.** 8-4-01 (`seleccion-de-filas`, `proyeccion-de-columnas` y `union-de-tablas`) y 8-4-02
-  (`reunion` por una columna común, y la consulta «títulos por socio» armada con las cuatro
-  operaciones).
-- **Verificar.** Esquemas que no coinciden en la unión (el símbolo `esquemas-distintos`, errores
-  como valor), una proyección a columnas que no existen (`columna-inexistente`), una reunión sin
-  coincidencias (tabla con esquema y sin filas). Las filas se comparan como conjuntos (`PP`); el
-  esquema, en orden.
-- **Enfoque.** Dos representaciones de la misma información (registros y tablas): la barrera de 8.1
-  esconde una, el esquema hace explícita la otra. Lleva el recuadro Haskell/ML del capítulo.
-- **Diagramas.** Tablas antes y después de cada operación, como tablas Markdown en el texto.
-
-### 8.5 Resúmenes y agrupamientos (1 h 05)
-
-- **Supone.** 8.4, 3.9 (tablas de frecuencias: `sobrescrita`), 5.3 (`sort` con un comparador), 5.6.
-- **Contenido.** Agrupar es plegar la lista en una tabla de 3.9 cuya clave sale de una función
-  (el socio de un préstamo, el género de un libro); contar, sumar y promediar por grupo; el ranking
-  con `sort` y un desempate fijado. El informe del mes del Ej. 4: los préstamos de un período, el
-  socio con más préstamos, los libros nunca prestados, los préstamos vencidos (abiertos hace más de
-  un plazo).
-- **Ejemplos `texto`.** `8-5-agrupar` (`agrupados-por` con un plegado, la cantidad de préstamos por
-  género, el ranking de géneros).
-- **★.** 8-5-01 (`conteo-por`, `ranking-de-socios`, `libros-nunca-prestados`, `vencidos` y
-  `informe-del-mes`, una lista con los cuatro resultados).
-- **Verificar.** El orden de los grupos no es parte del enunciado (`PP`, como conjuntos); el ranking
-  sí, con el desempate por número de socio; un período sin préstamos; un plazo que deja todos
-  vencidos y uno que no deja ninguno.
-- **Enfoque.** El molde «acumular en una tabla» de 3.9 con un plegado (5.6).
-- **Diagramas.** Ninguno.
-
-### 8.6 La pregunta sobre una lista infinita (1 h 20)
-
-- **Supone.** 8.5, 6.2 y 6.3 (flujos: `cabeza`, `cola`, `primeros`, `filtrar-flujo`, `mapa-flujo`),
-  y `aleatorio` de la biblioteca del curso (3.7).
-- **Contenido.** Los pedidos de préstamo no se terminan: un flujo de pedidos, uno por día, generado
-  con `aleatorio` y una semilla, sin efectos (cada elemento lleva la semilla siguiente). Las
-  consultas que terminan sobre un flujo (los primeros n que cumplen, el primer día en que pasa algo)
-  y las que no (contar todos, el máximo, «¿hay alguno?» cuando no lo hay). Es la pregunta final de
-  los parciales de FRBA («¿qué pasa si la lista es infinita?»), respondida en Scheme con `delay`.
-- **Ejemplos `texto`.** `8-6-pedidos-sin-fin` (`pedidos-desde semilla`, `(primeros 5 …)`, el primer
-  pedido de un socio dado, y una consulta que no termina, en un bloque que se corta con Detener, como
-  en 1.8).
-- **★.** 8-6-01 (`pedidos-que-cumplen` con `filtrar-flujo`, `primer-dia-en-que`, `primeros-pedidos
-  -de`, y una tabla `clasificar` «termina» / «no termina» para consultas sobre el flujo).
-- **Verificar.** Con semillas fijas, los resultados son deterministas: pruebas fijas de
-  `(primeros n …)` y del primer día; filas `predecir` con `promesa` (la cola de un flujo) y
-  `no-termina` (5 s, a lo sumo dos filas).
-- **Enfoque.** Separar el generador infinito de la consulta (6.3): la consulta de 8.3 se aplica al
-  flujo cambiando `filtrar` por `filtrar-flujo`.
-- **Diagramas.** Ninguno.
-
-### 8.7 Preguntas en castellano (optativa, 1 h 05)
-
-- **Supone.** 8.2, 3.3 (listas de palabras), 5.1 (funciones como datos).
-- **Contenido.** Un sistema de consultas que entiende preguntas escritas como listas de símbolos,
-  `(quien escribio ...)`: una lista de pares patrón–acción; un patrón tiene comodines (`...` al
-  final cubre el resto, `_` cubre una palabra); la coincidencia devuelve lo que cubrió cada comodín, y
-  la acción, una función de esas sustituciones, consulta la base. Sin bucle lector: una sesión es
-  una función de la lista de preguntas a la lista de respuestas, y «no entiendo» es un símbolo.
-- **Ejemplos `texto`.** `8-7-patrones` (`coincide?` con el comodín final, `sustituciones`, dos
-  pares patrón–acción sobre `biblioteca-del-barrio`, `respuesta` y `sesion`).
-- **★.** Ninguno (etapa optativa).
-- **Verificar** (en 8-7-01 a 8-7-04). Preguntas que coinciden con un patrón, con dos, con ninguno
-  (`no-entiendo`), y con un patrón que no encuentra nada (`no-se`); una sesión entera.
-- **Enfoque.** El de *Concrete Abstractions*, cap. 7: los patrones son datos, las acciones son
-  funciones.
-- **Diagramas.** Ninguno.
-
-### 8.8 Índices por clave (optativa, 55 min)
-
-- **Supone.** 8.1, 4.3 (4-3-12, el árbol rojinegro puro) y 5-1-29 (la inserción con comparador y
-  extractor de clave).
-- **Contenido.** Un índice es un diccionario sobre un árbol de búsqueda balanceado: un extractor de
-  clave y un comparador de tres vías (`<`, `=`, `>`). Dos índices sobre los mismos libros, por título
-  y por autor; recuperar todos los registros de una clave (con claves repetidas) acumulando en un
-  parámetro «sobre» en lugar de concatenar. Insertar devuelve el índice nuevo; cargar la base es un
-  plegado.
-- **Ejemplos `texto`.** `8-8-indices` (el comparador de cadenas con `string<?` y `string=?`, el
-  índice por título, una búsqueda que recorre solo un camino).
-- **★.** Ninguno (etapa optativa).
-- **Verificar** (en 8-8-01 y 8-8-02). Lo que da el índice coincide con `filtrar` sobre la lista
-  (`PP`); `F13`: cuántas comparaciones hace cada búsqueda.
-- **Enfoque.** Un índice cambia el costo, no la respuesta.
-- **Diagramas.** DOT del índice por autor (árbol rojinegro con colores).
+**Plan, horas y decisiones.** El contenido de cada etapa y las horas de las semanas 5 y 6 están en
+la portada del capítulo (`docs/parte-1/capitulo-08-una-base-de-datos/index.md`) y en
+`plan/parte-1.md` («Capítulos 7 a 10»): el núcleo, las secciones 8.1 a 8.6, lleva unas 7 h 55 (2 h
+20 de lectura y 7 ★ en 5 h 35) y ocupa el lugar de la práctica sugerida de esas dos semanas; las
+etapas optativas suman 1 h 05 (8.7) y 55 min (8.8). Los nombres que fija el capítulo (las barreras
+`crea-libro`, `crea-socio`, `crea-prestamo`, `crea-base` y un selector por campo; las consultas
+generales `atributo-de-los-que-cumplen`, `cantidad-que-cumplen`, `el-mayor-segun`; `seleccion`,
+`proyeccion`, `y-tambien`, `todos-los-criterios`, `consulta` y las fábricas `del-genero`,
+`con-autor`, `publicado-antes-de`, `del-socio`, `o-bien`; las tablas `crea-tabla`,
+`tabla-esquema`, `tabla-filas`, `valor-en-columna`, `seleccion-de-filas`,
+`proyeccion-de-columnas`, `union-de-tablas`, `reunion`; `agrupados-por`, `resumen-por-grupo`,
+`conteo-por`, `ranking-de-socios`, `informe-del-mes`; `pedidos-desde`, `pedidos-que-cumplen`,
+`pedidos-hasta`, `conteo-hasta`; `crea-regla`, `respuesta`, `sesion`; `crea-indice`,
+`indice-vacio`, `con-registro`, `registros-de-clave`) están en el texto de cada sección, y los
+tipos nuevos de las firmas (`libro`, `socio`, `prestamo`, `base`, `dia`, `tabla`, `fila`,
+`patron`, `regla`, `respuesta`, `(arbol-rn-de a)`, `(indice-de a)` y los registros de la
+práctica), en «Firmas» de `docs/notacion.md`. Las decisiones del autor y los valores por omisión
+están en `plan/parte-1.md` («Decisiones» y «Decisiones pendientes de confirmar», Capítulos 7 a 10
+y Capítulo 8). Las correcciones que el borrador de este catálogo pidió a los bancos y al plan ya
+están aplicadas (15/12/2026); el borrador completo, con el plan de secciones, está en
+`.progreso/respaldo/borrador-capitulo-08.al-cerrar.md`, que no se versiona.
 
 ## 8.1 Los registros y la base
 
@@ -385,46 +188,7 @@ La portada lo dice así.
 
 ## Fuera del capítulo 8
 
-| fuente | motivo | destino |
-|---|---|---|
-| DP-ej-grafo-y-o | Los grafos Y/O descomponen un problema en subproblemas que se resuelven todos (Y) o alcanza con uno (O): es una búsqueda sobre un grafo implícito, no una consulta sobre registros. El banco lo ubicaba en `I 8` porque *Drawing Programs* lo trae en el mismo capítulo que la base de datos; desde el 15/12/2026 dice `I 7`, y esta fila queda como registro | capítulo 7 (práctica de 7.4, la búsqueda genérica: un nodo Y extiende la agenda con todos sus hijos a la vez) |
-
-## Correcciones a los bancos
-
-Aplicadas el 15 de diciembre de 2026.
-
-- `drawing-programs.md`, `DP-ej-grafo-y-o`: cambiar la ubicación `I 8` por `I 7` (búsqueda sobre un
-  grafo implícito), o dejarla y aceptar la fila «Fuera» de arriba. **Aplicado (15/12/2026):** la ubicación dice `I 7` (práctica 7-4-06); la fila «Fuera» de arriba queda como registro.
-- `drawing-programs.md`, tabla resumen por destino (la fila `I 8`, «La base de datos: funciones
-  como relaciones, el modelo de talles, la factura», 7 ids): pasa a 6 si `DP-ej-grafo-y-o` se muda. **Aplicado (15/12/2026):** `I 8` 6 y `I 7` 1.
-- `cursos-en-castellano.md`, `FRBA-P (resto)`: la ubicación `I-8 / 6.9` nombra la sección 6.9, que
-  ya no existe (el proyecto es el capítulo 8): dejar `I-8`. Lo mismo `FRBA-P2025 Perruna`
-  (`I-8 / 6.3`: la pregunta infinita es parte del capítulo 8 desde que la 8.6 supone la 6.3) y
-  `FRBA-P2019 Thanos` (`I-8 (+ pregunta para 6.3)`). **Aplicado (15/12/2026):** las tres dicen `I-8`.
-- `concrete-abstractions.md`, `CA-ej-movie-database` y `CA-7.22`–`7.24`: el «duplicado de»
-  `HtDP2e-ej-403 [?]` y `HtDP2e-ej-408 [?]` no son duplicados (registros como listas frente a
-  tablas con esquema): proponer «afín a». `CA-ej-key-comparator` marca «mutación, vectores» en
-  efectos: la versión del curso es pura (4-3-12), anotarlo. **Aplicado (15/12/2026):** «afín a» en las cuatro filas (CA-7.22 conserva `HtDP2e-ej-276 [?]`), y la columna de efectos de `CA-ej-key-comparator` dice que la versión del curso es pura (4-3-12).
-- `concrete-abstractions.md`, `CA-13.25` y `CA-13.27`: «puro; mutación» es contradictorio; dejar
-  «mutación en el libro; en la Parte I devuelve el diccionario nuevo». **Aplicado (15/12/2026)** (CA-13.27 agrega el `for-each` del libro).
-
-## Cambios propuestos al plan
-
-Aplicados el 15 de diciembre de 2026 en `plan/parte-1.md` (los valores por omisión, en «Decisiones pendientes de confirmar», Capítulos 7 a 10).
-
-1. **Tabla «Capítulos 7 a 10», fila del 8.** «Supone» debe decir «6.2 y 6.3» para la pregunta
-   final (un flujo usa `delay` y `force`), y nombrar la biblioteca del curso (`aleatorio`) para el
-   flujo de pedidos. Las etapas optativas suponen 4.3 (8.8). El «Contenido» puede citar las etapas:
-   8.1 registros y base, 8.2 orden superior, 8.3 consultas que devuelven consultas, 8.4 álgebra
-   relacional, 8.5 agrupamientos, 8.6 lista infinita, 8.7 y 8.8 optativas. **Aplicado (15/12/2026):** «3.9, 4.1, 5.3–5.6, 6.2 y 6.3, `aleatorio` de la biblioteca del curso (4.3 y 5-1-29 para la optativa 8.8)», y las etapas en la lista «Etapas».
-2. **Dominio del núcleo:** una biblioteca (libros, socios, préstamos), porque tiene tres clases de
-   registro que se reúnen; la planilla de notas y el torneo, que la tabla nombra como alternativas,
-   son prácticas (8-2-02, 8-5-02), y los parciales de FRBA, la carrera de `MK-CH-1..11` y las guías
-   `FRBA08-G5-2` y `FRBA08-G5-3`, prácticas reescritas con otros datos (8-2-03, 8-3-02, 8-3-03,
-   8-5-03, 8-5-04, 8-6-02, 8-6-03). **Aplicado (15/12/2026)**, en la fila del 8 y en el párrafo que sigue a «Etapas».
-3. **`MK-CH-1..11` (Mumuki, CC BY-SA):** se reescribe con otro dominio (ciclistas por etapas) y
-   datos propios, como dice la decisión «Licencia». **Aplicado (15/12/2026)**, en ese párrafo y en «Decisiones pendientes de confirmar».
-4. **`DP-ej-grafo-y-o` al capítulo 7** (ver «Fuera»): quien coordine los borradores agrega una fila
-   de práctica en 7.4 o lo cita allí. **Aplicado (15/12/2026):** es la fila 7-4-06 del borrador del capítulo 7, y el banco dice `I 7`.
-5. Lo común a los proyectos (presupuesto, roles, `PP`) está en «Cambios propuestos al plan» del
-   borrador del capítulo 7. **Aplicado (15/12/2026)**, una sola vez, en «Decisiones», «Proyectos».
+Ninguna fuente destinada al capítulo 8 sale de él: las 48 de los bancos y las 5 de FRSF están en
+las tablas de arriba. `DP-ej-grafo-y-o` (grafos Y/O), que el banco de *Drawing Programs* ubicaba
+aquí hasta el 15/12/2026, es la práctica 7-4-06: una búsqueda sobre un grafo implícito, no una
+consulta sobre registros.

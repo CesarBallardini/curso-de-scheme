@@ -4,14 +4,19 @@
 
 **Para seguir (desde el 22/12/2026), en este orden:**
 
-1. **La 8.8, en `feat/seccion-8-8`**, escrita y verificada (notas `.progreso/seccion-8-8.md`,
-   `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
-   fusión.
-2. **El cierre del capítulo 8**, con `.progreso/pedido-cierre.md` (notas
-   `.progreso/cierre-capitulo-08.md`), en `docs/cierre-capitulo-08`, que el autor crea desde
-   `main` ya con la 8.8: `capitulo-08.md`, `## Ejercicios`, `## Resumen`, `## Temas que se
-   retoman` y las claves del asistente. Llevar a `docs/notacion.md` los tipos `(indice-de a)` y
-   `(arbol-rn-de a)` (decisión 6 de la 8.8). Después los capítulos 9 y 10.
+1. **El cierre del capítulo 8, en `docs/cierre-capitulo-08`**, hecho y verificado (notas
+   `.progreso/cierre-capitulo-08.md`, `Done`; `make bdd` pasa y los pasos de `make check`
+   también, corridos en dos partes por falta de memoria): falta el commit, el push, el pull
+   request y la fusión.
+2. **La 9.1, «Leer la notación de la cátedra»** (ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-1`, que el autor crea
+   desde `main` ya con el cierre del 8, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-9-1.md`); la 9.1 lleva también la portada del capítulo 9. Después la 9.2
+   a la 9.8, el cierre del 9, y el capítulo 10.
+3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
+   cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
+   `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
+   el capítulo 8 al cerrarlo.
 
 **Estado al 22/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
@@ -22,7 +27,8 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8, escrita y verificada en `feat/seccion-8-8`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8, hecho en `docs/cierre-capitulo-08`, a la espera
+del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -292,7 +298,7 @@ pendientes de confirmar», Capítulo 8, sección 8.4.
 (`chore/pruebas-tipos-y-docs-2`); luego la 8.5, «Resúmenes y agrupamientos», en
 `feat/seccion-8-5`, y después el resto del capítulo 8, «Una base de datos», sección por sección
 (hasta la 8.6, más las optativas 8.7 y 8.8), cada una en su rama `feat/seccion-8-M`, con
-`.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/borrador-capitulo-08.md`. Luego su cierre y los
+`.progreso/pedido-seccion.md` y las filas de `plan/catalogo-parte-1/capitulo-08.md`. Luego su cierre y los
 capítulos 9 y 10.
 
 ## Marco
@@ -347,7 +353,7 @@ Cada ejercicio se resuelve en el navegador con **Ejecutar** y **Verificar**.
 semana 5 y sigue en la 6, y su **núcleo, de 7 a 8 h**, ocupa el lugar de la práctica sugerida de
 esas dos semanas (4 h cada una), así que la semana de quien hace el proyecto sigue en 11 h ± 1.
 Cada etapa optativa suma de 1 a 2 h; la práctica del capítulo del proyecto queda fuera de las 11 h.
-Núcleo y optativas de cada uno: 7, 7 h 25 (al cerrarlo; 7 h 15 en el plan) y 1 h 15; 8, 7 h 50 y unas 2 h (1 h 05 y 55 min); 9,
+Núcleo y optativas de cada uno: 7, 7 h 25 (al cerrarlo; 7 h 15 en el plan) y 1 h 15; 8, 7 h 55 (al cerrarlo; 7 h 50 en el plan) y unas 2 h (1 h 05 y 55 min); 9,
 7 h 50 y 3 h (1 h 15 y 1 h 45); 10, 7 h 25 y 1 h 50.
 
 **Todo ejercicio tiene solución, toda solución tiene pruebas unitarias y las pasa en la CI.** Las
@@ -601,9 +607,10 @@ curso.
 
 El alcance y las fuentes de cada uno están en
 [cursos-anteriores.md](cursos-anteriores.md), sección 5; el plan de cada capítulo (etapas,
-pruebas de Verificar, horas, una fila por fuente) está en `catalogo-parte-1/borrador-capitulo-08.md`,
-`-09.md` y `borrador-capitulo-10.md` (15/12/2026); el del capítulo 7, cerrado, en
-`catalogo-parte-1/capitulo-07.md`, y su plan de secciones en la portada del capítulo. Cada «Supone» incluye lo que suponen
+pruebas de Verificar, horas, una fila por fuente) está en `catalogo-parte-1/borrador-capitulo-09.md`
+y `borrador-capitulo-10.md` (15/12/2026); los de los capítulos 7 y 8, cerrados, en
+`catalogo-parte-1/capitulo-07.md` y `capitulo-08.md`, y su plan de secciones en la portada de cada
+capítulo. Cada «Supone» incluye lo que suponen
 esas secciones (los capítulos 1 a 3 y, para los que suponen 5.4–5.6, también 5.1–5.3: la búsqueda
 recibe procedimientos y `sort` un comparador).
 
@@ -651,6 +658,25 @@ y tablas, la anchura del grafo de reducción, la pila de la posfija, las colas y
 SICP, el `amb` y la vuelta atrás del Prolog). Los tipos del proyecto están en «Firmas» de
 `docs/notacion.md`. El catálogo es `catalogo-parte-1/capitulo-07.md`, que `make catalogo` hace
 cumplir.
+
+**Capítulo 8: presupuesto.** Lectura de las secciones, la que anotaron sus notas al escribirlas:
+8.1 21 min, 8.2 22, 8.3 22, 8.4 30 (confirmado por el autor), 8.5 20, 8.6 25, 8.7 25 y 8.8 20 (el
+plan preveía 20, 20, 25, 25, 20, 25, 25 y 20). Los ★ quedan con el tiempo del plan: 45 min, 50,
+50, 1 h 30 los dos de la 8.4, 45 y 55. Semana 5, 8.1 a 8.3: unas 3 h 30 (1 h 05 de lectura y 2 h
+25 de ★). Semana 6, 8.4 a 8.6: unas 4 h 25 (1 h 15 de lectura y 3 h 10 de ★). Núcleo: unas 7 h
+55, en el lugar de las 8 h de práctica sugerida de las dos semanas; ninguna práctica entra en la
+semana. Las optativas: la 8.7, 25 min de lectura y 40 de 8-7-01, 1 h 05; la 8.8, 20 y 35 de
+8-8-01, 55 min.
+
+**Capítulo 8: cerrado el 22/12/2026.** 8 ejemplos y 30 ejercicios: 7 ★, las etapas, al final del
+texto de 8.1 a 8.6, y 23 de práctica, con 44 soluciones alternativas. Cada página de práctica
+nombra los que más enseñan. La portada lleva `## Ejercicios`, `## Resumen` y `## Temas que se
+retoman` (los capítulos 9 y 10 y las Partes II a IV: las barreras y la interfaz de términos, el
+entorno y la tabla de operadores, el proyecto de la base de datos y el reconocedor de patrones de
+*Simply Scheme*, las secuencias, las tablas, los conjuntos como árboles y los flujos de SICP, la
+unificación del Prolog y el sistema de consultas de SICP 4.4). Los tipos del proyecto y de su
+práctica están en «Firmas» de `docs/notacion.md`. El catálogo es `catalogo-parte-1/capitulo-08.md`,
+que `make catalogo` hace cumplir.
 
 El núcleo del proyecto 8 es la biblioteca. La planilla de notas y el torneo, los parciales de FRBA,
 la carrera de chocobos (`MK-CH-1..11`, reescrita con otro dominio, ciclistas por etapas, y datos
@@ -1322,8 +1348,8 @@ cuyos catálogos ya se cerraron, están solo aquí.
       destinos con respaldo en el plan o en los bancos, y las macros higiénicas sin ubicarlas, porque
       su lugar sigue abierto.
 - **Capítulos 7 a 10** (plan y catálogo, 15/12/2026, modo autónomo; detalles en
-  `catalogo-parte-1/borrador-capitulo-08.md` a `borrador-capitulo-10.md`, y
-  `catalogo-parte-1/capitulo-07.md` desde el cierre del capítulo 7):
+  `catalogo-parte-1/borrador-capitulo-09.md` y `borrador-capitulo-10.md`, y
+  `catalogo-parte-1/capitulo-07.md` y `capitulo-08.md` desde el cierre de cada capítulo):
   - **Decisión del autor (15/12/2026), no un valor por omisión:** los mapas del capítulo 7 son el
     de Rumania de AIMA con los datos de aima-python (ver «Licencia» en «Decisiones»): `rumania` (las
     20 ciudades, el de los ★), `rumania-noroeste` (6 ciudades, el del texto) y, solo en las
@@ -1653,3 +1679,19 @@ cuyos catálogos ya se cerraron, están solo aquí.
     las cuentas sobre el dibujo DOT del índice por autor son una actividad de la sección; los nodos
     rojos del dibujo llevan el borde rojo y punteado, como en 4-3-12; sin recuadro Haskell;
   - los tipos `(indice-de a)` y `(arbol-rn-de a)` (este, de 4-3-12) no están en `docs/notacion.md`.
+- **Capítulo 8, cierre** (22/12/2026):
+  - la lectura de cada sección es la que anotaron sus notas (8.3, unas 2400 palabras, 22 min); a
+    110 palabras de prosa por minuto, como en el cierre del capítulo 7, saldrían 22, 21, 20, 35,
+    24, 22, 20 y 22; los ★ conservan el tiempo del plan. El núcleo queda en 7 h 55;
+  - las firmas del capítulo escribían la unión en prefijo, `(o tabla simbolo)`, y `docs/notacion.md`
+    la escribe `(tabla o simbolo)`: se pasaron a la forma de la notación (96 líneas de 9 archivos),
+    `(o valor falso)` a `(o-falso valor)` y `(lista-de par)` de 8-7-04 a `(lista-de manera)`; las
+    firmas de capítulos cerrados con la misma forma (4-5-33, 5-7-08, 5-7-16, 5-8-08, 5-8-09) quedan
+    para la próxima pasada de pruebas, tipos y documentación;
+  - «Firmas» suma `(lista t u …)`, que el curso usa desde el capítulo 3, los tipos del proyecto
+    (`libro`, `socio`, `dia`, `prestamo`, `base`, `tabla`, `fila`, los de 8.7 y 8.8, entre ellos
+    `(arbol-rn-de a)` e `(indice-de a)`) y, en una fila, los registros de la práctica;
+  - «Temas que se retoman» solo nombra destinos con respaldo en este plan, en `plan/README.md` y en
+    los borradores de los capítulos 9 y 10; la reunión como cláusula de Prolog con una variable
+    compartida y el parecido de 8.7 con la lectura de notaciones de 10.5 son lecturas propias;
+  - la portada suma a lo que supone la 8.8 el ejercicio 4-3-06, que su sección nombra.

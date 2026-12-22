@@ -110,6 +110,7 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `atomo` | lo que no es un par: números, booleanos, caracteres, cadenas, símbolos y la lista vacía (sección 1.6) |
 | `(lista-de t)` | las listas cuyos elementos son de tipo `t` |
 | `(lista-no-vacia-de t)` | las listas de `t` con al menos un elemento (sección 3.4) |
+| `(lista t u …)` | las listas de largo fijo con un `t` primero, un `u` después, y así: `(lista simbolo natural entero)` es una lista de tres elementos, un símbolo, un natural y un entero, como las filas de la tabla de posiciones del ejercicio 8-5-02 |
 | `(vector-de t)` | los vectores cuyos elementos son de tipo `t` (sección 3.4) |
 | `(par-de t u)` | los pares con un `t` en el `car` y un `u` en el `cdr` |
 | `(o-falso t)` | un valor de tipo `t`, o `#f` cuando no hay ninguno, como lo que devuelve `member` (sección 5.2) |
@@ -154,6 +155,17 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `agenda` | los caminos parciales que faltan explorar en una búsqueda, cada uno una lista de ciudades al revés, con su extremo adelante; es `(lista-de (lista-de ciudad))` (sección 7.4) |
 | `pagina`, `palabra`, `sitio` | las páginas y las palabras de un sitio, símbolos, y el sitio, una fila `(pagina enlace …)` por página; es `(tabla-de pagina (lista-de pagina))` (ejercicio 7-4-03) |
 | `problema`, `conector` | un problema de un grafo Y/O, un símbolo, y su conector, `(tipo hijo …)`, con el tipo `y` u `o`; allí `grafo` es una fila `(problema tipo hijo …)` por problema que se parte (ejercicio 7-4-06) |
+| `libro` | un libro de una biblioteca: el registro sin etiqueta `(codigo titulo autor anio genero)`, con un código natural, el título como cadena, el autor y el género como símbolos, y el año (sección 8.1) |
+| `socio` | un socio de una biblioteca: el registro `(numero nombre barrio)`, con un número natural, el nombre como cadena y el barrio como símbolo (sección 8.1) |
+| `dia` | un día, un natural: del 1 al 365 en las bases, y más allá en el flujo de pedidos de la sección 8.6; sin fechas ni calendario (sección 8.1) |
+| `prestamo` | un préstamo: el registro `(codigo numero salida devolucion)`, con el código del libro, el número del socio, el día en que salió y el día en que volvió, o `#f` mientras no volvió; un pedido de la sección 8.6 es un préstamo que sale ese día (sección 8.1) |
+| `base` | la base de una biblioteca: el registro `(libros socios prestamos)`, con una lista de cada clase (sección 8.1) |
+| `tabla`, `fila` | una tabla con esquema, `(esquema fila …)`: el esquema es la lista de los nombres de las columnas, símbolos, y cada fila, la lista de sus valores en ese orden; no es la `(tabla-de c v)` de la sección 3.9 (sección 8.4) |
+| `palabra`, `patron`, `regla`, `respuesta` | en la sección 8.7: una palabra de una pregunta, un símbolo en minúsculas o un número; un patrón, una lista de palabras y comodines `...`; una regla, el registro `(patron accion)`, cuya acción recibe una sustitución por comodín; y una respuesta, lo que devuelve la acción (una lista o un número) o uno de los símbolos `no-se` y `no-entiendo` |
+| `elemento`, `juego`, `manera` | en la práctica de la sección 8.7: un elemento de un patrón (una palabra, un comodín o un predicado; en 8-7-04, también una lista de frases); un juego de sustituciones, `(lista-de (palabra o (lista-de palabra)))`; y una manera de cubrir el principio de una pregunta, el par `(sustitucion . resto)` (ejercicios 8-7-02 a 8-7-04) |
+| `color`, `(arbol-rn-de a)` | un árbol rojinegro de valores de tipo `a`: `'()`, o el nodo `(color valor izq der)`, con el color `rojo` o `negro` (ejercicio 4-3-12 y sección 8.8) |
+| `(indice-de a)` | un índice de registros de tipo `a`: el registro `(comparacion clave arbol)`, con una comparación de tres vías entre dos claves, `(c c -> simbolo)`, que responde `<`, `=` o `>`, la clave de cada registro, `(a -> c)`, y un `(arbol-rn-de a)` ordenado por esa clave (sección 8.8) |
+| `entrada`, `existencia`, `ejercicio`, `nota`, `resultado`, `vuelo`, `pasajero`, `articulo`, `jugador`, `tiro`, `partido`, `ciclista`, `etapa`, `puntaje`, `auto`, `personaje`, `mascota`, `juguete` | los registros sin etiqueta de los otros dominios de la práctica del capítulo 8, cada uno con su constructor `crea-…` y un selector por campo: `entrada` y `existencia` del almacén (8-1-03); `ejercicio`, `nota` y `resultado` de la planilla (8-2-02); `vuelo` y `pasajero` (8-2-03); `articulo` (8-3-02); `jugador` y `tiro` del minigolf (8-3-03); `partido` y `resultado` del torneo (8-5-02); `ciclista` y `etapa` (8-5-03); `jugador`, `puntaje` y `auto` (8-5-04); `personaje` (8-6-02); `mascota` y `juguete` (8-6-03). Un nombre repetido en dos ejercicios es otro registro en cada uno |
 | `punto`, `empleado`, `figura`, … | los registros y los tipos con variantes que define cada programa, con el nombre de su etiqueta o del tipo (sección 4.1) |
 
 Una letra minúscula, como `t` o `a`, está en lugar de cualquier tipo: `(lista-de a) -> natural`

@@ -62,26 +62,26 @@
       ]
     },
     "#organizacion": {
-      "hash": "1071b64bfd2507",
+      "hash": "1bfa72c7bf95f6",
       "words": [
         "partes del curso",
+        "plan del curso",
         "temario",
-        "programa del curso",
-        "cuántas semanas dura",
-        "horas por semana",
-        "carga horaria",
+        "qué tiene cada parte",
         "r5rs",
         "sin efectos laterales",
         "simply scheme",
         "sicp",
         "continuaciones",
-        "notación e ⇒ v",
-        "qué significa la flecha ⇒"
+        "call/cc",
+        "amb",
+        "prolog",
+        "cuántas semanas dura"
       ],
       "questions": [
         "¿cómo está organizado el curso?",
-        "¿cuánto tiempo lleva la parte i?",
-        "¿qué significa ⇒ en los ejemplos?"
+        "¿qué temas tiene cada parte del curso?",
+        "¿qué dialecto de scheme usa la parte i?"
       ]
     },
     "#requisitos-del-navegador": {
@@ -144,16 +144,23 @@
       "questions": ["¿cómo busco una palabra en todas las páginas?", "¿en qué orden aparecen los resultados de buscar?"]
     },
     "asistente.html#limites": {
-      "hash": "0f421aed029876",
+      "hash": "06b0568d451074",
       "words": [
-        "la respuesta puede equivocarse",
+        "preguntar al curso",
+        "respuesta equivocada",
         "no encuentra la sección",
         "reformular la pregunta",
+        "no puede cargar el curso",
+        "recargar la página",
+        "reintentar",
         "no resuelve ejercicios",
-        "respuesta incorrecta del panel",
-        "la fuente es la sección enlazada"
+        "panel de preguntas"
       ],
-      "questions": ["¿el asistente me resuelve los ejercicios?", "¿qué hago si no encuentra lo que busco?"]
+      "questions": [
+        "¿qué hago si el panel no puede cargar el curso?",
+        "¿por qué no encuentra la sección que busco?",
+        "¿el panel me resuelve los ejercicios?"
+      ]
     },
     "asistente.html#privacidad": {
       "hash": "1065410bc98465",
@@ -267,28 +274,27 @@
       "questions": ["¿qué significa theta de n?", "¿qué pasa con los pasos de cada orden cuando el dato se duplica?"]
     },
     "notacion.html#firmas": {
-      "hash": "0c8a94022f6ad7",
+      "hash": "1d7dd2393ec259",
       "words": [
-        "tipo de lo que recibe y devuelve",
-        "comentario de tipo",
-        "firma de una función",
+        "tipos de datos",
+        "comentario de firma",
+        "signature",
         "type signature",
-        "tipos de datos del curso",
+        "qué recibe y qué devuelve",
         "lista-de",
         "o-falso",
-        "tabla-de",
-        "conjunto-de",
-        "arbol-de",
         "natural-positivo",
-        "par-de",
-        "vector-de",
+        "conjunto-de",
+        "tabla-de",
+        "arbol-de",
         "procedimiento sin argumentos",
-        "s-expresion"
+        "tipo de una función",
+        "notación de tipos"
       ],
       "questions": [
         "¿cómo se escribe la firma de un procedimiento?",
         "¿qué significa (o-falso t) o (lista-de t) en una firma?",
-        "¿qué tipos se usan en los comentarios de firma?"
+        "¿qué tipos se usan en las firmas del curso?"
       ]
     },
     "notacion.html#valores": {
@@ -305,26 +311,25 @@
       "questions": ["¿qué significa e ⇒ v?", "¿cómo se escribe el valor de una expresión en el curso?"]
     },
     "parte-1/": {
-      "hash": "0ed7b04d594012",
+      "hash": "0c18ca0902104a",
       "words": [
         "programación funcional pura",
-        "contenido de la parte i",
         "lista de capítulos",
         "funciones puras",
         "transparencia referencial",
         "recursión",
-        "funciones de orden superior",
+        "orden superior",
         "evaluación diferida",
         "cálculo lambda",
         "inducción",
         "proyectos integradores",
         "elegir un proyecto",
-        "cronograma por semana"
+        "semana 5"
       ],
       "questions": [
-        "¿qué temas cubre la parte i del curso?",
-        "¿cuántas semanas dura y qué capítulo va en cada una?",
-        "¿qué proyecto integrador puedo elegir y cuándo empieza?"
+        "¿qué capítulos tiene la parte i?",
+        "¿qué proyectos integradores hay y cuándo empiezan?",
+        "¿qué capítulos están escritos?"
       ]
     },
     "parte-1/#reglas-de-la-parte-i": {
@@ -13493,6 +13498,1648 @@
       "questions": [
         "¿por qué el flujo de recorridos es infinito si el mapa es finito?",
         "¿por qué un filtro sobre un flujo infinito puede no terminar?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/": {
+      "hash": "1a5828d15ca44f",
+      "words": [
+        "proyecto base de datos",
+        "biblioteca",
+        "libros socios y préstamos",
+        "consultas",
+        "ejercicio 4 del parcial",
+        "registros que se cruzan",
+        "álgebra relacional",
+        "flujo de pedidos",
+        "database project",
+        "etapas del proyecto",
+        "funciones dadas",
+        "filtrar",
+        "map",
+        "plegados"
+      ],
+      "questions": [
+        "¿cómo se hace el proyecto de la base de datos?",
+        "¿qué se practica para el ejercicio 4 del parcial?",
+        "¿cómo se trabajan las etapas de un proyecto?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/#ejercicios": {
+      "hash": "17a77fd452e3bd",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/#lo-que-supone": {
+      "hash": "130a9da242cdff",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/#objetivos-del-capitulo": {
+      "hash": "1134ffae1e6a8d",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/#resumen": {
+      "hash": "0ed4f40f2bf889",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/#secciones": {
+      "hash": "16229dda560949",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/#temas-que-se-retoman": {
+      "hash": "1733c3aa7ff05c",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-1.html": {
+      "hash": "034f62302fd7a5",
+      "words": [
+        "ejercicios de registros",
+        "práctica base de datos",
+        "variaciones de la etapa",
+        "biblioteca",
+        "barreras del ejemplo",
+        "formato de libro socio préstamo",
+        "ampliaciones del proyecto"
+      ],
+      "questions": [
+        "¿dónde practico consultas sobre registros?",
+        "¿qué ejercicios de la 8.1 conviene hacer si sobra tiempo?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-1.html#dificultad-1": {
+      "hash": "02f332d6148d73",
+      "words": [
+        "predecir el valor",
+        "predecir consultas",
+        "trampa regla de oro",
+        "no da error y debería",
+        "cadenas entre comillas",
+        "libro-de-codigo",
+        "selector equivocado",
+        "biblioteca-del-barrio"
+      ],
+      "questions": [
+        "¿qué devuelve una consulta sobre la base de la biblioteca?",
+        "¿por qué una consulta mal escrita no da error?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-1.html#dificultad-2": {
+      "hash": "00e7200f352500",
+      "words": [
+        "almacén",
+        "despensa",
+        "existencias",
+        "stock",
+        "inventario",
+        "punto de pedido",
+        "reponer artículos",
+        "entradas de mercadería",
+        "sumar cantidades",
+        "a-reponer",
+        "existencia-de",
+        "con-cantidad",
+        "con-entradas",
+        "lista nueva sin modificar"
+      ],
+      "questions": [
+        "¿cómo calculo qué artículos hay que reponer?",
+        "¿cómo sumo las entradas de mercadería a las existencias?",
+        "¿cómo cambio la cantidad de un artículo sin modificar la lista?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-2.html": {
+      "hash": "19133f0e6b17d2",
+      "words": [
+        "ejercicios de consultas generales",
+        "práctica de filtrar y map",
+        "consultas en otros dominios",
+        "ejercicios de parcial",
+        "todos?",
+        "alguno?",
+        "plegar-izquierda",
+        "plegar-derecha",
+        "filtrar"
+      ],
+      "questions": [
+        "¿dónde practico consultas con filtrar, map y plegados?",
+        "¿qué ejercicios de parcial hay sobre registros?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-2.html#dificultad-2": {
+      "hash": "12c486aa41b478",
+      "words": [
+        "planilla de notas",
+        "nota total de un alumno",
+        "aprobados",
+        "promedio de un ejercicio",
+        "ejercicio más difícil",
+        "parcial de la cátedra",
+        "60 por ciento",
+        "filtrar",
+        "map",
+        "plegados",
+        "cons"
+      ],
+      "questions": [
+        "¿cómo armo la planilla de notas con aprobado y no-aprobado?",
+        "¿cómo calculo el promedio de un ejercicio contando cero a quien no lo tiene?",
+        "¿cómo encuentro el ejercicio más difícil de un examen?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-2.html#dificultad-3": {
+      "hash": "1cf6e0195b1fd7",
+      "words": [
+        "viajes en avión",
+        "vuelos de un pasajero",
+        "minutos en el aire",
+        "itinerario",
+        "tramos por tierra",
+        "pares consecutivos",
+        "pasó por una ciudad",
+        "cumplir todos los criterios",
+        "lista vacía de criterios",
+        "recursión y plegado",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo encuentro los tramos que un pasajero hizo por tierra?",
+        "¿cómo sumo los minutos de vuelo con un plegado?",
+        "¿qué pasajeros cumplen todos los criterios de una lista?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-3.html": {
+      "hash": "197377f5458b03",
+      "words": [
+        "ejercicios de fábricas de consultas",
+        "práctica de funciones que devuelven",
+        "artículos de un diario",
+        "minigolf",
+        "consultas armadas",
+        "ejercicios de parcial",
+        "predecir consultas"
+      ],
+      "questions": [
+        "¿dónde practico funciones que devuelven funciones?",
+        "¿qué ejercicios hay sobre fábricas de criterios?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-3.html#dificultad-1": {
+      "hash": "036cffb0038246",
+      "words": [
+        "predecir el valor de consultas",
+        "procedimiento o resultado",
+        "consulta que da error",
+        "orden de las piezas",
+        "del-genero",
+        "con-autor",
+        "publicado-antes-de",
+        "o-bien",
+        "componer",
+        "todos?",
+        "tabla de predicción"
+      ],
+      "questions": [
+        "¿qué devuelve una consulta armada con fábricas?",
+        "¿cuándo una consulta da un procedimiento y cuándo un resultado?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-3.html#dificultad-2": {
+      "hash": "1ad95769d96ea3",
+      "words": [
+        "artículos de un diario",
+        "fábricas de criterios",
+        "función que devuelve un predicado",
+        "filtrar con varios criterios",
+        "cumplir todos los criterios",
+        "palabras en común",
+        "detectar plagio",
+        "quitar una palabra",
+        "primeras n palabras",
+        "intersección de listas",
+        "sin repetidos",
+        "todos-los-criterios",
+        "filtrar",
+        "todos?"
+      ],
+      "questions": [
+        "¿cómo escribo una función que devuelve un criterio para filtrar?",
+        "¿cómo filtro una lista con todos los criterios de otra lista?",
+        "¿cómo cuento las palabras que tienen en común dos listas?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-3.html#dificultad-3": {
+      "hash": "1db4a5ec9cabb4",
+      "words": [
+        "minigolf",
+        "palos como funciones",
+        "obstáculo como función",
+        "función que devuelve una función",
+        "composición de funciones en cadena",
+        "tomar mientras se cumple",
+        "takewhile",
+        "aplicar funciones encadenadas",
+        "el mejor según un criterio",
+        "cociente entero",
+        "plegar-izquierda",
+        "el-mayor-segun"
+      ],
+      "questions": [
+        "¿cómo modelo un palo de golf como una función del jugador al tiro?",
+        "¿cómo tomo los primeros elementos de una lista mientras cumplen un predicado?",
+        "¿cómo cuento cuántas funciones seguidas supera un valor?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-4.html": {
+      "hash": "1cbb32f770c43c",
+      "words": [
+        "ejercicios de tablas",
+        "práctica álgebra relacional",
+        "ejercicios de seleccionar y proyectar",
+        "talles y factura",
+        "reordenar columnas",
+        "relaciones y funciones"
+      ],
+      "questions": [
+        "¿dónde hay más ejercicios de tablas con esquema?",
+        "¿qué ejercicios de álgebra relacional son opcionales?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-4.html#dificultad-1": {
+      "hash": "19ac46fd3e2631",
+      "words": [
+        "verdadero o falso",
+        "relaciones y funciones",
+        "clave de la tabla",
+        "base de datos relacional",
+        "base de datos funcional",
+        "función definida por extensión",
+        "libro prestado varias veces"
+      ],
+      "questions": [
+        "¿una tabla de préstamos es una función?",
+        "¿en qué se diferencia una base de datos relacional de una funcional?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-4.html#dificultad-2": {
+      "hash": "1916b9384e16d2",
+      "words": [
+        "sacar cálculo de la recursión",
+        "calcular una sola vez",
+        "cálculo repetido en cada fila",
+        "let",
+        "contar cálculos",
+        "eficiencia de la proyección",
+        "posiciones de las columnas",
+        "optimizar",
+        "loop-invariant code motion",
+        "proyeccion-con-posiciones"
+      ],
+      "questions": [
+        "¿cómo evito calcular lo mismo en cada llamada recursiva?",
+        "¿cómo cuento cuántas veces se calcula algo en una recursión?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-4.html#dificultad-3": {
+      "hash": "04b6374ee5e3ef",
+      "words": [
+        "reordenar columnas",
+        "cambiar orden de columnas",
+        "proyectar en otro orden",
+        "faltan-columnas",
+        "columna-inexistente",
+        "reordenada",
+        "proyeccion-en-orden",
+        "nuevo esquema",
+        "permutar columnas"
+      ],
+      "questions": [
+        "¿cómo cambio el orden de las columnas de una tabla?",
+        "¿qué hago si la lista de columnas no las nombra todas?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-5.html": {
+      "hash": "03dc09df17420c",
+      "words": [
+        "ejercicios de resúmenes",
+        "práctica de agrupamientos",
+        "ejercicios tipo parcial",
+        "torneo de fútbol",
+        "carrera de ciclistas",
+        "carrera de autos",
+        "liga de fantasía",
+        "conteo-por",
+        "practicar agrupar y contar"
+      ],
+      "questions": [
+        "¿dónde practico resúmenes y agrupamientos?",
+        "¿hay ejercicios con el tamaño de un parcial sobre agrupar?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-5.html#dificultad-2": {
+      "hash": "0290028e64945b",
+      "words": [
+        "tabla de posiciones",
+        "puntos de un equipo",
+        "diferencia de goles",
+        "partidos ganados",
+        "invictos",
+        "torneo de fútbol",
+        "liga de barrio",
+        "desempate alfabético",
+        "puntos-de",
+        "tabla-de-posiciones",
+        "mas-partidos-sin-perder",
+        "plegar-derecha",
+        "conteo-por"
+      ],
+      "questions": [
+        "¿cómo armo la tabla de posiciones de un torneo?",
+        "¿cómo ordeno equipos por puntos y después por diferencia de goles?",
+        "¿cómo calculo los puntos de cada equipo?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-5.html#dificultad-3": {
+      "hash": "04ab8e9148ffea",
+      "words": [
+        "carrera de ciclistas",
+        "vuelta por etapas",
+        "podio",
+        "ganador de cada etapa",
+        "el mejor según un criterio",
+        "máximo con un comparador",
+        "función que devuelve una función",
+        "estadísticas de tiempos",
+        "mejor-segun",
+        "quotient",
+        "carrera-pareja?",
+        "ciclista-ideal"
+      ],
+      "questions": [
+        "¿cómo elijo el mejor elemento de una lista según un comparador?",
+        "¿cómo saco los tres primeros de una carrera?",
+        "¿cómo cuento quién ganó más etapas?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-6.html": {
+      "hash": "02b54ba0792f0c",
+      "words": [
+        "ejercicios de listas infinitas",
+        "práctica de flujos",
+        "ejercicios tipo parcial",
+        "pociones",
+        "mascotas y juguetes",
+        "funciones que cambian un registro",
+        "qué consultas terminan"
+      ],
+      "questions": [
+        "¿dónde practico la pregunta de la lista infinita?",
+        "¿hay ejercicios de parcial con flujos infinitos?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-6.html#dificultad-3": {
+      "hash": "1e637b0ec704ef",
+      "words": [
+        "pociones",
+        "funciones que transforman un personaje",
+        "aplicar una lista de funciones",
+        "plegado de funciones",
+        "búsqueda del máximo",
+        "flujo infinito de funciones",
+        "plegar-izquierda",
+        "con-pociones",
+        "pocion-mas-poderosa",
+        "primera-que-cumple",
+        "cofre-desde",
+        "haskell"
+      ],
+      "questions": [
+        "¿cómo aplico una lista de funciones a un valor una por una?",
+        "¿cómo elijo la función que da el mayor resultado?",
+        "¿cómo busco en un flujo infinito de funciones?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-7.html": {
+      "hash": "0a4994b8d688dd",
+      "words": [
+        "ejercicios de preguntas en castellano",
+        "pregunta como lista de palabras",
+        "regla con patrón y acción",
+        "crea-regla",
+        "regla-patron",
+        "regla-accion",
+        "reglas-de",
+        "comodín en un patrón citado",
+        "puntos suspensivos ...",
+        "patrones y respuestas",
+        "chatbot",
+        "pattern matching"
+      ],
+      "questions": [
+        "¿cómo se representa una pregunta y una regla en los ejercicios de 8.7?",
+        "¿qué diferencia hay entre los ... del cuerpo y el comodín del patrón?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-7.html#dificultad-2": {
+      "hash": "1129f058becee0",
+      "words": [
+        "coincidencia y sustituciones juntas",
+        "devolver #f o la lista",
+        "lista vacía no es falsa",
+        "sesión de preguntas",
+        "quién se llevó un libro",
+        "responder no-entiendo",
+        "único elemento de una lista",
+        "unico-elemento",
+        "coincidencia",
+        "sesion",
+        "reglas-ampliadas",
+        "sustituciones",
+        "pattern matching"
+      ],
+      "questions": [
+        "¿cómo agrego una pregunta nueva que cruce préstamos, libros y socios?",
+        "¿cómo respondo con el autor solo en lugar de una lista de uno?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-7.html#dificultad-3": {
+      "hash": "10f8949fe2607f",
+      "words": [
+        "comodín en cualquier lugar",
+        "varios comodines",
+        "todas las maneras de coincidir",
+        "juegos de sustituciones",
+        "comodín de frases",
+        "concordancia singular y plural",
+        "elegir entre listas de palabras",
+        "juegos-de-sustituciones",
+        "respuesta-por-juegos",
+        "regla-veces",
+        "coincide?",
+        "append",
+        "pattern matching"
+      ],
+      "questions": [
+        "¿cómo hago que el comodín coincida en el medio de la pregunta?",
+        "¿cómo encuentro todas las formas en que un patrón con varios comodines coincide?",
+        "¿cómo exijo que el singular vaya con el singular?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-8.html": {
+      "hash": "0f5ac4154e2222",
+      "words": [
+        "ejercicios de índices",
+        "registro índice",
+        "crea-indice",
+        "indice-comparacion",
+        "indice-clave",
+        "indice-arbol",
+        "indice-vacio",
+        "árbol rojinegro",
+        "comparación de tres vías",
+        "comparar con filtrar",
+        "registros en cualquier orden"
+      ],
+      "questions": [
+        "¿cómo se representa un índice en los ejercicios de 8.8?",
+        "¿cómo verifica el curso lo que devuelve un índice?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/practica-8-8.html#dificultad-2": {
+      "hash": "0c9e2a69c18039",
+      "words": [
+        "insertar en el índice",
+        "buscar un registro por clave",
+        "todos los de una clave",
+        "sin append",
+        "parámetro sobre",
+        "acumular con cons",
+        "con-registro",
+        "registro-de-clave",
+        "registros-de-clave",
+        "registros-de-clave-sobre",
+        "insertado-rn-por-clave",
+        "devolver #f si no está",
+        "cargar índice con plegado",
+        "contar comparaciones"
+      ],
+      "questions": [
+        "¿cómo agrego un registro a un índice sin modificarlo?",
+        "¿cómo junto los registros de los dos subárboles sin usar append?",
+        "¿cómo busco un registro por clave y devuelvo #f si no está?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html": {
+      "hash": "0244a4eff531aa",
+      "words": [
+        "biblioteca",
+        "libros socios y préstamos",
+        "registros como listas",
+        "datos de una base",
+        "tablas de datos",
+        "selector",
+        "constructor",
+        "regla de oro",
+        "consultas con recursión",
+        "record",
+        "libro-titulo",
+        "prestamo-devolucion"
+      ],
+      "questions": [
+        "¿cómo represento una biblioteca con listas?",
+        "¿cómo escribo un libro como una lista de scheme?",
+        "¿cómo empiezo el proyecto de la base de datos?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html#la-primera-etapa": {
+      "hash": "03f07a1aae7fcd",
+      "words": [
+        "primera etapa del proyecto",
+        "consultas de primer orden",
+        "socio-de-numero",
+        "prestamos-abiertos",
+        "libros-de-autor",
+        "prestado?",
+        "el-mas-antiguo",
+        "biblioteca-escolar",
+        "libro prestado varias veces",
+        "lista vacía",
+        "consultas con recursión"
+      ],
+      "questions": [
+        "¿cómo sé si un libro está prestado ahora?",
+        "¿cómo obtengo los préstamos que no volvieron?",
+        "¿cómo busco un socio por su número?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html#la-regla-de-oro": {
+      "hash": "04c28105efe4cc",
+      "words": [
+        "regla de oro",
+        "no usar car ni cadr",
+        "usar selectores",
+        "cambiar la representación",
+        "registros sin etiqueta",
+        "error invisible",
+        "abstracción de datos",
+        "data abstraction",
+        "encapsulamiento",
+        "socio-nombre",
+        "selector aplicado al registro equivocado"
+      ],
+      "questions": [
+        "¿por qué no conviene usar cadr sobre un registro?",
+        "¿qué es la regla de oro de los registros?",
+        "¿por qué socio-nombre aplicado a un libro no da error?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html#las-consultas-del-examen": {
+      "hash": "134890346a64d8",
+      "words": [
+        "moldes de recursión",
+        "buscar un registro por clave",
+        "filtrar con recursión",
+        "transformar una lista",
+        "máximo de una lista",
+        "desempate",
+        "empate en el máximo",
+        "<= o <",
+        "consultas de primer orden",
+        "ejercicio 4 del parcial",
+        "devolver #f si no está",
+        "let"
+      ],
+      "questions": [
+        "¿cómo busco un registro por su clave con recursión?",
+        "¿cómo encuentro el libro más antiguo de una lista?",
+        "¿quién gana un empate al buscar el máximo?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html#libros-socios-y-prestamos": {
+      "hash": "0ddf4cf9669429",
+      "words": [
+        "campos de un registro",
+        "clave",
+        "clave primaria",
+        "clave foránea",
+        "primary key",
+        "foreign key",
+        "pk fk",
+        "diagrama entidad relación",
+        "préstamo abierto",
+        "devolución #f",
+        "día del año",
+        "cruzar dos listas",
+        "dato escrito una sola vez"
+      ],
+      "questions": [
+        "¿por qué el préstamo guarda solo el código del libro?",
+        "¿cómo indico que un libro todavía no volvió?",
+        "¿qué es una clave en una lista de registros?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html#lo-que-viene": {
+      "hash": "0cafc2b612eb16",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html#prestar-y-devolver": {
+      "hash": "1ca1131ae1ef72",
+      "words": [
+        "modificar sin efectos",
+        "construir una base nueva",
+        "actualizar un registro",
+        "agregar un préstamo",
+        "devolver un libro",
+        "inmutabilidad",
+        "immutable update",
+        "con-prestamo",
+        "con-devolucion",
+        "error como valor",
+        "la base vieja sigue igual"
+      ],
+      "questions": [
+        "¿cómo registro un préstamo sin set!?",
+        "¿cómo cambio un dato de la base sin modificarla?",
+        "¿qué devuelvo si se devuelve un libro que no estaba prestado?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-1.html#tres-barreras-y-una-base": {
+      "hash": "089dafa1ab6c94",
+      "words": [
+        "barrera de abstracción",
+        "constructor y selectores",
+        "un selector por campo",
+        "crea-libro",
+        "crea-socio",
+        "crea-prestamo",
+        "crea-base",
+        "base-libros",
+        "base-prestamos",
+        "biblioteca-del-barrio",
+        "registro de tres listas",
+        "cadddr",
+        "cddddr",
+        "firma"
+      ],
+      "questions": [
+        "¿cómo defino el constructor y los selectores de un registro?",
+        "¿cómo armo una base con tres listas?",
+        "¿cómo leo el quinto campo de una lista?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-2.html": {
+      "hash": "0676dbf6e15ef3",
+      "words": [
+        "consultas sin recursión",
+        "reescribir consultas con filtrar",
+        "esqueleto repetido de la recursión",
+        "pasar la pregunta como argumento",
+        "orden superior con registros",
+        "higher-order functions",
+        "filtrar",
+        "map",
+        "plegado",
+        "biblioteca",
+        "fold",
+        "abstraer el patrón común"
+      ],
+      "questions": [
+        "¿cómo escribo una consulta a una lista de registros sin recursión?",
+        "¿qué tienen en común dos funciones recursivas que filtran registros?",
+        "¿cómo uso filtrar para elegir libros de un autor?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-2.html#filas-columnas-y-resumenes": {
+      "hash": "19f9f5288076e6",
+      "words": [
+        "lista de registros como tabla",
+        "elegir filas",
+        "elegir columnas",
+        "resumir valores",
+        "filtrar con un predicado",
+        "map con un selector",
+        "plegar con max",
+        "select project aggregate",
+        "tabla de datos",
+        "campos y columnas",
+        "length"
+      ],
+      "questions": [
+        "¿cómo elijo filas y columnas de una lista de registros?",
+        "¿qué operaciones sirven para preguntar algo a una tabla?",
+        "¿cómo calculo el mayor de un campo en varios registros?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-2.html#la-misma-receta-en-otros-registros": {
+      "hash": "0cf2d3807df5bf",
+      "words": [
+        "colección de música",
+        "pistas de un álbum",
+        "sumar una columna",
+        "tiempo total",
+        "agrupar por álbum",
+        "sin repetidos",
+        "filtrar dos veces",
+        "plegar-derecha",
+        "map",
+        "string=?",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo sumo los segundos de todas las pistas sin recursión?",
+        "¿cómo agrupo pistas por álbum con map?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-2.html#la-segunda-etapa": {
+      "hash": "1196db590725e9",
+      "words": [
+        "consultas generales",
+        "criterio y selector como argumentos",
+        "atributo-de-los-que-cumplen",
+        "cantidad-que-cumplen",
+        "promedio-de-anios",
+        "el-mayor-segun",
+        "socios-con-prestamos-abiertos",
+        "contar los que cumplen",
+        "promedio exacto fracción",
+        "registro con el valor máximo",
+        "alguno?",
+        "plegados",
+        "sin recursión explícita"
+      ],
+      "questions": [
+        "¿cómo cuento cuántos registros cumplen un criterio?",
+        "¿cómo encuentro el registro con el mayor valor de un campo?",
+        "¿por qué el promedio me da una fracción como 7963/4?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-2.html#las-consultas-de-la-8-1-otra-vez": {
+      "hash": "024edeeb4535fd",
+      "words": [
+        "consultas de biblioteca sin recursión",
+        "barreras de abstracción",
+        "constructores y selectores de registros",
+        "crea-libro",
+        "crea-socio",
+        "crea-prestamo",
+        "crea-base",
+        "filtrar",
+        "map",
+        "plegar",
+        "base de datos de libros",
+        "cddddr"
+      ],
+      "questions": [
+        "¿cómo se escriben las consultas de la biblioteca con filtrar y map?",
+        "¿cómo armo una base con libros, socios y préstamos?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-2.html#lo-que-viene": {
+      "hash": "05534b2cfbb842",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-2.html#recursion-y-orden-superior-lado-a-lado": {
+      "hash": "0c43bf2272f966",
+      "words": [
+        "recursión contra orden superior",
+        "comparar dos versiones",
+        "molde filtrar",
+        "molde transformar",
+        "molde buscar",
+        "molde acumular",
+        "alguno?",
+        "plegar-derecha",
+        "filtrar recorre toda la lista",
+        "cuándo no sirve filtrar",
+        "costo de buscar con filtrar",
+        "misma función dos maneras",
+        "length",
+        "lambda"
+      ],
+      "questions": [
+        "¿conviene escribir una consulta con recursión o con filtrar?",
+        "¿por qué filtrar es más lento para buscar el primero?",
+        "¿cuándo una consulta no se puede escribir con map ni filtrar?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html": {
+      "hash": "041b3459a9f513",
+      "words": [
+        "fabricar preguntas",
+        "función que devuelve una función",
+        "consulta como valor",
+        "juntar dos criterios",
+        "función que devuelve un predicado",
+        "closure",
+        "clausura",
+        "lambda",
+        "filtrar",
+        "del-genero",
+        "mayor-que",
+        "nombre sin signo de pregunta"
+      ],
+      "questions": [
+        "¿cómo hago una función que devuelva el criterio para filtrar?",
+        "¿por qué del-genero no termina en signo de pregunta?",
+        "¿qué valor tiene una función que devuelve una lambda sin aplicarla?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html#criterios-como-valores": {
+      "hash": "03a8aae6e671aa",
+      "words": [
+        "fábrica de criterios",
+        "criterio como predicado",
+        "lambda que recuerda un dato",
+        "clausura",
+        "closure",
+        "combinar criterios",
+        "o lógico de criterios",
+        "del-genero",
+        "con-autor",
+        "publicado-antes-de",
+        "o-bien",
+        "firma que devuelve función"
+      ],
+      "questions": [
+        "¿qué es una fábrica de criterios?",
+        "¿cómo combino dos criterios para que se cumpla uno u otro?",
+        "¿cómo recuerda la lambda el género que recibió?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html#criterios-y-consultas-como-valores": {
+      "hash": "0779a2980a4ca4",
+      "words": [
+        "criterios y consultas armados",
+        "consulta sin nombrar la lista",
+        "componer",
+        "seccion-izquierda",
+        "filtrar",
+        "funciones que juntan preguntas",
+        "composición de funciones",
+        "point-free",
+        "barreras de la biblioteca",
+        "función que devuelve una función"
+      ],
+      "questions": [
+        "¿cómo armo una consulta entera con componer?",
+        "¿cómo escribo funciones que reciben un dato y devuelven la pregunta?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html#del-primer-orden-a-las-consultas-como-valores": {
+      "hash": "03833d942b468c",
+      "words": [
+        "de recursión a orden superior",
+        "abstracción funcional",
+        "generalizar una consulta",
+        "lo que cambia como argumento",
+        "guardar una consulta con nombre",
+        "seleccion",
+        "con-autor",
+        "filtrar",
+        "lambda"
+      ],
+      "questions": [
+        "¿cómo se generaliza una consulta paso a paso?",
+        "¿qué diferencia hay entre escribir la pregunta y pedirla a una función?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html#la-consulta-del-parcial": {
+      "hash": "0985e142822ff9",
+      "words": [
+        "filtraplanilla",
+        "ejercicio 3 del parcial",
+        "función que devuelve una función",
+        "alumnos con condición",
+        "aprobado o no-aprobado",
+        "componer",
+        "proyeccion",
+        "seleccion",
+        "resultado es un procedimiento",
+        "planilla de notas"
+      ],
+      "questions": [
+        "¿cómo resuelvo filtraplanilla del parcial?",
+        "¿por qué el resultado aparece como procedimiento?",
+        "¿cómo corrige la cátedra una función que devuelve una función?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html#la-tercera-etapa": {
+      "hash": "0613c1f4513a61",
+      "words": [
+        "fábricas de consultas",
+        "seleccion",
+        "proyeccion",
+        "y-tambien",
+        "todos-los-criterios",
+        "consulta",
+        "y lógico de criterios",
+        "lista vacía de criterios",
+        "función identidad como resumen",
+        "contar préstamos abiertos",
+        "todos?",
+        "componer",
+        "length"
+      ],
+      "questions": [
+        "¿cómo escribo una función que recibe un criterio y devuelve la que filtra?",
+        "¿cómo junto una lista de criterios en uno solo?",
+        "¿cómo armo una consulta que no resuma?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html#la-tuberia-de-una-consulta": {
+      "hash": "02243593940e62",
+      "words": [
+        "tubería de una consulta",
+        "pipeline",
+        "composición de cuatro funciones",
+        "lista, criterio, selector y resumen",
+        "elegir filas y columnas",
+        "resumir",
+        "componer",
+        "filtrar y transformar"
+      ],
+      "questions": [
+        "¿cómo se arma una consulta como composición de funciones?",
+        "¿qué piezas tiene una consulta desde la base hasta el resumen?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-3.html#lo-que-viene": {
+      "hash": "09f1e535366f6f",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html": {
+      "hash": "06ca576882e3e9",
+      "words": [
+        "álgebra relacional",
+        "tablas con columnas y filas",
+        "base de datos relacional",
+        "modelo relacional",
+        "sql",
+        "seleccionar filas",
+        "proyectar columnas",
+        "unir tablas",
+        "reunir tablas",
+        "join",
+        "operaciones que devuelven tablas",
+        "cruzar tres listas"
+      ],
+      "questions": [
+        "¿qué es un álgebra relacional?",
+        "¿cómo hago consultas como en sql con listas?",
+        "¿cómo cruzo la tabla de préstamos con la de libros?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#cuatro-operaciones-sobre-tablas": {
+      "hash": "1cb508bc2e6135",
+      "words": [
+        "elegir filas que cumplen",
+        "elegir algunas columnas",
+        "selección",
+        "proyección",
+        "unión de tablas",
+        "reunión natural",
+        "natural join",
+        "select de sql",
+        "filas repetidas",
+        "mismo esquema",
+        "unión de conjuntos",
+        "todas las combinaciones",
+        "columna en común"
+      ],
+      "questions": [
+        "¿qué diferencia hay entre seleccionar y proyectar?",
+        "¿cómo junto dos tablas que tienen una columna en común?",
+        "¿por qué la proyección puede dejar filas repetidas?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#funciones-y-relaciones": {
+      "hash": "108db3d18bfb33",
+      "words": [
+        "función definida por extensión",
+        "relación como tabla",
+        "función como relación",
+        "columna clave",
+        "clave primaria",
+        "primary key",
+        "dominio y codominio",
+        "primer elemento sin repetir",
+        "valor por omisión",
+        "valor-de",
+        "tabla de pares"
+      ],
+      "questions": [
+        "¿cuándo una tabla es una función?",
+        "¿qué es la clave de una tabla?",
+        "¿qué relación hay entre una función por extensión y una tabla?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#la-biblioteca-como-tablas": {
+      "hash": "1079401594454b",
+      "words": [
+        "pasar registros a tablas",
+        "registros a tabla",
+        "buscar una celda por columna",
+        "valor en una columna",
+        "tipo de cada celda",
+        "posición de una columna",
+        "biblioteca del barrio",
+        "libros socios préstamos",
+        "función como relación",
+        "todos?"
+      ],
+      "questions": [
+        "¿cómo paso la base de la biblioteca a tablas?",
+        "¿cómo obtengo el valor de una fila por el nombre de su columna?",
+        "¿cómo reviso que cada celda tenga el tipo correcto?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#la-cuarta-etapa": {
+      "hash": "0db40b3e781503",
+      "words": [
+        "escribir seleccionar proyectar unir",
+        "seleccion-de-filas",
+        "proyeccion-de-columnas",
+        "union-de-tablas",
+        "columna-inexistente",
+        "esquemas-distintos",
+        "errores como valores",
+        "filas como conjuntos",
+        "tabla vacía",
+        "sin filas repetidas",
+        "pertenece?",
+        "plegar-derecha",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo escribo la unión de dos tablas sin repetir filas?",
+        "¿qué devuelvo si una columna no existe en la tabla?",
+        "¿cómo proyecto una tabla a algunas columnas?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#las-consultas-de-la-8-3-y-las-operaciones-de-la-8-4": {
+      "hash": "0d5516926ecd53",
+      "words": [
+        "seleccion y seleccion-de-filas",
+        "proyeccion y proyeccion-de-columnas",
+        "fábrica de consultas",
+        "criterio de fila",
+        "consultas sobre registros y tablas",
+        "consultar el resultado otra vez",
+        "seccion-izquierda",
+        "aplicación parcial",
+        "composición de consultas"
+      ],
+      "questions": [
+        "¿en qué se diferencia seleccion de seleccion-de-filas?",
+        "¿por qué la proyección de tablas devuelve otra tabla y no una lista?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#lo-que-viene": {
+      "hash": "1dcc78658a4813",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#que-titulos-se-llevo-cada-socio": {
+      "hash": "0199b2cc316433",
+      "words": [
+        "títulos de cada socio",
+        "dos reuniones seguidas",
+        "árbol de la expresión",
+        "socio sin préstamos",
+        "reunión externa",
+        "left join",
+        "listas por comprensión",
+        "list comprehension",
+        "select from where",
+        "consulta sql",
+        "maybe",
+        "haskell",
+        "titulos-por-socio"
+      ],
+      "questions": [
+        "¿cómo armo una consulta que cruza socios, préstamos y libros?",
+        "¿por qué un socio sin préstamos no aparece en la reunión?",
+        "¿cómo se escribe una consulta como comprensión de listas en haskell?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-4.html#tablas-con-esquema": {
+      "hash": "0b270dee45a5c8",
+      "words": [
+        "esquema de una tabla",
+        "nombres de las columnas",
+        "encabezado de la tabla",
+        "primera fila con los nombres",
+        "tabla como lista de filas",
+        "barrera de abstracción",
+        "crea-tabla",
+        "tabla-esquema",
+        "tabla-filas",
+        "buscar columna por nombre",
+        "schema",
+        "header"
+      ],
+      "questions": [
+        "¿cómo represento una tabla con nombres de columnas en scheme?",
+        "¿qué diferencia hay entre una lista de registros y una tabla con esquema?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html": {
+      "hash": "06be4c80181f15",
+      "words": [
+        "resúmenes por grupo",
+        "agrupar registros",
+        "contar por grupo",
+        "sumar y promediar por grupo",
+        "group by",
+        "ranking",
+        "desempate",
+        "informe del mes",
+        "libros nunca prestados",
+        "préstamos vencidos",
+        "quién se llevó más libros"
+      ],
+      "questions": [
+        "¿cómo cuento cuántos préstamos tuvo cada socio?",
+        "¿cómo armo un ranking con desempate?",
+        "¿cómo encuentro los libros que nadie pidió?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html#agrupar-contar-y-ordenar": {
+      "hash": "0b1101ef352870",
+      "words": [
+        "agrupar contar y ordenar",
+        "agrupar préstamos por socio",
+        "agrupar por género",
+        "promedio por grupo",
+        "ordenar grupos",
+        "desempate fijado",
+        "plegar-derecha",
+        "valor-de",
+        "sobrescrita",
+        "libro-de-codigo"
+      ],
+      "questions": [
+        "¿cómo agrupo los préstamos por socio y los cuento?",
+        "¿cómo ordeno los grupos con un desempate?",
+        "¿cómo calculo un promedio por grupo?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html#agrupar-es-plegar-en-una-tabla": {
+      "hash": "1d02b16e1f8f37",
+      "words": [
+        "agrupar con un plegado",
+        "agrupar recorriendo una sola vez",
+        "tabla de frecuencias",
+        "clave como función",
+        "clave-de",
+        "grupo de registros",
+        "fold",
+        "valor-de",
+        "sobrescrita",
+        "frecuencias",
+        "largo de cada grupo"
+      ],
+      "questions": [
+        "¿cómo agrupo una lista por una clave recorriéndola una sola vez?",
+        "¿qué diferencia hay entre agrupar con filtrar y agrupar con un plegado?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html#contar-sumar-promediar": {
+      "hash": "1d44e3bbcbbf9b",
+      "words": [
+        "contar registros por grupo",
+        "sumar por grupo",
+        "promedio de un grupo",
+        "calcular el promedio",
+        "cuántos hay por clave",
+        "conteo",
+        "count",
+        "sum",
+        "average",
+        "resumen-por-grupo",
+        "conteo-por",
+        "par suma y cantidad",
+        "plegado con un par"
+      ],
+      "questions": [
+        "¿cómo cuento cuántos registros hay de cada clave?",
+        "¿cómo calculo el promedio de cada grupo?",
+        "¿cómo llevo la suma y la cantidad a la vez en un plegado?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html#la-quinta-etapa": {
+      "hash": "13de26238f1a8e",
+      "words": [
+        "informe del mes",
+        "préstamos vencidos",
+        "libros nunca prestados",
+        "ranking de socios",
+        "conteo por género",
+        "préstamos en un período",
+        "conteo-por",
+        "ranking-de-socios",
+        "libros-nunca-prestados",
+        "vencidos",
+        "informe-del-mes",
+        "agrupados-por",
+        "ejercicio de parcial"
+      ],
+      "questions": [
+        "¿cómo armo un informe con varias consultas de resumen?",
+        "¿cómo encuentro los préstamos vencidos con un plazo en días?",
+        "¿cómo saco los libros que nunca se prestaron?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html#lo-que-viene": {
+      "hash": "111d0ccd39219a",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html#un-ranking-con-desempate": {
+      "hash": "01ea7a3ef63386",
+      "words": [
+        "ranking",
+        "ordenar con desempate",
+        "criterio de desempate",
+        "empate al ordenar",
+        "comparador de dos criterios",
+        "ordenar por cantidad y número",
+        "sort",
+        "orden estable",
+        "tie-breaker",
+        "menor?",
+        "antes-en-el-ranking?",
+        "comparar como conjuntos"
+      ],
+      "questions": [
+        "¿cómo ordeno una tabla cuando hay empates?",
+        "¿por qué el orden de los empatados depende de cómo se armó la lista?",
+        "¿cómo escribo un comparador que mire dos cosas?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-5.html#un-resumen-tambien-es-una-tabla": {
+      "hash": "07610dd9b7e5f3",
+      "words": [
+        "sql",
+        "group by",
+        "count",
+        "order by",
+        "select from where",
+        "consulta sql equivalente",
+        "agrupar filas por una columna",
+        "resumen como tabla",
+        "tabla con esquema",
+        "reunión de tablas",
+        "join",
+        "del-libro-prestado"
+      ],
+      "questions": [
+        "¿cómo se escribe en sql un agrupamiento con conteo?",
+        "¿qué tiene que ver group by con agrupar en scheme?",
+        "¿un resumen se puede usar como una tabla?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-6.html": {
+      "hash": "0995cd89e8cfc8",
+      "words": [
+        "lista infinita",
+        "si la lista fuera infinita",
+        "consulta que no termina",
+        "pedidos que no se acaban",
+        "flujo",
+        "stream",
+        "infinite list",
+        "pregunta de parcial",
+        "azar con semilla",
+        "aleatorio",
+        "delay",
+        "force"
+      ],
+      "questions": [
+        "¿qué pasa si la lista de registros es infinita?",
+        "¿qué consultas terminan sobre una lista que no se acaba?",
+        "¿cómo se responde la pregunta de la lista infinita del parcial?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-6.html#la-sexta-etapa": {
+      "hash": "11c063aa0ec57d",
+      "words": [
+        "consultas sobre un flujo",
+        "filtrar un flujo de pedidos",
+        "primer día que cumple",
+        "primeros n de un socio",
+        "pedidos hasta un día",
+        "conteo sobre un flujo",
+        "pedidos-que-cumplen",
+        "primer-dia-en-que",
+        "primeros-pedidos-de",
+        "pedidos-hasta",
+        "conteo-hasta",
+        "filtrar-flujo"
+      ],
+      "questions": [
+        "¿cómo escribo consultas que terminan sobre un flujo infinito de pedidos?",
+        "¿cómo cuento por clave los pedidos hasta un día?",
+        "¿cómo busco el primer pedido que cumple un criterio?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-6.html#lo-que-viene": {
+      "hash": "02d642ed1b8d72",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-6.html#que-consultas-terminan": {
+      "hash": "0d9d8502c9b260",
+      "words": [
+        "qué consultas terminan",
+        "principio finito de un flujo",
+        "buscar en un flujo infinito",
+        "filtrar un flujo",
+        "tomar mientras se cumple",
+        "take while",
+        "filtrar-flujo",
+        "mapa-flujo",
+        "primeros",
+        "primeros-mientras",
+        "alguno?",
+        "todos?",
+        "plegado sobre un flujo"
+      ],
+      "questions": [
+        "¿qué consultas terminan sobre un flujo infinito y cuáles no?",
+        "¿por qué alguno? solo termina si la respuesta es sí?",
+        "¿cómo tomo los elementos hasta un día sin buscar para siempre?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-6.html#un-flujo-de-pedidos": {
+      "hash": "1703eaa916a2e3",
+      "words": [
+        "flujo de pedidos",
+        "generar registros al azar",
+        "números aleatorios con semilla",
+        "azar puro",
+        "random seed",
+        "lazy stream",
+        "aleatorio",
+        "delay",
+        "force",
+        "pedidos-desde",
+        "elegido-al-azar",
+        "list-ref",
+        "crea-prestamo"
+      ],
+      "questions": [
+        "¿cómo genero un flujo infinito de registros al azar?",
+        "¿cómo paso la semilla de un sorteo al siguiente?",
+        "¿cómo guardo la semilla en la promesa de un flujo?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-6.html#una-consulta-que-no-termina": {
+      "hash": "1d446e2a2d551d",
+      "words": [
+        "consulta que no termina",
+        "contar un flujo infinito",
+        "bucle infinito",
+        "no-termina",
+        "bottom",
+        "se queda colgado",
+        "botón detener",
+        "recursión sin caso base",
+        "se agota la pila",
+        "stack overflow",
+        "cantidad-de-pedidos",
+        "cabeza",
+        "cola"
+      ],
+      "questions": [
+        "¿por qué contar los elementos de un flujo infinito nunca termina?",
+        "¿qué pasa con una recursión sin caso base sobre un flujo?",
+        "¿por qué mi programa se queda corriendo para siempre?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-6.html#uno-de-mas": {
+      "hash": "0f446074f30582",
+      "words": [
+        "calcula uno de más",
+        "primeros no termina",
+        "flujo filtrado se cuelga",
+        "cola calculada de más",
+        "pide un elemento de más",
+        "primeros",
+        "filtrar-flujo",
+        "cola",
+        "inversos"
+      ],
+      "questions": [
+        "¿por qué primeros no termina sobre un flujo filtrado aunque haya suficientes?",
+        "¿por qué mi consulta pide un elemento de más?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-7.html": {
+      "hash": "13eda0884e28de",
+      "words": [
+        "preguntas en castellano",
+        "patrón con comodín",
+        "comodín",
+        "patrón y acción",
+        "responder preguntas escritas",
+        "lenguaje natural",
+        "pattern matching",
+        "wildcard",
+        "sistema de consultas",
+        "concrete abstractions",
+        "apply"
+      ],
+      "questions": [
+        "¿cómo hago que el programa responda preguntas escritas en palabras?",
+        "¿qué es un patrón con comodín?",
+        "¿cómo junto un patrón con la función que responde?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-7.html#lo-que-todavia-no-entiende": {
+      "hash": "18464fe1463c5b",
+      "words": [
+        "límites del sistema de preguntas",
+        "pregunta con tildes",
+        "palabras con acento",
+        "artículos en el título",
+        "comodín en el medio",
+        "varios comodines",
+        "orden de las reglas",
+        "primera regla que coincide",
+        "responde no-se",
+        "pattern matching",
+        "coincidencia de patrones",
+        "singular y plural"
+      ],
+      "questions": [
+        "¿por qué el sistema responde no-se si el libro está en la base?",
+        "¿qué pasa si dos patrones coinciden con la misma pregunta?",
+        "¿por qué no puedo poner el comodín en el medio del patrón?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-7.html#lo-que-viene": {
+      "hash": "138287fa6f4327",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-7.html#preguntas-como-listas-de-palabras": {
+      "hash": "04816234993b09",
+      "words": [
+        "frase como lista de símbolos",
+        "coincidir con un patrón",
+        "comodín al final",
+        "sustituciones",
+        "regla patrón acción",
+        "mayúsculas en símbolos",
+        "tildes en símbolos",
+        "pattern matching",
+        "no-se",
+        "no-entiendo",
+        "car",
+        "cdr"
+      ],
+      "questions": [
+        "¿cuándo una pregunta coincide con un patrón?",
+        "¿qué cubre el comodín?",
+        "¿por qué los símbolos van en minúsculas y sin tildes?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-7.html#una-sesion-es-un-valor": {
+      "hash": "1261a5d42e2558",
+      "words": [
+        "conversación como lista",
+        "sesión de preguntas",
+        "bucle sin leer ni escribir",
+        "sin entrada y salida",
+        "respuestas como símbolos",
+        "bucle de lectura y respuesta",
+        "sesion",
+        "no-se",
+        "no-entiendo",
+        "eq?"
+      ],
+      "questions": [
+        "¿cómo hago un bucle de preguntas sin leer del teclado?",
+        "¿cómo devuelvo todas las respuestas de una conversación?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-7.html#¿entiende": {
+      "hash": "07f00fb23a5474",
+      "words": [
+        "prueba de turing",
+        "turing test",
+        "habitación china",
+        "chinese room",
+        "john searle",
+        "una máquina entiende",
+        "manipular símbolos según reglas",
+        "programa que conversa",
+        "comparar símbolos"
+      ],
+      "questions": [
+        "¿un programa que responde bien entiende lo que dice?",
+        "¿qué es la prueba de turing?",
+        "¿qué dice el argumento de la habitación china?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-8.html": {
+      "hash": "020aa965d6d751",
+      "words": [
+        "buscar sin recorrer la lista",
+        "índice en base de datos",
+        "fichero de la biblioteca",
+        "árbol de búsqueda balanceado",
+        "árbol rojinegro",
+        "red-black tree",
+        "index",
+        "buscar por clave",
+        "búsqueda más rápida",
+        "altura del árbol",
+        "libro-de-codigo",
+        "filtrar"
+      ],
+      "questions": [
+        "¿cómo busco un libro sin mirar todos los registros?",
+        "¿cuántos títulos mira una búsqueda en un árbol comparada con una lista?",
+        "¿para qué sirve un índice en una base de datos?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-8.html#clave-comparacion-e-indice": {
+      "hash": "02e81e5e598160",
+      "words": [
+        "comparación de tres vías",
+        "comparar devolviendo < = >",
+        "función clave",
+        "comparador",
+        "three-way comparison",
+        "compare",
+        "índice por título",
+        "índice por autor",
+        "diccionario",
+        "índice como registro",
+        "case",
+        "menor?",
+        "libro-titulo",
+        "libro-autor"
+      ],
+      "questions": [
+        "¿por qué la comparación devuelve <, = o > en lugar de un booleano?",
+        "¿por qué la clave, la comparación y el árbol van juntos en un registro?",
+        "¿cómo armo un índice por autor y otro por título?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-8.html#el-indice-por-autor": {
+      "hash": "0f33488b9e9005",
+      "words": [
+        "claves repetidas en el árbol",
+        "rebalancear el árbol",
+        "rotaciones conservan el inorden",
+        "buscar por los dos subárboles",
+        "invariantes del árbol rojinegro",
+        "nodos rojos y negros",
+        "contar comparaciones",
+        "registros con igual clave",
+        "duplicate keys",
+        "red-black tree"
+      ],
+      "questions": [
+        "¿por qué un registro con la misma clave puede quedar a la izquierda?",
+        "¿cómo encuentro todos los libros de un autor en un árbol rojinegro?",
+        "¿cuántas comparaciones hace una búsqueda en el árbol?"
+      ]
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-8.html#lo-que-viene": {
+      "hash": "1c08462da3f1cb",
+      "words": [],
+      "questions": []
+    },
+    "parte-1/capitulo-08-una-base-de-datos/seccion-8-8.html#un-indice-cambia-el-costo-no-la-respuesta": {
+      "hash": "183cf78426d44b",
+      "words": [
+        "costo de buscar",
+        "cantidad de comparaciones",
+        "orden lineal",
+        "orden logarítmico",
+        "altura de un árbol rojinegro",
+        "logaritmo en base 2",
+        "complejidad de la búsqueda",
+        "big o",
+        "create index",
+        "sql",
+        "costo de mantener un índice",
+        "qué campos indexar"
+      ],
+      "questions": [
+        "¿cuánto más rápido es buscar en un índice que en una lista?",
+        "¿por qué no se indexan todos los campos de una base de datos?",
+        "¿un índice cambia el resultado de una consulta?"
       ]
     }
   }
