@@ -126,8 +126,9 @@ referencia de todos modos.
 - [8.7 Preguntas en castellano](./seccion-8-7.md) (optativa): preguntas escritas como listas de
   palabras, respondidas por reglas que juntan un patrón con comodines y una acción que consulta la
   base; una sesión es la lista de las respuestas, con `no-se` y `no-entiendo`.
-- 8.8 Índices por clave (optativa, en preparación): un índice sobre un árbol rojinegro, por título y
-  por autor.
+- [8.8 Índices por clave](./seccion-8-8.md) (optativa): un índice guarda una comparación de tres
+  vías, una clave y un árbol rojinegro; dos índices sobre los mismos libros, por título y por autor;
+  insertar devuelve un índice nuevo, y buscar sigue un camino: cambia el costo, no la respuesta.
 
 <!-- Al cerrar el capítulo van aquí ## Ejercicios, ## Resumen y ## Temas que se retoman. -->
 

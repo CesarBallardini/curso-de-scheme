@@ -4,13 +4,14 @@
 
 **Para seguir (desde el 22/12/2026), en este orden:**
 
-1. **La 8.7, en `feat/seccion-8-7`**, escrita y verificada (notas `.progreso/seccion-8-7.md`,
+1. **La 8.8, en `feat/seccion-8-8`**, escrita y verificada (notas `.progreso/seccion-8-8.md`,
    `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
    fusión.
-2. **La 8.8, «Índices por clave»** (optativa; ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-08.md`), en `feat/seccion-8-8`, que el autor crea
-   desde `main` ya con la 8.7, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-8-8.md`). Después el cierre del capítulo 8, y los capítulos 9 y 10.
+2. **El cierre del capítulo 8**, con `.progreso/pedido-cierre.md` (notas
+   `.progreso/cierre-capitulo-08.md`), en `docs/cierre-capitulo-08`, que el autor crea desde
+   `main` ya con la 8.8: `capitulo-08.md`, `## Ejercicios`, `## Resumen`, `## Temas que se
+   retoman` y las claves del asistente. Llevar a `docs/notacion.md` los tipos `(indice-de a)` y
+   `(arbol-rn-de a)` (decisión 6 de la 8.8). Después los capítulos 9 y 10.
 
 **Estado al 22/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
@@ -21,7 +22,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7, escrita y verificada en `feat/seccion-8-7`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8, escrita y verificada en `feat/seccion-8-8`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1620,3 +1621,35 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - sin bucle lector, sin recuadro Haskell y sin diagramas; un párrafo propio, «¿Entiende?», sobre
     la prueba de Turing y la habitación china (el recuadro del libro, con otras palabras); la página
     lleva unas 2300 palabras, unos 25 min de lectura con el ejemplo, como el plan.
+- **Capítulo 8, sección 8.8** (22/12/2026, optativa):
+  - la comparación de un índice es de tres vías entre dos claves y responde con los símbolos `<`,
+    `=` y `>` (como *Concrete Abstractions* y `comparacion-de-anios` de 4-3-06), no con las
+    palabras `menor`, `igual` y `mayor` de 3-6-28; `comparacion-de-cadenas` usa `string<?` y
+    `string=?` (orden de los códigos de caracteres: mayúsculas antes, letras con tilde después de la
+    `z`, y la página lo dice), y `comparacion-de-simbolos` compara los nombres;
+  - `menor-segun` convierte la comparación en el `menor?` de 5-1-29, cuya `insertado-rn-por-clave`
+    se usa sin cambios: una clave igual va a la derecha, y al rebalancear puede quedar a la
+    izquierda (ferreyra 101 en el índice por autor del barrio), así que recuperar todos los
+    registros de una clave sigue los dos lados con `=`;
+  - un índice es un registro sin etiqueta `(comparacion clave arbol)`, con `crea-indice`,
+    `indice-comparacion`, `indice-clave`, `indice-arbol` e `indice-vacio`; no se llama `indice-de`,
+    que 5-1 usa para la posición en una tabla;
+  - el reparto entre ejemplo y práctica es el de *Concrete Abstractions*: el ejemplo trae las
+    operaciones del árbol, que reciben la comparación y la clave (`arbol-con-registros`,
+    `registro-de-clave-en-arbol`), y arma los dos índices con `crea-indice`; 8-8-01 escribe las del
+    índice (`con-registro`, `registro-de-clave`, `registros-de-clave-sobre`, `registros-de-clave`);
+    8-8-02, la carga con un plegado y las cuentas;
+  - `registro-de-clave` con una clave repetida devuelve el más alto del camino, y las pruebas
+    aceptan cualquiera de esos registros; `registros-de-clave`, en cualquier orden, comparado como
+    conjunto con `filtrar`; «sin `append`» y «un solo camino» no se prueban (las alternativas
+    con-append y recorriendo-el-arbol pasan) y van en «Lo que Verificar no ve»;
+  - las cuentas de 8-8-02 siguen una regla fijada en el enunciado, una comparación por nodo, y en
+    la lista, la búsqueda del primero inclusive; las pruebas fijan valores solo en árboles que arman
+    ellas, y en los índices del estudiante comparan con una cuenta de referencia sobre su mismo
+    árbol, porque el árbol depende del orden de carga (`plegar-derecha` o `plegar-izquierda`); con
+    200 libros piden que ningún camino pase de 15, la cota $2 \log_2 (n + 1)$, que vale para
+    cualquier árbol rojinegro;
+  - sin tabla `predecir`: el contexto de una tabla se muestra en la página y revelaría la solución;
+    las cuentas sobre el dibujo DOT del índice por autor son una actividad de la sección; los nodos
+    rojos del dibujo llevan el borde rojo y punteado, como en 4-3-12; sin recuadro Haskell;
+  - los tipos `(indice-de a)` y `(arbol-rn-de a)` (este, de 4-3-12) no están en `docs/notacion.md`.

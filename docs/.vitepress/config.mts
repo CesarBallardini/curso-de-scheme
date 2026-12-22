@@ -958,6 +958,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "8.8 Índices por clave",
+                link: "/parte-1/capitulo-08-una-base-de-datos/seccion-8-8",
+                items: [
+                  {
+                    text: "Práctica 8.8",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/practica-8-8",
+                  },
+                  {
+                    text: "Soluciones 8.8",
+                    link: "/parte-1/capitulo-08-una-base-de-datos/soluciones-8-8",
+                  },
+                ],
+              },
             ],
           },
         ],

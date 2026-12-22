@@ -3,8 +3,8 @@ prev:
   text: "8.6 La pregunta sobre una lista infinita"
   link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-6
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "8.8 Índices por clave"
+  link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-8
 ---
 
 # 8.7 Preguntas en castellano
