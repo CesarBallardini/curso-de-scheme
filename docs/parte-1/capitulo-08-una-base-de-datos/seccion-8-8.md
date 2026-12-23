@@ -3,8 +3,8 @@ prev:
   text: "8.7 Preguntas en castellano"
   link: /parte-1/capitulo-08-una-base-de-datos/seccion-8-7
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "Capítulo 9 — Un reductor del cálculo lambda"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/
 ---
 
 # 8.8 Índices por clave

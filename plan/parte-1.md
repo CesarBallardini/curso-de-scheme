@@ -4,15 +4,13 @@
 
 **Para seguir (desde el 22/12/2026), en este orden:**
 
-1. **El cierre del capítulo 8, en `docs/cierre-capitulo-08`**, hecho y verificado (notas
-   `.progreso/cierre-capitulo-08.md`, `Done`; `make bdd` pasa y los pasos de `make check`
-   también, corridos en dos partes por falta de memoria): falta el commit, el push, el pull
-   request y la fusión.
-2. **La 9.1, «Leer la notación de la cátedra»** (ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-1`, que el autor crea
-   desde `main` ya con el cierre del 8, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-9-1.md`); la 9.1 lleva también la portada del capítulo 9. Después la 9.2
-   a la 9.8, el cierre del 9, y el capítulo 10.
+1. **La 9.1, con la portada del capítulo 9, en `feat/seccion-9-1`**, escrita y verificada
+   (notas `.progreso/seccion-9-1.md`, `Done`; `make check` y `make bdd` pasan): falta el
+   commit, el push, el pull request y la fusión.
+2. **La 9.2, «Libres y ligadas»** (ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-2`, que el autor crea
+   desde `main` ya con la 9.1, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-9-2.md`). Después la 9.3 a la 9.8, el cierre del 9, y el capítulo 10.
 3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
    cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
@@ -27,8 +25,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8, hecho en `docs/cierre-capitulo-08`, a la espera
-del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1, escrita y verificada en `feat/seccion-9-1`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1695,3 +1692,32 @@ cuyos catálogos ya se cerraron, están solo aquí.
     los borradores de los capítulos 9 y 10; la reunión como cláusula de Prolog con una variable
     compartida y el parecido de 8.7 con la lectura de notaciones de 10.5 son lecturas propias;
   - la portada suma a lo que supone la 8.8 el ejercicio 4-3-06, que su sección nombra.
+- **Capítulo 9, sección 9.1** (22/12/2026), con la portada del capítulo:
+  - las fichas son el símbolo `λ` (el mismo que encabeza una abstracción), los caracteres `#\.`,
+    `#\(` y `#\)` tal cual, y cada nombre como símbolo. El catálogo decía `punto`, `abre` y
+    `cierra` como símbolos: una variable puede llamarse así, y `λabre.abre` sería ambiguo. La λ no
+    es un carácter porque Hoot escribe un carácter que no es ASCII por su código (`#\x3bb`);
+  - una variable es una letra de la `a` a la `z` seguida de letras y cifras (`letra?` con
+    `char<=?`, dada en cada bloque): `char-alphabetic?` da `#t` para λ, las mayúsculas y las letras
+    con tilde. Las pruebas no usan mayúsculas, tildes ni otros espacios que `#\space`, para no
+    rechazar una solución con `char-alphabetic?` o `char-whitespace?` (lo dice «Lo que Verificar no
+    ve» de 9-1-01);
+  - cada función de una regla devuelve `(leido . resto)` o `#f`; los nombres `nombre-y-resto`,
+    `termino-y-resto`, `abstraccion-y-resto` y `aplicacion-y-resto`. En los ★, Verificar prueba
+    solo `fichas`, `termino-de-texto` y `texto-valido?`, que es `#t` o `#f`;
+  - las tres colecciones del capítulo quedan fijadas en las pruebas de 9-1-01 a 9-1-05, definidas
+    solo en `;;; pruebas` y sin nombres por término: `terminos-de-catedra` (10 términos chicos, con
+    redex y una captura), `terminos-codificados` (14: los booleanos, `no`, la conjunción, el par,
+    `izquierda`, cero, uno, tres, el sucesor, la suma, la suma de dos y tres, Ω y Y) y
+    `terminos-ocultos` (8: nombres con cifras, una captura con `y1`, el término que crece, ocho λ
+    anidadas, una aplicación de cinco a izquierda y las variables `punto` y `abre`). Las etapas
+    siguientes las copian y pueden agregar términos;
+  - 9-1-03 no acepta `(f)` (una aplicación abreviada tiene al menos dos términos); 9-1-04 cuenta la
+    posición en fichas desde 1 (la cantidad más uno si el texto se acaba) y en caracteres, con los
+    espacios, para un carácter que no va, y usa las palabras `nombre`, `punto`, `termino`,
+    `cierra`, `fin` y `caracter`; 9-1-05 no junta los parámetros de las λ y pone entre paréntesis
+    una λ solo si algo la sigue;
+  - la portada no supone 6.1–6.3 ni 6.8; los caracteres se citan en 1.3 y 1.6 (el catálogo decía
+    1.2 y 1.9: `string->list` y `string->symbol` están en 1.3, `char-alphabetic?` en 1.6);
+  - los tipos `ficha` (el símbolo `λ`, un carácter de puntuación o un nombre) y los de 9-1-04
+    (`fallo`, `lectura`) no están en `docs/notacion.md`; van a «Firmas» al cierre del capítulo.

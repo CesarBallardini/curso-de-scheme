@@ -974,6 +974,28 @@ export default defineConfig({
               },
             ],
           },
+          {
+            text: "Capítulo 9 — Un reductor del cálculo lambda",
+            link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/",
+            // One entry per section, linking to its page (seccion-9-M), with its practice and
+            // solutions pages under it.
+            items: [
+              {
+                text: "9.1 Leer la notación de la cátedra",
+                link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-1",
+                items: [
+                  {
+                    text: "Práctica 9.1",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/practica-9-1",
+                  },
+                  {
+                    text: "Soluciones 9.1",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/soluciones-9-1",
+                  },
+                ],
+              },
+            ],
+          },
         ],
       },
       { text: "Notación del curso", link: "/notacion" },
