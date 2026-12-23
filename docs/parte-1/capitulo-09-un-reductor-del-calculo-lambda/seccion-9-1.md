@@ -3,8 +3,8 @@ prev:
   text: "Capítulo 9 — Un reductor del cálculo lambda"
   link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "9.2 Libres y ligadas"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-2
 ---
 
 # 9.1 Leer la notación de la cátedra
