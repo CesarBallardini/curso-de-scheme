@@ -994,6 +994,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "9.2 Libres y ligadas",
+                link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-2",
+                items: [
+                  {
+                    text: "Práctica 9.2",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/practica-9-2",
+                  },
+                  {
+                    text: "Soluciones 9.2",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/soluciones-9-2",
+                  },
+                ],
+              },
             ],
           },
         ],

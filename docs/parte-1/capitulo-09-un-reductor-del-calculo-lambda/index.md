@@ -113,8 +113,9 @@ referencia de todos modos.
 - [9.1 Leer la notación de la cátedra](./seccion-9-1.md): la gramática de los términos, hecha
   funciones; del texto a las fichas, y de las fichas al término, con una función por regla que
   devuelve lo que leyó y lo que sobra; decidir si un texto es un término.
-- 9.2 Libres y ligadas (en preparación): las variables libres y ligadas de un término, por casos y
-  con un acumulador de las variables declaradas.
+- [9.2 Libres y ligadas](./seccion-9-2.md): las variables libres y ligadas de un término, por casos,
+  como las define la cátedra, y con un acumulador de las variables declaradas; qué λ liga cada
+  aparición.
 - 9.3 Sustitución sin captura (en preparación): las seis reglas de la cátedra como una función, y la
   elección de un nombre nuevo.
 - 9.4 Redex y un paso en cada orden (en preparación): la lista de los redex de un término, y un paso
