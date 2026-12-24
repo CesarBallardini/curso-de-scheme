@@ -125,8 +125,9 @@ referencia de todos modos.
 - [9.5 La forma normal con un tope](./seccion-9-5.md): repetir el paso hasta la forma normal, con un
   contador que asegura el final; la reducción entera, como lista de términos, con la estrategia como
   argumento; los numerales de Church y el factorial con Y como datos de prueba.
-- 9.6 El grafo de reducción (en preparación): los sucesores de un término y el grafo recorrido en
-  anchura, con los términos salvo renombre como nodos.
+- [9.6 El grafo de reducción](./seccion-9-6.md): los sucesores de un término, uno por redex, y el
+  grafo recorrido en anchura como tabla de adyacencia, con los términos salvo renombre como nodos y
+  un tope de nodos; el teorema de Church-Rosser, comprobado en cada grafo.
 - 9.7 Términos sin nombres (optativa, en preparación): los índices de De Bruijn, el desplazamiento
   y la regla β sin renombrar.
 - 9.8 Un evaluador por sustitución con primitivas (optativa, en preparación): números, operaciones y

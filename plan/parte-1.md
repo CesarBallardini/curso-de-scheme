@@ -4,13 +4,17 @@
 
 **Para seguir (desde el 24/12/2026), en este orden:**
 
-1. **La 9.5, en `feat/seccion-9-5`**, escrita y verificada (notas `.progreso/seccion-9-5.md`,
+1. **La 9.6, en `feat/seccion-9-6`**, escrita y verificada (notas `.progreso/seccion-9-6.md`,
    `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
    fusión.
-2. **La 9.6, «El grafo de reducción»** (ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-6`, que el autor crea
-   desde `main` ya con la 9.5, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-9-6.md`). Después la 9.7 y la 9.8, el cierre del 9, y el capítulo 10.
+2. **La 9.7, «Términos sin nombres»** (optativa; ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-7`, que el autor crea
+   desde `main` ya con la 9.6, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-9-7.md`). Después la 9.8, el cierre del 9, y el capítulo 10. **Para el
+   cierre del 9:** en «Firmas», los tipos `ficha`, `fallo`, `lectura` y `contexto`, y el tipo
+   `grafo` ampliado (en 4.7 sus nodos son símbolos comparados con `eq?`; en 9.6 son términos
+   comparados salvo α); y en `docs/notacion.md`, el grafo de (λx.x ((λy.y) z)) dibujado con 4
+   nodos, dos de ellos α-equivalentes, que con la convención de 9.6 son 3.
 3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
    cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
@@ -25,7 +29,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5, escrita y verificada en `feat/seccion-9-5`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5 (`5afbd8b`). La 9.6, escrita y verificada en `feat/seccion-9-6`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1836,3 +1840,29 @@ cuyos catálogos ya se cerraron, están solo aquí.
     último incluidos, como `normalForm`. El término que crece sin fin no se usa en las pruebas con
     el tope de 2000 nodos (sin ese tope, colgaba Verificar); en su lugar, una forma normal de 2003
     nodos.
+- **Capítulo 9, sección 9.6** (24/12/2026):
+  - el ejemplo no trae `sucesores` ni el grafo salvo α con tope, que son el ★ (como en 9.4 y 9.5):
+    arma el grafo de las dos estrategias, con `assoc` y sin tope, y muestra lo que le falta (el nodo
+    que ninguna estrategia elige en 6-5-06, dos filas α-equivalentes, dos «formas normales» que son
+    la misma salvo α). El grafo completo de 6-5-06 va en la página, como tabla y en Mermaid;
+  - `sucesores` da un término por redex, en el orden de `redexes`, con los repetidos: el grafo es un
+    multigrafo, como lo definen Barendregt y Barendsen (4.20). Verificar compara en orden, salvo α;
+  - `grafo-de-reduccion t tope`: filas `(nodo . (sucesores nodo))`, la del término primero, nodos
+    salvo α; el tope es la mayor cantidad de nodos, y si el grafo tiene más, la respuesta es el
+    símbolo `demasiados-nodos`, no `sin-forma-normal` como decía el catálogo (un grafo infinito
+    puede tener forma normal: $(\lambda x.a\;\Omega_3)$). Verificar compara las tablas salvo α, sin
+    mirar el orden de las filas ni el de los sucesores, y comprueba Church-Rosser en cada grafo
+    completo (a lo sumo una forma normal, la del orden normal);
+  - el tipo `grafo` de las firmas, que la sección 4.7 define con nodos símbolos comparados con
+    `eq?`, se usa con nodos que son términos, comparados salvo α: queda para «Firmas» al cerrar el
+    capítulo;
+  - 9-6-02: `con-ciclo?` y `clase-del-grafo` (`termina-siempre`, `puede-no-terminar`,
+    `sin-forma-normal`, `demasiados-nodos`); la tabla `clasificar` tiene cuatro opciones, no tres
+    (se agrega «infinito con forma normal»), y términos propios; los tres de Barendregt y Barendsen
+    quedan en la solución, sin afirmar qué forma tienen los de más de 40 nodos;
+  - 9-6-03: Mermaid y no DOT, con `lineas-mermaid` (una cadena por línea) además de `texto-mermaid`
+    (R5RS no tiene `\n` en las cadenas: el salto es `(string #\newline)`); las pruebas usan tablas
+    escritas, no las de `grafo-de-reduccion`, cuyo orden de filas no está fijado;
+  - 9-6-04: las funciones reciben la tabla, no el término (así el tope no se mezcla con la
+    distancia); `reduccion-mas-corta` se prueba por propiedades; la tabla `predecir` usa un contexto
+    compacto con `pasos-mas-corto` por niveles, que no es la solución pedida (sobre la tabla).

@@ -1050,6 +1050,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "9.6 El grafo de reducción",
+                link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-6",
+                items: [
+                  {
+                    text: "Práctica 9.6",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/practica-9-6",
+                  },
+                  {
+                    text: "Soluciones 9.6",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/soluciones-9-6",
+                  },
+                ],
+              },
             ],
           },
         ],
