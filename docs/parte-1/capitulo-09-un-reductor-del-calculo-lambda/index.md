@@ -122,8 +122,9 @@ referencia de todos modos.
 - [9.4 Redex y un paso en cada orden](./seccion-9-4.md): la lista de los redex de un término, en
   preorden; un paso en orden normal y en orden aplicativo, que difieren solo en dónde buscan el
   redex, con el mismo paso que usa Verificar.
-- 9.5 La forma normal con un tope (en preparación): la reducción entera, con un contador que asegura
-  el final; los numerales de Church y Y como datos de prueba.
+- [9.5 La forma normal con un tope](./seccion-9-5.md): repetir el paso hasta la forma normal, con un
+  contador que asegura el final; la reducción entera, como lista de términos, con la estrategia como
+  argumento; los numerales de Church y el factorial con Y como datos de prueba.
 - 9.6 El grafo de reducción (en preparación): los sucesores de un término y el grafo recorrido en
   anchura, con los términos salvo renombre como nodos.
 - 9.7 Términos sin nombres (optativa, en preparación): los índices de De Bruijn, el desplazamiento

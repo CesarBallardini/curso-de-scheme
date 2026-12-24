@@ -2,21 +2,21 @@
 
 ## Próximo paso
 
-**Para seguir (desde el 23/12/2026), en este orden:**
+**Para seguir (desde el 24/12/2026), en este orden:**
 
-1. **La 9.4, en `feat/seccion-9-4`**, escrita y verificada (notas `.progreso/seccion-9-4.md`,
+1. **La 9.5, en `feat/seccion-9-5`**, escrita y verificada (notas `.progreso/seccion-9-5.md`,
    `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
    fusión.
-2. **La 9.5, «La forma normal con un tope»** (ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-5`, que el autor crea
-   desde `main` ya con la 9.4, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-9-5.md`). Después la 9.6 a la 9.8, el cierre del 9, y el capítulo 10.
+2. **La 9.6, «El grafo de reducción»** (ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-6`, que el autor crea
+   desde `main` ya con la 9.5, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-9-6.md`). Después la 9.7 y la 9.8, el cierre del 9, y el capítulo 10.
 3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
    cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
    el capítulo 8 al cerrarlo.
 
-**Estado al 23/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+**Estado al 24/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
@@ -25,7 +25,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4, escrita y verificada en `feat/seccion-9-4`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5, escrita y verificada en `feat/seccion-9-5`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1806,3 +1806,33 @@ cuyos catálogos ya se cerraron, están solo aquí.
     cierre del capítulo;
   - 9-4-05: los ocho términos van en la notación de la cátedra en los pedidos de las filas, no
     dibujados como decía el catálogo; dos tablas `escribir` con `; comparar: alfa`.
+- **Capítulo 9, sección 9.5** (24/12/2026):
+  - el tope cuenta los pasos permitidos, como `MAX_STEPS` de `beta.ts`: un término que necesita
+    exactamente `tope` pasos llega, y uno que necesita uno más da `sin-forma-normal`; una forma
+    normal llega aun con tope 0 (el paso se mira antes que el tope). `reduccion` tiene a lo sumo
+    tope + 1 términos;
+  - `reduccion` de un término que no llega es el símbolo `sin-forma-normal`, no la lista cortada en
+    el tope: el último de la lista es siempre una forma normal;
+  - el primer ejemplo escribe `forma-normal-en-orden-normal` y su copia `-aplicativo`, que motiva la
+    estrategia como argumento; el segundo usa solo esas y `pasos-en-orden-normal`, para no adelantar
+    el ★. El factorial de 3 vía Y cabe en los topes de Verificar (646 pasos, 1430 nodos como
+    máximo) y se usa en el texto; el ejemplo lo reduce una sola vez (unos 2 s en Hoot, y el
+    navegador corta Ejecutar y Verificar a los 5 s), y cuenta los pasos del de 2;
+  - Verificar de 9-5-01 usa solo `paso-normal` y `paso-aplicativo`: una solución que pregunta
+    `forma-normal?` en lugar de mirar el `#f` del paso pasa, y la solución lo dice. Formas normales
+    salvo α; `reduccion` por propiedades, salvo α;
+  - 9-5-02: el análisis da `(termino redexes tabla reduccion)`, con el término leído en lugar del
+    `valido` del catálogo (un `#t` fijo no dice nada, porque un texto inválido da `#f`); se agrega
+    la parte B, `reduccion-en-texto`; dificultad (1), no (2), porque compone funciones dadas;
+  - 9-5-03: el `;;; contexto` es el reductor compacto, sin la interfaz (el de las etapas ocupaba
+    250 líneas en la página), y las filas responden números o `sin-forma-normal`, nunca términos;
+  - 9-5-04: `booleano-de-termino` da `#t`, `#f` o el símbolo `no-es-booleano`; la tabla de la suma,
+    el producto y la potencia es la parte D, `calculado`, con pruebas, no una tabla `predecir`;
+    `numero-de-numeral` lee cualquier nombre, y si los dos parámetros se llaman igual, las
+    apariciones son de la λ de adentro (λx.λx.x es el cero);
+  - 9-5-05: las constantes son los números; el bloque trae `libre-en?`, `libres`, `sustituido` y
+    `paso-normal` con la cláusula `((constante? t) ...)` para completar, y no trae
+    `paso-aplicativo`; `forma-normal-con-topes` mira el tamaño de cada término, el primero y el
+    último incluidos, como `normalForm`. El término que crece sin fin no se usa en las pruebas con
+    el tope de 2000 nodos (sin ese tope, colgaba Verificar); en su lugar, una forma normal de 2003
+    nodos.
