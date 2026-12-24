@@ -3,8 +3,8 @@ prev:
   text: "9.4 Redex y un paso en cada orden"
   link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-4
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "9.6 El grafo de reducción"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-6
 ---
 
 # 9.5 La forma normal con un tope

@@ -15,7 +15,7 @@ Los capítulos 7 a 10 son cuatro proyectos integradores: se elige uno, que empie
 | [6](./capitulo-06-evaluacion-diferida-y-calculo-lambda/) | Evaluación diferida y cálculo lambda | Escrito |
 | [7](./capitulo-07-rutas-en-un-mapa/) | Proyecto: rutas en un mapa | Escrito |
 | [8](./capitulo-08-una-base-de-datos/) | Proyecto: una base de datos | Escrito |
-| [9](./capitulo-09-un-reductor-del-calculo-lambda/) | Proyecto: un reductor del cálculo lambda | En preparación: secciones 9.1 a 9.5 |
+| [9](./capitulo-09-un-reductor-del-calculo-lambda/) | Proyecto: un reductor del cálculo lambda | En preparación: secciones 9.1 a 9.6 |
 | 10 | Proyecto: un evaluador de expresiones | Pendiente |
 
 ## Reglas de la Parte I
