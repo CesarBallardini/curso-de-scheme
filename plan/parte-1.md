@@ -4,13 +4,13 @@
 
 **Para seguir (desde el 23/12/2026), en este orden:**
 
-1. **La 9.3, en `feat/seccion-9-3`**, escrita y verificada (notas `.progreso/seccion-9-3.md`,
+1. **La 9.4, en `feat/seccion-9-4`**, escrita y verificada (notas `.progreso/seccion-9-4.md`,
    `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
    fusión.
-2. **La 9.4, «Redex y un paso en cada orden»** (ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-4`, que el autor crea
-   desde `main` ya con la 9.3, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-9-4.md`). Después la 9.5 a la 9.8, el cierre del 9, y el capítulo 10.
+2. **La 9.5, «La forma normal con un tope»** (ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-5`, que el autor crea
+   desde `main` ya con la 9.4, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-9-5.md`). Después la 9.6 a la 9.8, el cierre del 9, y el capítulo 10.
 3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
    cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
@@ -25,7 +25,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3, escrita y verificada en `feat/seccion-9-3`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4, escrita y verificada en `feat/seccion-9-4`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1773,3 +1773,36 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - 9-3-04 recibe la tabla de 3.9 `((x1 . n1) …)` con claves distintas; el nombre nuevo evita
     también las claves que quedan, que de otro modo lo sustituirían; la tabla `clasificar` compara
     con sustituir de a una, primero x1 y después x2.
+- **Capítulo 9, sección 9.4** (23/12/2026):
+  - el ejemplo trae `redex?` y `reducido` (la regla β, con `sustituido`) y hace a mano, con
+    selectores y constructores, el paso de cada orden sobre λz.((λx.(x x)) ((λy.y) z)), con la
+    traza; no muestra el código recursivo de `paso-normal`, que es el ★, como la 9.3 no mostró
+    `nombre-nuevo`;
+  - `redexes` da la lista en preorden (cada redex antes que los que tiene adentro; de dos que no
+    se contienen, el de la izquierda), y un redex que aparece en dos lugares va dos veces; Verificar
+    la compara exacta porque el enunciado fija el orden, y normaliza los booleanos de `redex?` y
+    `forma-normal?`;
+  - `paso-aplicativo` reduce el primer redex del preorden sin otro adentro: en una aplicación,
+    primero el operador, después el operando y al final el redex mismo, como 6.5 y 6-5-01; los dos
+    órdenes entran en las λ. Los dos pasos devuelven `#f` en una forma normal (no el mismo
+    término), para distinguir el paso de Ω;
+  - 9-4-02 compara los pasos letra por letra: el bloque trae `sustituido` de 9-3-01 y el enunciado
+    dice reducir con ella; las pruebas siguen los seis primeros pasos de cada término de las tres
+    colecciones en los dos órdenes;
+  - 9-4-03: `(paso-segun lugares listo?)`, con `lugares` una lista de `redex`, `operador`,
+    `operando` y `cuerpo` (en una aplicación gana el primero que da un paso; `cuerpo` deja entrar
+    en las λ) y `listo?` el predicado del argumento. Normal, aplicativo, por nombre
+    `'(redex operador)` y por valor `'(operador operando redex)` con `valor?` (λ o variable). Con
+    variables libres, por valor reduce el operando de ((x y) N) aunque (x y) no sea un valor, y los
+    contextos de 9-4-04 no: coinciden en los términos cerrados, y la solución lo dice;
+  - 9-4-03, parte C: la llamada por necesidad queda en una tabla `clasificar` (cuántas veces se
+    reduce el argumento con cada estrategia), y su reducción va al intérprete perezoso de la Parte
+    III, la opción que el catálogo dejaba; la parte B es otra tabla `clasificar` (a dónde llega cada
+    estrategia si se repite su paso);
+  - 9-4-04: el agujero se escribe `()`, la lista vacía (R5RS reserva los corchetes, y `()` no es un
+    término); los contextos son los de PLLC, E = [] | (E M) | (V E) con V una λ o una variable;
+    `particion` da el par `(contexto . redex)` o `#f`, y se compara exacta (la partición es única);
+    el bloque trae `valor?`. El tipo `contexto` no está en `docs/notacion.md`; va a «Firmas» al
+    cierre del capítulo;
+  - 9-4-05: los ocho términos van en la notación de la cátedra en los pedidos de las filas, no
+    dibujados como decía el catálogo; dos tablas `escribir` con `; comparar: alfa`.

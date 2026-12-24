@@ -3,8 +3,8 @@ prev:
   text: "9.2 Libres y ligadas"
   link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-2
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "9.4 Redex y un paso en cada orden"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-4
 ---
 
 # 9.3 Sustitución sin captura
