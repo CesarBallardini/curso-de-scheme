@@ -119,8 +119,9 @@ referencia de todos modos.
 - [9.3 Sustitución sin captura](./seccion-9-3.md): las seis reglas de la cátedra como una función;
   la captura que comete el reemplazo a ciegas y la prueba de las libres que la delata; el renombre
   solo cuando hace falta, y la elección del nombre nuevo.
-- 9.4 Redex y un paso en cada orden (en preparación): la lista de los redex de un término, y un paso
-  en orden normal y en orden aplicativo.
+- [9.4 Redex y un paso en cada orden](./seccion-9-4.md): la lista de los redex de un término, en
+  preorden; un paso en orden normal y en orden aplicativo, que difieren solo en dónde buscan el
+  redex, con el mismo paso que usa Verificar.
 - 9.5 La forma normal con un tope (en preparación): la reducción entera, con un contador que asegura
   el final; los numerales de Church y Y como datos de prueba.
 - 9.6 El grafo de reducción (en preparación): los sucesores de un término y el grafo recorrido en
