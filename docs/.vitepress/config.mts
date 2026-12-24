@@ -1036,6 +1036,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "9.5 La forma normal con un tope",
+                link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-5",
+                items: [
+                  {
+                    text: "Práctica 9.5",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/practica-9-5",
+                  },
+                  {
+                    text: "Soluciones 9.5",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/soluciones-9-5",
+                  },
+                ],
+              },
             ],
           },
         ],

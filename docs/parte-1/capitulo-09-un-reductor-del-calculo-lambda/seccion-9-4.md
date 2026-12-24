@@ -3,8 +3,8 @@ prev:
   text: "9.3 Sustitución sin captura"
   link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-3
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "9.5 La forma normal con un tope"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-5
 ---
 
 # 9.4 Redex y un paso en cada orden
