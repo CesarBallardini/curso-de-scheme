@@ -3,8 +3,8 @@ prev:
   text: "9.1 Leer la notación de la cátedra"
   link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-1
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "9.3 Sustitución sin captura"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-3
 ---
 
 # 9.2 Libres y ligadas

@@ -4,13 +4,13 @@
 
 **Para seguir (desde el 23/12/2026), en este orden:**
 
-1. **La 9.2, en `feat/seccion-9-2`**, escrita y verificada (notas `.progreso/seccion-9-2.md`,
+1. **La 9.3, en `feat/seccion-9-3`**, escrita y verificada (notas `.progreso/seccion-9-3.md`,
    `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
    fusión.
-2. **La 9.3, «Sustitución sin captura»** (ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-3`, que el autor crea
-   desde `main` ya con la 9.2, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-9-3.md`). Después la 9.4 a la 9.8, el cierre del 9, y el capítulo 10.
+2. **La 9.4, «Redex y un paso en cada orden»** (ver su bloque en
+   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-4`, que el autor crea
+   desde `main` ya con la 9.3, con `.progreso/pedido-seccion.md` (notas
+   `.progreso/seccion-9-4.md`). Después la 9.5 a la 9.8, el cierre del 9, y el capítulo 10.
 3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
    cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
@@ -25,7 +25,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2, escrita y verificada en `feat/seccion-9-2`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3, escrita y verificada en `feat/seccion-9-3`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1748,3 +1748,28 @@ cuyos catálogos ya se cerraron, están solo aquí.
     variable en orden alfabético;
   - el catálogo numeró 9-2-04, de dificultad (1), después de 9-2-02 y 9-2-03, de dificultad (2):
     se conservan los ids (9-5-02 cita a 9-2-02) y la práctica los ordena por dificultad.
+- **Capítulo 9, sección 9.3** (23/12/2026):
+  - `reemplazado`, la sustitución ingenua del ejemplo y de 9-3-03, son las reglas 1 a 5 con la 5 en
+    toda λ que no liga `x`: respeta la regla 4 y no mira la 6, como «sin la regla 6» de la 6.4. La
+    versión que tampoco para en λx (el primer intento de *Types and Programming Languages*) va en
+    el texto, sin ejecutar. Así, en 9-3-03, toda diferencia salvo α con `sustituido` es una captura;
+  - el ejemplo no muestra el código de `nombre-nuevo`, que es el ★: muestra sus piezas y el
+    renombre hecho con un nombre elegido a mano, y el texto da una tabla de sus valores;
+  - `nombre-nuevo x tomados` es el `freshName` de `beta.ts`: el primero de `r1`, `r2`, … que no
+    está tomado, con `r` el nombre sin sus cifras finales. En la regla 6, los tomados son las libres
+    de N y las del cuerpo: `beta.ts` agrega `x`, que ya está entre las del cuerpo. La regla `v` de
+    `beta.ts` para `+`, `-` y `.` no hace falta: las variables de la cátedra empiezan con letra;
+  - Verificar compara `nombre-nuevo` letra por letra; `sustituido`, letra por letra en las reglas 1
+    a 3 y en seis casos de la regla 6 sin otras ligadas que el parámetro (donde también pasa una
+    solución que toma como ocupados todos los nombres que aparecen, como P5-CE9), y salvo α en los
+    demás, con la propiedad de las libres sobre cada subtérmino de las tres colecciones. Una
+    solución que renombra de más pasa, y «Lo que Verificar no ve» lo dice; la etapa 9.4 trae la
+    referencia, que es la que coincide con `beta.ts`;
+  - 9-3-02 devuelve el par `(resultado regla …)`, con las reglas en preorden, la regla 6 seguida de
+    las del renombre y después las de la sustitución, y la regla 5 entrando siempre en el cuerpo;
+    las reglas se comparan exactas y el resultado salvo α;
+  - 9-3-03 agrega la parte C, una tabla `clasificar` («notar cuál» del catálogo), y el bloque trae
+    `alfa-equivalentes?` de 6-4-21 y `renombrado-siempre`, que renombra toda λ que no liga `x`;
+  - 9-3-04 recibe la tabla de 3.9 `((x1 . n1) …)` con claves distintas; el nombre nuevo evita
+    también las claves que quedan, que de otro modo lo sustituirían; la tabla `clasificar` compara
+    con sustituir de a una, primero x1 y después x2.

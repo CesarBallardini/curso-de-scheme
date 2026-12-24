@@ -1008,6 +1008,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "9.3 Sustitución sin captura",
+                link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-3",
+                items: [
+                  {
+                    text: "Práctica 9.3",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/practica-9-3",
+                  },
+                  {
+                    text: "Soluciones 9.3",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/soluciones-9-3",
+                  },
+                ],
+              },
             ],
           },
         ],
