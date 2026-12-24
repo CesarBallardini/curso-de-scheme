@@ -116,8 +116,9 @@ referencia de todos modos.
 - [9.2 Libres y ligadas](./seccion-9-2.md): las variables libres y ligadas de un término, por casos,
   como las define la cátedra, y con un acumulador de las variables declaradas; qué λ liga cada
   aparición.
-- 9.3 Sustitución sin captura (en preparación): las seis reglas de la cátedra como una función, y la
-  elección de un nombre nuevo.
+- [9.3 Sustitución sin captura](./seccion-9-3.md): las seis reglas de la cátedra como una función;
+  la captura que comete el reemplazo a ciegas y la prueba de las libres que la delata; el renombre
+  solo cuando hace falta, y la elección del nombre nuevo.
 - 9.4 Redex y un paso en cada orden (en preparación): la lista de los redex de un término, y un paso
   en orden normal y en orden aplicativo.
 - 9.5 La forma normal con un tope (en preparación): la reducción entera, con un contador que asegura
