@@ -128,8 +128,9 @@ referencia de todos modos.
 - [9.6 El grafo de reducción](./seccion-9-6.md): los sucesores de un término, uno por redex, y el
   grafo recorrido en anchura como tabla de adyacencia, con los términos salvo renombre como nodos y
   un tope de nodos; el teorema de Church-Rosser, comprobado en cada grafo.
-- 9.7 Términos sin nombres (optativa, en preparación): los índices de De Bruijn, el desplazamiento
-  y la regla β sin renombrar.
+- [9.7 Términos sin nombres](./seccion-9-7.md) (optativa): los términos con índices de De Bruijn y
+  la vuelta a los nombres; el desplazamiento, la sustitución y la regla β sin renombrar nada; un
+  reductor sin nombres que da la forma normal de la etapa 9.5, pasada a índices.
 - 9.8 Un evaluador por sustitución con primitivas (optativa, en preparación): números, operaciones y
   un condicional, evaluados por valor.
 
