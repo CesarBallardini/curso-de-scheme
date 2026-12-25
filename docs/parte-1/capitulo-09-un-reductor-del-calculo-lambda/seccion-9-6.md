@@ -3,8 +3,8 @@ prev:
   text: "9.5 La forma normal con un tope"
   link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-5
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "9.7 Términos sin nombres"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-7
 ---
 
 # 9.6 El grafo de reducción

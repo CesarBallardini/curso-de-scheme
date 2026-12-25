@@ -4,18 +4,27 @@
 
 **Para seguir (desde el 24/12/2026), en este orden:**
 
-1. **La 9.6, en `feat/seccion-9-6`**, escrita y verificada (notas `.progreso/seccion-9-6.md`,
+1. **La 9.7, en `feat/seccion-9-7`**, escrita y verificada (notas `.progreso/seccion-9-7.md`,
    `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
    fusión.
-2. **La 9.7, «Términos sin nombres»** (optativa; ver su bloque en
-   `plan/catalogo-parte-1/borrador-capitulo-09.md`), en `feat/seccion-9-7`, que el autor crea
-   desde `main` ya con la 9.6, con `.progreso/pedido-seccion.md` (notas
-   `.progreso/seccion-9-7.md`). Después la 9.8, el cierre del 9, y el capítulo 10. **Para el
-   cierre del 9:** en «Firmas», los tipos `ficha`, `fallo`, `lectura` y `contexto`, y el tipo
-   `grafo` ampliado (en 4.7 sus nodos son símbolos comparados con `eq?`; en 9.6 son términos
-   comparados salvo α); y en `docs/notacion.md`, el grafo de (λx.x ((λy.y) z)) dibujado con 4
-   nodos, dos de ellos α-equivalentes, que con la convención de 9.6 son 3.
-3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
+2. **La revisión de los capítulos 1 a 9 contra la bibliografía** (pedido del autor,
+   24/12/2026): los hallazgos están en `.progreso/revision-capitulo-01.md` a `-09.md` (484, 18
+   de severidad alta; pedido común `.progreso/brief-revision.md`). Falta aplicarlos, en
+   `docs/revision-capitulos-1-a-9`, que el autor crea desde `main` ya con la 9.7: un agente
+   por capítulo, primero contenido y fuentes, después explicaciones y ejemplos, después
+   lenguaje; `make check` y `make bdd` al final. No se aplican sin el autor: las palabras de
+   todo el curso («chico», «saltear», «de a uno», «turnero»), los nombres de funciones, los
+   datos tomados de las fuentes que también usan las pruebas ocultas, y los hallazgos que
+   dependen de fuentes que no están en el repositorio.
+3. **La 9.8, «Un evaluador por sustitución con primitivas»** (optativa), en
+   `feat/seccion-9-8`, con `.progreso/pedido-seccion.md`; después el cierre del 9 y el
+   capítulo 10. **Para el cierre del 9:** en «Firmas», los tipos `ficha`, `fallo`, `lectura`
+   y `contexto`, el tipo `grafo` ampliado (en 4.7 sus nodos son símbolos comparados con
+   `eq?`; en 9.6 son términos comparados salvo α) y `termino-sin-nombres` (un trozo puede
+   tener índices libres; el desplazamiento puede ser negativo); y en `docs/notacion.md`, el
+   grafo de (λx.x ((λy.y) z)) dibujado con 4 nodos, dos de ellos α-equivalentes, que con la
+   convención de 9.6 son 3.
+4. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
    cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
    el capítulo 8 al cerrarlo.
@@ -29,7 +38,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5 (`5afbd8b`). La 9.6, escrita y verificada en `feat/seccion-9-6`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5 (`5afbd8b`). La 9.6 (`9688124`). La 9.7, escrita y verificada en `feat/seccion-9-7`, a la espera del commit.
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1866,3 +1875,29 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - 9-6-04: las funciones reciben la tabla, no el término (así el tope no se mezcla con la
     distancia); `reduccion-mas-corta` se prueba por propiedades; la tabla `predecir` usa un contexto
     compacto con `pasos-mas-corto` por niveles, que no es la solución pedida (sobre la tabla).
+- **Capítulo 9, sección 9.7** (24/12/2026):
+  - la escritura sin nombres es la del ejercicio 6-4-20, sin cambios: `(λ M)`, índices desde 0 y las
+    libres con su nombre, sin el contexto de nombres de Pierce. Ese contexto lo hace la lista
+    `ligadas` de `en-indices-con-ligadas` cuando hace falta: para los trozos de un término, que
+    pueden tener índices libres, y para comparar una sustitución con nombres con la sin nombres;
+  - interfaz sin nombres nueva: `indice?`, `abstraccion-sin-nombres?`, `cuerpo-sin-nombres` y
+    `crea-abstraccion-sin-nombres`; las aplicaciones y las libres usan la de 6-4-06, que tiene la
+    misma forma;
+  - el ejemplo trae `desplazado` en código y hace a mano la sustitución del paso β; no trae
+    `sustituido-sin-nombres` ni `con-nombres`, que son la práctica (como en 9.4 a 9.6). Por eso
+    9-7-02 A pide `desplazado` otra vez, sin mirar el ejemplo, como el ejercicio 6.2.7 de Pierce;
+  - `(desplazado d c t)` y `(sustituido-sin-nombres s j t)`, [s/j]t, en el orden de
+    `sustituido n x m`; la sustitución no baja índices (la bajada es de la regla β, como en Pierce),
+    y el enunciado la define «debajo de n λ de t», para que pasen las dos maneras de contar;
+  - 9-7-01: `con-nombres` elige cualquier nombre que cumpla las dos reglas, y Verificar compara los
+    índices del resultado; la tabla A tiene seis términos, no cinco (se agregan el cero y uno con
+    una libre), y se agrega una tabla B de vuelta, comparada salvo α;
+  - 9-7-02: la tabla de sustituciones usa el contexto `(x a)`; la comparación con `sustituido`
+    recorre la variable primero en dos colecciones y al final en la tercera (las tres variantes en
+    las tres colecciones llevaban Verificar a 3 s);
+  - 9-7-03: `forma-normal-sin-nombres t tope` con el orden normal fijo (el catálogo no lo fijaba) y
+    el tope en pasos, como 9.5; las frases de TAPL-6.3.1 son una tabla `clasificar` de siete filas,
+    verdadera o falsa. Bajar el resultado con corte 1 en lugar de 0 también es correcto, y la
+    solución lo dice;
+  - ningún tipo nuevo para «Firmas»: `termino-sin-nombres` ya está; al cerrar el capítulo conviene
+    decir que un trozo puede tener índices libres.

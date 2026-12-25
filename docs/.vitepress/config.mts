@@ -1064,6 +1064,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "9.7 Términos sin nombres",
+                link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-7",
+                items: [
+                  {
+                    text: "Práctica 9.7",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/practica-9-7",
+                  },
+                  {
+                    text: "Soluciones 9.7",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/soluciones-9-7",
+                  },
+                ],
+              },
             ],
           },
         ],
