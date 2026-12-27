@@ -28,7 +28,7 @@ es un paso de la sesión, que define un nombre para las siguientes.
 ## Dificultad (2)
 
 ::: ejercicio 6-2-03 Llamada por nombre con procedimientos sin argumentos
-**(2)** En la **llamada por nombre** cada argumento llega sin calcular, y se calcula cada vez que el
+**(2)** En la **llamada por nombre**, el paso por nombre de la sección 6.1, cada argumento llega sin calcular, y se calcula cada vez que el
 cuerpo necesita su valor. Scheme no la tiene, pero se puede simular pasando cada argumento envuelto
 en un procedimiento sin argumentos, `(lambda () e)`, y llamándolo donde se necesita el valor.
 Escribir `si-diferido`, que hace lo que `(if c x y)` con sus tres argumentos así envueltos, y

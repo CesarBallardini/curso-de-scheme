@@ -13,14 +13,14 @@
       ((largo) (if (> a b) 0 (+ (- b a) 1)))
       (else 'mensaje-desconocido))))
 
-(define del-3-al-100 (secuencia-entre 3 100))
+(define del-7-al-250 (secuencia-entre 7 250))
 
-(del-3-al-100 'primero)                        ; ⇒ 3
-(del-3-al-100 'largo)                          ; ⇒ 98
-((del-3-al-100 'resto) 'primero)               ; ⇒ 4
-(del-3-al-100 'vacia?)                         ; ⇒ #f
+(del-7-al-250 'primero)                        ; ⇒ 7
+(del-7-al-250 'largo)                          ; ⇒ 244
+((del-7-al-250 'resto) 'primero)               ; ⇒ 8
+(del-7-al-250 'vacia?)                         ; ⇒ #f
 ((secuencia-entre 5 4) 'vacia?)                ; ⇒ #t
-(del-3-al-100 'ultimo)                         ; ⇒ mensaje-desconocido
+(del-7-al-250 'ultimo)                         ; ⇒ mensaje-desconocido
 
 ; La interfaz: un procedimiento por mensaje, como los selectores de la
 ; sección 4.1. Quien usa secuencias no escribe mensajes.
@@ -40,9 +40,9 @@
 (define (secuencia-largo s)
   (s 'largo))
 
-(secuencia-primero (secuencia-resto (secuencia-resto del-3-al-100)))
-                                               ; ⇒ 5
-(secuencia-largo (secuencia-resto del-3-al-100)) ; ⇒ 97
+(secuencia-primero (secuencia-resto (secuencia-resto del-7-al-250)))
+                                               ; ⇒ 9
+(secuencia-largo (secuencia-resto del-7-al-250)) ; ⇒ 243
 
 ; Una función que usa solo la interfaz: la suma de los elementos.
 ; firma: secuencia -> numero

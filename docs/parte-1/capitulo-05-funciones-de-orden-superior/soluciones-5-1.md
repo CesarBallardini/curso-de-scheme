@@ -68,7 +68,8 @@ de la sección 1.7.
 
 **Lo que Verificar no ve.** Las pruebas comparan valores: no pueden ver si `mapeo` usa `map` por
 dentro, ni si `reemplazados` se llama a sí misma. Las dos restricciones del enunciado quedan a cargo
-de quien resuelve. Para comprobar B a ojo, alcanza con buscar `reemplazados` en su propio cuerpo.
+de quien resuelve. Para comprobar B leyendo el código, alcanza con buscar `reemplazados` en su
+propio cuerpo.
 
 **La misma función con y sin orden superior.** Las dos versiones de `reemplazados` dan lo mismo para
 todas las listas, porque la de la sección 3.5 es exactamente `mapeo` con la decisión escrita en el
@@ -124,7 +125,7 @@ Programs*. La diferencia entre `list` y la cita está en el ejemplo `5-1-funcion
 
 **Cómo se decide.** Para cada expresión se hacen dos preguntas, en este orden:
 
-1. ¿Está bien formada? Una `lambda` necesita su lista de parámetros, que son nombres distintos, y
+1. ¿Está bien formada? Una `lambda` necesita sus parámetros, que son nombres distintos, y
    por lo menos una expresión de cuerpo. Si algo de eso falta, es un **error** aunque nunca se
    aplique.
 2. ¿Aplica algún procedimiento? Un número, un nombre definido y una `lambda` no aplican nada: el
@@ -135,7 +136,7 @@ Programs*. La diferencia entre `list` y la cita está en el ejemplo `5-1-funcion
 
 **La trampa de la `lambda` sin aplicar.** `(lambda (f) (f 10))` aplica `f` en su cuerpo, pero la
 `lambda` misma no aplica nada: el cuerpo no se evalúa hasta que alguien la llama. Por eso es un
-valor, y por eso también `((lambda (f) (f 10)) 7)` es un error recién al aplicarla, cuando `f` vale
+valor, y por eso también `((lambda (f) (f 10)) 7)` es un error solo al aplicarla, cuando `f` vale
 7.
 
 **Dos diferencias con How to Design Programs.** El libro usa lenguajes de enseñanza más estrictos
@@ -190,7 +191,7 @@ fila es la que pide How to Design Programs: comprobar que `(los-que-cumplen < '(
 `(los-que-cumplen < '(4) 5)` son iguales, porque la tercera rama es la que corresponde.
 
 **Las trazas C y E.** En la C, el operador es una expresión, `(cadr operaciones)`: se reduce primero
-a un procedimiento, `sucesor`, y recién después se aplica. En la E, la función que recibe `mapeo` es
+a un procedimiento, `sucesor`, y solo después se aplica. En la E, la función que recibe `mapeo` es
 una `lambda`, y la traza la copia entera en cada lugar donde aparece `f`. Aplicarla es lo mismo que
 aplicar una función con nombre: el parámetro `x` se reemplaza por el argumento en el cuerpo
 `(* 10 x)`.
@@ -202,13 +203,15 @@ aplicar una función con nombre: el parámetro `x` se reemplaza por el argumento
 junta nombres con `string-append`. El plegado se presenta en la sección 5.6, y esa traza va allí.
 
 **La traza D, más corta.** Si en un paso se hacen juntas la llamada a `mapeo` y la aplicación de
-`cuadrado`, la traza queda en cuatro pasos:
+`cuadrado`, la traza queda en cinco pasos en lugar de ocho:
 
 ```scheme sin-ejecutar
 (mapeo cuadrado '(1 2 3))
 (cons 1 (mapeo cuadrado '(2 3)))
 (cons 1 (cons 4 (mapeo cuadrado '(3))))
+(cons 1 (cons 4 (cons 9 (mapeo cuadrado '()))))
 (cons 1 (cons 4 (cons 9 '())))
+'(1 4 9)
 ```
 
 Las dos se leen igual: cada elemento se transforma con `f` y queda delante del `mapeo` del resto, y
@@ -232,8 +235,8 @@ eso `((lambda (x y) (* x (+ 2 x))) 5)` es un error aunque el cuerpo no use `y`.
 **Las definiciones internas.** Un cuerpo de `lambda` puede empezar con definiciones internas y
 terminar con una sola expresión, igual que el de un `define`. En la fila de `z`, la definición se
 evalúa con `y` ya reemplazado, y vale 9; el cuerpo es $2 + 3 \cdot 9 + \frac{1}{2} = \frac{59}{2}$.
-La fila siguiente hace lo mismo con una `lambda` aplicada a `(* y y)`: un nombre local es una
-`lambda` aplicada, como `let` en la sección 1.7.
+La fila siguiente nombra `z` de otra manera, con una `lambda` aplicada a `(* y y)`: un nombre local
+es una `lambda` aplicada, como `let` en la sección 1.7.
 
 **El `let` que devuelve una función.** El cuerpo del `let` es un `if` cuyas dos ramas son
 procedimientos, así que el `let` entero vale un procedimiento. Para saber cuál, se calcula la
@@ -308,7 +311,7 @@ una constante es el número mismo, así que la fila pide algo más: el valor de 
 número, y la fila pide el apellido (y el sueldo, que es una cuenta).
 
 **Lo que Verificar no ve.** Cada fila compara el valor de lo que se escribe con el de la respuesta:
-escribir la lista resultado a mano, `'((pan) (sopa) (flan))` en lugar de `(map car comidas)`, pasa
+escribir la lista resultado a mano, `'(pan sopa flan)` en lugar de `(map car comidas)`, pasa
 igual. Que la expresión use `map` se revisa leyendo.
 
 **Referencias.** `primeros-de-cada-una` (ejemplo 3-5-primeros) es la fila de los primeros escrita
@@ -705,8 +708,8 @@ de uno solo. Y quien recibe montones distintos los puede volver a dejar iguales.
 quedan iguales, y después de cada jugada del rival, distintos. El total baja en cada turno, así que
 la partida termina, y termina en `(0 . 0)`, que tiene los montones iguales: lo dejó ella, que hizo
 la última jugada. Es una inducción sobre el total de fichas. Las pruebas lo comprueban con
-`ganadora` contra `una-del-primero` y `todas-del-mayor`; y empezando desde montones iguales, gana la
-que juega segunda.
+`ganadora` contra `una-del-primero` y `todas-del-mayor`; y empezando desde montones iguales, gana
+si juega segunda.
 
 **C. Una función que devuelve una función.** `comparador-de-estados` no compara nada: recibe la
 comparación y devuelve **otro** procedimiento, el que va a comparar cuando reciba dos estados. Por
@@ -1201,10 +1204,11 @@ intenta aplicar un número.
 | `((f))` | que `(f)` sea un procedimiento que acepte cero argumentos |
 | `(((f)) 3)` | que `((f))` sea un procedimiento que acepte un argumento |
 
-Las dos primeras filas ya chocan con un `define` común: una función con un parámetro no acepta cero
-argumentos, y una sin parámetros no acepta uno. La salida es la aridad variable de la sección 1.5:
-`(lambda argumentos …)` recibe cualquier cantidad, como una lista. Y para que `(f)` y `((f))` sean
-procedimientos que aceptan cero y un argumento, lo más simple es que `(f)` devuelva al mismo `f`.
+La segunda fila y la tercera ya chocan con un `define` común: una función con un parámetro no acepta
+cero argumentos, y una sin parámetros no acepta uno. La salida es la aridad variable de la sección
+1.5: `(lambda argumentos …)` recibe cualquier cantidad, como una lista. Y para que `(f)` y `((f))`
+sean procedimientos que aceptan cero y un argumento, lo más simple es que `(f)` devuelva al mismo
+`f`.
 
 Con la solución, `f` y `(f)` valen el procedimiento `f`, `((f))` también, y `(f 3)` y `(((f)) 3)`
 valen 3: sin argumentos, `f` se devuelve a sí misma, y con uno, lo devuelve.
@@ -1357,7 +1361,7 @@ $\Theta(n)$ en tiempo como `mapeo`, y no deja nada pendiente. Es el mismo interc
 3.7 vio con `invertida`.
 
 **Lo que Verificar no ve.** Las pruebas comparan valores, también con una lista de cien mil
-elementos. No ven si la llamada está en cola: Hoot y Racket aguantan una recursión de un millón de
+elementos. No ven si la llamada está en cola: Hoot y Racket admiten una recursión de un millón de
 niveles sin cola, así que `mapeo` de 5-1-01 también pasa la prueba larga. Tampoco ven si
 `mapeo-de-cola` usa `mapeo-invertido-sobre`. Que el proceso sea iterativo se revisa leyendo el
 código: la llamada recursiva tiene que ser lo último que se evalúa.
@@ -1516,10 +1520,10 @@ los valores equivocados. Las pruebas con cuatro estrategias lo encuentran.
 
 **El torneo con las dos reglas.** Con las cuatro estrategias de las pruebas (`una-del-primero`,
 `todas-del-mayor`, y `todas-del-primero` y `diferencia-del-mayor` del ejercicio 5-1-12), la tabla
-de la regla al revés es exactamente la otra con cada 1 cambiado por 2: las estrategias juegan igual
-con cualquier regla, porque no la conocen. Una estrategia pensada para la variante tendría que mirar
-otras cosas: por ejemplo, con montones `(1 . 3)` y la regla al revés, conviene sacar las tres del
-segundo y dejarle al rival la última ficha.
+de la regla al revés es exactamente la otra con cada 1 cambiado por 2 y cada 2 por 1: las
+estrategias juegan igual con cualquier regla, porque no la conocen. Una estrategia pensada para la
+variante tendría que mirar otras cosas: por ejemplo, con montones `(1 . 3)` y la regla al revés,
+conviene sacar las tres del segundo y dejarle al rival la última ficha.
 
 **Lo que hay que cambiar (CA-6.3).** En el programa del ejemplo, la regla está escrita adentro de
 `ganadora`, y es lo único que cambia. Ni el estado, ni las jugadas, ni la partida saben quién gana:
@@ -1932,17 +1936,18 @@ Como las claves iguales van a la derecha, cada registro nuevo queda en el inorde
 los que tienen su misma clave: el orden es **estable**, como el `sort` de la biblioteca del curso.
 
 **Una versión intermedia que falla.** Si se copia `insertado` de la sección 4.3 tal cual, con la
-pregunta por la igualdad devolviendo el árbol sin cambios, el segundo libro de 1960 se pierde:
-`(ordenados-por-clave < libro-anio biblioteca)` devuelve seis libros, no ocho. Con números, descartar
-un repetido estaba bien, porque el árbol guardaba un conjunto; con registros, dos claves iguales no
-son el mismo registro.
+pregunta por la igualdad devolviendo el árbol sin cambios, el segundo libro de 1960 y el segundo de
+1961 se pierden: `(ordenados-por-clave < libro-anio biblioteca)` devuelve seis libros, no ocho. Con
+números, descartar un repetido estaba bien, porque el árbol guardaba un conjunto; con registros, dos
+claves iguales no son el mismo registro.
 
 **B.** Es `libros-del-anio` del ejercicio 4-3-06, con `comparacion-de-anios` convertida en un
 parámetro, `comparacion`, que se pasa en cada llamada. Con `<`, el registro buscado solo puede estar
 a la izquierda; con `>`, a la derecha; con `=`, la raíz va primero y después lo que haya en los dos
-subárboles. En los árboles de A, una clave igual nunca está a la izquierda, pero en los de 4-3-06 sí
-(allí el izquierdo tenía las menores **o iguales**), y por eso se busca en los dos: la última prueba
-lo comprueba con un árbol armado a mano.
+subárboles. En los árboles de A, una clave igual nunca está a la izquierda, pero en los rojinegros
+de C sí puede estarlo (una rotación sube a la raíz un registro y deja a su izquierda otro de la
+misma clave), y también en los de 4-3-06 (allí el izquierdo tenía las menores **o iguales**); por
+eso se busca en los dos: la última prueba lo comprueba con un árbol armado a mano.
 
 **C.** `insertado-en-rojo` de 4-3-12 recibe los mismos dos cambios que `insertado` en A: compara con
 `menor?` las claves que da `clave`, y una clave igual va a la derecha en lugar de dejar el árbol como

@@ -50,8 +50,8 @@
 ; La de adentro da b, y la de afuera no lo mira: da a.
 "(componer (constante a) (constante b)) y (constante b) dan lo mismo en cada x." ; ⇒ a veces
 ; Solo cuando a y b son iguales.
-"(constante k) e identidad dan lo mismo en cada x." ; ⇒ a veces
-; Solo en x igual a k: dos funciones son iguales si coinciden en todos los argumentos, y estas coinciden en uno solo.
+"(constante k) e identidad dan lo mismo en cada x." ; ⇒ nunca
+; Para ningún k: las dos coinciden solo en x igual a k, y para dar lo mismo en cada x tendrían que coincidir en todos los argumentos.
 "((constante 7) x) da 7, sea cual sea la expresión x." ; ⇒ a veces
 ; Si la expresión x da error o no termina, la llamada también: el argumento se evalúa antes de llamar a la función.
 "(map (constante 0) l) tiene el mismo largo que l." ; ⇒ siempre

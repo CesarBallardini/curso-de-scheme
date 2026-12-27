@@ -53,7 +53,8 @@ el número 2: `✗ no es un procedimiento: 2`. La respuesta es la palabra `error
 
 ### Parte B
 
-Cada fila se responde eligiendo «exacto» o «inexacto» en el menú. Conviene armar una tabla con la exactitud de cada argumento y la del resultado:
+Cada fila se responde eligiendo «exacto» o «inexacto» en el menú. Conviene armar una tabla con la
+exactitud de cada argumento y la del resultado:
 
 | Expresión | Argumentos | Valor | Resultado |
 |---|---|---|---|
@@ -290,8 +291,8 @@ cualquier orden.
 
 **Decimales.** `(+ 0.1 0.2)` vale `0.30000000000000004`, no 0.3, y por eso
 `(= (+ 0.1 0.2) 0.3) ⇒ #f`. Los mismos tres números, sumados en dos órdenes, dan
-`0.6000000000000001` y `0.6`: la comparación de la pregunta 7 vale `#f`. Con las fracciones 1/10, 2/10 y 3/10 las dos sumas dan
-3/5 exacto, y la pregunta 8 vale `#t`.
+`0.6000000000000001` y `0.6`: la comparación de la pregunta 7 vale `#f`. Con las fracciones 1/10,
+2/10 y 3/10 las dos sumas dan 3/5 exacto, y la pregunta 8 vale `#t`.
 
 **Potencias de 2.** 0.5, 0.25 y 0.125 son 1/2, 1/4 y 1/8: tienen una escritura binaria finita y se
 guardan sin error. Sus sumas también, así que la pregunta 9 vale `#t`. El problema no es que los
@@ -357,8 +358,8 @@ definirlos en todo el programa.
 ## Ejercicio 1-2-08 — Una suma que da error de tipo {#ejercicio-1-2-08}
 
 - **Hueco 1.** `+` solo acepta números. Cualquier dato de otro tipo produce el error: un símbolo,
-  como `'cuatro`, un carácter, como `#\4`, o un booleano. El carácter `#\4` es una trampa
-  interesante: se ve como un 4, pero es un carácter, y `+` lo rechaza.
+  como `'cuatro`, un carácter, como `#\4`, o un booleano. El carácter `#\4` se presta a
+  confusión: se ve como un 4, pero es un carácter, y `+` lo rechaza.
 - **Hueco 2.** La suma tiene que valer 8.5 = 3 + 5 + 0.5. Sirve `0.5`, y también `1/2`: la suma da
   entonces `17/2`, que es 8.5 exacto. La prueba compara con `=`, que no mira la exactitud, así que
   acepta las dos. Si comparara con `eqv?`, solo aceptaría `0.5`.

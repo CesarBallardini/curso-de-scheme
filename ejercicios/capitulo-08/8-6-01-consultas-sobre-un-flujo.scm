@@ -1459,7 +1459,7 @@
 (pedidos-que-cumplen (del-socio 9) pedidos)                   ; ⇒ no-termina
 ; filtrar-flujo tiene que encontrar el primer pedido que cumple antes de armar el par, y el socio 9 no existe: lo busca para siempre. Que el resultado sea un flujo no alcanza: su cabeza se calcula ya.
 (primer-dia-en-que (del-socio 3) pedidos)                     ; ⇒ termina
-; Carla Benítez, el socio 3, pide el día 62: la búsqueda se detiene al encontrarla. Cualquier socio de la base pide alguna vez, porque cada día se sortea uno de los cuatro.
+; Carla Benítez, la socia 3, pide el día 62: la búsqueda se detiene al encontrarla. Cualquier socio de la base pide alguna vez, porque cada día se sortea uno de los cuatro.
 (primer-dia-en-que (del-socio 9) pedidos)                     ; ⇒ no-termina
 ; La misma búsqueda, de un socio que no está en la base: ningún pedido la detiene.
 (pedidos-hasta 90 pedidos)                                    ; ⇒ termina

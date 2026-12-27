@@ -63,7 +63,8 @@ Para probar una variante: reemplazar `"mundo!"` por un nombre propio en la segun
 ## Cuatro clases de expresiones
 
 Todo lo que lee el intérprete pertenece a una de cuatro clases, y cada clase tiene su propia regla
-de evaluación.
+de evaluación. Una de las formas especiales, `define`, no es una expresión sino una **definición**:
+no se evalúa para obtener un valor, sino para dar un nombre a uno.
 
 | Clase | Ejemplos | Cómo se evalúa |
 |---|---|---|
@@ -86,32 +87,33 @@ El bloque recorre las cuatro clases.
 - **Autoevaluadas.** `1024` es un entero; `3/4` es un número racional exacto, que Scheme conserva
   como fracción; `2.5` es un número decimal; `"Scheme"` es una cadena, y `#t` es el booleano
   verdadero (el falso es `#f`). La sección 1.2 presenta cada uno de estos datos en detalle.
-- **Combinaciones.** El operador va primero: `(+ 7 8)` es lo que en matemática se escribe
-  7 + 8. Esta notación, llamada **prefija**, tiene dos ventajas. No hay precedencias que recordar,
-  porque los paréntesis dicen qué se aplica a qué. Y un operador puede recibir cualquier cantidad
-  de operandos: `(+ 1 2 3 4) ⇒ 10`. Para evaluar `(* 6 7)`, el intérprete evalúa `*`, que es un
-  nombre cuyo valor es el procedimiento de multiplicar, y `6` y `7`, que son autoevaluados; después
-  aplica la multiplicación a 6 y 7.
+- **Combinaciones.** El operador va primero: `(+ 7 8)` es lo que en matemática se escribe 7 + 8.
+  Esta notación, llamada **prefija**, tiene dos ventajas. No hay precedencias que recordar, porque
+  los paréntesis dicen qué se aplica a qué. Y un mismo operador puede recibir más de dos operandos,
+  cuando su procedimiento lo admite, como `+` y `*`: `(+ 1 2 3 4) ⇒ 10`. Para evaluar `(* 6 7)`, el
+  intérprete evalúa `*`, que es un nombre cuyo valor es el procedimiento de multiplicar, y `6` y
+  `7`, que son autoevaluados; después aplica la multiplicación a 6 y 7.
 - **Una lista citada.** `'(1 2 3)` lleva una comilla delante. La comilla dice «esto es un dato, no
   una combinación»: sin ella, el intérprete intentaría aplicar `1` como si fuera un procedimiento,
   y fallaría. La comilla abrevia la forma especial `quote`, que se estudia en la sección 1.4. Por
   ahora alcanza con saber que un símbolo o una lista escritos con `'` delante se toman tal cual.
 - **Nombres.** `+` no es un signo especial del lenguaje: es un nombre como cualquier otro, y su
-  valor es el procedimiento de sumar. El intérprete escribe un procedimiento como
-  `#<procedure>`, porque un procedimiento no tiene una forma escrita que se pueda leer de vuelta;
-  solo informa qué clase de valor es. Lo mismo pasa con `cons`, el procedimiento que construye
-  pares (sección 1.3). Que los operadores sean nombres con un procedimiento como valor es lo que
-  permite, en el capítulo 5, pasar un procedimiento como argumento de otro.
+  valor es el procedimiento de sumar. El intérprete del sitio escribe un procedimiento como
+  `#<procedure>` (DrRacket, `#<procedure:+>`), porque un procedimiento no tiene una forma escrita
+  que se pueda leer de vuelta; solo informa qué clase de valor es. Lo mismo pasa con `cons`, el
+  procedimiento que construye pares (sección 1.3). Que los operadores sean nombres con un
+  procedimiento como valor es lo que permite, en el capítulo 5, pasar un procedimiento como
+  argumento de otro.
 - **`define`.** `(define lado 12)` liga el nombre `lado` al valor 12. Es una forma especial: no
   evalúa `lado`, que todavía no tiene valor, sino solo su segundo operando. El valor de un `define`
-  no está especificado en R5RS, el informe que define el lenguaje: cada intérprete responde lo que
-  quiere (DrRacket no escribe nada, otros escriben el nombre), y el sitio no escribe nada. Por eso
+  no está especificado en R5RS, el informe que define el lenguaje: cada implementación decide qué
+  responde (DrRacket no escribe nada, otras escriben el nombre), y el sitio no escribe nada. Por eso
   el curso nunca escribe el valor de un `define` con `⇒`, y los ejercicios nunca lo preguntan.
   Después del `define`, `lado ⇒ 12` y `(* lado lado) ⇒ 144`.
-- **Un error.** `(lado 2)` es una combinación cuyo operador es `lado`. Su valor es 12, que no es un
-  procedimiento, y el intérprete responde `✗ no es un procedimiento: 12`. **Ejecutar** se detiene
-  en el primer error: las formas que siguen no se evalúan. El comentario `; ⇒ error` del archivo
-  dice que el error es el esperado.
+- **Un error.** `(lado 2)` es una combinación cuyo operador es `lado`. El valor de `lado` es 12, que
+  no es un procedimiento, y el intérprete responde `✗ no es un procedimiento: 12`. **Ejecutar** se
+  detiene en el primer error: las formas que siguen no se evalúan. El comentario `; ⇒ error` del
+  archivo dice que el error es el esperado.
 
 Para probar una variante: escribir `superficie`, un nombre que no se definió, y ejecutar (el
 intérprete responde `variable no definida: superficie`); después definirlo con
@@ -120,12 +122,13 @@ intérprete responde `variable no definida: superficie`); después definirlo con
 
 **Evaluar no necesita una computadora.** Calcular el valor de `(* lado lado)` es un **proceso de
 cómputo**, y un proceso de cómputo puede hacerse con papel. Quien busca «quebracho» en un
-diccionario impreso abre por la pestaña de la q; como casi todas las palabras con q siguen con u,
-mira la tercera letra, la e, que está entre las primeras del alfabeto, y abre cerca del principio
-de esa parte; desde ahí avanza o retrocede de a una entrada hasta dar con la palabra. Esa descripción no habla del papel ni de cómo se pasan las hojas: la pestaña importa
-solo porque lleva directo a las palabras de una inicial, y un diccionario guardado en una
-computadora podría ofrecer lo mismo con otra estructura. Así se miran los programas en este curso:
-por los pasos que llevan a un valor, no por la máquina que los sigue.
+diccionario impreso abre por la pestaña de la q. Como casi todas las palabras con q siguen con u,
+mira la tercera letra, la e, que está entre las primeras del alfabeto, y abre cerca del principio de
+esa parte. Desde ahí avanza o retrocede una entrada por vez hasta dar con la palabra. Esa
+descripción no depende del papel ni de cómo se pasan las hojas: la pestaña importa solo porque lleva
+directo a las palabras de una inicial, y un diccionario guardado en una computadora podría ofrecer
+lo mismo con otra estructura. Así se miran los programas en este curso: por los pasos que llevan a
+un valor, no por la máquina que los sigue.
 
 ::: actividad
 Antes de pulsar **Ejecutar** en el bloque siguiente, escribir en un papel el valor de cada forma.
@@ -188,9 +191,12 @@ una vez y ejecutarlas.
 
   ```text
   (* 2 (+ 5 6))
-  ⇒ (* 2 11)
-  ⇒ 22
+  = (* 2 11)
+  = 22
   ```
+
+  El signo `=` entre dos líneas dice que las dos expresiones valen lo mismo; `⇒` queda para el
+  valor que escribe el intérprete.
 
 - `(define e-aprox 2.718)` da nombre a un valor, y desde ahí `e-aprox ⇒ 2.718`. Un nombre de
   Scheme puede llevar guiones: el curso escribe los nombres compuestos en minúsculas y separados
@@ -202,8 +208,8 @@ una vez y ejecutarlas.
 
   ```text
   (doble 21)
-  ⇒ (* 2 21)
-  ⇒ 42
+  = (* 2 21)
+  = 42
   ```
 
   Este reemplazo es el **modelo de sustitución**, la regla con la que el curso explica cómo se
@@ -216,7 +222,8 @@ una vez y ejecutarlas.
   pregunta si una lista está vacía y responde `#t` o `#f`. Por convención, el nombre de un
   procedimiento que responde sí o no termina en `?`.
 
-Para probar una variante: definir `triple` como `doble`, y aplicarlo a 7; aplicar `doble` a
-`e-aprox`; pedir el segundo elemento de `'(a b c)` con `(car (cdr '(a b c)))`.
+Para probar una variante: definir `triple` a la manera de `doble`, con `(* 3 n)` en el cuerpo, y
+aplicarlo a 7; aplicar `doble` a `e-aprox`; pedir el segundo elemento de `'(a b c)` con
+`(car (cdr '(a b c)))`.
 
 Ejercicios de esta sección: [Práctica 1.1](./practica-1-1.md) (primero los ★).

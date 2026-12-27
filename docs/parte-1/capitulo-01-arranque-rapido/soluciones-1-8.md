@@ -21,7 +21,7 @@ Casi todas las soluciones siguen el mismo camino, el de la sección:
 
 Donde un primer intento falla, se muestra, y es ejecutable.
 
-## Ejercicio 1-8-01 — Los dos últimos pares {#ejercicio-1-8-01}
+## Ejercicio 1-8-01 — Los dos últimos elementos {#ejercicio-1-8-01}
 
 **Llamadas.** `(ultimos-dos '(a b c d))` es `(c d)`; `(ultimos-dos '(1 2))` es `(1 2)`, la lista
 entera; con `(a)` o `'()` no hay dos elementos, y el ejercicio pide un error.
@@ -156,15 +156,15 @@ la derecha se reemplaza por el cuerpo del procedimiento con el `if` ya resuelto,
 
 ```text
 (factorial 4)
-⇒ (* 4 (factorial 3))
-⇒ (* 4 (* 3 (factorial 2)))
-⇒ (* 4 (* 3 (* 2 (factorial 1))))
-⇒ (* 4 (* 3 (* 2 (* 1 (factorial 0)))))
-⇒ (* 4 (* 3 (* 2 (* 1 1))))
-⇒ (* 4 (* 3 (* 2 1)))
-⇒ (* 4 (* 3 2))
-⇒ (* 4 6)
-⇒ 24
+= (* 4 (factorial 3))
+= (* 4 (* 3 (factorial 2)))
+= (* 4 (* 3 (* 2 (factorial 1))))
+= (* 4 (* 3 (* 2 (* 1 (factorial 0)))))
+= (* 4 (* 3 (* 2 (* 1 1))))
+= (* 4 (* 3 (* 2 1)))
+= (* 4 (* 3 2))
+= (* 4 6)
+= 24
 ```
 
 Son diez expresiones, y el caso base, `(factorial 0)` reemplazado por 1, es el paso 6, justo en el
@@ -586,16 +586,16 @@ poder resolver el `let` de afuera.
 
 ```text
 (maximo-de-lista '(3 9 4))
-⇒ (let ((resto (maximo-de-lista '(9 4)))) (if (> 3 resto) 3 resto))
-⇒ (let ((resto (let ((resto (maximo-de-lista '(4)))) (if (> 9 resto) 9 resto))))
+= (let ((resto (maximo-de-lista '(9 4)))) (if (> 3 resto) 3 resto))
+= (let ((resto (let ((resto (maximo-de-lista '(4)))) (if (> 9 resto) 9 resto))))
      (if (> 3 resto) 3 resto))
-⇒ (let ((resto (let ((resto 4)) (if (> 9 resto) 9 resto)))) (if (> 3 resto) 3 resto))
-⇒ (let ((resto (if (> 9 4) 9 4))) (if (> 3 resto) 3 resto))
-⇒ (let ((resto (if #t 9 4))) (if (> 3 resto) 3 resto))
-⇒ (let ((resto 9)) (if (> 3 resto) 3 resto))
-⇒ (if (> 3 9) 3 9)
-⇒ (if #f 3 9)
-⇒ 9
+= (let ((resto (let ((resto 4)) (if (> 9 resto) 9 resto)))) (if (> 3 resto) 3 resto))
+= (let ((resto (if (> 9 4) 9 4))) (if (> 3 resto) 3 resto))
+= (let ((resto (if #t 9 4))) (if (> 3 resto) 3 resto))
+= (let ((resto 9)) (if (> 3 resto) 3 resto))
+= (if (> 3 9) 3 9)
+= (if #f 3 9)
+= 9
 ```
 
 El nombre `resto` aparece dos veces, en dos `let`: el de adentro **sombrea** al de afuera (sección 1.7), y
@@ -793,7 +793,7 @@ múltiplo de `m`, no hace falta saltar: `(ficha-que-salta 14 3 7 0)` es 14.
 **Estructura.** Un `let` con nombre con dos variables: la casilla y los saltos hechos. Tiene **dos**
 condiciones de parada, y el orden importa: primero se pregunta si la casilla ya es múltiplo (se la
 devuelve, aunque se hayan agotado los saltos: con tope 0 y partida 14 sí hay respuesta), y después
-si se agotaron los saltos (`#f`). Recién entonces se salta. Hay casos sin respuesta aunque el tope
+si se agotaron los saltos (`#f`). Solo entonces se salta. Hay casos sin respuesta aunque el tope
 sea grande: `(ficha-que-salta 1 2 4 50)` salta por los impares y nunca cae en un múltiplo de 4; por eso
 se necesita el tope.
 
@@ -816,9 +816,9 @@ iniciales se pierden solos: `(sin-primera-cifra 4021)` es 21, porque 021 es 21.
 
 ## Ejercicio 1-8-33 — Paridad con sumas y restas {#ejercicio-1-8-33}
 
-**A. De a dos.** Restar 2 no cambia la paridad, y los dos casos base son el 0 (par) y el 1 (impar):
-`(par-por-restas? 7)` baja 7, 5, 3, 1, y 1 no es par. Hace falta un caso base para el 1, o con los
-impares se llegaría a -1 y no terminaría.
+**A. De dos en dos.** Restar 2 no cambia la paridad, y los dos casos base son el 0 (par) y el 1
+(impar): `(par-por-restas? 7)` baja 7, 5, 3, 1, y 1 no es par. Hace falta un caso base para el 1, o
+con los impares se llegaría a -1 y no terminaría.
 
 **B. Con acumulador.** Se resta de a **uno**, y el acumulador lleva si lo restado hasta ahora es par o
 no: empieza en `#t`, se niega en cada paso, y al llegar a 0 es la respuesta. Se escribe con un
@@ -995,13 +995,13 @@ procedimiento externo ya tenga.
 a `c` con `b` auxiliar: el chico va a `b`, el grande a `c`, y el chico se pasa a `c`:
 `((a . b) (a . c) (b . c))`.
 
-**Estructura.** Mover `n` discos es: mover los `n - 1` de arriba al palo auxiliar, mover el más
+**Estructura.** Mover `n` discos es: mover los `n - 1` de arriba a la varilla auxiliar, mover el más
 grande al destino, y mover los `n - 1` desde el auxiliar al destino. Se acepta que se sabe mover
-`n - 1` discos entre dos palos cualesquiera, y la lista de movimientos es la unión de tres listas:
-la primera mitad, el movimiento del grande, y la segunda mitad. Con `n` igual a 0, no hay
+`n - 1` discos entre dos varillas cualesquiera, y la lista de movimientos es la unión de tres
+listas: la primera mitad, el movimiento del grande, y la segunda mitad. Con `n` igual a 0, no hay
 movimientos.
 
-El **orden de los palos** cambia en cada llamada: la primera mitad es `(hanoi (- n 1) origen
+El **orden de las varillas** cambia en cada llamada: la primera mitad es `(hanoi (- n 1) origen
 auxiliar destino)`, con el destino y el auxiliar intercambiados. La cantidad de movimientos es
 `2^n − 1`: `(length (hanoi 8 'a 'c 'b))` es 255. Se devuelve la lista, en lugar de imprimir cada
 movimiento: la Parte I no tiene efectos.
@@ -1047,10 +1047,10 @@ cifras binarias, no al número.
 se sigue con el número sin ella, `quotient`. La diferencia con `cantidad-de-cifras` es que el caso base
 (un número de una cifra) ya tiene una cifra para mirar: no devuelve un valor fijo.
 
-**A. Una cifra dada.** `(cuantas-veces-la-cifra 7 7177)` es 3. La última cifra suma 1 si es `c`, 0 si
-no, y a eso se suma el resultado de las cifras restantes. En el caso base, el número de una cifra
-vale 1 si es `c`, y 0 si no. **Ojo con el 0:** `(cuantas-veces-la-cifra 0 0)` es 1, porque el 0 tiene
-una cifra, que es 0. Si el caso base fuera `(= n 0)`, daría 0.
+**A. Una cifra dada.** `(cuantas-veces-la-cifra 7 7177)` es 3. La última cifra suma 1 si es `c`, 0
+si no, y a eso se suma el resultado de las cifras restantes. En el caso base, el número de una cifra
+vale 1 si es `c`, y 0 si no. **El 0 es un caso aparte:** `(cuantas-veces-la-cifra 0 0)` es 1, porque
+el 0 tiene una cifra, que es 0. Si el caso base fuera `(= n 0)`, daría 0.
 
 **B. Cuántas impares.** Lo mismo con `odd?` en lugar de la igualdad con `c`: `(cuantas-impares 12345)`
 es 3, y `(cuantas-impares 0)` es 0.

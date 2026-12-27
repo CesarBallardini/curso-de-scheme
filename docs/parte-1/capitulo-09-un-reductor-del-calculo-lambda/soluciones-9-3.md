@@ -88,7 +88,7 @@ en lugar de `sustituido`:
                                                           (cuerpo-de m))))
 ```
 
-Anda en todos los ejemplos de arriba, porque sus cuerpos no tienen otras λ. Falla en
+Funciona en todos los ejemplos de arriba, porque sus cuerpos no tienen otras λ. Falla en
 `(sustituido 'y 'x '(λ y (λ y1 (x y))))`: el renombre de `y` por `y1` entra en `(λ y1 (x y))` y da
 `(λ y1 (x y1))`, donde la `y1` nueva queda ligada por la λ de adentro. El resultado es
 `(λ y1 (λ y1 (y y1)))`, que no es el término correcto, `(λ y1 (λ y2 (y y1)))`. El renombre también
@@ -148,9 +148,9 @@ capturar nombres; eso vuelve en la Parte III, con las macros.
 | $[(f\,a)/x]\;\lambda f.(f\,a)$ | 5, 3, 2, 2 |
 | $[y/x]\;\lambda y.(x\,y)$ | 6, 3, 2, 1, 3, 1, 2 |
 
-**Los casos.** Son los de `sustituido`, y cada uno devuelve un par: el resultado y las reglas. Una
-variable da la lista de dos elementos `(n 1)` o `(m 2)`. La regla 4 da `(m 4)`. Los casos
-recursivos reciben pares de las partes y arman uno nuevo:
+**Los casos.** Son los de `sustituido`, y cada uno devuelve una lista: el resultado y, después, las
+reglas. Una variable da `(n 1)` o `(m 2)`. La regla 4 da `(m 4)`. Los casos recursivos reciben las
+listas de las partes y arman una nueva:
 
 - en la aplicación, el resultado es la aplicación de los dos `car`, y las reglas son el 3 seguido de
   las del operador y las del operando, con `append`;
@@ -164,9 +164,9 @@ recursivos reciben pares de las partes y arman uno nuevo:
 
 1. El resultado esperado es `((λ y1 (y y1)) 6 3 2 1 3 1 2)`.
 2. Es la regla 6, con `y1` como nombre nuevo.
-3. Se supone que la función ya da el par del renombre, `((x y1) 3 2 1)`, y el de la sustitución sobre
-   `(x y1)`, `((y y1) 3 1 2)`.
-4. Se arma `(λ y1 (y y1))` con el `car` del segundo, y las reglas con el 6 y los dos `cdr`.
+3. Se supone que la función ya da la lista del renombre, `((x y1) 3 2 1)`, y la de la sustitución
+   sobre `(x y1)`, `((y y1) 3 1 2)`.
+4. Se arma `(λ y1 (y y1))` con el `car` de la segunda, y las reglas con el 6 y los dos `cdr`.
 
 **Una versión intermedia que falla.** Las reglas de la aplicación con `cons` en lugar de `append`:
 
@@ -191,7 +191,7 @@ mano se podría parar antes y escribir el cuerpo sin cambios.
 **Lo que Verificar no ve.** Las listas de reglas se comparan letra por letra: el enunciado las fija.
 El resultado se compara salvo renombre.
 
-**Otras soluciones.** Dos recorridos, uno por cada parte del par: el resultado es el de
+**Otras soluciones.** Dos recorridos, uno por cada parte de la respuesta: el resultado es el de
 `sustituido`, y `reglas` sigue el mismo camino que `sustituido` y solo junta los números. En la
 regla 6, `reglas` necesita el cuerpo renombrado para seguir, y lo pide a `sustituido`. Es más fácil
 de leer, pero recorre el término dos veces.
@@ -297,7 +297,7 @@ tabla pasa, aunque a veces renombre de más.
 ::: solucion 9-3-04 renombre-prudente
 :::
 
-**Referencias.** La sustitución simultánea es la que usan los libros de cálculo lambda para definir
-la reducción de varios redex a la vez y para los entornos de los evaluadores: un entorno es una
-tabla de variables a valores. El evaluador del capítulo 10 lleva una tabla así, el entorno, en
+**Referencias.** La sustitución simultánea es la que describen los entornos de los evaluadores:
+un entorno es una tabla de variables a valores, y evaluar con él equivale a sustituir todas a la
+vez. El evaluador del capítulo 10 lleva una tabla así, el entorno, en
 lugar de sustituir.

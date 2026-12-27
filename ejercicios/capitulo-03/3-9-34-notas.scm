@@ -85,7 +85,7 @@
 
 (define letras-por-minimo '((9 . s) (7 . d) (5 . b) (4 . a) (0 . i)))
 
-; Una sola recorrida, con dos acumuladores. Invariante: suma es la suma
+; Un solo recorrido, con dos acumuladores. Invariante: suma es la suma
 ; de los puntos de las notas ya recorridas que cuentan, y cantidad,
 ; cuántas son.
 ; firma: (lista-de simbolo) natural natural -> numero

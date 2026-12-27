@@ -134,7 +134,7 @@ así que `(* 0 (/ 1 0))` se detiene con el error de división por cero, y nunca 
 `contador` vienen del estado: la expresión lee algo que cambia, y vale distinto en distintos
 momentos. Los de `(* 0 (/ 1 0))` y `(car (cons 1 (/ 1 0)))` vienen del orden de evaluación: el
 álgebra diría que valen 0 y 1, pero Scheme calcula todos los operandos antes de aplicar, y uno de
-ellos no tiene valor. Es la letra chica de la sección 2.2: un orden puede llegar a un valor y otro
+ellos no tiene valor. Es el límite que señaló la sección 2.2: un orden puede llegar a un valor y otro
 no. En Haskell, que calcula cada operando solo cuando hace falta, `head [1, div 1 0]` vale 1, porque
 `head` no pide nunca el segundo elemento. Las listas de la sección 6.3 hacen lo mismo en Scheme, con
 `delay`.

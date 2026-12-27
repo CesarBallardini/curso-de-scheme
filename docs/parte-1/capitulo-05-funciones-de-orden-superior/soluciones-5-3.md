@@ -92,12 +92,12 @@ junta todas.
 :::
 
 **Referencias.** La regla de oro de los registros (usar siempre los selectores) es de la sección 4.1;
-`member` y `pertenece?`, de la sección 3.2. La cátedra pide además `nombres` (los nombres de toda la
-base, un `map` con `persona-nombre`) y las personas vivas en un año dado. Con `filtrar`, de la
-sección 5.4, `quienes-hacen` se escribe sin recursión y sin `apply append`: los nombres de las
-personas que cumplen la pregunta «¿hace esta actividad?».
+`member` y `pertenece?`, de la sección 3.2. La cátedra llama `selecciona` a `quienes-hacen`, y pide
+además `nombres` (los nombres de toda la base, un `map` con `persona-nombre`) y las personas vivas
+en un año dado. Con `filtrar`, de la sección 5.4, `quienes-hacen` se escribe sin recursión y sin
+`apply append`: los nombres de las personas que cumplen la pregunta «¿hace esta actividad?».
 
-## Ejercicio 5-3-02 — ordenar listas por longitud {#ejercicio-5-3-02}
+## Ejercicio 5-3-02 — Ordenar listas por longitud {#ejercicio-5-3-02}
 
 **Ejemplos primero.**
 
@@ -194,7 +194,7 @@ La `lambda` de la fábrica de afuera tiene como `f` la que fabricó la de adentr
 después por 2 es escalar por 10, y por eso cambiar el orden de los factores no cambia el valor.
 
 **Fabricar no es aplicar.** `(escalada 2 5)` no da error: la fábrica no hace ninguna cuenta con sus
-argumentos, solo los guarda en la `lambda` que devuelve. El error aparece recién cuando lo fabricado
+argumentos, solo los guarda en la `lambda` que devuelve. El error aparece solo cuando lo fabricado
 se aplica y su cuerpo calcula `(5 1)`. Lo mismo pasa con `(* (recta 2 5) 4)`: `(recta 2 5)` es un
 procedimiento, y `*` no multiplica procedimientos. En cambio `(recta 3)` falla enseguida, porque
 `recta` pide dos argumentos y la cantidad se controla antes de evaluar el cuerpo.
@@ -1003,7 +1003,7 @@ Devuelve el valor, no la función: `(verificador * 11)` da un error, porque falt
 ```
 
 donde `suma-desde` multiplica cada cifra por su posición. Ese procedimiento es `isbn-valido?`: la
-línea de C le da nombre y nada más. Al aplicarlo a una lista, recién entonces se da vuelta la lista y
+línea de C le da nombre y nada más. Solo al aplicarlo a una lista se da vuelta la lista y
 se suma. La prueba con dos verificadores a la vez muestra que cada uno conserva su $f$ y su $m$.
 
 **Ambigüedades.**
@@ -1561,8 +1561,8 @@ el `or` dice las dos maneras de ir antes. `mano-ordenada` no tiene recursión pr
 extremo del resto compite con el primero, y si `(criterio (car l) r)` vale, gana el primero. Con
 `<`, el extremo es el menor; con `>`, el mayor; con `char>=?`, el carácter más alto. Es casi
 `extremo-segun` del ejercicio 5-2-12, que pregunta al revés, si el del resto es mejor que el primero:
-las dos eligen el mismo valor, salvo entre empatados. `ordenador-generico` es el ordenamiento por selección:
-el extremo va primero, y detrás va lo que queda, `(sin-primero e l)`, ordenado igual. Como
+las dos eligen el mismo valor, salvo entre empatados. `ordenador-generico` es el ordenamiento por
+selección: el extremo va primero, y detrás va lo que queda, `(sin-primero e l)`, ordenado igual. Como
 `ordenador-generico` es una fábrica, la recursión no puede llamar a `ordenador-generico` con la
 lista; va en una función interna, `ordenada`, que ve a `criterio`, y la fábrica la devuelve. La
 sustitución de `(ordenador-generico >)` da `ordenada` con `criterio` reemplazado por `>`.
@@ -1937,7 +1937,7 @@ completadores a la vez muestra que cada uno conserva su plantilla.
   identificador en R5RS, y hace que una marca no se confunda con una palabra del cuento.
 - **Palabras de más o de menos.** El enunciado, como la fuente, asegura que cada lista trae
   exactamente las palabras que hacen falta. Con menos, `car` de la lista vacía da un error; con más,
-  las que sobran no se usan. Las pruebas no los prueban.
+  las que sobran no se usan. Las pruebas no cubren ninguno de los dos casos.
 
 **Otras soluciones.**
 
@@ -1992,8 +1992,8 @@ del intervalo se hace una sola vez, en la `lambda`; las iteraciones van en la de
 nombre `biseccion`, la versión falla: `(biseccion cos)` da un error, porque faltan tres argumentos,
 y la fábrica no se puede aplicar a una sola función.
 
-Otra versión, más torpe, pone la comprobación dentro de la recursión y vuelve a llamar a la fábrica
-en cada paso:
+Otra versión, menos ordenada, pone la comprobación dentro de la recursión y vuelve a llamar a la
+fábrica en cada paso:
 
 ```scheme sin-ejecutar
 (define (biseccion f)
@@ -2236,8 +2236,8 @@ parámetros, como `quitado-numero` en el ejercicio 5-3-16.
 **D. La semilla pasa de una jugada a la otra.** El diseño en cuatro pasos, con `k` jugadas: con 0
 jugadas, la cuenta es 0. Si no, se juega una vez, con la semilla dada; se supone que la recursión ya
 cuenta las `k - 1` restantes, con la semilla **nueva**, la del `cdr` del resultado, y se le suma 1
-si la jugada fue una cooperación. Contra `traidora-amable`, de 1000 jugadas cooperan 96, cerca de
-las 100 que se esperan; con `(amable traidora 1/3)`, 100 de 300.
+si la jugada fue una cooperación. Con `traidora-amable` y la semilla 7, de 1000 jugadas cooperan
+96, cerca de las 100 que se esperan; con `(amable traidora 1/3)` y la semilla 2026, 100 de 300.
 
 ::: solucion 5-3-25
 :::
@@ -2495,11 +2495,11 @@ llega a 0 es la de adelante.
 :::
 
 **Ambigüedades.** La fuente de B es una macro de una práctica de examen de CS 61A, que recibe los
-nombres de los parámetros y arma la `lambda` con los que no se fijan. Sin macros (que la Parte I no usa), la
-función devuelta recibe los argumentos libres con un parámetro resto, sin nombres; el resultado es el
-mismo. El enunciado pide las posiciones en orden creciente; con otro orden, `intercalados` no
-encuentra la posición cuando le toca. Si faltan argumentos, `car` de la lista vacía da un error; si
-sobran, el error lo da `f`, que recibe más de los que acepta.
+nombres de los parámetros y arma la `lambda` con los que no se fijan. Sin macros (que la Parte I no
+usa), la función devuelta recibe los argumentos libres con un parámetro resto, sin nombres; el
+resultado es el mismo. El enunciado pide las posiciones en orden creciente; con otro orden,
+`intercalados` no encuentra la posición cuando le toca. Si faltan argumentos, `car` de la lista
+vacía da un error; si sobran, el error lo da `f`, que recibe más de los que acepta.
 
 **Lo que Verificar no ve.** Las pruebas no ven si hay un auxiliar, ni si se usa `append` o `cons`:
 solo el orden de los argumentos que llegan a `f`.

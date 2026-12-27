@@ -10,12 +10,12 @@ next:
 # 1.9 Otras formas
 
 Las ocho secciones anteriores cubren casi todo el Scheme que usa la Parte I. Quedan unas pocas
-piezas que no encajan en ninguna de ellas y que los capítulos siguientes dan por sabidas: dos formas
-para posponer un cálculo, `delay` y `force`; tres procedimientos y tres formas de prueba de la
-**biblioteca del curso**, que no es R5RS; el símbolo `λ` como un dato más; y los caracteres que el
-lector de Scheme usa para escribir listas. Esta sección es un **anticipo**: alcanza con reconocer
-cada pieza y saber qué hace. Cada una vuelve, con su tratamiento completo, en el capítulo que se
-indica, y por eso aquí no hay nada que memorizar.
+piezas que no encajan en ninguna de ellas y que los capítulos siguientes dan por sabidas: una forma
+especial y un procedimiento para posponer un cálculo, `delay` y `force`; dos procedimientos y tres
+formas de prueba de la **biblioteca del curso**, que no es R5RS; el símbolo `λ` como un dato más; y
+los caracteres que el lector de Scheme usa para escribir listas. Esta sección es un **anticipo**:
+alcanza con reconocer cada pieza y saber qué hace. Cada una vuelve, con su tratamiento completo, en
+el capítulo que se indica, y por eso aquí no hay nada que memorizar.
 
 ::: actividad
 Evaluar a mano, con la regla de la sección 1.4, `(car (cons 'listo (car '())))`. ¿Qué ocurre, y en
@@ -28,8 +28,8 @@ que la misma expresión valga `listo`, y qué haría falta para pedir el valor g
 
 La regla de evaluación de la sección 1.4 evalúa todos los operandos antes de aplicar el operador, y
 por eso `(cons 'listo (car '()))` da un error aun cuando el `car` no se necesitara. Las formas
-especiales, como `if`, se salvan: evalúan solo lo que hace falta. R5RS agrega una forma especial que
-permite **posponer** un cálculo cualquiera:
+especiales, como `if`, son la excepción: evalúan solo lo que hace falta. R5RS agrega una forma
+especial que permite **posponer** un cálculo cualquiera:
 
 ```scheme sin-ejecutar
 (delay expresión)   ; una promesa de calcular la expresión, más tarde
@@ -47,7 +47,7 @@ devuelven sin calcular otra vez. Una promesa se evalúa, como mucho, una vez.
 
 - **Forzar.** `(delay (* 6 7))` es una promesa de calcular 42, y el primer `force` la cumple. El
   segundo devuelve el valor guardado. En la Parte I no se puede observar la diferencia, porque no hay
-  efectos que mostrar cuántas veces se calculó algo: el valor es el mismo. Lo que la promesa ahorra
+  efectos que muestren cuántas veces se calculó algo: el valor es el mismo. Lo que la promesa ahorra
   es el trabajo de una cuenta cara.
 - **Lo que no se fuerza no se calcula.** `(delay (car '()))` es una promesa de un cálculo que daría
   error. Como el `cons` la guarda sin forzarla, el error no ocurre: el `car` del par vale `listo`. Es
@@ -58,12 +58,12 @@ devuelven sin calcular otra vez. Una promesa se evalúa, como mucho, una vez.
   da el par que empieza en 2, y forzar el `cdr` de ese, el que empieza en 3. La lista de los
   naturales está **definida** entera, pero solo se **calcula** hasta donde se pide.
 
-Para probar una variante: cambiar `desde` para que avance de a 2, o pedir el cuarto elemento
+Para probar una variante: cambiar `desde` para que avance de 2 en 2, o pedir el cuarto elemento
 encadenando un `force` más.
 
 Una promesa no tiene una escritura útil: el intérprete del sitio la muestra como `#<<promise>>`, y
 DrRacket, como `#<promise:…>`. No conviene depender de cómo se escribe: el uso de una promesa es
-pasarla a `force`. Tampoco hay `promise?` en R5RS. Los capítulos 6.2 y 6.3 estudian la evaluación
+pasarla a `force`. Tampoco hay `promise?` en R5RS. Las secciones 6.2 y 6.3 estudian la evaluación
 perezosa, los flujos y las listas infinitas.
 
 ::: haskell
@@ -98,6 +98,9 @@ cualquier bloque, sin cargar nada. Dos procedimientos de uso corriente y tres fo
   cuentan con ella.
 - **No cambia el original.** `notas` sigue siendo `(7 3 9)`: `sort` construye una lista nueva.
 
+Para probar una variante: ordenar `notas` de mayor a menor; ordenar las cuatro cadenas por su
+última letra, con un criterio propio que use `string-ref` y `string-length`.
+
 `sort` **no es R5RS**. En DrRacket, con el lenguaje «R5RS» (`#lang r5rs`) no existe, y el nombre da
 `sort: unbound identifier`. Con el lenguaje Racket (`#lang racket` o `racket/base`) existe, es
 estable y recibe los mismos dos argumentos en el mismo orden, así que los ejemplos de esta página
@@ -120,6 +123,9 @@ semilla n)` devuelve un par `(k . siguiente-semilla)`: `k` es un entero entre 0 
 - **Encadenar.** Para tirar de nuevo se usa la semilla que dejó la tirada anterior: `(cdr primero)`.
   Si se volviera a pasar la primera semilla, saldría el mismo número.
 - **Un dado.** `(+ 1 (car (aleatorio semilla 6)))` da un número entre 1 y 6.
+
+Para probar una variante: tirar un tercer dado con la semilla que dejó `segundo`; cambiar la
+semilla inicial por 2 y comprobar que la secuencia es otra, y que se repite al ejecutar de nuevo.
 
 Los valores concretos dependen del generador del sitio, y no hace falta saberlos: solo importa que
 `k` esté en el rango y que la semilla viaje. El capítulo 3 (sección 3.7) lo usa para los problemas
@@ -167,6 +173,9 @@ esa idea en el cálculo lambda de los capítulos 6 y 9, donde los términos se g
   El intérprete del sitio escribe `#\λ` como `#\x3bb`, su número en hexadecimal, y DrRacket lo
   escribe `#\λ`; por eso los ejemplos comparan con `char=?` en lugar de mostrar el carácter.
 
+Para probar una variante: armar con `list` el término `(λ y y)` y compararlo con `'(λ y y)`
+usando `equal?`; pedir el `cadr` de `'(λ x (x x))`.
+
 ## Los caracteres `#\(`, `#\)` y `#\.`
 
 Un carácter se escribe `#\` y el carácter. Cuando ese carácter es un paréntesis o un punto, la
@@ -185,7 +194,8 @@ los caracteres que aparecen cuando un programa lee o arma una expresión como te
 - **En una cadena no hace falta `#\`.** `"(a)"` es una cadena de tres caracteres, y `string-ref`
   devuelve cada uno. `(char=? #\( (string-ref "(a)" 0))` es verdadero.
 - **Más caracteres y cadenas especiales.** `#\,` es la coma. Dentro de una cadena, la comilla doble
-  se escribe `\"` y la barra se escribe `\\`: `"a\"b"` tiene tres caracteres, y `"a\\b"` también.
+  se escribe `\"` y la barra invertida se escribe `\\`: `"a\"b"` tiene tres caracteres, y `"a\\b"`
+  también.
 
 Para probar una variante: contar con `string-length` los caracteres de `"(1 . 2)"`, o comprobar con
 `char->integer` que `#\.` y `#\,` son distintos.

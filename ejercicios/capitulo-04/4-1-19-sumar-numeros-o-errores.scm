@@ -4,7 +4,7 @@
 ; como en el ejemplo 4-1-numero-o-error, cuyas definiciones ya están
 ; escritas. Escribir:
 ; A. suma-de-numeros: la suma de dos resultados que son números, como
-;    resultado (no hace falta que ande con errores);
+;    resultado (no hace falta que funcione con errores);
 ; B. suma-de-resultados: la suma de dos resultados cualesquiera; si alguno
 ;    es un error, la suma es ese error (el primero, si los dos lo son);
 ; C. total-de-resultados: la suma de una lista de resultados, o su primer

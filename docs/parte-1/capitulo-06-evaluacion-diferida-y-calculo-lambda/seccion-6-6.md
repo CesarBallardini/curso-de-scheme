@@ -23,7 +23,7 @@ la sección 6.5, un paso por renglón. Como las dos anteriores, la sección supo
 la sección 2.6 y las secciones 6.4 y 6.5. El enfoque es el del capítulo 8 de *Functional
 Programming: Practice and Theory*, de Bruce MacLennan. La cátedra de Paradigmas de Programación de
 la UTN Santa Fe trae estas codificaciones en un material extra, que marca como fuera del examen: la
-sección es para entender por qué el cálculo lambda alcanza, no un tema más para el parcial.
+sección es para entender por qué el cálculo lambda alcanza, no un tema más para el examen.
 
 ::: actividad Antes de empezar
 Calcular a mano, con la regla de aplicación de la sección 2.6, `(((lambda (x) (lambda (y) x)) 'a)
@@ -60,7 +60,7 @@ ya está hecho: con un booleano codificado $c$, la aplicación $((c\;M)\;N)$ da 
 lo escribe
 
 $$
-\mathsf{SI}\;c\;\mathsf{ENTONCES}\;M\;\mathsf{SI\;NO}\;N \;=\; ((c\;M)\;N),
+\mathsf{IF}\;c\;\mathsf{THEN}\;M\;\mathsf{ELSE}\;N \;=\; ((c\;M)\;N),
 $$
 
 y MacLennan define un $\mathsf{SI} = \lambda c.\lambda a.\lambda b.((c\;a)\;b)$, que solo pasa sus
@@ -216,9 +216,9 @@ $$
 \mathsf{TRES} = \lambda f.\lambda x.(f\;(f\;(f\;x)))
 $$
 
-El número es la repetición, sin cifras ni palitos: en $\mathsf{DOS}$, la $f$ aparece aplicada dos
-veces. Quien leyó la sección 5.8 lo reconoce: `(dos f)` es `(repetida f 2)`, con el número metido
-adentro de la función. Para ver de qué número se trata, en Scheme se le pide repetir algo que se
+El número es la repetición, sin cifras ni marcas: en $\mathsf{DOS}$, la $f$ aparece aplicada dos
+veces. Quien leyó la sección 5.8 lo reconoce: `(dos f)` es `(repetida f 2)`, con el número incorporado
+en la función. Para ver de qué número se trata, en Scheme se le pide repetir algo que se
 pueda contar.
 
 ::: ejemplo 6-6-numerales Numerales de Church: repetir n veces
@@ -295,8 +295,12 @@ $$
 $$
 
 El predecesor es mucho más difícil: un numeral sabe repetir hacia adelante, pero no deshacer una
-repetición. La solución que se usa (la cátedra la trae, y el ejercicio 6-6-12 la propone como
-desafío) cuenta de nuevo desde cero, con un par que lleva el número anterior.
+repetición. La solución más conocida, que el ejercicio 6-6-12 propone como desafío, cuenta de nuevo
+desde cero, con un par que lleva el número anterior. La cátedra trae otra, sin pares:
+
+$$
+\mathsf{PRED} = \lambda n.\lambda f.\lambda x.(((n\;\lambda g.\lambda h.(h\;(g\;f)))\;\lambda u.x)\;\lambda u.u)
+$$
 
 ## Otra manera de contar
 
@@ -312,10 +316,10 @@ Con esta codificación, las operaciones se definen por recursión, como en el ca
 $m$ y $n$ es $m$ si $n$ es cero, y si no, el sucesor de la suma de $m$ y el predecesor de $n$. El
 ejercicio 6-6-04 escribe sus términos y los reduce, y el 6-6-10 escribe la resta, el producto y las
 comparaciones. Para que una función como la suma se llame a sí misma hace falta un nombre, y el
-cálculo lambda no tiene nombres: la sección 6.7 muestra cómo se arregla.
+cálculo lambda no tiene nombres: la sección 6.7 muestra cómo se resuelve.
 
-En Scheme, una recursión sobre naturales codificados choca otra vez con las dos ramas de `si`, que
-Scheme calcula las dos, aunque solo use una. Si la rama del caso recursivo se calcula también
+En Scheme, una recursión sobre naturales codificados choca otra vez con las dos ramas de `si`:
+Scheme calcula ambas, aunque solo use una. Si la rama del caso recursivo se calcula también
 cuando el número es cero, la recursión no termina nunca. La salida es la del ejemplo de los
 booleanos: las ramas van demoradas en `lambda` sin parámetros, y se llama a la elegida.
 

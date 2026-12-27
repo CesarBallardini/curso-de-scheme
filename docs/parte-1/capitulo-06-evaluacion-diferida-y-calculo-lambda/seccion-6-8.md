@@ -163,7 +163,7 @@ ejercicio 3-10-23, que $2^n > n^2$ desde $n = 5$: $2^5 = 32 > 25$, y si $2^{n-1}
 $2^n = 2 \cdot 2^{n-1} > 2(n-1)^2$, que es mayor o igual que $n^2$ cuando $n \ge 5$.
 
 Hay también funciones que no bajan de a uno: `potencia-rapida`, de la sección 3.10, se llama con la
-mitad del exponente, y una que baja de a dos, con $n - 2$. Para ellas sirve la **inducción
+mitad del exponente, y otras se llaman con $n - 2$. Para ellas sirve la **inducción
 completa**: en el paso, la hipótesis supone la propiedad para **todos** los naturales menores que
 $n$, no solo para $n - 1$. Vale por la misma razón: cuando cae la ficha $n$, ya cayeron todas las
 anteriores. El ejercicio 6-8-17 muestra qué pasa cuando una función baja de a dos y el caso base no
@@ -265,7 +265,7 @@ Las formas de la parte 2 del ejemplo son estos mismos renglones, con `x` igual a
 - **De derecha a izquierda.** Una ecuación se usa en los dos sentidos. El último renglón lee la
   definición de `largo` al revés: `(+ 1 (largo r))` es lo que vale `(largo (cons x r))`.
 - **El paso necesita a `f`.** Si `f` no termina con algún elemento, `(mapeo f l)` tampoco: la
-  propiedad vale para las `f` que terminan con los elementos de la lista, como dijo el factorial.
+  propiedad vale para las `f` que terminan con los elementos de la lista, como se vio con el factorial.
 
 **`largo` cuenta los elementos.** Una lista escrita con $n$ elementos, `(list x1 … xn)`, tiene largo
 $n$. Aquí la inducción es sobre el natural $n$, y la lista acompaña: con $n = 0$, `(list)` es `'()`, y

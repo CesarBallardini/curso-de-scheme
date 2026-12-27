@@ -50,14 +50,14 @@ otro deporte, datos propios y la tabla de posiciones.</small>
 ## Dificultad (3)
 
 ::: ejercicio 8-5-03 Una carrera por tramos
-**(3)** Una vuelta ciclística tiene varias etapas, cada una con su nombre, su largo en kilómetros y
-su desnivel en centenas de metros de subida. Cada ciclista tiene su nombre, su potencia (los
-kilómetros por hora que hace en el llano), su peso y su resistencia en la subida, de 1 a 10. Su
-tiempo en una etapa, en minutos, es 60 por el largo dividido por la potencia, más el desnivel por el
-peso dividido por la resistencia, las dos divisiones enteras, con `quotient`. El bloque trae las
-barreras, los ciclistas y las etapas de la vuelta del litoral, `filtrar`, los dos plegados,
-`primeros` (ejercicio 3-2-08), `valor-de`, `sobrescrita`, `conteo-por` y `antes-por-cantidad?`.
-Escribir:
+**(3)** Una vuelta ciclística se corre por tramos, que aquí se llaman etapas (las de la carrera, no
+las del proyecto), cada una con su nombre, su largo en kilómetros y su desnivel en centenas de
+metros de subida. Cada ciclista tiene su nombre, su potencia (los kilómetros por hora que hace en el
+llano), su peso y su resistencia en la subida, de 1 a 10. Su tiempo en una etapa, en minutos, es la
+suma de dos cocientes enteros, cada uno con el producto calculado antes de dividir: `(quotient (* 60
+largo) potencia)` más `(quotient (* desnivel peso) resistencia)`. El bloque trae las barreras, los
+ciclistas y las etapas de la vuelta del litoral, `filtrar`, los dos plegados, `primeros` (ejercicio
+3-2-08), `valor-de`, `sobrescrita`, `conteo-por` y `antes-por-cantidad?`. Escribir:
 
 - `mejor-segun`, que recibe un comparador `mejor?` (que da `#t` si su primer argumento es mejor que
   el segundo) y devuelve la función que recibe una lista no vacía y da su mejor elemento; con un
@@ -97,7 +97,7 @@ función. El bloque trae las barreras, los datos, `filtrar`, `todos?`, los dos p
 
 **Primera parte: la liga de fantasía.** Cada jugador tiene su nombre, su puesto (`arquero`,
 `defensor`, `volante` o `delantero`), su club y su precio en millones; cada puntaje dice cuántos
-puntos sacó un jugador en una fecha de la liga. Un equipo de fantasía es una lista de nombres de
+puntos obtuvo un jugador en una fecha de la liga. Un equipo de fantasía es una lista de nombres de
 jugadores. Escribir:
 
 - `puntos-del-jugador`, la suma de los puntos de un jugador en todas las fechas;
@@ -109,8 +109,8 @@ jugadores. Escribir:
   un empate, la primera), o `#f` si ninguno tiene puntajes.
 
 **Segunda parte: la carrera de autos.** Cada auto tiene su nombre, su velocidad y sus litros de
-nafta. Un truco es una función que recibe un auto y devuelve el auto que queda después de usarlo;
-`pinchadura`, que deja la mitad de la velocidad, ya está escrito. Escribir:
+nafta (el combustible). Un truco es una función que recibe un auto y devuelve el auto que queda
+después de usarlo; `pinchadura`, que deja la mitad de la velocidad, ya está escrito. Escribir:
 
 - `turbo` y `carga`: `(turbo n)` es el truco que suma `n` a la velocidad y gasta `n` litros, o deja
   el auto igual si no le alcanza la nafta, y `(carga litros)`, el que le agrega esos litros;

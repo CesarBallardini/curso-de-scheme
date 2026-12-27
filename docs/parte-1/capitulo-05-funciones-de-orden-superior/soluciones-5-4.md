@@ -100,7 +100,7 @@ con `<` y `>` se perderían los iguales.
 ::: solucion 5-4-01 dos-preguntas
 :::
 
-Y las versiones de primer orden, sin `filtrar` (Formato 9: la misma función con y sin orden superior).
+Y las versiones de primer orden, sin `filtrar` (la misma función, con y sin orden superior).
 `rechazados` es el molde con las dos ramas cambiadas de lugar, como `sin-numeros` del ejemplo
 3-5-filtrar; `particion` es la del ejercicio 3-5-32, que recorre la lista una sola vez. La de
 `filtrar` la recorre dos veces, una por cada lista: es más fácil de leer, y la diferencia solo importa
@@ -959,7 +959,7 @@ propia: con diez o más, se pregunta si los dos rivales cooperaron siempre, `tod
 `siempre-coopero?` sobre la lista de las dos historias. Una pregunta adentro de otra: `todos?`
 recorre las historias, y `siempre-coopero?`, con otro `todos?`, recorre las jugadas de cada una.
 Contra dos cooperadoras, `intolerante` traiciona desde la ronda once hasta el final. Contra una
-cooperadora y un duro traiciona en las rondas once y doce, porque el duro responde recién en la
+cooperadora y un duro traiciona en las rondas once y doce, porque el duro no responde hasta la
 doce, y desde la trece coopera: el duro ya no cooperó siempre.
 
 **D. Las respuestas a mis traiciones.** `respuestas` da los pares `(mi jugada . su respuesta)`. Con
@@ -1347,7 +1347,7 @@ escrita, y `map` la recorre.
 
 **La regla de oro.** La solución no mira adentro de un etiquetado: usa `primera-etiqueta` y
 `sin-primera-etiqueta`. Por eso las dos últimas pruebas cambian la representación, como las del
-ejercicio 4-4-27, y la solución sigue andando.
+ejercicio 4-4-27, y la solución sigue funcionando.
 
 **Lo que Verificar no ve.** Que no haya recursión: las pruebas comparan los valores, y la versión de
 4-4-27 los da iguales.
@@ -1644,9 +1644,9 @@ $$
 \begin{aligned}
 \lnot\,\mathit{null}\,(\mathit{fil}\;[\,=x\,]\;S)
 &\iff \exists y.\; y \in \mathit{fil}\;[\,=x\,]\;S
-  && \text{una lista no vacía tiene algún elemento} \
+  && \text{una lista no vacía tiene algún elemento} \\
 &\iff \exists y.\; y = x \land y \in S
-  && \text{la propiedad, con } P = [\,=x\,] \
+  && \text{la propiedad, con } P = [\,=x\,] \\
 &\iff x \in S
   && \text{el único } y \text{ igual a } x \text{ es } x
 \end{aligned}

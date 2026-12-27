@@ -80,7 +80,7 @@ Para probar una variante: cambiar el 12 por otro número y predecir el valor ant
 escribir los pasos β de `(((lambda (x) (lambda (y) (- y x))) 10) 4)` y comprobarlos en el bloque.
 
 Una reducción se escribe un paso por renglón, con el redex elegido y, al costado, la regla. Así la
-piden los parciales de la cátedra: «regla β» para el paso, y los números de las reglas de la
+piden los exámenes parciales de la cátedra: «regla β» para el paso, y los números de las reglas de la
 sustitución que lo resuelven.
 
 $$
@@ -103,7 +103,8 @@ abstracción aplicada a un argumento, el único lugar donde se puede aplicar la 
 puede tener varios, uno dentro de otro o uno al lado de otro. En
 $(\lambda f.(\lambda y.(f\,y)\;a)\;\;g)$ hay dos: el término entero, cuyo operador es una
 abstracción, y $(\lambda y.(f\,y)\;a)$, adentro de su cuerpo. En cambio, $(f\;\lambda y.y)$ no
-es un redex: su operador es una variable, y una variable no se puede aplicar.
+es un redex: su operador es una variable, y la regla β solo reduce una aplicación cuyo operador es
+una abstracción.
 
 Un término sin ningún redex está en **forma normal**: es una respuesta, no queda nada por calcular.
 $\lambda f.\lambda x.(f\,(f\,x))$, $(x\,y)$ y $\lambda z.z$ lo están; $\lambda x.(\lambda y.y\;x)$
@@ -172,7 +173,7 @@ flowchart LR
   T -->|orden aplicativo| T
 ```
 
-Es la letra chica que la sección 2.2 anunció, con $(\lambda x.1\;\;(/\;1\;0))$: un orden puede
+Es la salvedad que la sección 2.2 anunció, con $(\lambda x.1\;\;(/\;1\;0))$: un orden puede
 llegar a un valor y otro no. La cátedra lo muestra con un argumento que, además, crece en cada paso.
 
 ::: ejemplo 6-5-estrategias Orden normal y orden aplicativo
@@ -182,7 +183,7 @@ MIC-ej-autoaplicacion, MIC-ej-aplicar-funcion, MIC-ej-funciones-de-funciones, MI
 MIC-ej-orden-normal, MIC-ej-lambda-en-lisp.</small>
 :::
 
-- **La identidad aplicada a sí misma.** $(\lambda x.(x\,x)\;\lambda y.y) \to_\beta
+- **La autoaplicación aplicada a la identidad.** $(\lambda x.(x\,x)\;\lambda y.y) \to_\beta
   (\lambda y.y\;\lambda y.y) \to_\beta \lambda y.y$. En Scheme el resultado es un procedimiento, y
   para ver cuál es se lo aplica a 5: las tres expresiones, una por paso, dan 5.
 - **$\Omega$ como dato.** La lista citada se puede mirar sin calcularla: tiene dos copias de
@@ -226,7 +227,10 @@ demorado.
 
 Scheme usa el orden aplicativo, con una diferencia: nunca entra en el cuerpo de una `lambda` que no
 se llamó. Una `lambda` es ya un valor, aunque su cuerpo tenga redex. En el cálculo lambda, en
-cambio, una forma normal no puede tener redex en ningún lugar, tampoco bajo una λ.
+cambio, una forma normal no puede tener redex en ningún lugar, tampoco bajo una λ. Cuando hace falta
+distinguirlas, las estrategias que no entran en las abstracciones se llaman **por valor** (la de
+Scheme) y **por nombre** (el orden normal que se detiene ante una λ); el capítulo 9 escribe las
+cuatro.
 
 ::: predecir 6-5-02 Forma normal paso a paso
 ★ **(2)** Como el ejercicio 2 de los parciales de la cátedra: reducir cada término hasta su forma
@@ -305,7 +309,7 @@ forma normal, el orden normal llega a ella. Es la versión con términos de lo q
 dijo con valores: si el orden aplicativo da un valor, el normal da el mismo, y a veces el normal da
 un valor donde el aplicativo no termina.
 
-El resultado vale para otros sistemas de reglas. Las ecuaciones de la sección 3.3, leídas de
+El resultado vale también para otros sistemas de reglas, aunque no para cualquiera. Las ecuaciones de la sección 3.3, leídas de
 izquierda a derecha, eran reglas de reescritura, como las de los árboles de la sección 4.6: en todos
 esos casos, el valor no depende del orden en que se aplican. Es la razón de la libertad de la
 sección 2.2: sin efectos, el orden de evaluación puede cambiar cuánto se trabaja o si se termina,

@@ -2,8 +2,8 @@
 ;;; propuesto
 ; Los números romanos del 1 al 9 son un tipo enumerado: los símbolos
 ; i, ii, iii, iv, v, vi, vii, viii e ix, cada uno un valor, sin partes.
-; Un valor más, fuera-de-rango, es el resultado de una cuenta que se va
-; del 1 al 9.
+; Un valor más, fuera-de-rango, es el resultado de una cuenta que se sale
+; del rango de 1 a 9.
 ; - siguiente-romano: el romano que sigue a r (el de ix está fuera de
 ;   rango);
 ; - anterior-romano: el romano anterior a r (el de i está fuera de rango).

@@ -1,3 +1,4 @@
+; fuentes: —
 ; Los caracteres que el lector usa para otra cosa también se escriben con #\.
 #\(                                        ; ⇒ #\(
 #\.                                        ; ⇒ #\.

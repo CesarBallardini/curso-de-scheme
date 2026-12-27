@@ -17,7 +17,7 @@ un registro de la sección 4.1 para cada tramo, y `map`, `filtrar` y los plegado
 
 La idea que importa en esta etapa no es nueva, pero aquí se nota más que nunca: el resto del
 proyecto, de la sección 7.2 a la 7.6, no mira cómo está escrito el mapa. Usa solo unas pocas
-funciones que lo saben, y por eso sigue andando si el mapa se escribe de otra manera.
+funciones que lo saben, y por eso sigue funcionando si el mapa se escribe de otra manera.
 
 ::: actividad Antes de empezar
 Este es el noroeste del mapa de Rumania. Cada línea es una carretera, con su largo en kilómetros y,
@@ -59,15 +59,15 @@ La pregunta 4 la responde el primer ejemplo, y la 2 y la 3, el ejercicio 7-1-01.
 
 ## El mapa de Rumania
 
-Todos los mapas del proyecto son el mapa de carreteras de Rumania de Stuart Russell y Peter
-Norvig, *Artificial Intelligence: A Modern Approach* (capítulo 3, figura 3.1), con el que el libro
+Todos los mapas del proyecto son el mapa de carreteras de Rumania de Stuart Russell y Peter Norvig,
+*Artificial Intelligence: A Modern Approach* (4.ª ed., capítulo 3, figura 3.1), con el que el libro
 plantea el problema de viajar de Arad a Bucarest. El curso lo copia tal cual, como dato:
 
 - **Del libro:** las veinte ciudades, las veintitrés carreteras que las unen y el largo de cada carretera
   en kilómetros. Los números son los de `romania_map`, en el código que acompaña al libro,
   aima-python (licencia MIT), y se pueden comparar con la figura del libro.
 - **Del curso:** cuántos de esos kilómetros son de tierra. El libro no trae ese dato. La tierra se
-  eligió para que la pregunta final del proyecto tenga gracia: la ruta más corta de `arad` a
+  eligió para que la pregunta final del proyecto no sea trivial: la ruta más corta de `arad` a
   `bucharest`, por `sibiu`, `rimnicu-vilcea` y `pitesti`, mide 418 km y lleva 100 de tierra; la que
   pasa por `fagaras` mide 450 km y lleva 75. Con un tope de 80 km de tierra, la más corta ya no
   sirve.
@@ -178,7 +178,7 @@ de `romania_map` de aima-python (MIT); tierra, dato del curso.</small>
   está cada dato.
 - **La lista de adyacencia, otra vez.** Con `vecinas`, cada fila se reduce a la ciudad y los
   nombres de sus vecinas: es la lista de adyacencia de la sección 4.7, y los recorridos de esa
-  sección andarían sobre ella sin cambios.
+  sección funcionarían sobre ella sin cambios.
 
 Para probar una variante: agregar a `rumania-noroeste` la fila de `fagaras`, con la carretera de 99 km
 de asfalto que la une a `sibiu` (en las dos filas), y mirar `(vecinas 'sibiu rumania-noroeste)`;
@@ -197,7 +197,7 @@ lista de tres elementos, ni que el mapa es una tabla.
 Eso tiene dos ventajas. La primera, que el código se lee en el idioma del problema: `(tramo-km t)`
 dice qué se busca, y `(cadr t)` no. La segunda, que la representación se puede cambiar tocando
 cuatro funciones: el ejercicio 7-1-05 guarda en cada tramo los kilómetros de asfalto en lugar de
-los de tierra, y todo lo demás sigue andando.
+los de tierra, y todo lo demás sigue funcionando.
 
 ## Del registro de carreteras al mapa
 

@@ -245,7 +245,7 @@
 ; Da bien, pero recorre la lista de alumnos rearmando un curso en cada paso, y mira adentro de cada alumno: una auxiliar sobre la lista de alumnos, y otra que diga si un alumno sabe el tema.
 (define (nombre-del-docente c)
   (cadr (cadr c))) ; ⇒ rompe-la-regla-de-oro
-; Da bien con esta representación, pero no dice qué toma y deja de andar si el curso o el docente cambian de representación: (docente-nombre (curso-docente c)).
+; Da bien con esta representación, pero no dice qué toma y deja de funcionar si el curso o el docente cambian de representación: (docente-nombre (curso-docente c)).
 (define (alumno-con-tema a tema)
   (cons tema (alumno-temas a))) ; ⇒ incorrecta
 ; Devuelve una lista de temas, no un alumno: le falta el constructor (y repite temas).

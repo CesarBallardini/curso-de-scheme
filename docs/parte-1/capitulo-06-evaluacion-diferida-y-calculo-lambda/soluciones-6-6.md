@@ -93,7 +93,7 @@ sobre $k$, en lugar de armar el numeral una sola vez.
 **Referencias.** Como términos, $\mathsf{CERO} = \lambda f.\lambda x.x$ y
 $\mathsf{SUCESOR} = \lambda n.\lambda f.\lambda x.(f\;((n\;f)\;x))$, los de la tabla de la
 sección, que en el material de la cátedra se llaman igual. Un numeral es `repetida` de la sección
-5.8 con el número metido adentro: `((dos f) x)` es `((repetida f 2) x)`. El ejercicio 6-6-09
+5.8 con el número incorporado: `((dos f) x)` es `((repetida f 2) x)`. El ejercicio 6-6-09
 reduce el sucesor como término, y el 6-6-12 escribe el producto, la potencia y el predecesor.
 
 ## Ejercicio 6-6-02 — Disyunción e igualdad de booleanos {#ejercicio-6-6-02}
@@ -233,9 +233,9 @@ puede elegirse a sí mismo. La igualdad, con los papeles de `p` y `q` cambiados:
 :::
 
 **Referencias.** Los ejercicios 8.11 a 8.13 de MacLennan piden la disyunción, la igualdad y las
-propiedades de su contrato de los booleanos; el ejercicio 3.9 de Michaelson agrega la implicación
-(el intento fallido de arriba) y la equivalencia, que es la igualdad, y De Morgan y la triple
-negación, que salen de la doble.
+propiedades de su contrato de los booleanos; los ejercicios del capítulo 3 de Michaelson agregan la
+implicación (el intento fallido de arriba) y la equivalencia, que es la igualdad, y De Morgan y la
+triple negación, que salen de la doble.
 
 ## Ejercicio 6-6-03 — La derecha de un par {#ejercicio-6-6-03}
 
@@ -438,7 +438,7 @@ elegida. Es la misma demora del ejemplo 6-6-booleanos y de la sección 6.5, que 
 normal.
 
 **Sumar tres y dos.** Con $\mathsf{s}$ por `sucesor`, la recursión deja un sucesor pendiente por
-cada unidad de `n` (ML-8.31):
+cada unidad de `n`. Es la cuenta que pide el ejercicio 8.31 de MacLennan:
 
 $$
 \begin{aligned}
@@ -535,8 +535,8 @@ mirar `igual?`: `(mayor-o-igual? 5 2)` y `(mayor-o-igual? 2 5)` dan bien por cas
 `(mayor-o-igual? 4 4)` da `falso`. Con datos codificados, los conectivos también tienen que ser los
 codificados.
 
-**Otras soluciones.** Alcanza con `menor?` y `no`: dos naturales son distintos si uno es menor que
-el otro, y $m \le n$ es que $n$ no sea menor que $m$.
+**Otras soluciones.** Sin `igual?`, alcanza con `menor?`, `no` y `o`: dos naturales son distintos
+si uno es menor que el otro, y $m \le n$ es que $n$ no sea menor que $m$.
 
 ::: solucion 6-6-05 solo-con-menor
 :::
@@ -568,7 +568,7 @@ sección y del ejercicio 6-6-03 valen para cualquier par de términos. La quinta
 extremo: $\Omega$ no tiene forma normal, y aun así
 $(\mathsf{IZQUIERDA}\;((\mathsf{PAR}\;m)\;\Omega)) = m$, porque en orden normal el selector descarta
 $\Omega$ sin reducirlo nunca. En Scheme, con orden aplicativo, una segunda componente que no termina
-colgaría el programa antes de armar el par (sección 6.1): la ecuación vale en el cálculo, no en
+no deja que el par llegue a armarse (sección 6.1): la ecuación vale en el cálculo, no en
 cualquier estrategia.
 
 **La ley del rearmado, con cuidado.** Con $p$ una variable, el lado izquierdo se reduce así:
@@ -620,6 +620,7 @@ componentes, una por vez. Un primer intento frecuente vuelve a escribir la curri
 
 Aplicada a un par, `(y-de-un-par ((par verdadero) falso))` devuelve la `lambda` de `b`, que espera
 el segundo booleano: no es un booleano codificado, y `como-booleano` le pasa `#t` como si lo fuera.
+La conjunción termina aplicando ese `#t` como selector del par, y da un error.
 La función pedida recibe **un** argumento, el par, y le saca las dos componentes.
 
 **La terna, por partes.** `((par a) ((par b) c))` es un par cuya derecha es otro par. La conjunción
@@ -764,7 +765,7 @@ procedimiento, y no `a`.
 ::: solucion 6-6-08
 :::
 
-**Lo que la reducción demuestra (ML-8.21 y ML-8.22).** Las pruebas de Scheme miran listas
+**Lo que la reducción demuestra.** Las pruebas de Scheme miran listas
 concretas; con los términos se demuestran las propiedades para **cualquier** elemento $x$ y
 cualquier lista $l$. Basta con las dos leyes del par, $(\mathsf{IZQUIERDA}\;((\mathsf{PAR}\;M)\;N))
 \twoheadrightarrow M$ (sección 6.6) y $(\mathsf{DERECHA}\;((\mathsf{PAR}\;M)\;N))
@@ -787,7 +788,7 @@ no dice es qué dan $\mathsf{PRIMERO}$ y $\mathsf{RESTO}$ de la lista vacía: la
 $\lambda y.\mathsf{VERDADERO}$ y $\lambda y.\mathsf{FALSO}$, términos sin sentido como elemento o
 como lista, en lugar de un error.
 
-**El contrato de la suma (ML-8.20).** Una suma de dos variantes tiene cuatro operaciones: armar
+**El contrato de la suma.** Una suma de dos variantes tiene cuatro operaciones: armar
 cada variante, preguntar cuál es y sacar el valor. MacLennan las escribe con el par:
 $\mathsf{PRIMERA} = \lambda x.((\mathsf{PAR}\;\mathsf{VERDADERO})\;x)$,
 $\mathsf{SEGUNDA} = \lambda y.((\mathsf{PAR}\;\mathsf{FALSO})\;y)$, la pregunta es
@@ -802,7 +803,7 @@ normal de $\langle a\rangle$ es larga, pero tiene la forma del dibujo de arriba:
 $\lambda x.\lambda y.y$ a la izquierda, y a la derecha el par de $a$ y de $\mathsf{VACIA}$. Cada
 $\lambda s$ liga su propia $s$: que se repita el nombre no importa.
 
-**La igualdad de listas (ML-8.23).** MacLennan da la igualdad de los pares, pero no la de las
+**La igualdad de listas.** MacLennan da la igualdad de los pares, pero no la de las
 listas, y pregunta por qué. Comparar dos listas pide comparar los primeros y después, **otra vez**,
 los restos, tantas veces como elementos haya: una función recursiva. Los términos del cálculo
 lambda no tienen nombre con el que llamarse a sí mismos. La sección 6.7 lo resuelve con el combinador
@@ -887,8 +888,8 @@ comparan el término exacto, salvo el nombre de las variables ligadas: un paso d
 ✗.
 
 **Referencias.** La suma es la de la tabla de la sección y la del material de la cátedra. El
-ejercicio 2.14 del texto de Barendregt y Barendsen define la suma, el producto y la potencia de
-Rosser con la iteración $F^n(M)$; el 6-6-12 escribe el producto y la potencia en Scheme. El reductor
+texto de Barendregt y Barendsen define la iteración $F^n(M)$ y, con ella, la suma, el producto y la
+potencia de Rosser (sus puntos 2.14 y 2.15); el 6-6-12 escribe el producto y la potencia en Scheme. El reductor
 del capítulo 9 hace estas reducciones solo, con la lista de los redex y un paso β por vez.
 
 ## Ejercicio 6-6-10 — Resta, producto, igualdad y menor {#ejercicio-6-6-10}
@@ -916,7 +917,7 @@ El orden de las preguntas importa poco aquí: con los dos en cero, los dos prime
 cero. Cada `si` lleva sus ramas demoradas, también el de adentro, cuya rama recursiva no tiene que
 calcularse cuando `m` es el cero.
 
-**Una versión intermedia que falla.** Sin el segundo caso, la resta parece andar:
+**Una versión intermedia que falla.** Sin el segundo caso, la resta parece funcionar:
 
 ```scheme sin-ejecutar
 (define (resta m n)
@@ -928,8 +929,9 @@ calcularse cuando `m` es el cero.
 Da 3 para cinco menos dos, pero con dos menos cinco termina pidiendo el predecesor del cero, que es
 la derecha de su par, `verdadero`: no es un natural. La recursión sigue sobre ese valor, y lo que
 devuelve tampoco es un natural; `como-natural`, al leerlo, termina con un error. Un dato codificado
-no avisa cuando se lo usa mal: un número de Scheme daría un error en el primer `(- 0 1)`, y aquí se
-sigue calculando con basura.
+no avisa cuando se lo usa mal: con los naturales hechos de listas del ejercicio 4-1-42, el predecesor
+del cero, `(cdr '())`, daría un error en ese mismo lugar, y aquí se sigue calculando con un valor
+que no es un natural.
 
 **El producto.** Multiplicar es sumar repetido: $m \times 0 = 0$ y
 $m \times n = m + m \times (n - 1)$. El caso base es el cero, como pide MacLennan: con el uno como
@@ -1154,7 +1156,7 @@ Cada paso corre el actual a la izquierda y le suma uno: de $(a, k)$ pasa a $(k, 
 de $n$ vueltas, la derecha es $n$ y la izquierda es $n - 1$, salvo con cero vueltas, en que la
 izquierda es el 0 del comienzo. Por eso el predecesor de `cero` es `cero` sin un caso aparte.
 
-Una primera versión que parece más fácil pasa por los números de Scheme:
+Una primera versión que parece más directa pasa por los números de Scheme:
 
 ```scheme sin-ejecutar
 (define predecesor
@@ -1183,8 +1185,9 @@ $$
 $$
 
 El NUEVE es $(\mathsf{DOS}\;\mathsf{TRES})$. Su primer paso pone $\mathsf{TRES}$ en lugar de $f$, y
-el segundo pone $x$ en lugar de la $f$ de un $\mathsf{TRES}$, que tiene una $\lambda x$ adentro: la
-regla 6 de la sustitución la renombra antes, para no capturar la $x$ que entra. La forma normal es
+el segundo pone $(\mathsf{TRES}\;x)$, que tiene la $x$ libre, en lugar de la $f$ del otro
+$\mathsf{TRES}$, que tiene una $\lambda x$ adentro: la regla 6 de la sustitución la renombra antes,
+para no capturar la $x$ que entra. La forma normal es
 el numeral del nueve escrito con otras variables, $\lambda x.\lambda z.(x\;(x\;\cdots(x\;z)))$, que
 la tabla acepta porque compara salvo el nombre de las ligadas. El DOS es el predecesor de la
 cátedra aplicado al TRES, el de la alternativa `catedra` de abajo; su reducción en orden normal
@@ -1196,7 +1199,7 @@ exponente, como en la lectura de $m^n$, aunque el cuerpo los use al revés. $0^0
 mayor da cero, porque los numerales no tienen negativos (el ejercicio 6-6-15 arma enteros con
 signo, con los naturales de MacLennan).
 
-**Lo que Verificar no ve.** Las pruebas cuentan los resultados con `como-natural`, y en una los
+**Lo que Verificar no ve.** Las pruebas cuentan los resultados con `como-natural`, y en dos los
 aplican a la función que agrega `eco`: no ven si las funciones usan `como-natural` o
 `como-numeral`, que el enunciado excluye. Una `potencia` que pase por los números de Scheme también
 pasa. En la tabla, el numeral escrito directamente también da ✓, porque se comparan las formas
@@ -1214,7 +1217,7 @@ $$
 \end{aligned}
 $$
 
-La primera vuelta se «come» una aplicación de $f$, porque $\lambda u.x$ descarta la $f$ que recibe;
+La primera vuelta pierde una aplicación de $f$, porque $\lambda u.x$ descarta la $f$ que recibe;
 las demás la aplican, y la identidad del final saca el resultado de la envoltura. Con $n$ vueltas
 quedan $n - 1$ aplicaciones de $f$, y con cero vueltas, $(\lambda u.x\;\;\lambda u.u)$ da $x$: el
 cero.
@@ -1302,7 +1305,7 @@ Tres casos piden dos `si`, uno adentro de la rama demorada del otro.
 ::: solucion 6-6-13
 :::
 
-**Los términos (ML-8.24).** MacLennan pide escribir algunas expresiones de este tipo como términos
+**Los términos.** MacLennan pide escribir algunas expresiones de este tipo como términos
 del cálculo lambda, sin codificar los números. Con la codificación de la solución:
 
 $$
@@ -1455,8 +1458,8 @@ que el enunciado excluye; tampoco si eligen con `si` o con el booleano mismo, ni
 eligen igual: el booleano mismo puede elegir. Es lo que muestra el ejercicio 4.3 del texto de
 Felleisen y Flatt: el `si` aplicado solo a la condición se comporta como la condición. Como
 términos, $(\mathsf{SI}\;c)$ se reduce a $\lambda a.\lambda b.((c\;a)\;b)$, que no es el mismo
-término que $c$, pero aplicado a dos argumentos da lo mismo. Sin `si`, el código es más corto y se
-lee menos:
+término que $c$, pero aplicado a dos argumentos da lo mismo. Sin `si`, el código es más corto y
+cuesta más leerlo:
 
 ::: solucion 6-6-14 sin-si
 :::
@@ -1551,8 +1554,8 @@ Son los casos de la suma con signo que se hace a mano:
 «Mismo signo» es una pregunta con respuesta codificada, `mismo-signo?`: si `a` es negativo, la
 respuesta es `(negativo? b)`; si no, `(no (negativo? b))`. La elección entre los casos se hace con
 `si`, y aquí las ramas **no** se demoran: ninguna es recursiva, así que calcular las dos termina
-siempre. Scheme hace de más (calcula la suma y las dos restas, y `si` se queda con una), pero no se
-cuelga, y la resta truncada no falla cuando se la pide al revés: da cero. La recursión está adentro
+siempre. Scheme hace de más (calcula la suma y las dos restas, y `si` se queda con una), pero
+termina, y la resta truncada no falla cuando se la pide al revés: da cero. La recursión está adentro
 de `suma`, `resta` y `menor?`, que ya demoran sus ramas.
 
 `resta-entera` es la suma con el opuesto, como $a - b = a + (-b)$ en el contrato de MacLennan. En
@@ -1599,8 +1602,8 @@ este ejercicio, y sus razones:
 adentro de una `lambda` pasaría también: el ejercicio pide hacerlo con los naturales codificados.
 Tampoco ven si `suma-entera` usa `if` de Scheme en lugar de `si`.
 
-**Otras soluciones.** Rojas propone otra representación: un entero es un par de naturales $(p, q)$
-y vale $p - q$. El 2 es $(2, 0)$, pero también $(5, 3)$ o $(9, 7)$: cada entero tiene infinitas
+**Otras soluciones.** Rojas pide definir los enteros con pares de naturales. La lectura usual: el
+par $(p, q)$ vale $p - q$. El 2 es $(2, 0)$, pero también $(5, 3)$ o $(9, 7)$: cada entero tiene infinitas
 representaciones, como cada racional tiene infinitas fracciones. A cambio, las operaciones no
 eligen nunca por el signo, y salen del álgebra:
 
@@ -1675,7 +1678,7 @@ esa se llama.
 ::: solucion 6-6-16
 :::
 
-**El contrato de las cadenas (ML-8.50).** MacLennan pide mostrar que la codificación cumple el
+**El contrato de las cadenas.** MacLennan pide mostrar que la codificación cumple el
 contrato de las cadenas. Escritas con los nombres de la solución, para cadenas cualesquiera
 $c$, $d$ y $e$ y un carácter $x$:
 
@@ -1686,7 +1689,9 @@ $c$, $d$ y $e$ y un carácter $x$:
 - `(primero (concatenada ((con-primero x) c) d))` es `x`;
 - `(largo (concatenada c d))` es la `suma` de los largos, y `(largo lista-vacia)` es `cero`.
 
-La primera se ve reduciendo una vez la definición. Las demás piden inducción sobre el largo de $c$:
+Las que tienen a la vista `lista-vacia` o `con-primero` en el primer argumento (la primera mitad de
+la primera, la tercera y el largo de la vacía) se ven desplegando una vez la definición. Las demás
+piden inducción sobre el largo de $c$:
 la sección 6.8 enseña a hacerla. Las pruebas de Verificar comprueban algunos casos de cada una,
 no todos.
 
@@ -1791,7 +1796,7 @@ donde $\pm d$ es $d$ con el signo de $c$, `(crea-entero (negativo? (numerador s)
 
 **El divisor cero.** El enunciado pide el divisor distinto de cero, y la solución no lo comprueba:
 con $c = 0$, la magnitud de $c$ es cero, y el cociente queda con denominador cero. El par se arma
-sin problema; el error aparece recién en `como-racional`, cuando Scheme divide por cero. Es lo que
+sin problema; el error aparece solo en `como-racional`, cuando Scheme divide por cero. Es lo que
 prueba Verificar con `probar-error`. En el cálculo puro no hay errores: el término del cociente por
 cero existe, pero no representa ningún racional.
 

@@ -13,5 +13,5 @@
 (siguiente 4.5)            ; ⇒ 5.5
 (siguiente 2/3)            ; ⇒ 5/3
 
-; El error aparece recién al sumar 1 a un carácter.
+; El error aparece solo al sumar 1 a un carácter.
 (siguiente #\a)            ; ⇒ error

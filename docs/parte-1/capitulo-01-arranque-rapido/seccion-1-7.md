@@ -13,11 +13,11 @@ La sección 1.5 mostró que los parámetros de un procedimiento son **locales**:
 existe solo dentro de su cuerpo, y no tiene nada que ver con un `x` global. Esta sección presenta
 tres maneras de crear nombres locales sin escribir un procedimiento aparte: `let`, `let*` y los
 `define` internos. Con ellas aparece la pregunta de fondo: en un programa con varias variables del
-mismo nombre, ¿a cuál se refiere cada aparición? Scheme responde mirando solo el texto del
-programa, y por eso sus variables se llaman **léxicas**. La sección termina con la consecuencia más
-importante de esa regla: un procedimiento que devuelve otro procedimiento recuerda los nombres que
-veía al nacer. Las otras dos formas de nombres locales de R5RS, `letrec` y el `let` con nombre,
-sirven para la recursión, y llegan en la sección 1.8.
+mismo nombre, ¿a cuál se refiere cada aparición? Scheme responde mirando solo el texto del programa,
+y por eso sus variables se llaman **léxicas**. La sección termina con la consecuencia más importante
+de esa regla: un procedimiento que devuelve otro procedimiento conserva las ligaduras visibles en el
+lugar donde está escrito. Las otras dos formas de nombres locales de R5RS, `letrec` y el `let` con
+nombre, sirven para la recursión, y llegan en la sección 1.8.
 
 ::: actividad
 Un libro de geometría escribe: «el área de un triángulo de lados a, b y c es
@@ -51,7 +51,7 @@ expresión, que da el valor de ese nombre.
   el cuerpo calcula el área de un triángulo, como el `lambda` de la sección 1.5: `(/ (* 6 5) 2)`,
   que vale 15.
 - **Las expresiones, antes que el cuerpo.** En `(let ((a (+ 2 3)) (b (* 2 3))) …)`, primero se
-  evalúan `(+ 2 3)` y `(* 2 3)`, y `a` y `b` se ligan a sus valores, 5 y 6. Recién después se evalúa
+  evalúan `(+ 2 3)` y `(* 2 3)`, y `a` y `b` se ligan a sus valores, 5 y 6. Solo después se evalúa
   el cuerpo, `(list a b (+ a b))`, que vale `(5 6 11)`.
 - **Para no repetir una subexpresión.** `(+ (* 7 4) (- (* 7 4) 1))` calcula `(* 7 4)` dos veces. El
   `let` siguiente la calcula una vez, la llama `p`, y escribe el cuerpo con ese nombre:
@@ -63,11 +63,11 @@ expresión, que da el valor de ese nombre.
 
   ```text
   (precio-y-descuento 1000)
-  ⇒ (let ((con-iva (* 1000 121/100))) (list con-iva (* con-iva 9/10)))
-  ⇒ (let ((con-iva 1210)) (list con-iva (* con-iva 9/10)))
-  ⇒ (list 1210 (* 1210 9/10))     ; el cuerpo, con 1210 en lugar de con-iva
-  ⇒ (list 1210 1089)
-  ⇒ (1210 1089)
+  = (let ((con-iva (* 1000 121/100))) (list con-iva (* con-iva 9/10)))
+  = (let ((con-iva 1210)) (list con-iva (* con-iva 9/10)))
+  = (list 1210 (* 1210 9/10))     ; el cuerpo, con 1210 en lugar de con-iva
+  = (list 1210 1089)
+  = (1210 1089)
   ```
 
 - **Un `let` es una expresión.** Tiene un valor, el de su cuerpo, y puede ir donde va cualquier
@@ -123,9 +123,9 @@ expresiones. Las dos formas siguientes dicen lo mismo:
 
   ```text
   ((lambda (x y) (+ (* x x) (* y y))) 3 4)
-  ⇒ (+ (* 3 3) (* 4 4))     ; el cuerpo, con 3 en lugar de x y 4 en lugar de y
-  ⇒ (+ 9 16)
-  ⇒ 25
+  = (+ (* 3 3) (* 4 4))     ; el cuerpo, con 3 en lugar de x y 4 en lugar de y
+  = (+ 9 16)
+  = 25
   ```
 
 - **Nombres y argumentos.** En el `let`, cada nombre va junto a su expresión; en el `lambda`, los
@@ -219,9 +219,10 @@ nombre les hace sombra, igual que a una variable global definida por el programa
   como cualquier otra expresión, y por eso puede ser un nombre local.
 - **`+` que multiplica.** En `(let ((+ *)) (+ 2 3))`, `+` es una variable local ligada al
   procedimiento de multiplicar, y el resultado es 6. Afuera, `(+ 2 3)` vuelve a valer 5.
-- **También en un `let` anidado.** El `lambda` de `doble` está escrito dentro del cuerpo del `let`
-  que liga `+` a `*`, así que su `+` multiplica: `(doble 10)` es `(* 10 2)`, y vale 20. Lo que decide
-  a qué `+` se refiere es dónde está escrito el `lambda`.
+- **También en un `let` anidado.** El `lambda` de `doble`, `(lambda (n) (+ n 2))`, está escrito
+  dentro del cuerpo del `let` que liga `+` a `*`, así que su `+` multiplica: `(doble 10)` es
+  `(* 10 2)`, y vale 20. Leído fuera de ese `let`, el mismo `lambda` sumaría 2. Lo que decide a qué
+  `+` se refiere es dónde está escrito el `lambda`.
 
 La sección 1.5 ligó otro nombre al procedimiento de sumar con `(define suma +)`, que agrega un
 nombre global. Un `let` no agrega ni cambia nada fuera de su cuerpo. Aun así, sombrear un
@@ -378,7 +379,7 @@ encierra al `lambda` la liga. Que una variable sea libre o ligada depende de la 
 mira. La sección 6.4 vuelve sobre estas dos ideas en el cálculo lambda, donde sirven para sustituir
 una variable sin cambiar a qué ligadura se refieren las demás.
 
-El valor de una variable ligada no tiene misterio. El de una libre viene de afuera del
+El valor de una variable ligada lo da su ligadura. El de una libre viene de afuera del
 procedimiento, y hay dos respuestas posibles a la pregunta de dónde: de afuera del lugar donde el
 procedimiento está **escrito**, o de afuera del lugar donde se lo **llama**. La primera es el ámbito
 léxico, el de Scheme; la segunda se llama **ámbito dinámico**.
@@ -417,9 +418,9 @@ responde Scheme.
 El primer Lisp, de 1960, buscaba las variables libres de esa manera, y varios dialectos lo
 siguieron. Scheme, en 1975, fue el primer Lisp que adoptó el ámbito léxico, que hoy usan casi todos
 los lenguajes. La ventaja es la que mostró el ejemplo: para saber qué valor usa un procedimiento,
-alcanza con leer dónde está escrito, sin conocer a quién lo llama. *Fixnum Days* presenta además
-`fluid-let`, que imita el ámbito dinámico cambiando el valor de una variable mientras dura una
-expresión; necesita `set!`, y la Parte I no la usa.
+alcanza con leer dónde está escrito, sin saber desde dónde se lo llama. *Fixnum Days* presenta
+además `fluid-let`, que imita el ámbito dinámico cambiando el valor de una variable mientras dura
+una expresión; necesita `set!`, y la Parte I no la usa.
 
 Para probar una variante: definir una `tasa` dentro de `con-iva`, con un `let`, y comprobar que el
 `let` de afuera sigue sin importar; escribir `visto-desde` para que devuelva su propio `nivel` en
@@ -444,9 +445,9 @@ procedimiento. Así, un procedimiento puede **fabricar** procedimientos.
 
   ```text
   ((sumador 2) 3)
-  ⇒ ((lambda (m) (+ 2 m)) 3)     ; el cuerpo de sumador, con 2 en lugar de n
-  ⇒ (+ 2 3)
-  ⇒ 5
+  = ((lambda (m) (+ 2 m)) 3)     ; el cuerpo de sumador, con 2 en lugar de n
+  = (+ 2 3)
+  = 5
   ```
 
 - **Un procedimiento por llamada.** `mas-cinco` y `mas-cien` son dos procedimientos distintos,
@@ -491,7 +492,7 @@ ghci> areaHeron 3 4 5
 
 Los nombres de un `let` o de un `where` de Haskell se ven entre sí, en cualquier orden: un nombre
 puede usar el valor de otro escrito después, algo que no permiten ni el `let` ni las definiciones
-internas de Scheme. Haskell calcula cada valor recién cuando hace falta (sección 6.2). Así, en
+internas de Scheme. Haskell calcula cada valor solo cuando hace falta (sección 6.2). Así, en
 
 ```haskell
 precioFinal :: Double -> Double

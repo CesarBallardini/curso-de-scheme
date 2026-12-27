@@ -8,7 +8,7 @@
 ;    y sube velocidad en cada unidad de tiempo, sin moverse en x.
 ; B. posiciones: la lista de las posiciones de una trayectoria en los
 ;    instantes 0, 1, …, n.
-; C. trayectoria-en-zigzag: x avanza velocidad en cada instante, y y vale
+; C. trayectoria-en-zigzag: x avanza velocidad en cada instante, e y vale
 ;    y en los instantes pares e y + velocidad en los impares.
 ;    trayectoria-en-espiral: en el instante t, la pelota está a distancia
 ;    velocidad · t de (x, y), sobre un eje: a la derecha si t deja resto 0

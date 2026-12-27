@@ -30,13 +30,13 @@ respuesta. Después ejecutarlas en un bloque y comparar:
 (null? (cdr '(a)))
 ```
 
-¿Cuál fue la sorpresa? ¿Hubo alguna que no se pudiera predecir con lo que dice la sección 1.3? Las
-reglas que explican las seis llegan más abajo, después de los ejemplos.
+Señalar las respuestas que no coincidieron con la predicción, y cuáles no se podían predecir con lo
+que dice la sección 1.3. Las reglas que explican las seis llegan más abajo, después de los ejemplos.
 :::
 
 ## Una lista es vacía o un par
 
-Una lista de compras se va tachando de a un ítem. Antes de ir al almacén dice yerba, pan y queso; con
+Una lista de compras se va tachando de a un ítem. Antes de salir de compras dice yerba, pan y queso; con
 la yerba en la bolsa queda pan y queso; después, solo queso; y al final, nada. Lo que queda después de
 tachar el primer ítem **también es una lista de compras**, más corta. Mirada así, una lista es una de
 dos cosas:
@@ -56,16 +56,16 @@ MK-L-1..14; C211-24-Lec12 como clase complementaria.</small>
 
 - **La definición de datos.** El comentario del archivo la escribe de dos maneras. En prosa, como en
   la receta de diseño de la sección 2.8: «una lista de símbolos es `'()`, o `(cons s l)`, donde `s`
-  es un símbolo y `l` es una lista de símbolos». Y como **gramática**, con una regla por cláusula
-  separadas por `|`, que se lee «o»:
+  es un símbolo y `l` es una lista de símbolos». Y como **gramática**, con una regla por cláusula; las reglas
+  se separan con `|`, que se lee «o»:
 
   ```text
   <lista> ::= ()
            |  (cons <elemento> <lista>)
   ```
 
-  Cada lista que existe se arma aplicando la segunda regla unas cuantas veces y la primera una vez,
-  al final.
+  Toda lista se obtiene aplicando la segunda regla cero o más veces y la primera exactamente una
+  vez: la vacía es el resto del último elemento.
 - **Tachar es tomar el `cdr`.** `compras` vale `(yerba pan queso)`. Su `car` es el ítem de arriba,
   `yerba`, y su `cdr` es lo que queda, `(pan queso)`. Tres `cdr` seguidos llegan a `()`, y
   `null?` lo confirma. Cada resto es una lista: `list?` (sección 1.3) responde `#t` para `(pan
@@ -124,9 +124,9 @@ compila, mientras que `'(8 "ocho")` es una lista válida, de dos elementos de ti
 
 ## Cinco operaciones y sus leyes
 
-MacLennan describe una secuencia con **cinco operaciones**: la secuencia vacía, anteponer un
-elemento, el primero, el resto, y la pregunta de si una secuencia es vacía. En Scheme son `'()`,
-`cons`, `car`, `cdr` y `null?`. Lo que importa de ellas no es cómo guarda el intérprete una lista,
+MacLennan describe una secuencia con **cinco operaciones**: dos **constructores**, la secuencia
+vacía y anteponer un elemento; dos **selectores**, el primero y el resto; y un **discriminador**,
+la pregunta de si una secuencia es vacía. En Scheme son `'()`, `cons`, `car`, `cdr` y `null?`. Lo que importa de ellas no es cómo guarda el intérprete una lista,
 sino cómo se comportan juntas, y eso lo dicen unas **leyes**, como las de los pares de la sección 2.7.
 
 ::: actividad Una predicción por ley
@@ -225,7 +225,8 @@ cuatro preguntas sobre el dato:
         (else (... (car l) ... (f (cdr l)) ...))))
 ```
 
-- La primera cláusula es el **caso base**: el valor de `f` para la lista vacía, que no llama a nadie.
+- La primera cláusula es el **caso base**: el valor de `f` para la lista vacía, que se da sin ninguna
+  llamada recursiva.
 - La segunda es el **caso recursivo**: el valor de `f` para un `cons`, armado con el primer elemento,
   `(car l)`, y con el valor de `f` para el resto, `(f (cdr l))`.
 - Lo que cambia de una función a otra son los `...`: qué vale para la vacía, y cómo se combina el
@@ -286,7 +287,7 @@ El molde «máximo» no empieza en la vacía, porque el máximo de ninguna cosa 
 es la lista de un elemento. El molde «árbol» es la misma idea sobre otro dato, con dos
 autorreferencias en lugar de una. En el capítulo 5, cada molde se vuelve una sola función que
 recibe lo que cambia como argumento: transformar es `map`, filtrar es `filtrar` y acumular es
-`plegar`.
+`plegar-derecha`.
 
 ::: haskell
 En Haskell y en ML, la plantilla se escribe con **coincidencia de patrones**: una ecuación por cada
@@ -332,7 +333,7 @@ una lista ordenada y preguntar si una lista está ordenada (3.6), la intersecci�
 ## Listas de listas
 
 Los elementos de una lista pueden ser a su vez listas, y entonces el dato tiene **dos** definiciones
-que se nombran: la del elemento y la de la lista. Una pelota sobre una mesa de pool se describe con
+que se nombran: la del elemento y la de la lista. Una pelota sobre una mesa de billar se describe con
 su posición y su color, `(x y color)`, y una mesa tiene una lista de pelotas.
 
 ::: ejemplo 3-1-lista-de-puntos pelotas sobre una mesa

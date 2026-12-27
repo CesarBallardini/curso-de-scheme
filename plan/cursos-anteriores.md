@@ -799,7 +799,7 @@ Ej. 2 de los parciales de FRSF.
 | Ítem | Rol | Dif. | Fuente | Adaptación |
 |---|---|---|---|---|
 | ¿Es un término válido según la gramática de la cátedra? | ejercicio ★ | 1 | `FRSF-guia1-ej1`; equiv. `C311-a2-5`, `HtDP2e-ej-512` | Formato 4a; términos propios |
-| Ocurrencias libres y ligadas de cada variable, en tabla | ejercicio ★ | 2 | `FRSF-guia1-ej2`, Ej. 2b de los parciales; equiv. `C311-a2-9`–`11`, `CHI-C1-2` | Formato 4c |
+| Ocurrencias libres y ligadas de cada variable, en tabla | ejercicio ★ | 2 | `FRSF-guia1-ej2`, Ej. 2b de los parciales; equiv. `C311-a2-9`–`11`, `CHI-C1-2` | Formato 4c. Las diapositivas de la cátedra (2025-2C, pp. 6–7) cuentan como ocurrencia ligada también la variable que sigue a la λ; el curso no la cuenta (6.4 y 9.2 lo dicen y dan la conversión) |
 | Resolver sustituciones `[N/x]M` citando las seis reglas | ejercicio ★ | 2 | `FRSF-guia1-ej5`, `FRSF-lambda-sust`; equiv. `MIT-P5-CE9` (símbolo fresco) | Formato 5 |
 | ¿Es una aplicación funcional? | ejercicio | 1 | `FRSF-guia1-ej3` | Formato 3 |
 | Qué expresión de Scheme corresponde a un término (opción múltiple) | ejercicio | 1 | `FRSF-mc-2`, `FRSF-mc-12` | Formato 3 |

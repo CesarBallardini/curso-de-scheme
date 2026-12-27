@@ -265,7 +265,7 @@ de sus pares y sus impares; si no, la lista ordenada.
 
 ::: ejercicio 3-6-27 Probar un ordenamiento
 **(2)** Escribir `ordenamiento-correcto?`, una prueba por propiedades que acepta un ordenamiento
-correcto y rechaza uno tramposo que devuelve la vacía o inventa números.
+correcto y rechaza uno incorrecto que devuelve la vacía o inventa números.
 
 <small>Fuente: HtDP2e-ej-186.</small>
 :::

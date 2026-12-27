@@ -75,8 +75,8 @@ colores-sin-repetidos                          ; ⇒ (azul rojo)
         (else (conjunto? (cdr l)))))
 
 (conjunto? '(manzana pera durazno))            ; ⇒ #t
-(conjunto? '(manzana 3 pera 4 9 manzana 3 4))  ; ⇒ #f
-(conjunto? '(3 pera 4 9 manzana))              ; ⇒ #t
+(conjunto? '(tiza 2 lapiz 7 5 tiza 2 7))       ; ⇒ #f
+(conjunto? '(2 lapiz 7 5 tiza))                ; ⇒ #t
 (conjunto? '())                                ; ⇒ #t
 (conjunto? colores)                            ; ⇒ #f
 (conjunto? colores-sin-repetidos)              ; ⇒ #t
@@ -89,5 +89,5 @@ colores-sin-repetidos                          ; ⇒ (azul rojo)
       (and (not (pertenece? (car l) (cdr l)))
            (conjunto-con-and? (cdr l)))))
 
-(conjunto-con-and? '(manzana 3 pera 4 9 manzana 3 4)) ; ⇒ #f
+(conjunto-con-and? '(tiza 2 lapiz 7 5 tiza 2 7)) ; ⇒ #f
 (conjunto-con-and? '(manzana pera durazno))    ; ⇒ #t

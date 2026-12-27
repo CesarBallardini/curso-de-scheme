@@ -58,7 +58,8 @@ vuelos en el orden en que los tomó. El bloque trae las barreras y `pasajeros-de
 
 - `minutos-volados`, los minutos que un itinerario pasa en el aire, **con recursión**, y
   `minutos-volados-con-plegado`, lo mismo **con un plegado** y sin recursión;
-- `pares-consecutivos`, cada elemento de una lista con el siguiente, como en la sección 7.2;
+- `pares-consecutivos`, cada elemento de una lista con el siguiente: `(pares-consecutivos '(a b c))`
+  es `((a b) (b c))`;
 - `tramos-por-tierra`, un par `(desde hasta)` por cada vez que el destino de un vuelo no es el
   origen del siguiente, en orden: el viaje siguió por tierra entre esas dos ciudades;
 - `paso-por?`, si una ciudad es el origen o el destino de algún vuelo de un itinerario;
@@ -67,13 +68,14 @@ vuelos en el orden en que los tomó. El bloque trae las barreras y `pasajeros-de
   de la lista de pasajeros.
 
 Tomás voló de buenos-aires a salta y volvió desde jujuy: `tramos-por-tierra` de su itinerario es
-`((salta jujuy))`. ¿Qué debería dar `nombres-que-cumplen-todos` con una lista vacía de criterios?
-**Verificar** prueba las funciones con los pasajeros de marzo y con los de abril, que no se ven:
-uno con un solo vuelo, uno con dos tramos por tierra y uno que va y vuelve varias veces.
+`((salta jujuy))`. Con una lista vacía de criterios, `nombres-que-cumplen-todos` da los nombres de
+todos los pasajeros: ninguna condición excluye a nadie. **Verificar** prueba las funciones con los
+pasajeros de marzo y con los de abril, que no se ven: uno con un solo vuelo, uno con dos tramos por
+tierra y uno que va y vuelve varias veces.
 
 <small>Fuentes: FRBA08-G5-2. Basado en un ejercicio de las guías de 2008 de Paradigmas de
-Programación de la UTN Buenos Aires, con datos propios; la guía admite modelarlo como un grafo, y
-aquí va como registros.</small>
+Programación de la UTN Buenos Aires, con datos propios; aquí los viajes son registros, y también se
+podrían modelar como un grafo.</small>
 :::
 
 [Solución del ejercicio 8-2-03](./soluciones-8-2.md#ejercicio-8-2-03)

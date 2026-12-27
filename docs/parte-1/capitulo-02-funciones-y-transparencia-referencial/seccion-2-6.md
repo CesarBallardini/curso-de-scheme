@@ -156,11 +156,11 @@ La lista vale `(9 9 segunda)`: el `let` y la `lambda` aplicada son la misma expr
 tacha la primera cláusula y se queda con la segunda, sin mirar la tercera.
 
 ::: haskell
-Haskell evalúa en **orden normal**: un argumento se sustituye sin calcular, y se calcula recién
+Haskell evalúa en **orden normal**: un argumento se sustituye sin calcular, y se calcula solo
 cuando hace falta su valor. Para no repetir el trabajo, las copias de un mismo argumento se
 **comparten**: cuando una se calcula, todas quedan calculadas. Con
 `cuadrado x = x * x`, la expresión `cuadrado (4 + 5)` hace la suma una sola vez. Esa evaluación se
-llama **perezosa**, y es el tema de la sección 6.1.
+llama **perezosa**: la sección 6.1 la presenta, y la 6.2 la escribe en Scheme con `delay` y `force`.
 
 ```haskell
 cuadrado :: Integer -> Integer
@@ -401,8 +401,9 @@ Para probar una variante: escribir la traza de `(mcd 89 55)`, dos números segui
 de Fibonacci, y contar las llamadas; probar `(mcd 0 0)` y decir si el valor tiene sentido.
 
 ::: plantilla La receta de la recursión generativa
-Una función generativa no tiene una plantilla que salga de la forma del dato. En su lugar, se
-responden cinco preguntas:
+Una función generativa no tiene una plantilla que salga de la forma del dato. *How to Design
+Programs*, que distingue la recursión estructural de la generativa, propone en su lugar unas
+preguntas; aquí son cinco:
 
 1. ¿Cuándo el problema es **trivial**, y cuál es entonces la respuesta? Para el mcd, cuando `b` es
    0, y la respuesta es `a`.

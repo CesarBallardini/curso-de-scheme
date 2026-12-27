@@ -3,7 +3,7 @@
 ; Estados de juegos, sin dibujar: solo la función que calcula el estado
 ; un instante después. Las posiciones son puntos (punto x y), con y la
 ; altura sobre el suelo.
-; Calentamiento.
+; Preparación.
 ; - Una mascota es (mascota x felicidad): camina 3 a la derecha por
 ;   instante y pierde 2 de felicidad, sin bajar de 0. Escribir
 ;   mascota-siguiente.

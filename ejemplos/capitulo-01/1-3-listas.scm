@@ -9,7 +9,7 @@
 (cons 7 (cons 9 (cons 4 (cons 10 '()))))  ; ⇒ (7 9 4 10)
 '(7 . (9 . (4 . (10 . ()))))        ; ⇒ (7 9 4 10)
 
-; La misma lista, con list y citada.
+; Una lista igual, con list y citada.
 (list 7 9 4 10)                     ; ⇒ (7 9 4 10)
 '(7 9 4 10)                         ; ⇒ (7 9 4 10)
 (list)                              ; ⇒ ()

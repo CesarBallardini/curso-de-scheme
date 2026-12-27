@@ -15,11 +15,10 @@ convirtió en `filtrar`. Falta el tercero, el molde «acumular» de la sección 
 una lista a un solo valor, como la suma, el producto, el largo o el máximo.
 
 Esta sección lo convierte en una función que recibe la operación. MacLennan lo llama **reducción**
-cuando la operación junta datos del mismo tipo, y **acumulación** cuando lleva además un valor de
-partida. Hay dos maneras de recorrer la lista: desde el final, con las cuentas pendientes de la
-sección 3.4, o desde el principio, con el acumulador de la 3.7. Con las dos, el capítulo 3 se
-reescribe sin recursión, y la misma idea alcanza para los árboles y para las consultas sobre
-registros.
+cuando no lleva valor de partida, y **acumulación** cuando lo lleva. Hay dos maneras de recorrer la
+lista: desde el final, con las cuentas pendientes de la sección 3.4, o desde el principio, con el
+acumulador de la 3.7. Con las dos, el capítulo 3 se reescribe sin recursión, y la misma idea alcanza
+para los árboles y para las consultas sobre registros.
 
 ::: actividad Antes de empezar
 Escribir con todos sus paréntesis la cuenta que hace `(suma '(4 7 2))` de la sección 3.4, y la que
@@ -60,8 +59,9 @@ BB-5.13, PRE-3.1a, DP-ej-factorial-con-plegado, SICP-ej-interfaces-convencionale
 
   La cuenta se anida hacia la **derecha**, y la primera suma que se hace es la del último elemento con
   el valor inicial. Por eso se llama plegado por la derecha.
-- **Cambiar los `cons`.** La lista `(1 2 3)` es `(cons 1 (cons 2 (cons 3 '())))`. Plegarla es
-  cambiar cada `cons` por `f` y la vacía del final por `inicial`:
+- **Cambiar los `cons`.** Es la lectura de John Hughes en «Why Functional Programming Matters». La
+  lista `(1 2 3)` es `(cons 1 (cons 2 (cons 3 '())))`. Plegarla es cambiar cada `cons` por `f` y la
+  vacía del final por `inicial`:
 
   ```dot
   digraph {
@@ -110,8 +110,9 @@ BB-5.13, PRE-3.1a, DP-ej-factorial-con-plegado, SICP-ej-interfaces-convencionale
   `pegadas` del ejercicio 3-4-09.
 - **Dos tipos distintos.** `f` no tiene por qué recibir dos datos del mismo tipo. Para el largo, `f`
   recibe un elemento, que no mira, y el largo del resto, que es un número: la `lambda` suma 1.
-  MacLennan llama reducción al caso en que todo es del mismo tipo y acumulación al otro, y para
-  este último hace falta un valor inicial.
+  MacLennan llama **reducción** al plegado sin valor inicial, que solo sirve para listas no vacías
+  y para una `f` que junta dos datos del mismo tipo, y **acumulación** al que lleva valor inicial,
+  como `plegar-derecha`: con ese valor, `f` puede recibir datos de tipos distintos.
 - **`and` y `or` no se pueden pasar.** Son formas especiales, no procedimientos (secciones 1.6
   y 2.5): no tienen un valor que se pueda dar como argumento, y `(plegar-derecha and #t l)` es un
   error. Una `lambda` las envuelve, y con ellas salen `todos?` y `alguno?` de la sección 5.4. Hay una diferencia:
@@ -196,11 +197,13 @@ el mismo redondeo. Por eso los resultados inexactos se comparan con `probar-apro
 
 Cuando las dos direcciones dan lo mismo, se elige por otras razones. El plegado por la izquierda no
 deja cuentas pendientes. El de la derecha arma las listas en su orden, y es el que hace falta para
-`mapeo`. Y si la operación es asociativa, el orden da tan igual que la lista se puede partir por la
-mitad, reducir cada mitad por separado y juntar los dos resultados. MacLennan la llama **reducción en
-árbol**: con dos procesadores, cada mitad se reduce a la vez, y el tiempo crece con el logaritmo del
-largo. La asociatividad ya había servido en la sección 5.2, en la potencia rápida del ejercicio
-5-2-10. La práctica escribe la reducción por mitades (ejercicio 5-6-34).
+`mapeo`. Y si la operación es asociativa, el orden importa tan poco que la lista se puede partir por
+la mitad, reducir cada mitad por separado y juntar los dos resultados. MacLennan la llama reducción
+**independiente del orden**; aquí se la llama **reducción en árbol**, por la forma que toma la
+cuenta. Con procesadores suficientes, las dos mitades de cada nivel se reducen a la vez, y el tiempo
+crece con el logaritmo del largo; con un solo procesador, los pasos son tantos como en un plegado.
+La asociatividad ya había servido en la sección 5.2, en la potencia rápida del ejercicio 5-2-10. La
+práctica escribe la reducción por mitades (ejercicio 5-6-34).
 
 Las funciones del capítulo 3 que siguen el molde «acumular» se escriben ahora con un plegado, sin
 llamarse a sí mismas. Elegir la dirección es parte del ejercicio.
@@ -237,7 +240,8 @@ tercero; y así hasta el último. Con un solo elemento, lo devuelve. Escribirla 
 sin usar `plegar-izquierda`: por ejemplo, reemplazando los dos primeros elementos por el resultado de
 `f` y reduciendo la lista que queda. `((reduccion-izquierda +) '(1 2 3 4 10))` da 20, y
 `((reduccion-izquierda max) '(3 5 1 8 6 7))`, 8. Verificar aplica la función que devuelve
-`reduccion-izquierda` con varias `f`, y guarda dos a la vez.
+`reduccion-izquierda` con varias `f`, y guarda dos de las funciones devueltas a la vez, para
+comprobar que cada una conserva sus datos.
 
 <small>Fuentes: FRSF-parcial-2C2022-ej3, HtDP2e-ej-507, CS3-sp05-mt2-P1, UA-P06-E3a.</small>
 :::

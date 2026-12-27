@@ -18,6 +18,6 @@
 ; ? J, con (J a) = (a I)
 '(λ x (x (λ y y)))
 ; Aplica su argumento a la identidad. Un término cerrado no puede tener a I como variable libre: va escrita entera.
-; ? K, con ((K a) b) = (b I)
+; ? L, con ((L a) b) = (b I)
 '(λ x (λ y (y (λ z z))))
 ; Descarta el primer argumento, y aplica el segundo a la identidad.

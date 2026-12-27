@@ -22,7 +22,7 @@ las pociones, las mascotas, los juguetes y todos sus números son inventados.
 **poción** es una función de personaje a personaje: devuelve el personaje como lo deja la poción,
 sin cambiar el que recibe. El bloque trae cinco: `(energizante n)` y `(fortalecedora n)` suman `n`
 a la energía o a la fuerza, `debilitadora` deja la fuerza a la mitad, `(aprendizaje habilidad)`
-agrega una habilidad adelante si no la tenía, y `olvido` quita la primera. Trae también el criterio
+agrega una habilidad delante si no la tenía, y `olvido` quita la primera. Trae también el criterio
 `(sabe? habilidad)`, `filtrar`, `plegar-izquierda`, los flujos de la sección 6.3 y el cofre de la
 alquimista, `(cofre-desde n)`, un flujo que no se acaba: una energizante de `n`, una fortalecedora
 de `n`, y el cofre desde `n + 1`. Escribir:
@@ -57,14 +57,14 @@ personaje o la palabra `no-termina`.
 guardado en el registro, que dice qué juguetes le gustan. Un juguete tiene nombre, peso en gramos y
 si es blando. El bloque trae las barreras, las fábricas de criterios `(liviano-hasta gramos)` y
 `(llamado nombre)` (y `juguete-blando?`, que también es un criterio), cinco juguetes, tres mascotas,
-`y-tambien` de la etapa 8.3, `plegar-izquierda`, los flujos de la sección 6.3 y
-`(fabrica-desde n)`, un flujo de juguetes que no se acaba: el juguete `n` pesa `40 · n` gramos y
-es blando si `n` es par. Trae también tres tareas para una rutina, funciones de mascota a mascota:
-`(paseo minutos)` le resta los minutos a la energía (sin bajar de 0), `siesta` la deja en 100 y
-`(regalo juguete)` le da un juguete con `con-juguete`. Escribir:
+`y-tambien` de la etapa 8.3, `plegar-izquierda`, los flujos de la sección 6.3 y `(fabrica-desde n)`,
+un flujo de juguetes que no se acaba: el juguete `n` pesa `40 · n` gramos y es blando si `n` es par.
+Trae también tres tareas para una rutina, funciones de mascota a mascota: `(paseo minutos)` le resta
+los minutos a la energía (sin bajar de 0), `siesta` la deja en 100 y `(regalo juguete)` le da un
+juguete con `con-juguete`. Corregir la primera función y escribir las otras tres:
 
-- `con-juguete`, que ya está escrita y tiene un error: la mascota con el juguete agregado adelante de
-  los suyos, si le gusta, y si no, la misma mascota. Encontrar el error y corregirlo;
+- `con-juguete`, que ya está escrita y tiene un error: debe dar la mascota con el juguete agregado
+  delante de los suyos, si le gusta, y si no, la misma mascota. Encontrar el error y corregirlo;
 - `mas-exigente`, la mascota a la que le gusta un juguete si le gustaba antes y además cumple un
   criterio nuevo; lo demás no cambia;
 - `tras-la-rutina`, la mascota después de hacer las tareas de una lista, en su orden;

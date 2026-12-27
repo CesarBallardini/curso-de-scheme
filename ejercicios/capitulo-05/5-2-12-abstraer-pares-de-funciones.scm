@@ -1,8 +1,8 @@
 ; fuentes: HtDP2e-ej-238, HtDP2e-ej-250, CS2500-S23-Lab9-1, 61A-MT1-2.P5, C211-24-ps8
 ;;; propuesto
-; Ocho grupos de funciones casi iguales, escritas por separado. En cada
-; uno, escribir la abstracción y redefinir las funciones dadas con ella,
-; sin recursión propia.
+; Ocho partes. En siete hay un grupo de funciones casi iguales, escritas
+; por separado: escribir la abstracción y redefinir las funciones dadas
+; con ella, sin recursión propia. La parte G pide una función nueva.
 ; A. extremo-segun: el elemento de una lista no vacía que es mejor que
 ;    todos según mejor?; en un empate, el primero. Sin calcular dos
 ;    veces el extremo del resto.

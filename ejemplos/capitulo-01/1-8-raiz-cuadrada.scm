@@ -1,4 +1,4 @@
-; fuentes: L2-ej5, TEC-EX-14, UCO-T4-EJ3
+; fuentes: L2-ej5, TEC-EX-14, UCO-T4-EJ3, RFSE-ej-raiz-newton
 ; La raíz cuadrada de Newton: mejorar la estimación hasta que alcance.
 (define (cuadrado x) (* x x))
 (define (promedio a b) (/ (+ a b) 2))

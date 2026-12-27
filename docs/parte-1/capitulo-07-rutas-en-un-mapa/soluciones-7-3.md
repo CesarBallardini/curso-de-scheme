@@ -62,12 +62,12 @@ Con `<=`, de dos caminos iguales quedaría el último, y el enunciado pide el pr
   (mas-corto (caminos-con-tope origen destino tope mapa) mapa))
 ```
 
-Anda con tope 75 y da un error con tope 20: `mas-corto` le pide el `car` a la lista vacía.
+Funciona con tope 75 y da un error con tope 20: `mas-corto` le pide el `car` a la lista vacía.
 
 **Y otra, más traicionera.** Elegir primero y filtrar después: buscar el camino más corto de todos y
 devolverlo si no pasa el tope, y si lo pasa, `#f`. Con tope 100 da la respuesta correcta. Con tope
 75 da `#f`, porque el más corto lleva 100 km de tierra, y hay una ruta de 450 km que sí cumple. El
-orden de los pasos es parte de la solución: primero se descartan los que no sirven, y recién
+orden de los pasos es parte de la solución: primero se descartan los que no sirven, y solo
 entonces se elige.
 
 ::: solucion 7-3-01
@@ -145,7 +145,7 @@ se ocupa `memq`.
     (memq ciudad camino)))
 ```
 
-`((pasa-por 'sibiu) '(arad sibiu fagaras))` da `(sibiu fagaras)`, no `#t`. Dentro de `filtrar` anda
+`((pasa-por 'sibiu) '(arad sibiu fagaras))` da `(sibiu fagaras)`, no `#t`. Dentro de `filtrar` funciona
 igual, porque todo lo que no es `#f` cuenta como verdadero, pero el enunciado pide un predicado, y
 Verificar compara con `#t`. El `if` convierte la respuesta.
 

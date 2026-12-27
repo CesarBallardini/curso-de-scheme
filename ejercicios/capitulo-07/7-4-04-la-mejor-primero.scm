@@ -850,7 +850,7 @@
 (ruta-mejor-primero 'arad 'bucharest linea-recta-a-bucharest rumania) ; ⇒ (arad sibiu fagaras bucharest)
 ; De arad sale sibiu (253). De las vecinas de sibiu, fagaras está a 176 en línea recta y rimnicu-vilcea a 193: sale fagaras, y de fagaras, bucharest. Es el ejemplo del libro.
 (longitud-del-recorrido (ruta-mejor-primero 'arad 'bucharest linea-recta-a-bucharest rumania) rumania) ; ⇒ 450
-; La ruta más corta mide 418 km y pasa por rimnicu-vilcea y pitesti. La mejor primero la deja de lado porque rimnicu-vilcea parece más lejos que fagaras, y parecer cerca no es estar cerca por carretera: de fagaras a bucharest hay 211 km.
+; La ruta más corta mide 418 km y pasa por rimnicu-vilcea y pitesti. La búsqueda el mejor primero la deja de lado porque rimnicu-vilcea parece más lejos que fagaras, y parecer cerca no es estar cerca por carretera: de fagaras a bucharest hay 211 km.
 (ruta-mejor-primero 'oradea 'bucharest linea-recta-a-bucharest rumania) ; ⇒ (oradea sibiu fagaras bucharest)
 ; El mismo tropiezo desde oradea: 461 km por fagaras, cuando por rimnicu-vilcea y pitesti son 429.
 (ruta-mejor-primero 'lugoj 'bucharest linea-recta-a-bucharest rumania) ; ⇒ (lugoj mehadia drobeta craiova pitesti bucharest)
@@ -858,4 +858,4 @@
 (length (orden-de-visita 'arad (por-estimacion linea-recta-a-bucharest) rumania)) ; ⇒ 20
 ; Con cualquier combinación, la búsqueda sin objetivo visita todas las ciudades alcanzables, una vez cada una. La combinación solo decide el orden.
 (car (cdr (cdr (cdr (orden-de-visita 'arad (por-estimacion linea-recta-a-bucharest) rumania))))) ; ⇒ bucharest
-; La cuarta ciudad visitada: arad, sibiu, fagaras y bucharest. Para llegar, la mejor primero visitó cuatro ciudades y no se desvió nunca; la anchura visita nueve antes de sacar bucharest de la agenda.
+; La cuarta ciudad visitada: arad, sibiu, fagaras y bucharest. Para llegar, la búsqueda el mejor primero visitó cuatro ciudades y no se desvió nunca; la anchura visita nueve antes de sacar bucharest de la agenda.

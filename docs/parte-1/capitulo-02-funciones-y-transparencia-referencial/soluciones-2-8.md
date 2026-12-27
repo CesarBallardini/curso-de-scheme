@@ -184,9 +184,9 @@ la multiplicación:
 
 ```scheme sin-ejecutar
 (area-de-rectangulo (+ 2 3) 4)
-= (area-de-rectangulo 5 4)     ; regla 1: evaluar el operando (+ 2 3)
+= (area-de-rectangulo 5 4)     ; regla 3: la primitiva +, en el operando
 = (* 5 4)                      ; regla 4: el cuerpo, con base = 5 y altura = 4
-= 20                           ; una primitiva
+= 20                           ; regla 3: la primitiva *
 ```
 
 ::: solucion 2-8-06
@@ -335,7 +335,7 @@ primera falsa. Si `r` es un número positivo, el área; si no, `#f`.
 
 **Una precondición más estricta de lo necesario.** `multiplicada-y-sumada` pide tres naturales,
 pero solo `b` controla la recursión: baja de a uno hasta 0. `a` y `c` solo se suman, y cualquier
-número sirve: `(multiplicada-y-sumada 2.5 2 -1)` vale 4.0, que es 2,5 × 2 − 1. Con `b` igual a 1/2,
+número sirve: `(multiplicada-y-sumada 2.5 2 -1)` vale 4.0, que es 2.5 × 2 − 1. Con `b` igual a 1/2,
 la cuenta pasa de largo el 0 y no termina. La precondición justa es «`b` es un natural».
 
 **Tres maneras de tratar el dato fuera del dominio.** Devolver un valor especial obliga a quien
@@ -465,7 +465,7 @@ cumple y el resto también. Las otras dos son `todos-cumplen?` con `number?` y c
 
 **Por qué Verificar usa dos representaciones.** Después de probar con `(vacia)` y `(nodo x s)`, las
 pruebas redefinen las cinco operaciones con las listas de Scheme y vuelven a llamar a
-`todos-numeros?`. Si esa función usara `cadr` en lugar de `primero`, andaría con la primera
+`todos-numeros?`. Si esa función usara `cadr` en lugar de `primero`, funcionaría con la primera
 representación y fallaría con la segunda. Es el principio de abstracción de datos de la sección:
 quien usa el tipo, usa solo su contrato.
 

@@ -267,7 +267,7 @@ pertenencia son las ecuaciones de `pertenece?`, que la sección 3.2 escribe en S
 = ...
 ```
 
-En la cuarta línea ya se sabe que el resultado tendría que ser 0, porque hay un factor 0. Pero la
+En la quinta línea ya se sabe que el resultado tendría que ser 0, porque hay un factor 0. Pero la
 regla 3 no puede multiplicar mientras un operando no sea un valor, y el operando es otra llamada,
 con -1, -2, -3… La traza no termina: es la fila `no-termina` de la tabla. En Hoot, la evaluación se
 detiene al quedarse sin pila, y la tabla lo cuenta como `no-termina`.
@@ -346,7 +346,7 @@ sus dos condiciones. La primera, `(< 15 10)`, es falsa y se tacha; la segunda es
 `cond` vale `'plata`.
 
 **D.** El nombre `altura` aparece dos veces, y cada una se reemplaza cuando se la evalúa: la de la
-condición, en el primer paso; la del `else`, recién cuando el `cond` se reemplazó por ella. Escribir
+condición, en el primer paso; la del `else`, solo cuando el `cond` se reemplazó por ella. Escribir
 las dos de entrada no cambia el valor, pero no es el orden en que trabaja la sustitución.
 
 ::: solucion 2-6-12
@@ -579,8 +579,9 @@ solo se evalúa si la regla lo deja.
 ::: solucion 2-6-21
 :::
 
-**Un `cond` sin cláusula que se cumpla.** Las reglas no dicen nada de `(cond)`, sin cláusulas: el
-informe R5RS deja su valor sin especificar. Hoot no devuelve ningún valor, y la tabla lo pide como
+**Un `cond` sin cláusula que se cumpla.** Las reglas tachan la única cláusula de
+`(cond (#f 1))` y no dicen por qué reemplazar lo que queda: cuando ninguna condición se cumple y no
+hay `else`, el informe R5RS (4.2.1) deja el valor sin especificar. Hoot no devuelve ningún valor, y la tabla lo pide como
 `nada`; Racket con R5RS devuelve `#<void>`, que se ve dentro de una lista (sección 2.5).
 
 ## Ejercicio 2-6-22 — Collatz {#ejercicio-2-6-22}
@@ -597,7 +598,7 @@ llevaría a 4, 2, 1, 4… Después el par, después el impar, y al final el resp
 
 `collatz` no tiene `lambda` porque las `lambda` ya las escribieron los casos: la línea solo los
 compone. `caso-par` y `caso-impar` nombran a `collatz` antes de su `define`, y no hay error, porque
-su cuerpo se evalúa recién cuando se llama.
+su cuerpo no se evalúa hasta que se llama.
 
 **B. Los pasos.** Con 6: 6, 3, 10, 5, 16, 8, 4, 2, 1, ocho pasos. Con 27 hacen falta 111, y en el
 camino se pasa por 9232.

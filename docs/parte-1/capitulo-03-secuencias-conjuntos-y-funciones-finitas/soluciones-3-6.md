@@ -167,8 +167,8 @@ coincidir, y el resto de `p` tiene que ser prefijo del resto de `l`. El orden de
 preguntas importa: con las dos vacías, la respuesta es `#t`.
 
 **`sufijo?` a partir de `prefijo?`.** Un sufijo se lee de atrás para adelante: si se invierten las
-dos listas, el sufijo pasa a ser un prefijo. Resolver una variante y derivar el original de ella es
-una de las estrategias de las soluciones guiadas.
+dos listas, el sufijo pasa a ser un prefijo. Resolver primero una variante y derivar de ella el
+problema original es una estrategia que sirve en muchos otros problemas.
 
 **`siguiente-al-prefijo`.** La misma recursión que `prefijo?`, con otra respuesta cuando `p` se
 termina: el primero de lo que queda de `l`, si queda algo.
@@ -608,7 +608,7 @@ usa valores múltiples, y el par los reemplaza.
 
 **Qué propiedades tiene un ordenamiento correcto.** El resultado está ordenado, y tiene los mismos
 elementos que la lista, cada uno tantas veces como aparecía. «Ordenado» solo no alcanza: la vacía
-está ordenada, y un ordenamiento tramposo que devuelve `'()` pasaría. «Los mismos elementos» solo
+está ordenada, y un ordenamiento incorrecto que devuelve `'()` pasaría. «Los mismos elementos» solo
 tampoco: la lista original los tiene, y no está ordenada.
 
 **Contar las apariciones.** Para cada elemento de `l`, se cuenta cuántas veces aparece en `l` y en
@@ -758,7 +758,7 @@ para preguntar si es vacía.
 vecinos, 1 + 3, 3 + 3 y 3 + 1, y otro 1.
 
 **`fila-siguiente`.** Las sumas de vecinos tienen la forma de `diferencias-absolutas` del ejercicio
-3-5-31, con `+`. El truco está en el final: si la auxiliar devuelve el último elemento solo, en
+3-5-31, con `+`. La dificultad está en el final: si la auxiliar devuelve el último elemento solo, en
 lugar de la vacía, pone el 1 del final sin pedirlo, porque el último de cada fila es 1. El 1 del
 principio se agrega con `cons`.
 
@@ -875,7 +875,7 @@ bit.
 
 ## Ejercicio 3-6-39 — Parejas válidas {#ejercicio-3-6-39}
 
-**Las predicciones.** `parejas-con` con un solo otro anda bien: el error está en la llamada
+**Las predicciones.** `parejas-con` con un solo otro funciona bien: el error está en la llamada
 recursiva, que con un elemento recibe la vacía. Con dos, la segunda pareja ya es `(beto . caro)`:
 la llamada recursiva cambió la persona por el primero de los otros. `todas-con-error` empareja
 cada persona con el grupo entero, ella incluida.
@@ -911,7 +911,7 @@ Con `n` igual a 0, `i` empieza en 1, ya pasado, y `(= i n)` no se cumple nunca.
 :::
 
 **Un caso que muestra el segundo error.** El más chico es `n = 1`: la versión a medias da `()`, y
-la correcta, `((1 1))`. La prueba `"uno"` lo comprueba. Preguntar `(> i n)` también arregla el caso
+la correcta, `((1 1))`. La prueba `"uno"` lo comprueba. Preguntar `(> i n)` también corrige el caso
 `n = 0`, en el que la versión a medias no terminaba.
 
 ## Ejercicio 3-6-41 — Tiradas de dos dados {#ejercicio-3-6-41}
@@ -990,7 +990,7 @@ y en cada una pone 1 o 0. `matriz-identidad` genera las filas de 1 a `n`, y cada
 ::: solucion 3-6-44
 :::
 
-**Otras soluciones.** Las auxiliares como `define` internos, de la sección 1.6: la de la fila ve
+**Otras soluciones.** Las auxiliares como `define` internos, de la sección 1.7: la de la fila ve
 `n` y `k` sin recibirlos, y la de la matriz ve `n`. Cada auxiliar queda escondida dentro de la
 función que la usa:
 

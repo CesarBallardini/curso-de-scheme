@@ -150,6 +150,13 @@ uv run --group libros tools/pdf2md.py tools/pdf-profiles/pierce-tapl.toml
 uv run --group libros tools/pdf2md.py tools/pdf-profiles/pierce-tapl-5-2-scan.toml
 ```
 
+PLAI, 3.ª ed. (`make libro-plai`; el mismo conversor; el PDF salió de un procesador de textos y su
+capa de texto es exacta; tarda unos 30 s). Queda un archivo por cada parte del libro:
+
+```sh
+uv run --group libros tools/pdf2md.py tools/pdf-profiles/plai.toml
+```
+
 Cada carpeta tiene su propio `README.md` con el índice de capítulos y los defectos conocidos de la
 conversión. Las dependencias de Python de los conversores están en el grupo `libros` de
 `pyproject.toml`: el resto de las herramientas del curso no las instala.

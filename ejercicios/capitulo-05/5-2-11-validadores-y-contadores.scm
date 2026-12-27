@@ -1,6 +1,7 @@
 ; fuentes: CS3-fa92-f-P3a, CS3-fa92-f-P3b, CS3-fa91-f-P3a, CS3-fa91-f-P3b, UA-P05-E1c
 ;;; propuesto
-; Tres pares de funciones casi iguales, escritas por separado.
+; Dos pares de funciones casi iguales y una quinta, parejas-de-largo,
+; escritas por separado.
 ; A. valido-segun?: lo que comparten los dos validadores (una lista de
 ;    cuatro elementos, con un mes y un día válidos en el segundo y el
 ;    tercer lugar), y además la prueba p, que recibe x. Redefinir

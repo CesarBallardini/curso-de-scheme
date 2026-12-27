@@ -42,10 +42,10 @@ hasta ahí, sin ese nodo:
 
 Como en el árbol y el bosque de la sección 4.4, son dos funciones: `caminos-con-recorrido` para un
 nodo y `caminos-desde-lista` para una lista de vecinos. El recorrido va al revés, con el último nodo
-adelante, para agregar cada nodo con `cons`; al llegar al destino se lo da vuelta.
+adelante, para agregar cada nodo con `cons`; al llegar al destino se lo invierte.
 
 **Una versión intermedia que falla.** Si la pregunta por el recorrido se olvida, la búsqueda entra en
-el ciclo `p`, `q`, `s`, `p`:
+el ciclo `p`, `q`, `r`, `s`, `p`:
 
 ```scheme sin-ejecutar
 (define (caminos-con-recorrido n destino g recorrido)
@@ -68,7 +68,7 @@ vecinos de cada nodo. Termina porque cada llamada que sigue agrega un nodo disti
 no puede tener más nodos que el grafo.
 
 **La otra representación.** Las pruebas cambian `vecinos` por una que busca en la lista de aristas,
-y `caminos-entre` sigue andando sin tocarla: no sabe cómo está escrito el grafo.
+y `caminos-entre` sigue funcionando sin tocarla: no sabe cómo está escrito el grafo.
 
 **Ambigüedades.** El problema 81 de L-99 no fija el orden de los caminos; el enunciado lo fija para
 que las pruebas los comparen con `equal?`. Si el orden no importara, se compararían como conjuntos,
@@ -224,7 +224,7 @@ es el del final del proceso.
 
 **La otra representación.** Verificar cambia la transición por `(desde actividad costo tiempo
 hasta)`: cambian `transicion-desde`, `transicion-actividad` y `nodo-hasta`. Una solución que escribe
-`(car (cadr t))` en `transicion` o en `actividades`, en lugar del selector, deja de andar.
+`(car (cadr t))` en `transicion` o en `actividades`, en lugar del selector, deja de funcionar.
 
 **Ambigüedades.** El parcial dice que no hay estados sin transición, y que desde un estado una
 actividad lleva a un solo lugar; si llevara a dos, `transicion` devolvería la primera y
@@ -668,7 +668,7 @@ producto apunta a sus partes. La explosión de ese ejercicio termina porque la l
 `circular?` es la pregunta que habría que hacer antes de confiar en eso.
 
 **Otras soluciones.** Más simple y más lenta: una materia está en un ciclo si se llega a ella desde sus
-propias correlativas, con un recorrido desde ellas. Un recorrido por materia, en lugar de uno solo.
+propios prerrequisitos, con un recorrido desde ellas. Un recorrido por materia, en lugar de uno solo.
 
 ::: solucion 4-7-12 cada-materia
 :::

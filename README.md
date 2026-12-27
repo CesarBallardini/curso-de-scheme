@@ -29,10 +29,10 @@ los cita y se sigue su enfoque, y no se los reproduce (ver `libros/README.md`).
 ## Estado
 
 Está construida la infraestructura (fase A): el sitio, los bloques ejecutables, la biblioteca del curso,
-los verificadores y la integración continua. El texto está en preparación: los capítulos 1 a 7 de la
-Parte I están escritos y cerrados, cada uno con su catálogo (el 7 es el primero de los cuatro
-proyectos). Los capítulos 8 a 10, los otros proyectos, están planificados, con su catálogo en
-borrador, y sus secciones se publican a medida que se escriben.
+los verificadores y la integración continua. El texto está en preparación: los capítulos 1 a 8 de la
+Parte I están escritos y cerrados, cada uno con su catálogo (el 7 y el 8 son los dos primeros de los
+cuatro proyectos). Los capítulos 9 y 10, los otros proyectos, están planificados, con su catálogo en
+borrador, y sus secciones se publican a medida que se escriben: del 9 están las secciones 9.1 a 9.7.
 El plan del curso está en `plan/`.
 
 | Parte | Tema | Fuentes principales |
@@ -40,7 +40,7 @@ El plan del curso está en `plan/`.
 | I | Programación funcional pura, R5RS, sin efectos laterales | MacLennan; *Teach Yourself Scheme in Fixnum Days* |
 | II | Pendiente | Harvey y Wright, *Simply Scheme* |
 | III | Pendiente | SICP |
-| IV | Scheme avanzado: CPS, `call/cc`, `amb`, trampolines | |
+| IV | Scheme avanzado: CPS, `call/cc`, `amb`, un Prolog pequeño, trampolines | |
 
 ## Requisitos
 
@@ -542,8 +542,10 @@ make racket e=capitulo-02    # un capítulo; e=2-6 una sección, e=2-6-03 un arc
 make docs-serve
 ```
 
-Abre el sitio en <http://localhost:5173/curso-de-scheme/> y lo reconstruye cada vez que se guarda un
-archivo. `make docs-preview` construye el sitio como se publica y lo sirve en el puerto 4173.
+Sirve el sitio en <http://localhost:5173/curso-de-scheme/>. Cada archivo guardado se ve al recargar la
+página (F5): la recarga automática está apagada, porque borra lo escrito en los editores, y
+`DOCS_HMR=1 make docs-serve` la enciende. `make docs-preview` construye el sitio como se publica y lo
+sirve en el puerto 4173.
 
 ### Escribir un ejercicio
 
@@ -594,6 +596,7 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | Objetivo | Qué hace |
 |---|---|
 | `make install` | `node_modules` desde `package-lock.json` (en Docker), `.venv` desde `uv.lock` y los hooks de git |
+| `make node-modules` | solo `node_modules`, sin `.venv` ni hooks: lo que corre CI |
 | `make format` | Prettier sobre TypeScript, Vue, JSON, YAML y CSS, y `eslint --fix` |
 | `make lint` | markdownlint, ESLint y `prettier --check`, sin modificar nada |
 | `make typecheck` | `tsc` y `vue-tsc` en modo estricto |
@@ -609,14 +612,14 @@ aceptan `e=` para limitarse a un capítulo o a un archivo.
 | `make catalogo` | el catálogo de ejercicios contra los archivos, las páginas y los inventarios de fuentes |
 | `make bdd` (o `make navegador`) | construye el sitio y ejecuta `tests/bdd/` en Chromium |
 | `make hoot`, `make hoot-check` | compila el runtime; lo compara con `hoot/hoot.lock.json` |
-| `make docs`, `make docs-serve`, `make docs-preview` | construye el sitio; lo sirve con recarga; sirve la construcción |
+| `make docs`, `make docs-serve`, `make docs-preview` | construye el sitio; lo sirve mientras se escribe (los cambios se ven con F5; `DOCS_HMR=1` enciende la recarga automática); sirve la construcción |
 | `make coverage` | cobertura de las pruebas unitarias en `coverage/` |
 | `make mutation`, `make mutation-incremental` | pruebas de mutación con StrykerJS, completas o solo lo que cambió |
 | `make bench`, `make bench-baseline` | mediciones de rendimiento, comparadas con la línea base o guardándola |
 | `make asistente c="…"` | un comando de la herramienta de palabras clave del asistente, como `c="export --only capitulo-02"` |
 | `make asistente-claves` | las secciones cuyas palabras clave del asistente faltan o están desactualizadas |
 | `make asistente-evaluar s=DIR` | el acierto de la búsqueda del asistente sobre un conjunto de preguntas a ciegas |
-| `make libros` | regenera los libros de referencia (`libros/README.md`) |
+| `make libros`, `make libro-<nombre>` | regenera los libros de referencia, todos o uno (`libros/README.md`) |
 | `make check` | `lint`, `typecheck`, `test`, `unit-racket`, `pureza`, `parte-1`, `catalogo`, `racket`, `hoot-check` y `docs` |
 | `make pre-commit-branch` | los hooks de pre-commit sobre cada archivo que la rama cambia respecto de `main` (`PR_BASE=origin/main` compara con el remoto), con commit o sin él; ningún flujo de CI corre pre-commit |
 | `make pr-check` | antes de abrir un pull request: `pre-commit-branch` y después, en paralelo, los pasos del flujo Ejemplos (`lint`, `typecheck`, `coverage`, `unit-hoot`, `ejemplos`, `ejercicios`, `unit-racket`, `racket`), que corre solo en `main`, `docs` y `asistente-claves` (informa cuántas secciones necesitan palabras clave nuevas, sin fallar nunca); cada paso muestra su salida al terminar |
@@ -665,7 +668,7 @@ La integración continua usa los mismos objetivos:
 | **Ejemplos** | `make lint`, `make typecheck`, `make coverage` (sube el informe HTML), `make unit-hoot`, `make ejemplos`, `make ejercicios`, `make unit-racket` y `make racket` |
 | **Texto** | `make pureza`, `make parte-1`, `make catalogo`, `make hoot-check` y `make docs` |
 | **Sitio** | `make bdd` y, desde `main`, la publicación en GitHub Pages |
-| **Mutación** | `make mutation-incremental` a mano y los domingos, con el archivo incremental en caché; sube el informe |
+| **Mutación** | `make mutation-incremental` a mano y los domingos, con el archivo incremental en caché (a mano, con la opción «completa», `make mutation`); sube el informe |
 | **Rendimiento** | `make bench-baseline` a mano y los domingos; sube los resultados en JSON |
 
 ## Flujo de trabajo con git

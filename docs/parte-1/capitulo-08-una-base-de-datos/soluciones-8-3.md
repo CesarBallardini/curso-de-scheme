@@ -23,7 +23,7 @@ de la práctica. Las bibliotecas, los diarios y los jugadores son inventados.
 | `((consulta base-prestamos prestamo-abierto? prestamo-codigo (lambda (codigos) codigos)) b)` | `(106 104 102)` |
 | `((consulta base-prestamos prestamo-abierto? prestamo-codigo length) b)` | `3` |
 
-Las cinco devuelven un procedimiento, y el valor que interesa aparece recién cuando ese procedimiento
+Las cinco devuelven un procedimiento, y el valor que interesa solo aparece cuando ese procedimiento
 se aplica. Por eso cada llamada de la tabla tiene dos pares de paréntesis al principio: el de adentro
 llama a la fábrica, y el de afuera aplica lo que la fábrica devolvió.
 
@@ -89,7 +89,7 @@ columna, y `resumen` resume. `componer` aplica primero la de la derecha, así qu
 
 Hay dos maneras de equivocarse con el orden. Si se olvida `registros-de`, la selección recibe la base,
 una lista de tres listas, y el criterio recibe la lista de libros entera como si fuera un libro:
-`libro-autor` le saca el tercer elemento, que es otro libro y no un autor, y la consulta da la lista
+`libro-autor` toma su tercer elemento, que es otro libro y no un autor, y la consulta da la lista
 vacía o 0 sin ningún error. Es la trampa de los registros sin etiqueta del ejercicio 8-1-02. Si se
 proyecta antes de seleccionar, el criterio recibe títulos y no libros, y esta vez sí es un error, el
 mismo que muestra la tabla del ejercicio 8-3-04. El criterio habla de registros, así que va antes del
@@ -122,10 +122,10 @@ registro.
 ::: solucion 8-3-01 con-recursion
 :::
 
-**Referencias.** Las fábricas son las de la sección 5.3 (`mayor-que`, `multiplicador`); las
-secciones, `seccion-izquierda` y `componer` las de las secciones 5.3 y 5.5; `consulta` amplía la del
-ejercicio 5-5-23 con la lista de la base y el resumen. La forma es la del ejercicio 3 de los parciales
-de la cátedra: una función que devuelve una función.
+**Referencias.** Las fábricas son las de la sección 5.3 (`mayor-que`, `multiplicador`);
+`seccion-izquierda` y `componer`, las de las secciones 5.3 y 5.5; `consulta` amplía la del ejercicio
+5-5-23 con la lista de la base y el resumen. La forma es la del ejercicio 3 de los parciales de la
+cátedra: una función que devuelve una función.
 
 ## Ejercicio 8-3-04 — Predecir consultas armadas {#ejercicio-8-3-04}
 

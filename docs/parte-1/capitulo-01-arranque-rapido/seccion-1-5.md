@@ -60,8 +60,8 @@ una expresión que calcula el resultado usando esos nombres.
 
   ```text
   ((lambda (x) (* x x)) 5)
-  ⇒ (* 5 5)        ; el cuerpo, con 5 en lugar de x
-  ⇒ 25
+  = (* 5 5)        ; el cuerpo, con 5 en lugar de x
+  = 25
   ```
 
   Esa manera de calcular a mano se llama **modelo de sustitución**, y el capítulo 2 vuelve sobre
@@ -75,9 +75,9 @@ una expresión que calcula el resultado usando esos nombres.
 
   ```text
   ((lambda (x) (* x x)) (+ 1 2))
-  ⇒ ((lambda (x) (* x x)) 3)
-  ⇒ (* 3 3)
-  ⇒ 9
+  = ((lambda (x) (* x x)) 3)
+  = (* 3 3)
+  = 9
   ```
 
 - **Sin parámetros.** `(lambda () 10)` tiene la lista de parámetros vacía. Su cuerpo no se evalúa
@@ -144,8 +144,8 @@ C211-24-Lec2, CA-ej-volumen-arca.</small>
 - **Un nombre para cada dato.** `puntaje` y `total` son constantes con nombre, y
   `(* 100 (/ puntaje total))` es el porcentaje, 74. Pero esa expresión solo sirve para esos dos
   valores. `porcentaje` convierte la misma cuenta en un procedimiento: `parte` y `todo` ocupan el
-  lugar de los números que cambian, y se puede aplicar a las constantes o a cualquier par de
-  números. `(porcentaje 1 3) ⇒ 100/3` es exacto; con `3.0`, el resultado es inexacto,
+  lugar de los números que cambian, y se puede aplicar a las constantes o a dos números
+  cualesquiera. `(porcentaje 1 3) ⇒ 100/3` es exacto; con `3.0`, el resultado es inexacto,
   `33.33333333333333` (sección 1.2).
 
 Los nombres de los procedimientos de este curso dicen **qué valor devuelven**: `mas-dos`,
@@ -178,10 +178,10 @@ tres, se marca lo que cambia de uno a otro, y eso que cambia pasa a ser un pará
 
   ```text
   (cuadrado (cuadrado 3))
-  ⇒ (cuadrado (* 3 3))
-  ⇒ (cuadrado 9)
-  ⇒ (* 9 9)
-  ⇒ 81
+  = (cuadrado (* 3 3))
+  = (cuadrado 9)
+  = (* 9 9)
+  = 81
   ```
 
 - **Combinarlo.** `(+ (cuadrado 3) (cuadrado 4)) ⇒ 25` suma dos cuadrados: es el comienzo de la
@@ -241,14 +241,14 @@ cuadrados, y cada cuadrado es un `cuadrado`.
 
   ```text
   (hipotenusa 3 4)
-  ⇒ (sqrt (suma-de-cuadrados 3 4))
-  ⇒ (sqrt (+ (cuadrado 3) (cuadrado 4)))
-  ⇒ (sqrt (+ (* 3 3) (cuadrado 4)))
-  ⇒ (sqrt (+ 9 (cuadrado 4)))
-  ⇒ (sqrt (+ 9 (* 4 4)))
-  ⇒ (sqrt (+ 9 16))
-  ⇒ (sqrt 25)
-  ⇒ 5.0
+  = (sqrt (suma-de-cuadrados 3 4))
+  = (sqrt (+ (cuadrado 3) (cuadrado 4)))
+  = (sqrt (+ (* 3 3) (cuadrado 4)))
+  = (sqrt (+ 9 (cuadrado 4)))
+  = (sqrt (+ 9 (* 4 4)))
+  = (sqrt (+ 9 16))
+  = (sqrt 25)
+  = 5.0
   ```
 
 - **Los parámetros son locales.** `cuadrado` llama `x` a su parámetro, y `suma-de-cuadrados`
@@ -275,8 +275,9 @@ el centro del capítulo 5; aquí se ve el primer caso.
 de operaciones es propia del curso.</small>
 :::
 
-- **Dos procedimientos que se parecen.** `doble` aplica `+` a su argumento dos veces, y
-  `par-repetido` aplica `cons`. Lo único que cambia de uno a otro es el procedimiento que se aplica.
+- **Dos procedimientos que se parecen.** `doble` aplica `+` a su argumento, escrito dos veces como
+  operando, y `par-repetido` hace lo mismo con `cons`. Lo único que cambia de uno a otro es el
+  procedimiento que se aplica.
 - **El operador como parámetro.** `doble-con` recibe ese procedimiento como primer argumento, `f`,
   y lo aplica a `x` y `x`. Su cuerpo, `(f x x)`, es una combinación cuyo operador es un parámetro:
   al aplicar `doble-con`, `f` vale el procedimiento que se le pasó. La traza de
@@ -284,8 +285,8 @@ de operaciones es propia del curso.</small>
 
   ```text
   (doble-con + 7)
-  ⇒ (+ 7 7)        ; f vale el procedimiento de sumar, x vale 7
-  ⇒ 14
+  = (+ 7 7)        ; f vale el procedimiento de sumar, x vale 7
+  = 14
   ```
 
   Con `cons`, el resultado es `(a . a)`; con `*`, el cuadrado; con `list`, una lista de dos
@@ -311,7 +312,7 @@ de `'resta` y `-`, y aplicar esa operación a 6 y 3.
 
 `define` evalúa su segunda parte en el momento de definir. Pero si esa parte es un `lambda`, lo que
 se evalúa es el `lambda`, que arma un procedimiento sin evaluar su cuerpo. Los nombres que el cuerpo
-usa se buscan recién cuando el procedimiento se aplica.
+usa se buscan solo cuando el procedimiento se aplica.
 
 ::: ejemplo 1-5-referencias-hacia-adelante Nombres que todavía no existen
 <small>Fuentes: TSPL-2.6-ej5, CA-ej-volumen-cilindro.</small>
@@ -329,10 +330,10 @@ usa se buscan recién cuando el procedimiento se aplica.
 
   ```text
   (volumen-cilindro 10 5)
-  ⇒ (* 314/100 (cuadrado 10) 5)
-  ⇒ (* 314/100 (* 10 10) 5)
-  ⇒ (* 314/100 100 5)
-  ⇒ 1570
+  = (* 314/100 (cuadrado 10) 5)
+  = (* 314/100 (* 10 10) 5)
+  = (* 314/100 100 5)
+  = 1570
   ```
 
   Cada paso reemplaza una expresión por otra que vale lo mismo: primero la aplicación de
@@ -415,12 +416,12 @@ solo argumento, la lista, y da un error de tipo: `max` espera números. `apply` 
 
   ```text
   (promedio 7 9 4 10)
-  ⇒ (/ (apply + 7 '(9 4 10)) (+ 1 (length '(9 4 10))))
-  ⇒ (/ (+ 7 9 4 10) (+ 1 (length '(9 4 10))))
-  ⇒ (/ 30 (+ 1 (length '(9 4 10))))
-  ⇒ (/ 30 (+ 1 3))
-  ⇒ (/ 30 4)
-  ⇒ 15/2
+  = (/ (apply + 7 '(9 4 10)) (+ 1 (length '(9 4 10))))
+  = (/ (+ 7 9 4 10) (+ 1 (length '(9 4 10))))
+  = (/ 30 (+ 1 (length '(9 4 10))))
+  = (/ 30 (+ 1 3))
+  = (/ 30 4)
+  = 15/2
   ```
 
   Con un solo número, `(promedio 8)`, `resto` es la lista vacía: la suma es `(apply + 8 '())`, que

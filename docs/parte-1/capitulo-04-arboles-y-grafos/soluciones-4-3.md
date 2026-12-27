@@ -121,7 +121,8 @@ vacío.
 :::
 
 `mayor-abb` es la misma función, bajando por la derecha. Las dos miran un solo camino, el borde
-izquierdo o el derecho del árbol: tantos nodos como su altura más uno.
+izquierdo o el derecho del árbol: a lo sumo, tantos nodos como su altura más uno (en el árbol de la
+sección, de altura 3, cada una mira tres).
 
 **Otras soluciones.** Con un parámetro que guarda el último nodo visto, el **candidato**, la
 función baja hasta el vacío y devuelve el último candidato. Es una recursión de cola, como las de la
@@ -143,7 +144,7 @@ ejercicio 4-3-07 busca, en lugar del menor de todos, el menor de los mayores que
 
 Cada árbol se construye a mano, un número por vez: el primero de la lista queda en la raíz, y cada
 uno de los siguientes baja comparando con cada nodo, a la izquierda si es menor y a la derecha si es
-mayor, hasta llegar a un vacío. Conviene dibujar el árbol después de cada inserción, y recién al
+mayor, hasta llegar a un vacío. Conviene dibujar el árbol después de cada inserción, y solo al
 final escribirlo como lista.
 
 ::: solucion 4-3-03
@@ -255,11 +256,13 @@ no miran.
 
 **C: sin mayúsculas.** `string-ci=?` y `string-ci<?` comparan como si las dos cadenas estuvieran en
 minúsculas. Con `string<?`, en cambio, `"Sol"` es menor que `"luna"`, porque las mayúsculas van
-antes que todas las minúsculas en el orden de los caracteres; por eso la prueba de B da
+antes que todas las minúsculas en el orden de los códigos de los caracteres, que es el que usan
+Hoot y Racket (el informe R5RS, sección 6.3.4, no fija dónde van las mayúsculas respecto de las
+minúsculas); por eso la prueba de B da
 `(("Sol" . 1) ("luna" . 1) ("sol" . 1))`. La entrada guarda la palabra que llegó primero: en el caso
 2 se reusa `(entrada-palabra (arbol-raiz a))`, no la palabra nueva.
 
-**Una ambigüedad.** El programa de *The Scheme Programming Language* que inspira el ejercicio lee
+**Diferencias con la fuente.** El programa de *The Scheme Programming Language* que inspira el ejercicio lee
 las palabras de un archivo y modifica los nodos en su lugar. Aquí la entrada es una lista de cadenas
 y cada inserción devuelve un árbol nuevo, que es lo que pide su ejercicio 12.4.5. Las letras con
 tilde se ordenan por su código, no como en un diccionario: `"árbol"` va después de `"zorro"`. Las
@@ -298,7 +301,7 @@ libros de ese año en los dos subárboles: en la biblioteca, hay uno de cada lad
 1. el árbol vacío: ningún libro, `'()`;
 2. `<`: el año es menor que el de la raíz, y solo puede haber libros de ese año a la izquierda;
 3. `>`: solo a la derecha;
-4. `=`: la raíz es uno, y van primero, por ser preorden; después los del izquierdo y los del
+4. `=`: la raíz es uno de ellos, y va primero, por ser preorden; después los del izquierdo y los del
    derecho, juntados con `append`.
 
 La función no mira el año de la raíz directamente: lo hace `comparacion-de-anios`, y el código
@@ -371,7 +374,7 @@ se olvida: el sucesor del 6 da `ninguno`. Las pruebas «el sucesor de una hoja e
 **Cuánto cuesta.** Una sola llamada por nivel, como una búsqueda: a lo sumo la altura más uno.
 
 **Otras soluciones.** El inorden da los valores ordenados, y el sucesor es el primero mayor que `x`.
-Es fácil de escribir y de creer, pero recorre todo el árbol:
+Es corta y su corrección se ve a simple vista, pero recorre todo el árbol:
 
 ::: solucion 4-3-07 por-el-inorden
 :::
@@ -483,10 +486,12 @@ doble es un par, como `(k . siguiente-semilla)` de `aleatorio`.
 :::
 
 **Referencias.** `primeros` y `sin-los-primeros` son las del ejercicio 3-2-08. Insertar los elementos
-de una lista en un árbol y recorrerlo en inorden hace las mismas comparaciones que el *quicksort* con
-el primer elemento como pivote: la raíz es el pivote, y los dos subárboles, las dos particiones. La
-diferencia es que el árbol es una estructura, y su recursión sigue a los datos; las particiones del
-*quicksort* no son partes de la lista original.
+de una lista en un árbol y recorrerlo en inorden hace las mismas comparaciones que el *quicksort*,
+un ordenamiento que el curso todavía no presentó (elige un elemento, el pivote, separa los menores
+de los mayores y ordena cada parte de la misma manera), con el primer elemento como pivote: la raíz
+es el pivote, y los dos subárboles, las dos particiones. La diferencia es que el árbol es una
+estructura, y su recursión sigue a los datos; las particiones del *quicksort* no son partes de la
+lista original.
 
 ## Ejercicio 4-3-10 — Los elementos entre dos cotas, ordenados {#ejercicio-4-3-10}
 
@@ -529,7 +534,7 @@ pruebas. Las dos de «poda» sí comprueban que no se baje a la rama equivocada.
 :::
 
 **Otras soluciones.** Con `append`, la misma poda, y `entre-cotas-sobre` derivada de `entre-cotas`.
-Es más fácil de leer, y cada `append` copia la lista de su izquierda:
+Se lee mejor, pero cada `append` copia la lista de su izquierda:
 
 ::: solucion 4-3-10 con-append
 :::
@@ -564,7 +569,7 @@ que es el vacío.
 
 **Por qué el caso 6 mantiene el orden.** `s` es mayor que la vieja raíz, así que es mayor que todo
 el izquierdo; y es el menor del derecho, así que, sin él, todo lo que queda a la derecha es mayor que
-`s`. Quitar `s` del derecho es fácil: el menor no tiene hijo izquierdo, y cae en el caso 4.
+`s`. Quitar `s` del derecho no vuelve a pasar por el caso 6: el menor no tiene hijo izquierdo, y cae en el caso 4.
 
 **Una versión intermedia que falla.** Si en el caso 6 se olvida quitar `s` del derecho, el 4 queda
 dos veces: `(8 (4 (1 () ()) (6 (4 () ()) ())) …)`. La prueba «un nodo con dos hijos» falla, y el
@@ -648,7 +653,7 @@ cada caso solo dice de dónde sale cada parte:
 ::: solucion 4-3-12 un-solo-resultado
 :::
 
-**Una ambigüedad.** *Concrete Abstractions* explica los árboles rojinegros con nodos que se modifican
+**Diferencias con la fuente.** *Concrete Abstractions* explica los árboles rojinegros con nodos que se modifican
 en su lugar y un enlace al padre, y rebalancea subiendo desde la hoja nueva, con rotaciones. Esta
 versión no modifica nada: el rebalanceo sucede al volver de cada llamada recursiva, por casos sobre
 el hijo y el nieto, y devuelve un árbol nuevo. Los dos dan árboles rojinegros, pero no siempre los

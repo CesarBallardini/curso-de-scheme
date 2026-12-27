@@ -3,7 +3,7 @@
 ; elegir k elementos, sin importar el orden, cada una con los elementos
 ; en el orden de la lista.
 
-; antepuesto-a-cada-una, del ejercicio 3-6-20, ahora con map: x delante
+; antepuesto-a-cada-una, del ejercicio 3-3-08, ahora con map: x delante
 ; de cada lista.
 ; firma: a (lista-de (lista-de a)) -> (lista-de (lista-de a))
 (define (antepuesto-a-cada-una x listas)

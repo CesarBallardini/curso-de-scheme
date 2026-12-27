@@ -114,7 +114,7 @@
 (length (caminos-sin-ciclos 'arad 'bucharest rumania)) ; ⇒ 10
 ; A los 6 del centro y sur se suman 4 que salen por timisoara y dan la vuelta por el sur hasta craiova: desde craiova a bucharest, por pitesti, por rimnicu-vilcea y pitesti, por rimnicu-vilcea, sibiu y fagaras, y por pitesti, rimnicu-vilcea, sibiu y fagaras.
 (length (caminos-sin-ciclos 'arad 'neamt rumania)) ; ⇒ 10
-; Los mismos 10 que hasta bucharest: de bucharest a neamt hay un solo camino, por urziceni, vaslui e iasi. Las ciudades que cuelgan de una sola carretera no agregan caminos.
+; Los mismos 10 que hasta bucharest: de bucharest a neamt hay un solo camino, por urziceni, vaslui e iasi. Las ciudades unidas al resto por una sola carretera no agregan caminos.
 (length (caminos-sin-ciclos 'giurgiu 'eforie rumania)) ; ⇒ 1
 ; Por bucharest, urziceni e hirsova. Todos los ciclos del mapa quedan del otro lado de bucharest, y entrar a ellos obliga a volver a pasar por bucharest.
 ;;; clasificar

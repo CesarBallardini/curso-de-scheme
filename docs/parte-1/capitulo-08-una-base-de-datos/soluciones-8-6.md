@@ -44,7 +44,7 @@ primeros.
 **`pedidos-hasta`, en cuatro pasos.** El ejemplo: hasta el día 63 son los tres primeros pedidos. La
 estructura: un flujo no tiene caso vacío, así que el caso que termina lo decide el primer pedido:
 o es de un día posterior, o no. El resultado sobre la cola: hasta el día 63, la cola da los pedidos
-de los días 62 y 63. Combinar: si el primero no pasa del día, va adelante; si pasa, la lista se
+de los días 62 y 63. Combinar: si el primero no pasa del día, va delante; si pasa, la lista se
 termina, sin mirar la cola. Un primer intento elige los pedidos con el filtro:
 
 ```scheme sin-ejecutar
@@ -54,7 +54,8 @@ termina, sin mirar la cola. Un primer intento elige los pedidos con el filtro:
 
 Devuelve un flujo, no una lista, y si se lo recorre para armar la lista, no termina: después del día
 63, el filtro sigue buscando otro pedido hasta el 63 en los días que siguen, y no hay. El filtro no
-sabe que los días crecen. La versión que sí lo usa se detiene en el primer pedido que no cumple:
+sabe que los días crecen. La versión que aprovecha ese orden se detiene en el primer pedido que no
+cumple:
 
 ```scheme sin-ejecutar
 (define (pedidos-hasta dia pedidos)
@@ -136,7 +137,7 @@ intento compara con `>`:
 
 Con un empate, gana la del resto: entre la energizante de 10 y la fortalecedora de 10, que dejan a
 tomas con 25 de poder, elige la fortalecedora, la segunda. El enunciado pide la primera: con `>=`,
-el empate se queda con la de adelante.
+el empate se queda con la de delante.
 
 **`primera-que-cumple`: una búsqueda en el flujo.** Si la primera poción, aplicada al personaje,
 cumple el criterio, es esa; si no, se busca en la cola. No tiene caso vacío: el cofre no se termina.
@@ -185,10 +186,10 @@ hasta 300 gramos, con 70 de energía y una pelota:
 
 **`con-juguete`: el error.** Con la versión del bloque, `(con-juguete disco tango)` da un registro
 cuya energía es una lista de juguetes y cuyos juguetes son el número 70: `crea-mascota` recibe la
-energía antes que los juguetes, y el modelo los pasa al revés. Con registros sin etiqueta, nada lo
-avisa al construir; el error aparece después, cuando un selector devuelve lo que no es, como en la
-trampa del ejercicio 8-1-02. Con la mascota sin cambios, cuando no le gusta el juguete, el error no
-se ve. Corregir es pasar los campos en el orden de la barrera.
+energía antes que los juguetes, y la versión del bloque los pasa al revés. Con registros sin
+etiqueta, nada lo avisa al construir; el error aparece después, cuando un selector devuelve lo que
+no es, como en la trampa del ejercicio 8-1-02. Con la mascota sin cambios, cuando no le gusta el
+juguete, el error no se ve. Corregir es pasar los campos en el orden de la barrera.
 
 **`mas-exigente`: un criterio hecho de dos.** La mascota nueva tiene el mismo nombre, la misma
 energía y los mismos juguetes, y su criterio es `(y-tambien (mascota-criterio m) criterio)`, la
@@ -201,7 +202,7 @@ deja a tango con 75; dormir primero y pasear después, con 45.
 **`primeros-compatibles`, en cuatro pasos.** El ejemplo: los tres primeros que le gustan a tango son
 los juguetes 1, 2 y 3 de la fábrica. La estructura: dos datos que bajan, `n` y el flujo; el caso que
 termina es `n` igual a 0. El resultado sobre la cola: si el primer juguete le gusta, los `n - 1`
-primeros de la cola; si no, los `n` primeros de la cola. Combinar: el que le gusta va adelante. Un
+primeros de la cola; si no, los `n` primeros de la cola. Combinar: el que le gusta va delante. Un
 primer intento usa lo que ya está escrito:
 
 ```scheme sin-ejecutar

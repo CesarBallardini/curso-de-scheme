@@ -16,10 +16,10 @@ más: las preguntas se **fabrican**. Una función recibe el género y devuelve l
 otra recibe dos preguntas y devuelve la que las junta; y al final, una consulta entera, desde la base
 hasta el resumen, también es un valor que una función arma y devuelve.
 
-Es lo que hace la sección 5.3 con `mayor-que`, que recibe un número y devuelve el predicado «es mayor
-que ese número». También es la forma del ejercicio 3 de los parciales de la cátedra, una función que
-devuelve una función (`los-que-cumplen`, `filtraPlanilla`), aplicada al dominio del ejercicio 4, los
-registros.
+Es lo que hace la sección 5.3 con `mayor-que`, que recibe un número y devuelve el predicado «es
+mayor que ese número». También es la forma del ejercicio 3 de los parciales de la cátedra, una
+función que devuelve una función (`los-que-cumplen`, `reduceIz`), aplicada al dominio del ejercicio
+4, los registros.
 
 ::: actividad Antes de empezar
 Estas dos formas eligen libros de la base del barrio, como en la sección 8.2:
@@ -117,12 +117,12 @@ Santa Fe, una función que devuelve una función, con los registros del ejercici
   3. sin nombrar la lista: una **tubería**, `titulos-de-ibarra-o-molina`, definida con `componer`.
 
   En la tercera, `(seccion-izquierda filtrar criterio)` es la función que recibe una lista y la
-  filtra con ese criterio, y `(seccion-izquierda map libro-titulo)`, la que recibe una lista y le
-  saca los títulos. `componer` aplica primero la de la derecha, así que la tubería elige las filas y
+  filtra con ese criterio, y `(seccion-izquierda map libro-titulo)`, la que recibe una lista y da
+  sus títulos. `componer` aplica primero la de la derecha, así que la tubería elige las filas y
   después la columna, como en la sección 8.2. El `define` no tiene parámetros: lo que se define es
   el valor que devuelve `componer`, que ya es una función de la lista de libros. Es la manera de la
   sección 5.5, la de `nombres-de-deudores` en el ejemplo 5-5-componer.
-- **La tubería crece.** Por adelante, `base-libros` es otra función más: compuesta con la tubería, da
+- **La tubería crece.** Por delante, `base-libros` es otra función más: compuesta con la tubería, da
   una función que recibe la **base** entera. Por detrás, `length` resume: compuesta con todo lo
   anterior, la consulta cuenta los títulos, que son 4. Cada pieza recibe lo que devuelve la anterior.
 - **Otra lista, la misma idea.** `del-socio` es una fábrica de criterios sobre préstamos, y
@@ -146,10 +146,11 @@ flowchart LR
     valores -- "resumir: length" --> resultado(["4"])
 ```
 
-Cada flecha es una función de una lista en otra cosa, y la consulta entera es la composición de las
-cuatro. Lo que cambia de una consulta a otra son cuatro datos: qué lista de la base, qué criterio, qué
-selector y qué resumen. Una función que reciba esos cuatro datos y devuelva la composición arma
-cualquier consulta de esta forma. Es la `consulta` del ejercicio de esta etapa.
+Cada flecha es una función: la primera recibe la base, y las otras tres, una lista. La consulta
+entera es la composición de las cuatro. Lo que cambia de una consulta a otra son cuatro datos: qué
+lista de la base, qué criterio, qué selector y qué resumen. Una función que reciba esos cuatro datos
+y devuelva la composición arma cualquier consulta de esta forma. Es la `consulta` del ejercicio de
+esta etapa.
 
 La sección 5.5 tiene una primera versión, en el ejercicio 5-5-23: su `consulta` recibe un predicado
 y una función, y devuelve la que filtra una lista de productos y transforma lo que quedó. La de esta
@@ -157,9 +158,9 @@ etapa le agrega las dos puntas, la lista que sale de la base y el resumen.
 
 ## Del primer orden a las consultas como valores
 
-Las tres etapas del proyecto escriben la misma clase de consulta cada vez más general. En cada paso,
-lo que cambiaba entre dos consultas parecidas pasa a ser un argumento, como en la abstracción
-funcional de la sección 5.2:
+Las tres primeras etapas del proyecto escriben la misma clase de consulta, cada vez más general. En
+cada paso, lo que cambiaba entre dos consultas parecidas pasa a ser un argumento, como en la
+abstracción funcional de la sección 5.2:
 
 | Etapa | Cómo se escribe la pregunta | Ejemplo |
 |---|---|---|
@@ -168,9 +169,9 @@ funcional de la sección 5.2:
 | 8.3 | fabricada por una función, y la consulta entera como valor | `((seleccion (con-autor 'ibarra)) libros)` |
 
 En la última fila, `seleccion` es una de las funciones de la etapa: recibe el criterio y devuelve la
-función que filtra. La pregunta ya no se escribe, se pide; y la consulta tampoco se aplica enseguida:
-se puede guardar con un nombre, pasar a otra función o meter en una lista, y aplicarla después a
-cualquier base.
+función que filtra. La pregunta ya no se escribe, se pide; y la consulta tampoco se aplica
+enseguida: se puede guardar con un nombre, pasar a otra función o incluir en una lista, y aplicarla
+después a cualquier base.
 
 ## La consulta del parcial
 
@@ -203,10 +204,11 @@ después la aplica. **Verificar** hace lo mismo con las funciones de esta etapa.
 
 Las cinco funciones de la etapa devuelven funciones: las piezas de la tubería, una manera de juntar
 criterios, y la tubería entera. El bloque trae las barreras, las dos bases, `filtrar` y `todos?` de
-la sección 5.4, `plegar-derecha` de la 5.6, `componer` de la 5.5, las tres fábricas del ejemplo y
-`prestamo-abierto?`. **Verificar** comprueba primero que cada función devuelva un procedimiento, y
-después lo aplica a las tres bases, incluida la que no se ve, y compara el resultado con el de las
-consultas escritas a mano del ejercicio 8-2-01, que tiene en las pruebas ocultas.
+la sección 5.4, `plegar-derecha` de la 5.6, `componer` de la 5.5, tres de las fábricas del ejemplo
+(`del-genero`, `con-autor` y `publicado-antes-de`) y `prestamo-abierto?`, de la etapa 8.1.
+**Verificar** comprueba primero que cada función devuelva un procedimiento, y después lo aplica a
+las tres bases, incluida la que no se ve, y compara el resultado con el de las consultas escritas a
+mano del ejercicio 8-2-01, que tiene en las pruebas ocultas.
 
 ::: ejercicio 8-3-01 Fábricas de consultas
 ★ **(2)** Escribir cinco funciones que devuelven funciones:

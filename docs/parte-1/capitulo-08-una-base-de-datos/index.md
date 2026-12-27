@@ -10,28 +10,30 @@ next:
 # Capítulo 8 — Una base de datos
 
 Este capítulo es el segundo de los cuatro proyectos integradores de la Parte I, y el de las
-**consultas**. Es el que más se parece al examen de la cátedra: el ejercicio 4 de los parciales
-procesa los registros de un dominio, una planilla de notas, un torneo, unos almacenes o una
-biblioteca, con funciones de primer orden y de orden superior. Aquí el dominio es **una biblioteca
-popular**, con tres clases de registro que se cruzan entre sí: los **libros**, los **socios** y los
-**préstamos**, que dicen qué libro se llevó qué socio, qué día salió y qué día volvió.
+**consultas**. Es el que más se parece al examen de la cátedra: el ejercicio de registros de los
+parciales, casi siempre el 4, procesa los registros de un dominio, una planilla de notas, un torneo,
+unos almacenes o una biblioteca, con funciones de primer orden y de orden superior. Aquí el dominio
+es **una biblioteca popular**, con tres clases de registro que se cruzan entre sí: los **libros**,
+los **socios** y los **préstamos**, que dicen qué libro se llevó qué socio, qué día salió y qué día
+volvió.
 
 Las consultas crecen en cuatro escalones. Primero se escriben con recursión, una por una, con los
 moldes de la cátedra; después con `filtrar`, `map` y los plegados de la sección 5.6, que eligen
 filas, eligen columnas y resumen; después las arman funciones que devuelven funciones, como las de
 la sección 5.3; y por último son operaciones de una pequeña **álgebra relacional**, la de las bases
-de datos de verdad: seleccionar, proyectar, unir y reunir tablas. Al final vuelve la pregunta que los
-parciales hacen sobre una lista infinita: los pedidos de préstamo que no dejan de llegar, como un
-flujo de la sección 6.3, y qué consultas terminan sobre él.
+de datos relacionales: seleccionar, proyectar, unir y reunir tablas. Al final vuelve la pregunta que
+los parciales de la UTN Buenos Aires hacen sobre una lista infinita: los pedidos de préstamo que no
+dejan de llegar, como un flujo de la sección 6.3, y qué consultas terminan sobre él.
 
 Un proyecto se lee y se trabaja distinto que los capítulos 1 a 6:
 
 - Cada sección es una **etapa** del proyecto, y su ejercicio marcado con ★ es la etapa misma:
   varias funciones, con las pruebas de **Verificar**. Hacer los ★ de las secciones 8.1 a 8.6 es
   hacer el proyecto.
-- Cada etapa usa las anteriores. Para que nadie quede atrás, el bloque de cada etapa trae
-  escritas, con el comentario «dadas», las funciones de las etapas anteriores que necesita, en su
-  versión de referencia; quien prefiere las suyas las pega encima.
+- Cada etapa usa las anteriores. Para que una etapa se pueda hacer sin haber resuelto las
+  anteriores, el bloque de cada etapa trae escritas, con el comentario «dadas», las funciones de las
+  etapas anteriores que necesita, en su versión de referencia; quien prefiere las suyas las pega
+  encima.
 - Verificar prueba cada función con las dos bases que muestra el texto, la de una biblioteca de
   barrio y la de una biblioteca escolar, y con una tercera, definida solo en las pruebas ocultas,
   con empates en cada ranking. Así, ninguna solución puede depender de los datos que se ven.
@@ -116,7 +118,7 @@ referencia de todos modos.
   base nueva.
 - [8.2 Consultas con orden superior](./seccion-8-2.md): las consultas de la 8.1 otra vez, sin
   recursión: elegir filas es `filtrar`, elegir columnas es `map` con un selector y resumir es un
-  plegado; las dos versiones, lado a lado, y consultas que reciben el criterio y el selector.
+  plegado; las dos versiones, una junto a la otra, y consultas que reciben el criterio y el selector.
 - [8.3 Consultas que devuelven consultas](./seccion-8-3.md): criterios como valores, hechos por
   fábricas y juntados con `o-bien`, `y-tambien` y `todos-los-criterios`; elegir filas, elegir la
   columna y resumir como piezas de una tubería, y la consulta entera armada con `componer`.
@@ -214,7 +216,7 @@ código tienen además pruebas.
 | Sección | Ideas que se incorporan |
 |---|---|
 | 8.1 Los registros y la base | Tres clases de registro sin etiqueta, libros, socios y préstamos, cada una detrás de su constructor y un selector por campo, que se cruzan por el código del libro y el número del socio; la base, un registro de tres listas; la regla de oro: fuera de la barrera, nunca `car` ni `cadr` sobre un registro, así que el código se lee en el idioma del problema y la representación se puede cambiar; las consultas del examen con recursión, con los moldes «buscar», «filtrar» y «máximo»; prestar y devolver construyen una base nueva |
-| 8.2 Consultas con orden superior | Las consultas de la 8.1 sin recursión explícita: elegir filas es `filtrar`, elegir columnas es `map` con un selector y resumir es un plegado; lado a lado con la versión recursiva, cada consulta dice lo mismo con menos piezas; las consultas generales reciben el criterio y el selector en el orden de la tubería, con la lista al final |
+| 8.2 Consultas con orden superior | Las consultas de la 8.1 sin recursión explícita: elegir filas es `filtrar`, elegir columnas es `map` con un selector y resumir es un plegado; comparada con la versión recursiva, cada consulta dice lo mismo con menos piezas; las consultas generales reciben el criterio y el selector en el orden de la tubería, con la lista al final |
 | 8.3 Consultas que devuelven consultas | Un criterio es un valor: lo fabrican `del-genero`, `con-autor`, `publicado-antes-de` y `del-socio`, y lo combinan `o-bien`, `y-tambien` y `todos-los-criterios`; elegir filas, elegir la columna y resumir son piezas de una tubería, y `consulta` las junta con `componer` en una función que espera la base |
 | 8.4 Un álgebra relacional | Una tabla es un esquema con sus filas, y una función definida por extensión es una relación; seleccionar, proyectar, unir y reunir reciben tablas y devuelven tablas, así que se encadenan; proyectar deja las filas repetidas y unir las quita; reunir cruza dos tablas por una columna en común, como el `SELECT … FROM … WHERE` de SQL, y con dos reuniones salen los títulos que se llevó cada socio |
 | 8.5 Resúmenes y agrupamientos | Agrupar es plegar la lista en una tabla de pares `(clave . registros)`, y contar, sumar o promediar por grupo es cambiar cada grupo por su resumen; el orden de los grupos no responde nada, y un ranking lo fija con `sort` y un desempate; el informe del mes junta cuatro consultas en una lista, con el formato del ejercicio 4 de los parciales |

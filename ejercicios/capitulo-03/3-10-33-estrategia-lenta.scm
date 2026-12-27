@@ -1,6 +1,6 @@
 ; fuentes: P2-3, MITP-ps4prs-1, DP-3.3-4
 ;;; propuesto
-; Dos almacenes vecinos juegan cada semana: bajan el precio (baja) o lo
+; Dos comercios vecinos juegan cada semana: bajan el precio (baja) o lo
 ; mantienen (mantiene). La estrategia «mayoría» responde con la jugada
 ; que el vecino hizo más veces hasta la semana anterior; si empatan, o
 ; si todavía no hay historia, mantiene.

@@ -168,6 +168,6 @@
 '() ; ⇒ de-ninguno
 ; No hay árbol n-ario vacío. La lista vacía es un bosque, el de una hoja.
 '(a ()) ; ⇒ de-ninguno
-; El bosque de la a tiene un elemento, (), que no es un árbol en ninguna de las dos notaciones.
+; El bosque de la a tiene un elemento, (), que no es un árbol en ninguna de las dos notaciones. El dato sí es la hoja a en la otra representación del ejemplo 4-4-arbol-y-bosque, la lista del valor y la lista de hijos, que no es ninguna de las dos de esta tabla.
 "Un dato que es un árbol en las dos notaciones." ; ⇒ imposible
 ; Todo árbol tiene al menos una hoja. En el curso es una lista de un elemento, y en L-99 no puede serlo: ningún dato cumple las dos definiciones.

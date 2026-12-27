@@ -235,4 +235,4 @@
 (total-de-fichas (estado-tras-la-computadora (crea-estado 0 0 4))) ; ⇒ 3
 ; El total bajó en uno, como si la jugada hubiera sido buena: el error no se ve en el total.
 (estado-tras-la-computadora (crea-estado 0 2 4)) ; ⇒ (4 0 . 1)
-; Con fichas en el montón 2, la versión vieja anda bien: el error aparece solo cuando los montones 1 y 2 están vacíos a la vez.
+; Con fichas en el montón 2, la versión vieja funciona bien: el error aparece solo cuando los montones 1 y 2 están vacíos a la vez.

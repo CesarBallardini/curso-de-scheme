@@ -48,7 +48,7 @@
 (define (libro-anio l)
   (caddr l))
 
-; Dónde va un año respecto del año de un libro: <, = o >.
+; Si el año es menor (<), igual (=) o mayor (>) que el año del libro.
 ; firma: entero libro -> simbolo
 (define (comparacion-de-anios anio l)
   (cond ((< anio (libro-anio l)) '<)
@@ -101,7 +101,7 @@
 (define (libro-anio l)
   (caddr l))
 
-; Dónde va un año respecto del año de un libro: <, = o >.
+; Si el año es menor (<), igual (=) o mayor (>) que el año del libro.
 ; firma: entero libro -> simbolo
 (define (comparacion-de-anios anio l)
   (cond ((< anio (libro-anio l)) '<)
@@ -171,7 +171,7 @@
 (define (libro-anio l)
   (caddr l))
 
-; Dónde va un año respecto del año de un libro: <, = o >.
+; Si el año es menor (<), igual (=) o mayor (>) que el año del libro.
 ; firma: entero libro -> simbolo
 (define (comparacion-de-anios anio l)
   (cond ((< anio (libro-anio l)) '<)

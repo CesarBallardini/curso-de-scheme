@@ -11,18 +11,18 @@ next:
 
 Todas las consultas del proyecto recorren una lista. `libro-de-codigo`, de la etapa 8.1, mira los
 libros uno por uno hasta encontrar el código, y los de un autor salen de `filtrar`, que mira todos.
-Con los ocho libros del barrio no se nota; con los cien mil de una biblioteca grande, cada pregunta
-recorre cien mil registros. Las bibliotecas resolvieron este problema antes que las computadoras:
-el **fichero**, un cajón de fichas por título y otro por autor, cada uno ordenado alfabéticamente,
-donde se busca un libro sin mirar los demás.
+Con los ocho libros del barrio no se nota; con los cien mil de una biblioteca grande, una pregunta
+por autor recorre los cien mil registros, y una por código, la mitad en promedio. Las bibliotecas
+resolvieron este problema antes que las computadoras: el **fichero**, un cajón de fichas por título
+y otro por autor, cada uno ordenado alfabéticamente, donde se busca un libro sin mirar los demás.
 
 Esta etapa escribe ese fichero. Un **índice** guarda los registros en un árbol de búsqueda ordenado
 por una **clave**, el título o el autor, y lo mantiene balanceado con la inserción rojinegra del
 capítulo 4, para que ningún camino sea mucho más largo que otro. Es lo que anunciaba el ejercicio
 8-4-06: para saber los libros de un autor sin recorrer todas las filas hace falta otra función cuya
 clave sea el autor. La idea es la de los diccionarios de *Concrete Abstractions*, en su capítulo
-sobre abstracciones con estado, sin el estado: insertar un registro devuelve un índice nuevo, como
-cualquier otra función del proyecto.
+sobre abstracciones basadas en objetos, de la parte del libro dedicada al estado, sin el estado:
+insertar un registro devuelve un índice nuevo, como cualquier otra función del proyecto.
 
 ::: info Ampliación optativa
 Esta etapa es optativa: unos **20 minutos** de lectura, fuera de las horas de la semana, y sin
@@ -64,11 +64,11 @@ Un índice necesita tres cosas:
   un año con el de un libro, ahora entre dos claves.
 - **El árbol**: un árbol rojinegro de registros, ordenado por su clave.
 
-¿Por qué tres vías, si la inserción de 5-1-29 se arreglaba con un menor estricto, `menor?`? Para
-insertar alcanza con saber si una clave va antes que otra. Para buscar, en cambio, hay que saber
-además cuándo son iguales, y con `menor?` eso cuesta dos llamadas: dos claves son iguales cuando
-ninguna es menor que la otra. Con una comparación de tres vías basta una llamada por nodo, y el
-`case` de la sección 1.6 elige el lado.
+La inserción de 5-1-29 solo necesitaba un menor estricto, `menor?`; la búsqueda necesita tres vías.
+Para insertar alcanza con saber si una clave va antes que otra. Para buscar, en cambio, hay que
+saber además cuándo son iguales, y con `menor?` eso cuesta dos llamadas: dos claves son iguales
+cuando ninguna es menor que la otra. Con una comparación de tres vías basta una llamada por nodo, y
+el `case` de la sección 1.6 elige el lado.
 
 Las tres cosas viajan juntas en un registro, el índice, y no por separado: así nadie puede buscar
 un autor con la comparación de los títulos, ni insertar en el árbol de los títulos con la clave del
@@ -82,15 +82,15 @@ de las películas.</small>
 :::
 
 - **Lo que trae.** Las barreras de la sección 8.1 que hacen falta para escribir la base del barrio.
-- **`comparacion-de-cadenas`.** Usa `string<?` y `string=?`, de la sección 1.3: si la primera
-  cadena va antes, `<`; si son iguales, `=`; si no, `>`. El orden de `string<?` en el sitio, y
-  también en Racket, es el de los códigos de los caracteres, que coincide con el del diccionario
-  para las minúsculas sin tilde, pero no siempre: las mayúsculas van antes que las minúsculas, así
-  que `"Zama"` va antes que `"abeja"`, y las letras con tilde, después de la `z`, así que
-  `"jardín"` va después que `"jardinero"`. El informe R5RS solo fija el orden de las letras de un
-  mismo tipo y el de los dígitos, y deja el resto (el espacio, las mayúsculas frente a las
-  minúsculas, las tildes) a cada intérprete. Para un índice no importa: lo único que necesita es un
-  orden que no cambie.
+- **`comparacion-de-cadenas`.** Usa `string<?` y `string=?`, de la sección 1.3: si la primera cadena
+  va antes, `<`; si son iguales, `=`; si no, `>`. El orden de `string<?` en el sitio, y también en
+  Racket, es el de los códigos de los caracteres. Coincide con el del diccionario para las
+  minúsculas sin tilde, pero no siempre: las mayúsculas van antes que las minúsculas, así que
+  `"Zama"` va antes que `"abeja"`, y las letras con tilde van después de la `z`, así que `"jardín"`
+  va después que `"jardinero"`. El informe R5RS solo fija el orden de las mayúsculas entre sí, el de
+  las minúsculas entre sí y el de los dígitos, y deja el resto (el espacio, las mayúsculas frente a
+  las minúsculas, las tildes) a cada intérprete. Para un índice no importa: lo único que necesita es
+  un orden que no cambie.
 - **`comparacion-de-simbolos`.** Los autores son símbolos, y se comparan sus nombres, con
   `symbol->string`. El ejercicio 3-6-28 escribió una comparación de símbolos que respondía con las
   palabras `menor`, `igual` y `mayor`; aquí las respuestas son los símbolos `<`, `=` y `>`, como en
@@ -177,13 +177,13 @@ El árbol cumple los tres invariantes de 4-3-12: la raíz es negra, el único ro
 rojos, y cada camino de la raíz a un árbol vacío pasa por tres nodos negros. Y muestra algo que la
 inserción no hacía sola: «El faro de arena» (101) de Ferreyra entró primero, y «La casa de los
 jacarandás» (103), también de Ferreyra, entró después y fue a su derecha, porque una clave igual va
-a la derecha. Pero al rebalancear, la 103 subió y la 101 quedó en su subárbol **izquierdo**. Las
+a la derecha. Pero al rebalancear, el 103 subió y el 101 quedó en su subárbol **izquierdo**. Las
 rotaciones conservan el inorden, no el lado de cada clave: en un árbol rojinegro con claves
 repetidas, los registros de una clave pueden estar a los dos lados de otro con la misma clave. Por
 eso, para recuperar **todos** los registros de una clave, cuando la comparación da `=` hay que
-seguir buscando por los dos subárboles, como en el ejercicio 4-3-06. Con `<` alcanza el izquierdo, y
-con `>`, el derecho: del otro lado, todas las claves son mayores o iguales, o menores o iguales, que
-la de la raíz.
+seguir buscando por los dos subárboles, como en el ejercicio 4-3-06. Con `<` alcanza el izquierdo: a
+la derecha todas las claves son mayores o iguales que la de la raíz, y por lo tanto mayores que la
+buscada. Con `>` alcanza el derecho, por la razón simétrica.
 
 ::: actividad Contar comparaciones en el dibujo
 Una búsqueda de un camino compara la clave buscada con la de cada nodo por el que pasa, hasta

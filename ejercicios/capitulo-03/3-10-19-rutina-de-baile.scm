@@ -169,6 +169,6 @@
 "Los pasos de la rutina del día d." ; ⇒ exponencial
 ; 3 (2^d - 1): cada día, el doble y tres más.
 "Las llamadas a paso-de-rutina para buscar un paso del día d." ; ⇒ lineal
-; Cada llamada baja un día, y sigue en una sola de las dos rutinas de ayer: a lo sumo d + 1 llamadas.
+; Cada llamada baja un día, y sigue en una sola de las dos rutinas de ayer: a lo sumo d llamadas.
 "Los cons de (pares-anidados n)." ; ⇒ exponencial
 ; 2^n - 1: la misma recurrencia que los pasos, con 1 en lugar de 3.

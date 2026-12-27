@@ -2,9 +2,9 @@
 ;;; propuesto
 ; La disposición compacta pone cada nodo a la misma distancia de sus
 ; dos hijos, como la espaciada de 4-2-21, pero elige esa distancia en
-; cada nodo: la menor que deja, en cada nivel, al nodo de más a la
-; derecha del subárbol izquierdo por lo menos 1 a la izquierda del nodo
-; de más a la izquierda del subárbol derecho, y que nunca es menor que 1.
+; cada nodo: el menor entero, nunca menor que 1, que deja en cada nivel
+; al nodo de más a la derecha del subárbol izquierdo por lo menos 1 a la
+; izquierda del nodo de más a la izquierda del subárbol derecho.
 ; La raíz está en y = 1 y el nodo de más a la izquierda en x = 1. El
 ; resultado es un árbol de valores ubicados (valor (x . y)), como en
 ; 4-2-21.

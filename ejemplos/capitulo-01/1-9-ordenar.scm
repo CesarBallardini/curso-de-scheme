@@ -1,3 +1,4 @@
+; fuentes: —
 ; sort, de la biblioteca del curso: (sort lista menor?).
 (sort '(5 2 9 1 7) <)                      ; ⇒ (1 2 5 7 9)
 (sort '(5 2 9 1 7) >)                      ; ⇒ (9 7 5 2 1)

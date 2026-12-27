@@ -58,8 +58,8 @@ conteo, y el enunciado pide el número menor primero. El comparador tiene que pr
 cuando las cantidades son iguales; es `antes-en-el-ranking?`, de la sección.
 
 **`libros-nunca-prestados`: elegir filas y una columna.** Un libro no salió nunca si ningún préstamo
-tiene su código: `alguno?` lo pregunta, y `not` lo da vuelta. `filtrar` elige esos libros, en su
-orden, y `map libro-codigo` deja los códigos.
+tiene su código: `alguno?` lo pregunta, y `not` niega la respuesta. `filtrar` elige esos libros, en
+su orden, y `map libro-codigo` deja los códigos.
 
 **`vencidos`: dos condiciones.** El préstamo está abierto, y los días desde que salió, `(- hoy
 (prestamo-salida p))`, son más que el plazo. Con `>=` en lugar de `>`, un préstamo que salió hace
@@ -152,9 +152,9 @@ que no está en la lista no está en la tabla ni entre los invictos, y sus punto
 **Lo que Verificar no ve.** Si la tabla sale de un plegado o de una pasada por equipo, que es la
 otra solución.
 
-**Otras soluciones.** Una fila por equipo, con `puntos-de` y una `diferencia-de` igual: más corta de
-pensar, pero recorre todos los partidos dos veces por equipo, una para los puntos y otra para la
-diferencia, donde el plegado los recorre una vez.
+**Otras soluciones.** Una fila por equipo, con `puntos-de` y una `diferencia-de` igual: más directa,
+pero recorre todos los partidos dos veces por equipo, una para los puntos y otra para la diferencia,
+donde el plegado los recorre una vez.
 
 ::: solucion 8-5-02 equipo-por-equipo
 :::

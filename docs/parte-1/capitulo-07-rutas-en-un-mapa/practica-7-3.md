@@ -24,7 +24,7 @@ es un dato del curso.
 **(1)** Predecir el valor de cada expresión y, en la segunda tabla, decidir si cada frase es
 verdadera o falsa. El contexto trae `caminos-sin-ciclos`, del ejemplo 7-3-caminos, y cuatro mapas:
 `rumania-noroeste`, `rumania-centro`, `rumania-centro-sur` y `rumania`. El noroeste es el de la
-sección, con `timisoara` colgando de `arad`. El mapa entero está dibujado en la
+sección, con `timisoara` unida solo a `arad`. El mapa entero está dibujado en la
 [sección 7.1](./seccion-7-1.md#el-mapa-de-rumania). `rumania-centro-sur` es este, y
 `rumania-centro` es el mismo sin `craiova` ni sus dos carreteras:
 
@@ -88,7 +88,7 @@ da tres caminos, y el primero es `(arad sibiu fagaras bucharest)`. El bloque tra
 
 ::: ejercicio 7-3-04 Las k rutas más cortas
 **(2)** Un planificador de viajes no ofrece una sola ruta: ofrece las dos o tres mejores, para que
-elija quien maneja. Escribir dos funciones:
+elija quien conduce. Escribir dos funciones:
 
 - `ordenados-por-longitud`, que recibe una lista de caminos y un mapa, y da los mismos caminos del
   más corto al más largo. Escribirla con `sort`. Dos caminos de la misma longitud quedan en el

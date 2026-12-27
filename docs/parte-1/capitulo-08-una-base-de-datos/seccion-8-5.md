@@ -18,9 +18,9 @@ préstamos que tienen algo en común, el socio o el género de su libro, y despu
 
 Esta quinta etapa del proyecto escribe esa operación, **agrupar**, como un plegado que va llenando
 una tabla de pares de la sección 3.9, y la usa para contar, sumar y promediar por grupo. Después
-ordena los resúmenes en un **ranking**, con un desempate fijado de antemano, y arma el informe del
-mes que piden los parciales de la cátedra: el conteo de un período, el socio que más libros se llevó,
-los libros que nadie pidió y los préstamos vencidos.
+ordena los resúmenes en un **ranking**, con un desempate fijado de antemano. Por último arma un
+informe del mes, con el formato del ejercicio 4 de los parciales de la cátedra: el conteo de un
+período, el socio que más libros se llevó, los libros que nadie pidió y los préstamos vencidos.
 
 ::: actividad Antes de empezar
 Estos son los diez préstamos de la base del barrio, en el orden en que salieron:
@@ -64,11 +64,11 @@ cambia dos cosas de ese molde:
   lista de los registros que la tienen, su **grupo**. Contar es, después, cambiar cada grupo por su
   largo; sumar los días de préstamo es cambiarlo por una suma.
 
-El recorrido es un plegado de la sección 5.6: el acumulado es la tabla, empieza vacía, y cada
-registro la devuelve con él agregado a su grupo. La sección 8.2 agrupó de otra manera, en
-`agrupadas-por-album`: primero la lista de los álbumes, sin repetir, y después, para cada álbum, un
-`filtrar` sobre todas las pistas. Esa versión recorre la lista una vez por álbum; el plegado la
-recorre una vez, y arma los grupos al pasar, como el lápiz.
+El recorrido es un plegado de la sección 5.6: el acumulado es la tabla, que empieza vacía, y cada
+paso devuelve la tabla con un registro más, agregado a su grupo. La sección 8.2 agrupó de otra
+manera, en `agrupadas-por-album`: primero la lista de los álbumes, sin repetir, y después, para cada
+álbum, un `filtrar` sobre todas las pistas. Esa versión recorre la lista una vez por álbum; el
+plegado la recorre una vez, y arma los grupos al pasar, como el lápiz.
 
 ## Agrupar, contar y ordenar
 
@@ -83,7 +83,7 @@ las secciones 5.4 y 5.6, `valor-de` y `sobrescrita` de la 3.9 y `libro-de-codigo
 
 - **`agrupados-por`.** Recibe la función que da la clave y la lista de registros, y pliega la lista
   desde la derecha en una tabla de 3.9. Para cada registro `r`, calcula su clave, busca el grupo de
-  esa clave con `valor-de` (la lista vacía si todavía no tiene), le agrega `r` adelante con `cons` y
+  esa clave con `valor-de` (la lista vacía si todavía no tiene), le agrega `r` delante con `cons` y
   guarda el grupo nuevo con `sobrescrita`. El `let` nombra la clave porque se usa dos veces: para
   buscar el grupo y para guardarlo.
 - **La tabla de los grupos.** Cada par de la tabla es `(clave . grupo)`, y como el grupo es una
@@ -101,7 +101,7 @@ las secciones 5.4 y 5.6, `valor-de` y `sobrescrita` de la 3.9 y `libro-de-codigo
   | `(107 2 55 63)` | `((2 (107 2 55 63) (102 2 60 #f)))` |
   | `(104 1 52 #f)` | `((2 (107 2 55 63) (102 2 60 #f)) (1 (104 1 52 #f)))` |
 
-  Cada préstamo entra adelante de su grupo, y como el plegado empieza por el final, cada grupo queda
+  Cada préstamo entra delante de su grupo, y como el plegado empieza por el final, cada grupo queda
   en el orden de la lista. Un socio nuevo entra al final de la tabla, porque `sobrescrita` agrega
   allí una clave que no estaba: por eso la tabla completa empieza con el socio 2, cuyo último
   préstamo es el último de la lista. El orden de los grupos sale de cómo trabaja el plegado, y no
@@ -112,15 +112,15 @@ las secciones 5.4 y 5.6, `valor-de` y `sobrescrita` de la 3.9 y `libro-de-codigo
   selector. Es una fábrica, como las de la sección 8.3: `(del-libro-prestado libro-genero …)` es la
   clave de los géneros, y `(del-libro-prestado libro-autor …)`, la de los autores.
 - **`resumen-por-grupo`.** Recibe una función que resume una lista de registros y la tabla de los
-  grupos, y cambia cada grupo por su resumen con `map`: cada par `(clave . grupo)` da el par
-  `(clave . resumen)`. Con `length`, el resumen es la cantidad: cuatro novelas, tres libros de
-  cuentos, dos de poemas y un ensayo.
+  grupos, y cambia cada grupo por su resumen con `map`: cada par `(clave . grupo)` da el par `(clave
+  . resumen)`. Con `length`, el resumen es la cantidad: cuatro préstamos de novelas, tres de libros
+  de cuentos, dos de poemas y uno de ensayo.
 - **Sumar y promediar.** `dias-de-prestamo` es lo que duró un préstamo cerrado; solo los cerrados
   tienen devolución, así que antes se filtran con `prestamo-cerrado?`. `dias-en-total` suma los días
   de un grupo con `plegar-derecha` y `+`, y `dias-en-promedio` divide esa suma por la cantidad de
-  préstamos. Ana Lucero (el socio 1) tuvo tres préstamos cerrados, de 14, 7 y 14 días: 35 en total,
-  y un promedio de `35/3`. La división de dos enteros que no da entero es un racional exacto, como en
-  la sección 1.2, y Hoot y Racket lo escriben igual.
+  préstamos. Ana Lucero (la socia 1) tuvo tres préstamos cerrados, de 14, 7 y 14 días: 35 en total,
+  y un promedio de `35/3`. La división de dos enteros que no da entero es un racional exacto, como
+  en la sección 1.2, y Hoot y Racket lo escriben igual.
 - **El ranking.** `sort`, de la biblioteca del curso (sección 5.3), ordena la tabla de las cantidades
   con un comparador: `antes-por-cantidad?` pone primero el par de cantidad mayor, y con la misma
   cantidad, el de clave anterior en el alfabeto, como `antes-por-cuenta?` del ejemplo
@@ -209,7 +209,7 @@ GROUP BY genero
 ORDER BY cantidad DESC, genero
 ```
 
-El `FROM` y el `WHERE` son la reunión de la sección 8.4, que pega a cada préstamo el género de su
+El `FROM` y el `WHERE` son la reunión de la sección 8.4, que agrega a cada préstamo el género de su
 libro; en el ejemplo, lo hace `del-libro-prestado`, buscando el libro de cada préstamo.
 
 ## La quinta etapa
@@ -270,8 +270,8 @@ El último ejercicio son dos parciales enteros, con el formato de los de otra fa
 fantasía, con equipos que no pueden tener más de tres jugadores de un club, y una carrera de autos
 cuyos trucos son funciones que cambian el auto.
 
-La sección 8.6 cierra el núcleo del proyecto con la pregunta que los parciales dejan para el final:
-los pedidos de préstamo que siguen llegando, como un flujo de la sección 6.3, y qué consultas de
-estas etapas terminan sobre una lista que no se acaba.
+La sección 8.6 cierra el núcleo del proyecto con la pregunta que los parciales de esa otra facultad
+dejan para el final: los pedidos de préstamo que siguen llegando, como un flujo de la sección 6.3, y
+qué consultas de estas etapas terminan sobre una lista que no se acaba.
 
 Ejercicios de esta sección: [Práctica 8.5](./practica-8-5.md).

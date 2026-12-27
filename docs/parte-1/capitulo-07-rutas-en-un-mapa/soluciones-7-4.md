@@ -143,7 +143,7 @@ las enlaza.
 | `(paginas-con 'fechas 'inicio sitio textos)` | `(cuotas novedades torneo)` |
 | `(paginas-con 'cajas 'archivo sitio textos)` | `(archivo inventario)` |
 
-**Por qué `busqueda` anda sin cambios.** `busqueda` no sabe qué es un mapa. Lo único que hace con
+**Por qué `busqueda` funciona sin cambios.** `busqueda` no sabe qué es un mapa. Lo único que hace con
 su cuarto argumento es pasárselo a `extensiones`, que se lo pasa a `vecinas`. Con una `vecinas` que
 lee la fila de una página en la tabla de enlaces, las «ciudades» son páginas y los «tramos» son
 enlaces. Es la barrera de la sección 7.1, vista desde el otro lado: allí permitió cambiar la
@@ -155,7 +155,7 @@ está, la lista vacía. `memq` dice si la palabra está.
 
 **Una versión intermedia que falla.** Devolver lo que da `memq`. `(menciona? 'ciencia 'planetas
 textos)` da `(planetas revistas)`, no `#t`. Como objetivo de `busqueda` y como condición de
-`filtrar` anda igual, pero el enunciado pide `#t` o `#f`, y el `if` convierte la respuesta.
+`filtrar` funciona igual, pero el enunciado pide `#t` o `#f`, y el `if` convierte la respuesta.
 
 **`camino-a-la-palabra`.** El objetivo ya no es «ser tal página», sino «mencionar la palabra»: una
 `lambda` que recibe la página y usa `palabra` y `textos`, que son argumentos de la función. La
@@ -181,7 +181,7 @@ devuelve el predicado, como `pasa-por` en el ejercicio 7-3-03.
 5-6-22. La búsqueda responde una pregunta recorriendo; el índice recorre una vez y después
 responde muchas.
 
-## Ejercicio 7-4-04 — La mejor primero {#ejercicio-7-4-04}
+## Ejercicio 7-4-04 — El mejor primero {#ejercicio-7-4-04}
 
 **Ejemplos primero.** Las extensiones de `(arad)` son `(sibiu arad)`, `(timisoara arad)` y
 `(zerind arad)`, y sus estimaciones, 253, 329 y 374. Ya están en orden. Sale `(sibiu arad)`, y sus
@@ -399,7 +399,7 @@ con el siguiente, y el resto de la agenda está intacto, porque nadie lo modific
 
 Preguntar primero y armar después: `plan-seguro` arma el árbol de un problema que se sabe
 resoluble, sin ningún `#f` en el camino, y en un nodo O elige con `filtrar` el primer hijo
-resoluble. Es más fácil de leer y hace más trabajo, porque cada nivel vuelve a preguntar por todo
+resoluble. Se lee mejor y hace más trabajo, porque cada nivel vuelve a preguntar por todo
 lo que tiene debajo.
 
 ::: solucion 7-4-06 elegir-y-despues-armar

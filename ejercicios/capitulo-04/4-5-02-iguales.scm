@@ -18,8 +18,8 @@
 (define (atomo? x)
   (not (pair? x)))
 
-; Dos S-expresiones: cuatro preguntas, la última delegada en
-; listas-iguales?.
+; Dos S-expresiones: cuatro combinaciones en tres preguntas (las dos
+; mixtas juntas, con or), la última delegada en listas-iguales?.
 ; firma: s-expresion s-expresion -> booleano
 (define (iguales? s1 s2)
   (cond ((and (atomo? s1) (atomo? s2)) (eqv? s1 s2))

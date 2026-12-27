@@ -127,7 +127,7 @@ valen lo mismo.
 
 **La cantidad de llamadas.** Cada llamada baja `n` en uno, y la última es la que tiene `n` en 0: son
 `n + 1` llamadas. El largo de la lista no influye, siempre que alcance; si no alcanza, la llamada
-que encuentra la vacía con `n` en 0 pide su `car` y da un error.
+que recibe la vacía pide su `car`, si `n` llegó a 0, o su `cdr`, si no, y da un error.
 
 ## Ejercicio 3-2-05 — Pertenencia en otros datos {#ejercicio-3-2-05}
 
@@ -483,11 +483,11 @@ de las preguntas importa: primero si es igual, después si es mayor.
 `#f`; una que sigue llega a `fin` y pide su `car`, un error.
 
 **Cuánto cuesta.** Sea $T(n)$ la cantidad de llamadas para una lista de $n$ elementos, en el peor
-caso, cuando el buscado es mayor que todos. Cada llamada hace una comparación y llama con una lista
-de $n - 1$: $T(0) = 1$ y $T(n) = 1 + T(n-1)$, de donde $T(n) = n + 1$, lo mismo que `pertenece?`. Lo
-que se gana está en los casos en que el buscado no está y es menor que muchos elementos: la búsqueda
-se detiene en el primero mayor, sin llegar al final. La sección 3.10 compara las dos contando sus
-pasos.
+caso, cuando el buscado es mayor que todos. Cada llamada compara el primero con el buscado y llama
+con una lista de $n - 1$: $T(0) = 1$ y $T(n) = 1 + T(n-1)$, de donde $T(n) = n + 1$, lo mismo que
+`pertenece?`. Lo que se gana está en los casos en que el buscado no está y es menor que muchos
+elementos: la búsqueda se detiene en el primero mayor, sin llegar al final. La sección 3.10 compara
+las dos contando sus pasos.
 
 ## Ejercicio 3-2-21 — Desde una aparición, k más {#ejercicio-3-2-21}
 
@@ -557,7 +557,7 @@ corto, porque las palabras van en orden.
 ::: solucion 3-2-23
 :::
 
-**Otras soluciones.** Un truco: si se imagina un espacio también delante de la primera palabra, todas
+**Otras soluciones.** Un recurso: si se imagina un espacio también delante de la primera palabra, todas
 pagan lo mismo, y alcanza con dar al auxiliar un carácter más de ancho.
 
 ::: solucion 3-2-23 un-espacio-de-mas

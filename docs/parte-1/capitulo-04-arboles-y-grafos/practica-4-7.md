@@ -35,7 +35,7 @@ digraph {
 ```
 
 Los vecinos de cada nodo están en orden alfabético. Predecir, siguiendo el dibujo, la lista que
-devuelve cada recorrido. Una búsqueda cuyo objetivo no se cumple nunca recorre todo lo que alcanza,
+devuelve cada recorrido. Una búsqueda cuyo objetivo nunca se cumple recorre todo lo que alcanza,
 y lo visita en este mismo orden: así se ve en qué orden explora cada estrategia.
 
 <small>Fuentes: L13-ej11, P3-2d.</small>
@@ -130,7 +130,8 @@ una etapa del proyecto del capítulo 7.
 ::: ejercicio 4-7-09 Un grafo con pesos
 **(2)** En un grafo **con pesos**, cada arista lleva un número. Cada fila es
 `(nodo (vecino . peso) …)`: en `barrios`, el peso son los minutos de viaje de un barrio al otro, y
-no siempre vale lo mismo en los dos sentidos. Escribir:
+no siempre hay arista en los dos sentidos: de `norte` se va a `alto`, y de `alto` no sale ninguna.
+Escribir:
 
 - `nodo?`, si el nodo tiene una fila en el grafo;
 - `vecinos-con-peso`, la lista de pares `(vecino . peso)` de un nodo, o `()` si no tiene fila;
@@ -143,7 +144,7 @@ no siempre vale lo mismo en los dos sentidos. Escribir:
   sección: `(caminos-extendidos '(norte centro) barrios)` es `((puerto norte centro) (alto norte
   centro))`.
 
-La ruta más corta en minutos, que no es la de menos aristas, es del proyecto del capítulo 7.
+La ruta más corta en minutos, que puede no ser la de menos aristas, es del proyecto del capítulo 7.
 
 <small>Fuentes: TEC-EX-25.</small>
 :::
@@ -208,8 +209,8 @@ aprobadas para cursarla. Es un grafo dirigido.
 
 ::: ejercicio 4-7-13 Misioneros y caníbales
 **(3)** Tres misioneros y tres caníbales tienen que cruzar un río en un bote en el que caben una o dos
-personas. En ninguna orilla puede haber misioneros en minoría frente a los caníbales, contando a los
-que acaban de bajar del bote. Un **estado** es `(m c bote)`: cuántos misioneros y cuántos caníbales
+personas. En ninguna orilla puede haber misioneros en minoría frente a los caníbales (una orilla sin
+misioneros no cuenta), contando a los que acaban de bajar del bote. Un **estado** es `(m c bote)`: cuántos misioneros y cuántos caníbales
 hay en la orilla izquierda, y dónde está el bote, `izq` o `der`. El bloque trae el constructor, los
 selectores, el estado inicial, `(3 3 izq)`, y `viajes`, lo que puede llevar el bote en un viaje.
 

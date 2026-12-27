@@ -1,7 +1,8 @@
 ; fuentes: CS2500-S23-Lab2-3
 ;;; propuesto
-; Una jerigonza simple: la primera letra de la palabra pasa al final, y
-; después se agrega "ay". La palabra tiene al menos una letra.
+; Una jerigonza al modo del pig latin inglés: la primera letra de la
+; palabra pasa al final, y después se agrega "ay". La palabra tiene al
+; menos una letra.
 ; (en-jerigonza "gato") vale "atogay".
 (define (en-jerigonza palabra)
   ...)

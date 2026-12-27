@@ -44,7 +44,7 @@
       (cons (car l) (delay (flujo-de-lista (cdr l))))))
 
 ; concatenado-diferido: los elementos de s, y después los del flujo que
-; promete p, que se fuerza recién cuando s se acaba.
+; promete p, que se fuerza solo cuando s se acaba.
 ; firma: (flujo-de a) (promesa-de (flujo-de a)) -> (flujo-de a)
 (define (concatenado-diferido s p)
   (if (null? s)

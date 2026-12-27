@@ -23,7 +23,7 @@ Verificar prueba cada función con términos fijos y con las tres colecciones de
 regla que justifica cada paso, como la sección 6.4:
 $[(g\,z)/x]\;\lambda w.(w\,x)$ se resuelve con las reglas 5, 3, 2 y 1.
 
-Escribir `sustitucion-con-reglas`, que recibe `n`, `x` y `m` y devuelve el par
+Escribir `sustitucion-con-reglas`, que recibe `n`, `x` y `m` y devuelve la lista
 `(resultado regla …)`: el resultado de $[N/x]M$, el mismo que da `sustituido`, y la lista de los
 números de las reglas en el orden en que se aplican.
 

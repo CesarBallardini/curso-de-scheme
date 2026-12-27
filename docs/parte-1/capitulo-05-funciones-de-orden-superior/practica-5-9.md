@@ -319,7 +319,7 @@ casillas distintas, saltos de caballo), no un recorrido en particular.
 [Solución del ejercicio 5-9-13](./soluciones-5-9.md#ejercicio-5-9-13)
 
 ::: ejercicio 5-9-14 Sudoku
-**(2)** Un **sudoku** es una grilla de 9 por 9 dividida en nueve bloques de 3 por 3, que se completa
+**(2)** Un **sudoku** es una grilla (una cuadrícula) de 9 por 9 dividida en nueve bloques de 3 por 3, que se completa
 con números del 1 al 9 de manera que ninguno se repita en una fila, en una columna ni en un bloque.
 El tablero es la lista de sus 81 números, fila por fila, con 0 en las casillas vacías. La posición
 de una casilla en la lista, de 0 a 80, da su fila, `(quotient posicion 9)`, y su columna,
@@ -447,8 +447,8 @@ más chica.
 - **A.** Escribir `particiones-acotadas`, que recibe `n`, `k` y `m`, y devuelve las particiones de
   `n` con **a lo sumo `k` partes**, cada una **no mayor que `m`**. `(particiones-acotadas 6 2 4)` es
   `((4 2) (3 3))`: 6 con una sola parte no puede ser, porque 6 pasa de 4.
-- **B.** Escribir `particiones-sin-consecutivos`, las particiones de `n` en las que no aparecen dos
-  números consecutivos; una misma parte puede repetirse. `(particiones-sin-consecutivos 5)` es
+- **B.** Escribir `particiones-sin-consecutivos`, las particiones de `n` en las que no hay dos
+  partes que difieran en 1; una misma parte puede repetirse. `(particiones-sin-consecutivos 5)` es
   `((5) (4 1) (3 1 1) (1 1 1 1 1))`: `(3 2)`, `(2 2 1)` y `(2 1 1 1)` quedan afuera.
 
 Primero, generar y filtrar; después, si se quiere, controlar las condiciones mientras se generan. Las
@@ -527,7 +527,7 @@ el costo (`formateo-costo`).
   entran en una línea, esa es la mejor, con costo 0. Si no, se prueba poner en la primera línea `k`
   palabras, con `k` de 1 a `cuantas-entran`, seguidas del mejor formateo de las que quedan, y se elige
   el de menor costo con `argumento-minimo`; en un empate, el de menor `k`. Se supone que hay al menos
-  una palabra y que todas entran en una línea.
+  una palabra y que ninguna es más ancha que la línea.
 - **D.** Escribir `parrafo-formateado`, la lista de las líneas, cada una la lista de sus palabras,
   repartidas con `en-lineas`. Sin palabras no hay líneas; si alguna palabra es más ancha que la línea,
   devuelve el símbolo `imposible`.
@@ -558,7 +558,7 @@ pruebas, `n` va de 0 a 5: a lo sumo 32 asignaciones.
 - **D.** Escribir `equivalentes?`, que recibe `n` y dos fórmulas `f` y `g` de `n` variables y dice si
   dan el mismo valor en cada asignación, también con `satisfacible?`.
 
-<small>Fuente: CS3-sp94-f-P8.</small>
+<small>Fuentes: CS3-sp94-f-P8.</small>
 :::
 
 [Solución del ejercicio 5-9-23](./soluciones-5-9.md#ejercicio-5-9-23)
@@ -584,7 +584,7 @@ cifrada (un carácter) a su letra clara. El bloque trae `mapeo-aplanado`, `filtr
 - **C.** Escribir `lecturas`, los mensajes claros, uno por cada tabla de `sustituciones`.
   `(lecturas '("sq" "dqk") diccionario)` es `(("la" "mar") ("la" "pan"))`.
 
-<small>Fuente: FA02-P1-15.</small>
+<small>Fuentes: FA02-P1-15.</small>
 :::
 
 [Solución del ejercicio 5-9-24](./soluciones-5-9.md#ejercicio-5-9-24)
@@ -646,7 +646,7 @@ un pasillo del borde. El bloque trae `filtrar`, el constructor y los selectores 
   laberinto-chico '(1 . 1))` es `((1 . 1) (1 . 2) (1 . 3) (2 . 3) (3 . 3) (3 . 4))`.
 - **D.** Escribir `hay-salida?`, que dice si hay un camino de salida.
 
-<small>Fuente: COMP210-S03-Ex3-4.</small>
+<small>Fuentes: COMP210-S03-Ex3-4.</small>
 :::
 
 [Solución del ejercicio 5-9-26](./soluciones-5-9.md#ejercicio-5-9-26)
@@ -687,7 +687,7 @@ partidas tiene unos cientos de estados.
 [Solución del ejercicio 5-9-27](./soluciones-5-9.md#ejercicio-5-9-27)
 
 ::: ejercicio 5-9-28 Asignar aulas
-**(3)** Un día de clases tiene módulos horarios fijos: `mod1`, `mod2`, … Cada cursada de una materia
+**(3)** Un día de clases tiene módulos horarios fijos: `mod1`, `mod2`, … Cada cursada (el dictado de una materia para un grupo de estudiantes)
 tiene sus inscriptos y su módulo, y cada aula, su capacidad. Una **distribución** da a cada cursada un
 aula con lugar para todos sus inscriptos, sin que dos cursadas del mismo módulo compartan aula; se
 escribe como la lista de los pares `(cursada . aula)`, con sus nombres, en el orden de las cursadas.
@@ -710,7 +710,7 @@ se buscan todas. El bloque trae los registros `crea-cursada` (nombre, inscriptos
 - **C.** Escribir `distribucion-ajustada`, la distribución con menos asientos vacíos (en un empate, la
   primera), con `argumento-minimo`; `#f` si no hay ninguna.
 
-<small>Fuente: FRSF-guia2-ej25.</small>
+<small>Fuentes: FRSF-guia2-ej25.</small>
 :::
 
 [Solución del ejercicio 5-9-28](./soluciones-5-9.md#ejercicio-5-9-28)
@@ -958,7 +958,7 @@ son `(primeros n nodos-disponibles)`, con `nodos-disponibles` = `(a b c d e f g 
 [Solución del ejercicio 5-9-36](./soluciones-5-9.md#ejercicio-5-9-36)
 
 ::: ejercicio 5-9-37 Nonogramas
-**(3)** Un **nonograma** es una grilla que se pinta a partir de pistas. Cada fila y cada columna tiene
+**(3)** Un **nonograma** es una grilla (una cuadrícula) que se pinta a partir de pistas. Cada fila y cada columna tiene
 la suya: la lista de los largos de sus tramos de casillas pintadas, en orden, separados por al menos
 una casilla sin pintar. La grilla es una lista de cadenas, una por fila, con `#\#` en las casillas
 pintadas y `#\.` en las otras: la pista de la fila `"##.#."` es `(2 1)`, y la de `"....."`, `()`.
@@ -984,7 +984,7 @@ con a lo sumo 270 grillas candidatas.
 [Solución del ejercicio 5-9-37](./soluciones-5-9.md#ejercicio-5-9-37)
 
 ::: ejercicio 5-9-38 Crucigrama
-**(3)** Una grilla de crucigrama es una lista de cadenas del mismo largo, una por fila: `.` es una
+**(3)** La grilla (la cuadrícula) de un crucigrama es una lista de cadenas del mismo largo, una por fila: `.` es una
 casilla para una letra y `#`, una casilla negra. Un **lugar** es una tira de dos o más casillas blancas
 seguidas, en una fila o en una columna, y se escribe como la lista de sus casillas `(fila . columna)`.
 Hay que ubicar una lista de palabras, cada una una vez y todas, de modo que llenen todos los lugares y
@@ -1014,7 +1014,7 @@ una grilla (primero los de las filas y después los de las columnas), `intervalo
 
 Las grillas de las pruebas tienen hasta 6 lugares, y las listas, hasta 7 palabras.
 
-<small>Fuente: L99-P99.</small>
+<small>Fuentes: L99-P99.</small>
 :::
 
 [Solución del ejercicio 5-9-38](./soluciones-5-9.md#ejercicio-5-9-38)

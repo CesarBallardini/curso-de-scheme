@@ -40,9 +40,12 @@ La pregunta 3 es la idea del acumulador: para decidir, alcanza con saber qué λ
 
 La sección 6.4 dio la definición de la cátedra: una variable $x$ aparece libre en $x$; aparece libre
 en $\lambda z.M$ si es distinta de $z$ y aparece libre en $M$; y aparece libre en $(P\,Q)$ si aparece
-libre en $P$ o en $Q$. Una aparición de $x$ es ligada si está dentro de un subtérmino $\lambda x.M$.
-El sitio de ligadura, el nombre que sigue a la λ, **no es una aparición**, como en el ejercicio
-6-4-08: en $\lambda x.y$, la $x$ no aparece, ni libre ni ligada.
+libre en $P$ o en $Q$. Una aparición de $x$ es ligada si está dentro del cuerpo $M$ de un subtérmino
+$\lambda x.M$. En este curso el sitio de ligadura, el nombre que sigue a la λ, **no es una
+aparición**, como en el ejercicio 6-4-08: en $\lambda x.y$, la $x$ no aparece, ni libre ni ligada.
+El material de la cátedra, que dice «ocurrencia», sí cuenta ese lugar, como una ocurrencia ligada
+más. Para pasar a su cuenta, a las apariciones ligadas de cada variable se les suma una por cada λ
+que la liga, como explica la sección 6.4; las libres se cuentan igual.
 
 Las mismas definiciones dan los dos **conjuntos** de un término, el de sus variables libres y el de
 las que tienen alguna aparición ligada, con un caso por clase de término:
@@ -53,20 +56,20 @@ las que tienen alguna aparición ligada, con un caso por clase de término:
 | $\lambda x.M$ | las libres de $M$, sin $x$ | las ligadas de $M$, y además $x$ si es libre en $M$ |
 | $(M\,N)$ | las libres de $M$ unidas a las de $N$ | las ligadas de $M$ unidas a las de $N$ |
 
-La fila de la abstracción es la que piensa. Sus apariciones libres de $x$ en $M$ quedan ligadas por
-esta λ, así que $x$ sale de las libres y entra en las ligadas. Las de $M$ que ya estaban ligadas,
-lo siguen estando. Con $\lambda x.\lambda x.x$: el cuerpo de la λ de afuera es $\lambda x.x$, cuyas
-libres son ninguna y cuyas ligadas son $\{x\}$. La de afuera no tiene nada que quitar, y $x$ ya está
-entre las ligadas: la respuesta es $\{x\}$ ligada, ninguna libre.
+La fila de la abstracción es la única que decide algo. Las apariciones libres de $x$ en $M$ quedan
+ligadas por esta λ, así que $x$ sale de las libres y entra en las ligadas. Las de $M$ que ya estaban
+ligadas, lo siguen estando. Con $\lambda x.\lambda x.x$: el cuerpo de la λ de afuera es $\lambda
+x.x$, cuyas libres son ninguna y cuyas ligadas son $\{x\}$. La de afuera no tiene nada que quitar, y
+$x$ ya está entre las ligadas: la respuesta es $\{x\}$ ligada, ninguna libre.
 
 Los conjuntos son los de la sección 3.8: listas sin repetidos, donde el orden no importa. La tabla
 pasa a Scheme con sus funciones, que los bloques de esta etapa traen hechas: `sin-todos`, del
 ejercicio 3-8-01, quita el parámetro; `union`, del ejemplo 3-8-interseccion, junta las dos partes de
-una aplicación; y `agregado` pone el parámetro entre las ligadas solo si no estaba. Cada fila es una
-cláusula de un `cond`, que pregunta la clase con la interfaz de los términos del ejercicio 6-4-06
-(`variable?`, `abstraccion?`) y saca las partes con sus selectores (`parametro-de`, `cuerpo-de`,
-`operador-de`, `operando-de`). Es la misma forma que `termino?`, de ese ejercicio: un caso por clase,
-y una llamada recursiva por cada parte que es un término.
+una aplicación; y `agregado`, de la misma sección, pone el parámetro entre las ligadas solo si no
+estaba. Cada fila es una cláusula de un `cond`, que pregunta la clase con la interfaz de los
+términos del ejercicio 6-4-06 (`variable?`, `abstraccion?`) y saca las partes con sus selectores
+(`parametro-de`, `cuerpo-de`, `operador-de`, `operando-de`). Es la misma forma que `termino?`, de
+ese ejercicio: un caso por clase, y una llamada recursiva por cada parte que es un término.
 
 En el término de la actividad, la $y$ es libre en el operando, $\lambda w.(w\,y)$, y ligada en el
 operador, dentro de $\lambda y$: está en los dos conjuntos, como la $x$ de los términos del
@@ -176,8 +179,8 @@ digraph {
 
 En `(λ x (λ x x))`, `apariciones` da `((x (x x)))`: la primera `x` de la lista es la de la λ de
 adentro, y la flecha va a ella. Los índices de De Bruijn del ejercicio 6-4-20, que vuelven en la
-sección 9.7, cuentan justamente cuántas λ hay entre una aparición y la suya: la posición de su nombre en esta
-lista, contando desde cero.
+sección 9.7, cuentan cuántas λ hay entre una aparición y la suya: la posición del primer lugar de
+esta lista donde está su nombre, contando desde cero.
 
 Para probar una variante: cambiar `no-declaradas-entre` para que junte las apariciones declaradas en
 lugar de las otras; aplicar `no-declaradas` a los términos de la tabla del ejercicio 6-4-02 y

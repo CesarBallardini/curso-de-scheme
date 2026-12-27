@@ -27,9 +27,9 @@ los demás, 20 − 5 − 3. Las anidadas se evalúan de adentro hacia afuera:
 
 ```text
 (* (+ 1 2) 4)                         (- (* 4 (+ 2 3)) (/ 12 (- 5 2)))
-⇒ (* 3 4)                             ⇒ (- (* 4 5) (/ 12 3))
-⇒ 12                                  ⇒ (- 20 4)
-                                      ⇒ 16
+= (* 3 4)                             = (- (* 4 5) (/ 12 3))
+= 12                                  = (- 20 4)
+                                      = 16
 ```
 
 `(/ 12 3)` vale `4`, un entero exacto, y no `4.0`: la división de dos enteros es exacta. La última
@@ -37,9 +37,9 @@ expresión tiene tres operandos, y cada uno se reduce por separado:
 
 ```text
 (* (+ 1 2 3) (- 10 (* 2 3)) (+ (- 4 3) 1))
-⇒ (* 6 (- 10 6) (+ 1 1))
-⇒ (* 6 4 2)
-⇒ 48
+= (* 6 (- 10 6) (+ 1 1))
+= (* 6 4 2)
+= 48
 ```
 
 **La sangría.** La tabla escribe la expresión 20 en tres líneas. El intérprete no mira los
@@ -222,10 +222,10 @@ están en la lista: son nombres de procedimientos.
 
   ```text
   (cuadrado (cuadrado 3))
-  ⇒ (cuadrado (* 3 3))
-  ⇒ (cuadrado 9)
-  ⇒ (* 9 9)
-  ⇒ 81
+  = (cuadrado (* 3 3))
+  = (cuadrado 9)
+  = (* 9 9)
+  = 81
   ```
 
 - **Una aplicación citada.** `'(cuadrado 7)` no es una aplicación sino una lista de dos elementos:
@@ -280,18 +280,18 @@ fracción exacta, y no `0.6666666666666666`.
 
   ```text
   (* 3 (+ 1 (/ 6 3)) (/ 4 3))
-  ⇒ (* 3 (+ 1 2) 4/3)
-  ⇒ (* 3 3 4/3)
-  ⇒ 12
+  = (* 3 (+ 1 2) 4/3)
+  = (* 3 3 4/3)
+  = 12
   ```
 
   En la segunda, `(/ 4 3)` es el tercer operando de la suma, y `*` tiene dos:
 
   ```text
   (* 3 (+ 1 (/ 6 3) (/ 4 3)))
-  ⇒ (* 3 (+ 1 2 4/3))
-  ⇒ (* 3 13/3)
-  ⇒ 13
+  = (* 3 (+ 1 2 4/3))
+  = (* 3 13/3)
+  = 13
   ```
 
   Escritas en una sola línea, las dos expresiones se confunden; con la sangría del enunciado, cada

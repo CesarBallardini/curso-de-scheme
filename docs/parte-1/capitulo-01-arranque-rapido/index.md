@@ -136,7 +136,7 @@ están en una página aparte por sección; conviene leerlas después de intentar
   - [1-7-02](./soluciones-1-7.md#ejercicio-1-7-02) Un let que intercambia + y -
   - [1-7-03](./soluciones-1-7.md#ejercicio-1-7-03) Nombrar las subexpresiones repetidas
 - **1.8 Primera recursión** ([práctica](./practica-1-8.md), [soluciones](./soluciones-1-8.md)):
-  - [1-8-01](./soluciones-1-8.md#ejercicio-1-8-01) Los dos últimos pares
+  - [1-8-01](./soluciones-1-8.md#ejercicio-1-8-01) Los dos últimos elementos
   - [1-8-02](./soluciones-1-8.md#ejercicio-1-8-02) El largo de una lista
   - [1-8-03](./soluciones-1-8.md#ejercicio-1-8-03) Fibonacci
   - [1-8-04](./soluciones-1-8.md#ejercicio-1-8-04) La traza de factorial

@@ -12,7 +12,7 @@
 
 ; largo: la cantidad de elementos. Caso vacío: 0. Caso cons: uno más que
 ; el largo del resto.
-; firma: (lista-de a) -> numero
+; firma: (lista-de a) -> natural
 (define (largo l)
   (cond ((null? l) 0)
         (else (+ 1 (largo (cdr l))))))

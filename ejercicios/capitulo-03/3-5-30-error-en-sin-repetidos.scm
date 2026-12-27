@@ -35,7 +35,7 @@
         (else (cons (car l) (con-error (cdr l))))))
 ;;; predecir
 (con-error '(a b c))                           ; ⇒ (a b c)
-; Sin repetidos, la tercera cláusula no se usa: anda bien.
+; Sin repetidos, la tercera cláusula no se usa: funciona bien.
 (con-error '(a a b c c))                       ; ⇒ (a b c)
 ; Con tramos de dos, también: guarda uno y saltea los dos.
 (con-error '(a a a b))                         ; ⇒ (a a b)

@@ -418,7 +418,7 @@
   (caddr l))
 
 ; Cada medida es un aporte por vehículo, con una cláusula de case por
-; variante, y una suma sobre el tren. Las seis sumas son iguales salvo
+; variante, y una suma sobre el tren. Las siete sumas son iguales salvo
 ; por el aporte: el capítulo 5 las escribe una sola vez.
 ; firma: vehiculo -> natural
 (define (pisos-de-mas v)

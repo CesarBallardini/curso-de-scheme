@@ -177,13 +177,13 @@
 (define (del-socio numero)
   (lambda (p) (= (prestamo-numero p) numero)))
 
-; El primer pedido de Ana Lucero, el socio 1: el filtro salta los cinco
+; El primer pedido de Ana Lucero, la socia 1: el filtro salta los cinco
 ; pedidos de otros socios y se detiene en el sexto.
 (cabeza (filtrar-flujo (del-socio 1) pedidos))   ; ⇒ (104 1 66 #f)
 (primeros 3 (filtrar-flujo (del-socio 1) pedidos))
 ; ⇒ ((104 1 66 #f) (102 1 69 #f) (104 1 70 #f))
 
-; El primer pedido del libro 101, el que más salió en la base: tarda
-; veintidós días.
+; El primer pedido del libro 101, uno de los que más salieron en la
+; base: tarda veintidós días.
 (cabeza (filtrar-flujo (lambda (p) (= (prestamo-codigo p) 101)) pedidos))
                                     ; ⇒ (101 4 82 #f)

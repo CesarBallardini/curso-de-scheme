@@ -474,13 +474,13 @@
 (define (crea-operacion op t1 t2)
   (list op t1 t2))
 ;;; escribir
-; ? El árbol de succ 2.
+; ? El árbol del sucesor de 2.
 (crea-sucesor 2)
 ; El sucesor de la cifra 2: (s 2). Todavía no está en forma normal, porque la cifra 2 se reescribe como (s 1).
-; ? El árbol de 1 + (succ 0).
+; ? El árbol de 1 + (sucesor de 0).
 (crea-operacion '+ 1 (crea-sucesor 0))
 ; Una suma con la cifra 1 a la izquierda y el sucesor de 0 a la derecha: (+ 1 (s 0)).
-; ? El árbol de [succ (1 + 1)] × 4.
+; ? El árbol de [sucesor de (1 + 1)] × 4.
 (crea-operacion '* (crea-sucesor (crea-operacion '+ 1 1)) 4)
 ; El producto tiene a la izquierda el sucesor de una suma: (* (s (+ 1 1)) 4).
 ; ? El árbol de 3 × 2.

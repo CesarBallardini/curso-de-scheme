@@ -369,6 +369,6 @@
 "ganadora"                                     ; ⇒ cambia
 ; Es la única que decide quién gana: con una cantidad impar de jugadas, ahora gana la segunda.
 "una-del-primero"                              ; ⇒ no cambia
-; Sigue siendo una jugada válida. Si es una buena jugada con la regla nueva es otra pregunta: el programa anda igual.
+; Sigue siendo una jugada válida. Si es una buena jugada con la regla nueva es otra pregunta: el programa funciona igual.
 "crea-jugada"                                  ; ⇒ no cambia
 ; La interfaz de los datos no tiene nada que ver con las reglas del juego.

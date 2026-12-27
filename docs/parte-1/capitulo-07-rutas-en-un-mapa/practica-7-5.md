@@ -37,7 +37,7 @@ Escribir el valor como lo escribe el intérprete.
 ## Dificultad (2)
 
 ::: ejercicio 7-5-03 La ruta más rápida
-**(2)** La ruta más corta no tiene por qué ser la más rápida: un camino de tierra se anda más
+**(2)** La ruta más corta no tiene por qué ser la más rápida: por tierra se avanza más
 despacio. Con las velocidades del ejercicio 7-2-03, 90 km/h en asfalto y 30 en tierra, la ruta de
 418 km de `arad` a `bucharest` lleva unas 6 h 52 min, y la de 450 km por `fagaras`, 6 h 40 min.
 La búsqueda de costo uniforme sirve para cualquier costo que no sea negativo: solo cambia qué se

@@ -81,7 +81,7 @@ representación prefija. Pasar a la representación infija cambiando **solo** `c
 la potencia con `expt`. `valor` no se toca. Por ejemplo, `(crea-operacion '^ 2 (crea-operacion '+ 1
 2))` tiene que dar `(2 ^ (1 + 2))`, y su valor, 8. **Verificar** prueba primero la representación
 infija, y después vuelve a poner la prefija y repite las pruebas que arman las expresiones con
-`crea-operacion`: las dos representaciones tienen que andar con el mismo `valor`.
+`crea-operacion`: las dos representaciones tienen que funcionar con el mismo `valor`.
 :::
 
 [Solución del ejercicio 4-6-04](./soluciones-4-6.md#ejercicio-4-6-04)
@@ -116,7 +116,7 @@ expresiones:
   Escribir `prefija-completa?`, que dice si una secuencia, como `(+ 1 * 2 3)`, es exactamente una
   expresión prefija completa. Para eso, escribir antes `prefijas-seguidas?`, que recibe la secuencia
   y un natural $n$, y dice si la secuencia es exactamente $n$ expresiones prefijas, una detrás de otra.
-  La idea es contar: $n$ es la cantidad de expresiones que faltan leer. Sin armar el árbol.
+  La idea es contar: $n$ es la cantidad de expresiones que falta leer. El árbol no se arma.
 
 <small>Fuentes: TLS-numbered?, L9-ej10, ML-5.29.</small>
 :::
@@ -296,10 +296,10 @@ término  =  cifra
 cifra    =  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |  9
 ```
 
-**Por qué árboles y no cadenas.** Una regla como «`(s m) + n` se reescribe como `s (m + n)`» se
+**Por qué árboles y no cadenas.** Una regla como «`(s m) * n` se reescribe como `n + (m * n)`» se
 podría aplicar al texto, buscando el patrón en la cadena de caracteres. Pero en el texto
-`((s 1) + 1) * 4` hay más de una manera de repartir los caracteres entre `m` y `n`, y algunas toman
-un pedazo que no es un término, como `1) + 1`: el resultado tiene los paréntesis desparejos. En un
+`((s 1) + 1) * 4` el patrón coincide si `m` es `1) + 1` y `n` es `4`, y `1) + 1` no es un término:
+el resultado, `(4 + (1) + 1 * 4)`, ya no es una expresión. En un
 árbol, cada variable de una regla es un subárbol entero, y ese error no se puede cometer.
 
 Parte A. Escribir cada expresión como término; `crea-sucesor` y `crea-operacion` ya están
@@ -375,7 +375,7 @@ otro árbol.
 [Solución del ejercicio 4-6-12](./soluciones-4-6.md#ejercicio-4-6-12)
 
 ::: ejercicio 4-6-13 Capicúas de paridad alternada
-**(3)** Una secuencia de cifras **alterna** si cada cifra tiene la otra paridad que la anterior, como
+**(3)** Una secuencia de cifras **alterna** si cada cifra tiene paridad distinta de la anterior, como
 `1 2 1 4` o `8 3 6`, y es **capicúa** si se lee igual en los dos sentidos, como `4 7 0 7 4`. Se
 consideran solo las secuencias de una o más cifras: la secuencia vacía no cuenta, y una cifra sola
 alterna y es capicúa.
@@ -396,7 +396,7 @@ alterna y es capicúa.
 ::: ejercicio 4-6-14 El tipo de cada parámetro
 **(3)** Un programa de Scheme, citado, es un dato: `'(define (f a b) (+ a (car b)))` es una lista de
 tres elementos. Escribir `tipos-de-parametros`, que recibe una definición citada,
-`(define (nombre parámetro …) cuerpo)`, y adivina el tipo de cada parámetro por cómo se usa en el
+`(define (nombre parámetro …) cuerpo)`, e infiere el tipo de cada parámetro por cómo se usa en el
 cuerpo:
 
 - `procedimiento`, si aparece en posición de operador, como `f` en `(f x)`;

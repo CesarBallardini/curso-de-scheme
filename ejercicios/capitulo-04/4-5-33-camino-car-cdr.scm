@@ -16,11 +16,11 @@
 (define (atomo? x)
   (not (pair? x)))
 
-; firma: numero (lista-de s-expresion) simbolo -> (o s-expresion #f)
+; firma: numero (lista-de s-expresion) simbolo -> s-expresion o #f
 (define (expresion-de-acceso n l nombre)
   ...)
 
-; firma: atomo (lista-de s-expresion) -> (o (lista-de simbolo) #f)
+; firma: atomo (lista-de s-expresion) -> (lista-de simbolo) o #f
 (define (letras-de-acceso x l)
   (cond ((null? l) #f)
         ((equal? x (car l)) (list 'a))
@@ -38,7 +38,7 @@
 ; atómico de l, se llega a él con car; si no, se busca en la sublista,
 ; con car, y después en el resto, con cdr. or devuelve la primera
 ; respuesta que no es #f.
-; firma: numero (lista-de s-expresion) s-expresion -> (o s-expresion #f)
+; firma: numero (lista-de s-expresion) s-expresion -> s-expresion o #f
 (define (acceso-en n l expresion)
   (cond ((null? l) #f)
         ((atomo? (car l))
@@ -49,13 +49,13 @@
                   (acceso-en n (cdr l) (list 'cdr expresion))))))
 
 ; Al principio, la expresión que vale l es el nombre solo.
-; firma: numero (lista-de s-expresion) simbolo -> (o s-expresion #f)
+; firma: numero (lista-de s-expresion) simbolo -> s-expresion o #f
 (define (expresion-de-acceso n l nombre)
   (acceso-en n l nombre))
 
 ; Dos cambios: un átomo no se puede recorrer (antes solo se miraba la
 ; lista vacía), y la d del cdr se aplica primero, así que va al final.
-; firma: atomo (lista-de s-expresion) -> (o (lista-de simbolo) #f)
+; firma: atomo (lista-de s-expresion) -> (lista-de simbolo) o #f
 (define (letras-de-acceso x l)
   (cond ((atomo? l) #f)
         ((equal? x (car l)) (list 'a))
@@ -71,7 +71,7 @@
 
 ; Dos preguntas, sobre el dato entero, como en la fuente: un par se
 ; recorre por el car y por el cdr; cualquier otra cosa se compara con n.
-; firma: numero s-expresion s-expresion -> (o s-expresion #f)
+; firma: numero s-expresion s-expresion -> s-expresion o #f
 (define (acceso-en n s expresion)
   (cond ((pair? s)
          (or (acceso-en n (car s) (list 'car expresion))
@@ -79,11 +79,11 @@
         ((equal? n s) expresion)
         (else #f)))
 
-; firma: numero (lista-de s-expresion) simbolo -> (o s-expresion #f)
+; firma: numero (lista-de s-expresion) simbolo -> s-expresion o #f
 (define (expresion-de-acceso n l nombre)
   (acceso-en n l nombre))
 
-; firma: atomo (lista-de s-expresion) -> (o (lista-de simbolo) #f)
+; firma: atomo (lista-de s-expresion) -> (lista-de simbolo) o #f
 (define (letras-de-acceso x l)
   (cond ((atomo? l) #f)
         ((equal? x (car l)) (list 'a))
@@ -97,7 +97,7 @@
 (define (atomo? x)
   (not (pair? x)))
 
-; firma: numero (lista-de s-expresion) s-expresion -> (o s-expresion #f)
+; firma: numero (lista-de s-expresion) s-expresion -> s-expresion o #f
 (define (acceso-en n l expresion)
   (cond ((null? l) #f)
         ((atomo? (car l))
@@ -107,7 +107,7 @@
         (else (or (acceso-en n (car l) (list 'car expresion))
                   (acceso-en n (cdr l) (list 'cdr expresion))))))
 
-; firma: numero (lista-de s-expresion) simbolo -> (o s-expresion #f)
+; firma: numero (lista-de s-expresion) simbolo -> s-expresion o #f
 (define (expresion-de-acceso n l nombre)
   (acceso-en n l nombre))
 
@@ -122,7 +122,7 @@
 
 ; Una sola búsqueda: la expresión, y de ella las letras. El nombre l es
 ; cualquiera: no aparece en las letras.
-; firma: atomo (lista-de s-expresion) -> (o (lista-de simbolo) #f)
+; firma: atomo (lista-de s-expresion) -> (lista-de simbolo) o #f
 (define (letras-de-acceso x l)
   (let ((expresion (acceso-en x l 'l)))
     (if expresion
@@ -176,9 +176,9 @@
         (else #f)))
 ;;; predecir
 (con-errores 'x '(x))                  ; ⇒ (a)
-; x es el primero: car. Anda bien.
+; x es el primero: car. Funciona bien.
 (con-errores 'x '((x)))                ; ⇒ (a a)
-; x es el primero del primero: caar. También anda.
+; x es el primero del primero: caar. También funciona.
 (con-errores 'x '(y))                  ; ⇒ error
 ; y no es x, y la tercera pregunta busca x adentro de y: (con-errores 'x 'y) no es la lista vacía, y (car 'y) da un error. Debería dar #f.
 (con-errores 'x '(y x))                ; ⇒ error

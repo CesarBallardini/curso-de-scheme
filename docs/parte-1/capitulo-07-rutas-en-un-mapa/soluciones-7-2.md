@@ -39,7 +39,7 @@ misma razón, y Verificar no lo prueba. La lista vacía no es un recorrido: no t
 son tramos»: `todos?`, de la sección 5.4, sobre `(pares-consecutivos recorrido)`. El predicado
 recibe un par y pregunta si hay tramo entre sus dos ciudades. `tramo-entre` da el tramo o `#f`, y
 `unidas?` lo convierte en `#t` o `#f`. Pasar directamente la `lambda` con `tramo-entre` también
-anda, porque en Scheme todo lo que no es `#f` cuenta como verdadero; `unidas?` hace que el predicado
+funciona, porque en Scheme todo lo que no es `#f` cuenta como verdadero; `unidas?` hace que el predicado
 sea un predicado.
 
 **Una versión intermedia que falla.** Mirar solo el primer par:

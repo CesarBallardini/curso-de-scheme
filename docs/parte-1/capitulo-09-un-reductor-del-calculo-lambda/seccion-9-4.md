@@ -9,18 +9,21 @@ next:
 
 # 9.4 Redex y un paso en cada orden
 
-Bruce MacLennan describe en el capítulo 11 de su libro un reductor mecánico del cálculo lambda, que
-hace lo mismo que se hace a mano: **buscar** un redex, **reducirlo** con la sustitución, y
-**repetir** hasta que no quede ninguno. La etapa 9.3 escribió la sustitución. Esta escribe las otras
+Bruce MacLennan, en la sección 11.2 de su libro, describe lo que tendría que hacer un programa que
+redujera como se reduce a mano: **buscar** un redex, **reducirlo** con la sustitución, renombrando
+cuando dos nombres chocan, y **repetir** hasta que no quede ninguno. MacLennan lo descarta por
+costoso y escribe en su lugar un reductor que guarda las ligaduras en un contexto y no sustituye.
+Este proyecto escribe el que él deja de lado, porque es el que sigue una por una las reglas de la
+cátedra. La etapa 9.3 escribió la sustitución. Esta escribe las otras
 dos piezas de un paso: encontrar los redex de un término, y reducir el que elige una estrategia,
 en orden normal o en orden aplicativo. La repetición, con un tope que asegura que el programa
 termina, es de la etapa 9.5.
 
-La sección 6.5 contó redex y eligió el de cada estrategia a mano. Es el Ej. 2a de los parciales,
-marcar los redex, y cada paso del 2c, la reducción con la estrategia indicada. Por
-programa, las dos preguntas son recorridos de un término como los de la etapa 9.2: un caso por clase
-de término. Los dos órdenes difieren solamente en **dónde** buscan el redex; lo que hacen con él es
-igual.
+La sección 6.5 contó redex y eligió el de cada estrategia a mano. Es el inciso a del ejercicio 2 de
+los parciales, marcar los redex, y cada paso del inciso c, la reducción con la estrategia indicada.
+Por programa, las dos preguntas son recorridos de un término como los de la etapa 9.2: un caso por
+clase de término. Los dos órdenes difieren solamente en **dónde** buscan el redex; lo que hacen con
+él es igual.
 
 ::: actividad Antes de empezar
 Con lápiz y papel, sobre el término $\lambda z.(\lambda x.(x\,x)\;\;(\lambda y.y\;z))$:
@@ -42,10 +45,11 @@ del ejercicio 6-4-06, la definición se escribe casi como se dice: `redex?` preg
 una aplicación y si su operador es una abstracción. No mira el operando, que puede ser cualquier
 término, ni lo que hay adentro del cuerpo.
 
-Tres términos que no son redex muestran los límites de la definición. $(f\;\lambda y.y)$ aplica una
-variable, que no se puede aplicar. $((\lambda x.x\;\;y)\;z)$ tiene como operador un redex, pero un
-redex no es una abstracción: el término entero no es un redex, aunque tiene uno adentro. Y
-$\lambda x.(\lambda y.y\;x)$ es una abstracción, con un redex en el cuerpo: tampoco es un redex.
+Tres términos que no son redex muestran los límites de la definición. $(f\;\lambda y.y)$ es una
+aplicación cuyo operador es una variable, y la regla β pide una abstracción. $((\lambda
+x.x\;\;y)\;z)$ tiene como operador un redex, pero un redex no es una abstracción: el término entero
+no es un redex, aunque tiene uno adentro. Y $\lambda x.(\lambda y.y\;x)$ es una abstracción, con un
+redex en el cuerpo: tampoco es un redex.
 
 ## La lista de los redex
 
@@ -105,8 +109,8 @@ una sola llamada, que el ejemplo llama `reducido`. El ejemplo sigue después, a 
 cada orden sobre el término de la actividad.
 
 ::: ejemplo 9-4-buscar-y-reducir Buscar el redex y reducirlo
-<small>Fuente: ML-11-ej1, el reductor mecánico del capítulo 11 de MacLennan, en la notación de la
-cátedra.</small>
+<small>Fuente: ML-11-ej1, la reducción mecánica que describe la sección 11.2 de MacLennan, en la
+notación de la cátedra.</small>
 :::
 
 - **`redex?`.** Las cuatro primeras formas son los casos de arriba: un redex, una variable aplicada,
@@ -216,7 +220,7 @@ cada término de las tres colecciones del capítulo, y compara la lista de `rede
 enunciado.
 
 <small>Fuente: FRSF-guia1-ej4, el ejercicio 4 de la Guía 1 de la cátedra, que pregunta si un término
-está en forma normal; marcar los redex es el Ej. 2a de sus parciales.</small>
+está en forma normal; marcar los redex es el inciso a del ejercicio 2 de sus parciales.</small>
 :::
 
 [Solución del ejercicio 9-4-01](./soluciones-9-4.md#ejercicio-9-4-01)

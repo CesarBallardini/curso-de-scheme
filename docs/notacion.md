@@ -14,6 +14,15 @@ El valor de una expresión se escribe con una flecha doble: `E ⇒ v` se lee «l
 (list 1 2 3)     ; ⇒ (1 2 3)
 ```
 
+En una evaluación escrita paso a paso, el signo `=` entre dos líneas dice que las dos expresiones
+valen lo mismo; `⇒` queda para el valor que escribe el intérprete (secciones 1.1 y 2.6).
+
+```text
+(* 2 (+ 5 6))
+= (* 2 11)
+= 22
+```
+
 ## Cajas y punteros
 
 Un par se dibuja como una caja partida en dos mitades: la izquierda guarda el `car` y la derecha el
@@ -107,7 +116,7 @@ Los tipos se escriben en castellano, en singular y sin tildes:
 | `booleano` | `#t` y `#f` |
 | `cadena`, `caracter`, `simbolo` | las cadenas, los caracteres y los símbolos |
 | `valor` | cualquier valor de Scheme (sección 3.1) |
-| `atomo` | lo que no es un par: números, booleanos, caracteres, cadenas, símbolos y la lista vacía (sección 1.6) |
+| `atomo` | lo que no es un par: números, booleanos, caracteres, cadenas, símbolos y la lista vacía (ejercicio 1-6-14, que define `atomo?`, y sección 1.8) |
 | `(lista-de t)` | las listas cuyos elementos son de tipo `t` |
 | `(lista-no-vacia-de t)` | las listas de `t` con al menos un elemento (sección 3.4) |
 | `(lista t u …)` | las listas de largo fijo con un `t` primero, un `u` después, y así: `(lista simbolo natural entero)` es una lista de tres elementos, un símbolo, un natural y un entero, como las filas de la tabla de posiciones del ejercicio 8-5-02 |

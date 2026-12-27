@@ -20,9 +20,9 @@ función, la raíz cuadrada definida por lo que es y no por cómo se calcula, un
 con asignaciones y sin ellas, y un `if` que vale algo.
 
 ::: actividad
-En una planilla de cálculo, la celda A1 tiene el precio de un producto, 2000; la celda B1, la
+En una hoja de cálculo, la celda A1 tiene el precio de un producto, 2000; la celda B1, la
 cantidad, 3; y la celda C1, la fórmula `=A1*B1`. ¿Qué muestra C1? Si se cambia A1 por 2500, ¿qué
-pasa con C1, y qué hubo que hacer para que pase? ¿Hay en la planilla alguna instrucción que diga
+pasa con C1, y qué hubo que hacer para que pase? ¿Hay en la hoja alguna instrucción que diga
 «ahora calcular C1»? Si D1 tiene `=C1*1.21`, ¿en qué orden se calculan C1 y D1, y quién decide ese
 orden?
 :::
@@ -123,7 +123,7 @@ DP-Q7.1-1, MIC-ej-orden-de-ejecucion.</small>
 
 Dos detalles del ejemplo merecen una pausa. El primero es el **orden**: nada en el programa dice
 «primero acotar, después convertir». `temperatura` se aplica después de `lectura-acotada` solo
-porque necesita su valor; el orden de los pasos lo deciden los datos, como en la planilla de la
+porque necesita su valor; el orden de los pasos lo deciden los datos, como en la hoja de cálculo de la
 actividad. En una secuencia de asignaciones, en cambio, el orden lo fija quien la escribe, y
 cambiarlo cambia el resultado. El segundo es el **dominio y la imagen**: el programa acepta
 cualquier entero, incluso uno fuera del rango del sensor, y su resultado es siempre uno de tres
@@ -199,7 +199,7 @@ la sucesión de valores de `y` es la sucesión de llamadas. Y su `suficiente?` e
 propiedad, el **qué**, aparece dentro del método, el **cómo**, como la condición para detenerse.
 
 La distinción entre qué es una cosa y cómo se calcula recorre todo el curso. Un programa funcional
-se parece más a una definición que una lista de órdenes, pero un programa tiene que calcular, y
+se parece más a una definición que a una lista de órdenes, pero un programa tiene que calcular, y
 para eso siempre hace falta un método. Lo que cambia es la manera de escribirlo: como una expresión
 cuyo valor se puede razonar, y no como una secuencia de cambios.
 
@@ -277,8 +277,8 @@ DP-ej-factorial-con-efectos, MIC-ej-nombres-y-valores.</small>
 
 ### Programar sin asignación, como programar sin `goto`
 
-En los años setenta, la **programación estructurada** propuso escribir programas sin `goto`, la
-sentencia que salta a cualquier línea del programa. El `goto` no desapareció de las máquinas:
+Desde fines de los años sesenta, la **programación estructurada** propuso escribir programas sin
+`goto`, la sentencia que salta a cualquier línea del programa. El `goto` no desapareció de las máquinas:
 quedó escondido dentro de formas de más alto nivel, como `if`, `while` y las llamadas a
 procedimientos, que el programador usa en su lugar. Lo que se ganó fue poder entender un programa
 por partes, sin seguir cada salto. La programación funcional hace lo mismo con la asignación: la

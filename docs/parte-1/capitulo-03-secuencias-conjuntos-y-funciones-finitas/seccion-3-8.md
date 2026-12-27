@@ -43,7 +43,7 @@ repeticiones cuentan. Hay cuatro combinaciones posibles, y cada una tiene su uso
 
 | | Con repeticiones | Sin repeticiones |
 |---|---|---|
-| **Con orden** | una lista: la fila de un banco | un orden sin empates: el podio de una carrera |
+| **Con orden** | una lista: las tiradas de un dado, en el orden en que salieron | un orden sin empates: el podio de una carrera |
 | **Sin orden** | una bolsa: el carrito del supermercado, con tres manzanas | un conjunto: los alumnos de un taller |
 
 Por eso, dos conjuntos son iguales cuando tienen los mismos elementos: es la **extensionalidad**.
@@ -83,12 +83,12 @@ en esta sección, una lista sin repetidos, salvo que se diga otra cosa.
 
 La segunda representación pide algo que la lista sola no garantiza: que no tenga repetidos.
 `conjunto?` lo pregunta. Antes de leer el código, conviene predecir qué responde con
-`(manzana 3 pera 4 9 manzana 3 4)` y con `(3 pera 4 9 manzana)`.
+`(tiza 2 lapiz 7 5 tiza 2 7)` y con `(2 lapiz 7 5 tiza)`.
 
 - **Los casos.** La vacía no tiene repetidos. Una lista con primero es un conjunto si ese primero
   **no vuelve a aparecer** en el resto, y si el resto, a su vez, es un conjunto.
-- **La traza.** Con `(manzana 3 pera 4 9 manzana 3 4)`, la primera pregunta ya encuentra otra
-  `manzana` en el resto, y la respuesta es `#f` sin mirar más. Con `(3 pera 4 9 manzana)`, ningún
+- **La traza.** Con `(tiza 2 lapiz 7 5 tiza 2 7)`, la primera pregunta ya encuentra otra
+  `tiza` en el resto, y la respuesta es `#f` sin mirar más. Con `(2 lapiz 7 5 tiza)`, ningún
   elemento vuelve a aparecer, y la recursión llega a la vacía: `#t`.
 - **La simplificación.** `conjunto-con-and?` dice lo mismo en una sola fórmula, como
   `pertenece-con-or?` en la sección 3.2: la vacía, **o** un primero que no reaparece **y** un resto
@@ -107,8 +107,8 @@ siguiendo cómo se construyó.
 
 Con la unión, `{1, 2, 3}` también es la unión de `{1, 2}` y `{3}`, o de `{1, 3}` y `{2, 3}`: hay
 muchísimas maneras, y una función que recorre la construcción no sabe cuál le tocó. Con `agregado`
-el problema es más chico, porque solo cambian el orden y las repeticiones. Una lista corta por lo
-sano: el `car` y el `cdr` eligen una sola manera de desarmar el conjunto, y cada función de esta
+el problema es más chico, porque solo cambian el orden y las repeticiones. Una lista elimina la
+ambigüedad: el `car` y el `cdr` eligen una sola manera de desarmar el conjunto, y cada función de esta
 sección recurre sobre ella. El precio es el que se vio: la misma lista no sale de dos órdenes
 distintos.
 

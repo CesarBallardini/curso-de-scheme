@@ -7,8 +7,8 @@
 ; extendida: la tabla con la asociación de clave y valor adelante.
 ; Escribir las dos usando solo el constructor y los selectores para tocar
 ; una asociación: ni car ni cdr sobre ella (sobre la tabla, que es una
-; lista, sí). Verificar las prueba con esta representación y con otra,
-; en la que cada asociación es una lista (clave valor).
+; lista, sí). El botón Verificar las prueba con esta representación y
+; con otra, en la que cada asociación es una lista (clave valor).
 ; (valor-de 'azucar precios 0) ; ⇒ 1200
 ; (valor-de 'te precios 0) ; ⇒ 0
 

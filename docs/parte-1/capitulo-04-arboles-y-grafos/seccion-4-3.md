@@ -9,12 +9,13 @@ next:
 
 # 4.3 Árboles binarios de búsqueda
 
-La sección 3.10 contó cuántas comparaciones hace buscar en una lista: aunque la lista esté
-ordenada, se recorre desde el principio, y un valor que no está cuesta tantas comparaciones como
-elementos hay antes de su lugar. Una persona que busca una palabra en un diccionario de papel no
-hace eso: abre por la mitad, mira una palabra, y descarta de un golpe la mitad del libro que no
-puede contenerla. Una lista no se puede abrir por la mitad; un árbol, en cierto modo, ya viene
-abierto: la raíz es la palabra del medio, y cada subárbol, una de las dos mitades.
+Buscar un valor en una lista lo compara con sus elementos uno por uno (la sección 3.10, optativa,
+cuenta esas comparaciones): aunque la lista esté ordenada, se recorre desde el principio, y un
+valor que no está cuesta tantas comparaciones como elementos hay antes de su lugar. Una persona que
+busca una palabra en un diccionario de papel no hace eso: abre por la mitad, mira una palabra, y
+descarta de un golpe la mitad del libro que no puede contenerla. Una lista no se puede abrir por la
+mitad; un árbol, en cierto modo, ya viene abierto: si está bien repartido, la raíz es la palabra
+del medio, y cada subárbol, una de las dos mitades.
 
 Esta sección ordena los valores de un árbol binario para que buscar baje por un solo subárbol. Con
 la misma idea se inserta un valor, devolviendo un árbol nuevo que comparte con el viejo casi todos
@@ -62,7 +63,9 @@ su padre no alcanza: el 4 tiene que ser menor que el 6, que es su padre, pero ta
 
 Para saber si un valor está, se lo compara con la raíz. Si es la raíz, está. Si es menor, solo
 puede estar en el izquierdo, porque todo el derecho es mayor que la raíz; si es mayor, solo en el
-derecho. En cualquier caso, la mitad del árbol queda descartada con una comparación.
+derecho. En cualquier caso, uno de los dos subárboles queda descartado sin mirarlo: es la mitad del
+árbol si los dos tienen el mismo tamaño, y mucho menos si el árbol está desparejo, como se ve más
+abajo.
 
 ::: ejemplo 4-3-buscar buscar en un árbol de búsqueda, y cuánto cuesta
 <small>Fuentes: CA-ej-bst-in, HtDP2e-ej-325, L13-ej8, PY-sp15-hw7.bst-sets,
@@ -90,8 +93,9 @@ MIC-ej-eficiencia-de-arboles.</small>
   la cadena, que es una lista ordenada disfrazada de árbol. Una búsqueda baja a lo sumo $h + 1$
   nodos en un árbol de altura $h$, y un árbol lleno de altura $h$ tiene $2^{h+1} - 1$ nodos. Con mil
   valores, un árbol casi lleno tiene altura 9 y una búsqueda mira a lo sumo 10 nodos; una lista, o
-  una cadena, hasta mil. Es el logaritmo de la sección 3.10: cada comparación divide por dos lo que
-  queda por mirar.
+  una cadena, hasta mil. Es el logaritmo $\log_2 n$, la cantidad de veces que $n$ se puede partir
+  por la mitad (sección 3.10, optativa): en un árbol casi lleno, cada comparación divide por dos lo
+  que queda por mirar.
 - **Sin el invariante, la búsqueda se equivoca.** `sin-orden` es el árbol de la sección 4.2, que no
   es de búsqueda. Para el 7, `pertenece-abb?` compara con el 6, baja a la derecha porque 7 es mayor,
   no encuentra nada en el 9, y responde `#f`, aunque el 7 está a la izquierda del 2. La función no
@@ -359,8 +363,9 @@ listaAAbb :: Ord a => [a] -> Arbol a
 listaAAbb = foldl (flip insertado) Vacio
 ```
 
-`Ord a` pide que los valores tengan un orden, con `<` y `==`; en Scheme, el código fija `<` y `=`, y
-sirve solo para números. En Haskell ningún dato se modifica nunca, así que la estructura se comparte
+El patrón `a@(Nodo r i d)` le da el nombre `a` al nodo entero, además de nombrar sus partes: así el
+caso del igual devuelve el mismo árbol. `Ord a` pide que los valores tengan un orden, con `<` y
+`==`; en Scheme, el código fija `<` y `=`, y sirve solo para números. En Haskell ningún dato se modifica nunca, así que la estructura se comparte
 siempre, como en `insertado` de Scheme. `listaAAbb` usa `foldl`, el plegado que el capítulo 5
 presenta, en lugar del acumulador escrito a mano. En OCaml, `<` y `=` ya sirven para cualquier tipo:
 

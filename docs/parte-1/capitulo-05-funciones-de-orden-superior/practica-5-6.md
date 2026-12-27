@@ -104,7 +104,7 @@ llame a sí misma.
 - **G.** `con-palabra-duplicada`, que recibe un valor `p` y una lista, y da la lista con cada
   aparición de `p` escrita dos veces. `(con-palabra-duplicada 'ja '(ja que ja))` es
   `(ja ja que ja ja)`.
-- **H.** Dos de una guía de la cátedra de Buenos Aires. Completar la `lambda` de
+- **H.** Dos funciones de una guía de la Facultad Regional Buenos Aires. Completar la `lambda` de
   `multiplo-de-alguno?`, del ejercicio 3-8-20: si `n` es múltiplo de alguno de los números de `ds`. Y
   el total de kilos de un pedido, una lista de pares `(producto . kilos)`, dos veces:
   `total-de-kilos`, con un solo plegado, y `total-de-kilos-con-map`, con `map` y un plegado.
@@ -405,7 +405,7 @@ ejercicios 3-9-17 y 4-1-38. Ninguna de las funciones pedidas se llama a sí mism
 :::
 
 ::: predecir 5-6-16 Predecir consultas
-Predecir el valor de cada expresión, con los plegados, `filtrar` y `intervalo` (de la sección 3.6).
+Predecir el valor de cada expresión, con los plegados, `filtrar` e `intervalo` (de la sección 3.6).
 Si da un error, la respuesta es `error`.
 
 <small>Fuentes: UA-P10-E2/E5.</small>

@@ -129,7 +129,7 @@ Interpretation of Computer Programs* se llama `iterative-improve`. El bloque tra
 
 - **A.** Escribir `mejora-iterativa`, que recibe `buena?` y `mejora`, y devuelve la función que
   toma una conjetura y le aplica `mejora` una y otra vez hasta que cumple `buena?`. El proceso tiene
-  que ser iterativo: cada llamada pendiente, de cola.
+  que ser iterativo: la llamada recursiva va en posición de cola, sin nada pendiente.
 - **B.** Escribir `raiz`, la raíz cuadrada de la sección 1.8, como una llamada a `mejora-iterativa`:
   desde `1.0`, se cambia la conjetura `e` por el promedio de `e` y `x/e` hasta que `e²` diste de `x`
   menos de 0.001.
@@ -599,7 +599,8 @@ Después, clasificar el caso inductivo de varios visitantes según cómo recorre
 ::: predecir 5-8-20 Hacia atrás o hacia adelante
 **(3)** Cada fila es el caso inductivo de un visitante. Recorre **hacia atrás** si usa lo que da
 recorrer el resto; **hacia adelante**, si recorrer el resto es lo último que hace y no queda ninguna
-cuenta pendiente. Elegir la opción de cada una.
+cuenta pendiente; **sin recorrer el resto**, si nunca llama a `recorrido`. Elegir la opción de cada
+una.
 :::
 
 [Solución del ejercicio 5-8-20](./soluciones-5-8.md#ejercicio-5-8-20)
@@ -705,7 +706,8 @@ tijera.
   lugar de `f`: `(gana? a b)` dice si `a` le gana a `b`. Con `le-gana?`, ¿qué lista gana entre
   `(piedra papel tijera)` y `(tijera tijera piedra)`?
 
-¿Por qué A recorta las listas antes de usar `map`?
+En A, antes de usar `map` hay que recortar las dos listas al largo de la más corta, con `primeros`.
+Explicar por qué.
 
 <small>Fuentes: FRBA08-G4-1.4 (de Haskell a Scheme, con datos nuevos).</small>
 :::

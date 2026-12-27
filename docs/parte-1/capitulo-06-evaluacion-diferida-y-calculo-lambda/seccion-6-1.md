@@ -12,14 +12,14 @@ next:
 La regla de aplicación del modelo de sustitución (sección 2.6) reemplaza cada parámetro del cuerpo
 por su argumento. La sección 2.2 ya mostró que esa regla deja una elección abierta: el argumento
 puede ser su **valor**, calculado antes de entrar en la función, o la **expresión** misma, sin
-calcular, que se calcula recién cuando el cuerpo la necesita. La primera manera se llama **orden
+calcular, que se calcula solo cuando el cuerpo la necesita. La primera manera se llama **orden
 aplicativo**, y es la de Scheme; la segunda, **orden normal**. Con expresiones puras, si las dos
 terminan, dan el mismo valor. Esta sección muestra qué cambia: cuánto trabajo se hace, y si el
 cálculo termina.
 
 Para hablar de un cálculo que no termina hace falta un nombre para su «valor», $\bot$, y con él se
 pueden clasificar las funciones según lo que hacen con un argumento que no tiene valor. Esa
-clasificación explica, por fin, por qué `if`, `and` y `or` no pueden ser procedimientos. El enfoque
+clasificación explica por qué `if`, `and` y `or` no pueden ser procedimientos. El enfoque
 es el del capítulo 12 de *Functional Programming: Practice and Theory*, de Bruce MacLennan, que
 compara el paso de argumentos por valor y por nombre; las funciones que no terminan con algunos
 datos vienen del capítulo 9 de *The Little Schemer*.
@@ -253,9 +253,10 @@ TAPL-5.3-semantica, CBN-4-equivalencia.</small>
   primera pregunta, `(pair? l)`, **protege** a la segunda: si la lista es vacía, el `and` se detiene
   y nunca pide su `car`. Es el cortocircuito de la sección 1.6. Con el procedimiento `y`,
   `empieza-con-y?` calcula `(car l)` aunque la lista sea vacía, y da error. MacLennan cuenta el mismo
-  error en Pascal, cuya norma no dice si `and` calcula sus dos operandos: un recorrido de un arreglo
-  que pregunta «¿el índice está en rango, y el elemento es el buscado?» se sale del arreglo en
-  muchos compiladores.
+  error en Pascal, donde `and` recibe sus dos operandos ya calculados: un recorrido de un arreglo
+  que pregunta «¿el índice está en rango, y el elemento es distinto del buscado?» consulta una
+  posición fuera del arreglo cuando el elemento no está. Ada tiene para eso `and then`, que calcula
+  el segundo operando solo si hace falta.
 
 Para probar una variante: escribir `o`, la disyunción como procedimiento, y buscar una expresión con
 la que `o` y `or` den resultados distintos; reescribir `empieza-con?` con `if` en lugar de `and`.
@@ -263,7 +264,7 @@ la que `o` y `or` den resultados distintos; reescribir `empieza-con?` con `if` e
 Una función de orden superior de la sección 5.8 tropezaba con lo mismo. La ecuación de `mapeo` con la
 construcción condicional, escrita tal cual, no terminaba, porque el orden aplicativo calculaba
 `(mapeo f)` dentro de sus propios argumentos antes de llamar a nada. En orden normal, la misma
-ecuación funciona: `(mapeo f)` se calcula recién cuando llega una lista no vacía.
+ecuación funciona: `(mapeo f)` se calcula solo cuando llega una lista no vacía.
 
 ::: predecir 6-1-02 Un si que es procedimiento
 ★ **(2)** El bloque define `nuevo-si`, un `if` escrito como procedimiento con `cond`, y dos
@@ -290,7 +291,7 @@ constante 7 (1 div 0);          (* excepción Div *)
 false andalso (1 div 0 = 0);    (* false: andalso no mira el segundo *)
 ```
 
-**Haskell evalúa por necesidad**: un argumento se calcula recién cuando hace falta su valor, y una
+**Haskell evalúa por necesidad**: un argumento se calcula solo cuando hace falta su valor, y una
 sola vez. Por eso un `si` escrito como función común funciona, y la conjunción `&&` no es una forma
 especial, sino una función de la biblioteca, definida por casos:
 

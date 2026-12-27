@@ -173,7 +173,7 @@
                      " "
                      (texto-de (cdr palabras)))))
 
-; firma: (lista-de simbolo) -> (libro -> booleano)
+; firma: (lista-de palabra) -> (libro -> booleano)
 (define (con-titulo palabras)
   (lambda (l) (string-ci=? (libro-titulo l) (texto-de palabras))))
 
@@ -434,7 +434,7 @@
                      " "
                      (texto-de (cdr palabras)))))
 
-; firma: (lista-de simbolo) -> (libro -> booleano)
+; firma: (lista-de palabra) -> (libro -> booleano)
 (define (con-titulo palabras)
   (lambda (l) (string-ci=? (libro-titulo l) (texto-de palabras))))
 
@@ -726,7 +726,7 @@
                      " "
                      (texto-de (cdr palabras)))))
 
-; firma: (lista-de simbolo) -> (libro -> booleano)
+; firma: (lista-de palabra) -> (libro -> booleano)
 (define (con-titulo palabras)
   (lambda (l) (string-ci=? (libro-titulo l) (texto-de palabras))))
 
@@ -1030,7 +1030,7 @@
                      " "
                      (texto-de (cdr palabras)))))
 
-; firma: (lista-de simbolo) -> (libro -> booleano)
+; firma: (lista-de palabra) -> (libro -> booleano)
 (define (con-titulo palabras)
   (lambda (l) (string-ci=? (libro-titulo l) (texto-de palabras))))
 

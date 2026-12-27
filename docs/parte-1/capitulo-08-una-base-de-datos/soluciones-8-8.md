@@ -54,11 +54,11 @@ derecha, y busca solo por ese lado:
 ```
 
 Con `ferreyra` da `((103 "La casa de los jacarandás" ferreyra 1995 novela) fin)`: falta «El faro de
-arena», el 101, que entró primero a la derecha y quedó a la izquierda del 103 cuando el árbol se
-rebalanceó, como muestra el dibujo de la sección. Con `=` hay que buscar por los dos lados. El orden
-de las dos búsquedas lo da el parámetro: los del subárbol derecho se ponen sobre `resto`, y los del
-izquierdo, sobre lo que eso dio; el registro de la raíz va adelante de todo. Cada registro entra con
-un solo `cons`, y ninguna lista se recorre dos veces.
+arena», el 101, que entró primero: el 103 entró después, a su derecha, y subió cuando el árbol se
+rebalanceó, de modo que el 101 quedó a su izquierda, como muestra el dibujo de la sección. Con `=`
+hay que buscar por los dos lados. El orden de las dos búsquedas lo da el parámetro: los del subárbol
+derecho se ponen sobre `resto`, y los del izquierdo, sobre lo que eso dio; el registro de la raíz va
+delante de todo. Cada registro entra con un solo `cons`, y ninguna lista se recorre dos veces.
 
 ::: solucion 8-8-01
 :::
@@ -153,8 +153,8 @@ clave cuesta siempre el largo de la lista, porque `filtrar` mira todos.
 arma índices iguales y pasa las pruebas. Las cuentas tampoco miran cómo se calculan, solo su valor.
 
 **Otras soluciones.** Con `plegar-izquierda` los libros entran en el orden de la lista, y el índice
-del barrio es el del ejemplo; como `plegar-izquierda` le pasa a su función primero lo acumulado, hace
-falta una `lambda` que dé vuelta los argumentos. Las dos cuentas del árbol pueden ser una sola
+del barrio es el del ejemplo; como `plegar-izquierda` le pasa a su función primero lo acumulado,
+hace falta una `lambda` que invierta los argumentos. Las dos cuentas del árbol pueden ser una sola
 función con un argumento `todos?`, que decide qué hacer con `=`; y la de la lista, un `let` con
 nombre que lleva la cuenta en un acumulador, como en la sección 3.7.
 

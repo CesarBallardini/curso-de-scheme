@@ -103,9 +103,10 @@ Y el trabajo queda acotado por el tamaño del mapa, no por la cantidad de camino
   vuelta a `arad` no está. Cuando todas las vecinas están visitadas, da la lista vacía.
 - **`profundidad-con-agenda`** es el paso de la búsqueda, y su `cond` tiene una cláusula por cada
   caso de la lista de arriba, en el mismo orden: la agenda vacía, el extremo ya visitado, el
-  extremo que es el destino, y el caso general. En el caso general se llama a sí misma con tres
-  cosas cambiadas: la agenda nueva, y las visitadas con el extremo agregado. Es recursión de cola,
-  la de la sección 3.7: la agenda y las visitadas son sus acumuladores.
+  extremo que es el destino, y el caso general. En el caso general se llama a sí misma con dos
+  cosas cambiadas: la agenda nueva, y las visitadas con el extremo agregado; el destino y el mapa
+  pasan igual. Es recursión de cola, la de la sección 3.7: la agenda y las visitadas son sus
+  acumuladores.
 - **La agenda nueva** es `(append (extensiones …) (cdr agenda))`: las extensiones adelante, y
   detrás lo que quedaba. El camino que se acaba de alargar es el próximo en salir. La agenda
   funciona como una **pila**.
@@ -173,7 +174,7 @@ graph {
 ```
 
 En profundidad: `arad`, `sibiu`, `oradea`, `zerind`, `rimnicu-vilcea`, `timisoara`. La búsqueda se
-hunde por la primera vecina hasta que no puede seguir, y recién entonces vuelve a lo que dejó
+hunde por la primera vecina hasta que no puede seguir, y solo entonces vuelve a lo que dejó
 pendiente.
 
 ```dot
@@ -260,11 +261,12 @@ que ordena los caminos por kilómetros, la que prueba primero el que parece más
 La sección 5.9 lo había anunciado: el orden en que se prueban los candidatos es lo único que cambia
 entre una búsqueda y otra.
 
-Hay una segunda parte que conviene soltar. La pregunta `(eq? (extremo (car agenda)) destino)` ata
-la búsqueda a un solo destino. Con un predicado en su lugar, el **objetivo**, la misma búsqueda
-responde «la ciudad más cercana que tenga hospital» o «cualquiera de estas tres», y buscar una
-ciudad es el caso `(lambda (ciudad) (eq? ciudad 'bucharest))`, o `(igual-a 'bucharest)` con la
-fábrica de la sección 5.3.
+Hay una segunda parte que conviene convertir en argumento. La pregunta
+`(eq? (extremo (car agenda)) destino)` ata la búsqueda a un solo destino. Con un predicado en su
+lugar, el **objetivo**, la misma búsqueda responde «una ciudad que tenga hospital» o «cualquiera de
+estas tres» (cuál encuentra, la más cercana u otra, depende de la combinación), y buscar una ciudad
+es el caso `(lambda (ciudad) (eq? ciudad 'bucharest))`, o `(igual-a 'bucharest)` con la fábrica de
+la sección 5.3.
 
 La función que queda se llama `busqueda`, y recibe cuatro cosas: la ciudad de partida, el
 objetivo, la combinación y el mapa.
@@ -298,7 +300,8 @@ enProfundidad nuevos agenda = nuevos ++ agenda
 enAnchura     nuevos agenda = agenda ++ nuevos
 ```
 
-Las cuatro ecuaciones de `paso` son las cuatro cláusulas del `cond`. La tabla de adyacencia es una
+La ecuación de la agenda vacía y las tres guardas de la otra ecuación de `paso` son las cuatro
+cláusulas del `cond`. La tabla de adyacencia es una
 lista de pares, como en Scheme, y `lookup` hace de `valor-de`; con muchas ciudades se usaría
 `Data.Map`. El tipo `Combinacion` documenta lo que en Scheme dice un comentario: quien escribe una
 agenda nueva sabe qué recibe y qué tiene que devolver, y el compilador lo comprueba.
@@ -313,7 +316,7 @@ la sección 7.1, `filtrar`, y `extremo` y `extensiones` del ejemplo. **Verificar
 cuatro funciones sobre `rumania-noroeste`, `rumania` y los dos mapas ocultos; comprueba que la ruta
 de la anchura tiene tantos tramos como el más corto de los caminos de la sección 7.3, y que en el
 mapa entero ninguna ciudad se visita dos veces. También llama a `busqueda` con combinaciones que no
-son ninguna de las dos pedidas, entre ellas la de la sección 7.5: tienen que andar sin cambiar una
+son ninguna de las dos pedidas, entre ellas la de la sección 7.5: tienen que funcionar sin cambiar una
 letra de `busqueda`.
 
 ::: ejercicio 7-4-01 La búsqueda genérica

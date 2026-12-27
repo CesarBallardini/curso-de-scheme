@@ -4,7 +4,7 @@
 ; la cumplan. Si la definición tiene variantes o casos especiales, los
 ; tres ejemplos los cubren, como dice cada una.
 
-; Un teléfono es (telefono area numero): la característica, de 2 a 4
+; Un teléfono es (telefono area numero): el código de área, de 2 a 4
 ; cifras, y el número, de 6 a 8 cifras.
 (define (crea-telefono area numero)
   (list 'telefono area numero))

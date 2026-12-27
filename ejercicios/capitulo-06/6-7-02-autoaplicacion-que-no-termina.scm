@@ -62,7 +62,7 @@
          (if (null? l) 0 (+ 1 (largo (cdr l))))))
      (lambda (x) ((fabrica fabrica) x)))))
  '(a b))                                         ; ⇒ 2
-; La expansión η demora la autoaplicación: (lambda (x) ...) ya es un valor, y la fábrica se aplica a sí misma recién cuando hay que medir un resto.
+; La expansión η demora la autoaplicación: (lambda (x) ...) ya es un valor, y la fábrica se aplica a sí misma solo cuando hay que medir un resto.
 (combinador-y fabrica-de-largo)                  ; ⇒ no-termina
 ; Es la traza de MacLennan (ejercicio 12.13): Y aplicado a la fábrica pasa a ((λx.(F (x x))) (λx.(F (x x)))), y el orden aplicativo calcula el argumento de F, (x x), que vuelve a dar lo mismo. No hace falta ninguna lista para que no termine.
 (z fabrica-de-largo)                             ; ⇒ procedimiento

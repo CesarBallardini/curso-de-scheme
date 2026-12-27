@@ -1,6 +1,6 @@
 ; fuentes: CS3-sp93-mt2-P2a
 ;;; propuesto
-; Un colectivo da vueltas a una laguna por una ruta circular de vuelta
+; Un autobús da vueltas a una laguna por una ruta circular de vuelta
 ; kilómetros, y puede ir en los dos sentidos. La tabla paradas da, para
 ; cada parada, a cuántos kilómetros está de la terminal, medidos en un
 ; sentido.

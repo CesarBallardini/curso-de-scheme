@@ -1417,6 +1417,6 @@
 "λf.(λx.(f (x x)) λx.(f (x x)))"                        ; ⇒ infinito sin forma normal
 ; Y: el único redex da λf.(f (λx.(f (x x)) λx.(f (x x)))), que tiene otra vez el mismo redex adentro, y cada paso agrega una f.
 "((λx.λy.((x x) y) λx.λy.((x x) y)) λz.z)"              ; ⇒ infinito sin forma normal
-; (A A) da λy.((A A) y), que aplicado a λz.z vuelve a ((A A) λz.z): un ciclo. Pero reducir la (A A) de adentro de λy.((A A) y) da λy.(λy1.((A A) y1) y), y así sin fin, con términos cada vez más largos. Ningún término del grafo deja de tener a (A A) adentro.
+; (A A) da λy.((A A) y), que aplicado a λz.z vuelve a ((A A) λz.z): un ciclo. Pero reducir la (A A) de adentro de λy.((A A) y) da λy.(λy.((A A) y) y), donde la λy de adentro tapa a la de afuera, y así sin fin, con términos cada vez más largos. Ningún término del grafo deja de tener a (A A) adentro.
 "((λx.λy.y λx.(x x)) λx.(x x))"                         ; ⇒ finito con forma normal
 ; Parece Ω, pero λx.λy.y descarta su primer argumento: da (λy.y λx.(x x)), y después λx.(x x), una forma normal. Tres nodos.

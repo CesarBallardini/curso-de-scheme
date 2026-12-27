@@ -104,10 +104,13 @@ detiene antes, en una λ con un redex adentro, `paso` daría `#f` y la siguiente
 ::: solucion 9-5-01 preguntando-antes
 :::
 
-**Referencias.** El ejercicio 11.2 de MacLennan pide pasar a Scheme su reductor, que repite hasta
-que no queda ningún redex; el tope es la idea de *Total Functional Programming*, de David Turner. La
-reducción como lista de términos es la respuesta del Ej. 2c de los parciales de la cátedra y del
-ejercicio 6 de su Guía 1.
+**Referencias.** El ejercicio 11.2 de MacLennan pide pasar a Scheme su reductor, que guarda las
+ligaduras en un contexto en lugar de sustituir, reduce operador y operando antes de aplicar y no
+entra en las λ; el de esta etapa repite el paso con sustitución, como la reducción a mano que
+describe su sección 11.2. El tope adapta la idea de *Total Functional Programming*, de David Turner,
+que la propone para los algoritmos con una cota conocida. La reducción como lista de términos es la
+respuesta del inciso c del ejercicio 2 de los parciales de la cátedra y del ejercicio 6 de su
+Guía 1.
 
 ## Ejercicio 9-5-03 — Normal frente a aplicativo {#ejercicio-9-5-03}
 
@@ -135,7 +138,7 @@ símbolo. No ve si el número se contó o se adivinó: para eso está el papel.
 **Referencias.** Los términos son los de las estrategias de la cátedra y del ejemplo
 6-5-estrategias; la autoaplicación que crece es la de la colección `terminos-ocultos`.
 
-## Ejercicio 9-5-02 — El Ej. 2 entero {#ejercicio-9-5-02}
+## Ejercicio 9-5-02 — El ejercicio 2 entero {#ejercicio-9-5-02}
 
 **Ejemplos primero.** El análisis de `(λx.z (λx.(x x) λx.(x x)))` en orden normal es el del
 enunciado. En orden aplicativo, la cuarta parte cambia: el aplicativo reduce $\Omega$ antes de
@@ -164,8 +167,8 @@ lista tiene que pasar antes.
 ::: solucion 9-5-02
 :::
 
-**Las ambigüedades.** El formato 4 del plan del curso dice que la primera parte del análisis es «si
-el término es válido». Como un texto inválido ya da `#f`, el enunciado pide en su lugar el término
+**Las ambigüedades.** La primera parte del análisis podría ser un booleano: si el texto es un
+término válido. Como un texto inválido ya da `#f`, el enunciado pide en su lugar el término
 leído, que responde lo mismo y muestra además cómo se leyó: dónde quedó cada paréntesis.
 
 **Lo que Verificar no ve.** Las pruebas comparan el término leído, los redex y la tabla letra por
@@ -180,8 +183,10 @@ hace.
 ::: solucion 9-5-02 sin-pasar-por-el-analisis
 :::
 
-**Referencias.** El Ej. 2 de los parciales de la cátedra, en el formato 4 del plan de Verificar:
-(a) válido, (b) redex, (c) tabla de apariciones, (d) reducción con la estrategia indicada.
+**Referencias.** El ejercicio 2 de los parciales de la cátedra (redex, tabla de apariciones y
+reducción con la estrategia indicada), precedido por la pregunta del ejercicio 1 de su Guía 1: si
+el texto es un término válido. La tabla sigue la cuenta de apariciones del curso; la de la cátedra
+suma, a las ligadas de cada variable, una por cada λ que la liga (sección 9.2).
 
 ## Ejercicio 9-5-04 — Leer un numeral {#ejercicio-9-5-04}
 

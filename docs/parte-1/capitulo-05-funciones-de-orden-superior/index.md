@@ -32,9 +32,11 @@ El recorrido sigue el capítulo 6 de *Functional Programming: Practice and Theor
 MacLennan, con su enfoque de siempre: cada abstracción sale de dos o tres funciones concretas que ya
 están escritas, nunca al revés. De *Concrete Abstractions*, de Hailperin, Kaiser y Knight, vienen las
 fábricas de procedimientos y los juegos en los que una estrategia es una función; de *The Little
-Schemer*, la manera de abstraer una familia entera de funciones con un solo argumento nuevo. Como en
-los capítulos anteriores, nada se modifica: las funciones que se pasan y se devuelven son puras, y
-cada resultado es un valor nuevo.
+Schemer*, la manera de abstraer una familia entera de funciones con un solo argumento nuevo. De
+«Why Functional Programming Matters», de John Hughes, viene la razón de fondo: las funciones de
+orden superior son el pegamento con que un programa se arma a partir de piezas pequeñas, escritas y
+probadas por separado. Como en los capítulos anteriores, nada se modifica: las funciones que se
+pasan y se devuelven son puras, y cada resultado es un valor nuevo.
 
 El capítulo cierra con la presentación de los cuatro proyectos de los capítulos 7 a 10. El que se
 elija se empieza esta semana.

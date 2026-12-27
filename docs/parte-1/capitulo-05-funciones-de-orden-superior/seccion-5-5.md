@@ -147,7 +147,8 @@ ese orden, sin recursión: con `map` y `encadenada`. **C.** Escribir `filtro-de-
 una lista de predicados y devuelve la función que, aplicada a una lista, da los elementos que cumplen
 todos los predicados, en su orden. Los predicados se prueban en el orden de la lista, y cuando uno
 falla, los siguientes no se aplican a ese elemento. Verificar aplica las funciones que devuelven `encadenada`
-y `filtro-de-todos` a varias listas, y guarda dos filtros a la vez.
+y `filtro-de-todos` a varias listas, y guarda dos de las funciones devueltas a la vez, para
+comprobar que cada una conserva sus datos.
 
 <small>Fuentes: FRSF-rkt03-B5, FRSF-rkt03-B6, UA06-C4-E6, DP-ej-chequear-jugada.</small>
 :::
@@ -179,7 +180,7 @@ y `diagonal`, son así:
   otra del mismo ancho: es `append` de los renglones. `girada-derecha` da un cuarto de vuelta en el
   sentido de las agujas del reloj. Por dentro, invierte el orden de los renglones y después lee las
   columnas como renglones: `(apply map list …)` toma el primer carácter de cada renglón, después el
-  segundo, y así, con el `map` de varias listas de la sección 5.1. No hace falta entenderla para
+  segundo, y así, con el `map` de varias listas de la sección 1.8. No hace falta entenderla para
   usarla: alcanza con saber qué hace.
 - **Girar.** La ele girada a la derecha queda con la barra larga arriba, y la diagonal pasa a ir de
   arriba a la derecha hacia abajo a la izquierda:

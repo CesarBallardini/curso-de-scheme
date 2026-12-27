@@ -43,7 +43,7 @@ solución, su largo no se puede medir con la definición inductiva de `largo`, q
 - **`cabeza` y `cola`.** Son los selectores del flujo, como `car` y `cdr` lo son de la lista. La
   `cabeza` es el `car`; la `cola` fuerza la promesa del `cdr`. Con nombres propios, el código dice
   que trabaja con flujos, y si la representación cambiara, solo cambiarían ellos.
-- **`unos`.** Un par cuya cola es la promesa del mismo par. ¿Por qué el segundo elemento es 1? La
+- **`unos`.** Un par cuya cola es la promesa del mismo par. El segundo elemento es 1 porque la
   cola fuerza `(delay unos)`, que vale `unos`, el mismo par, y su cabeza es 1. Forzar la cola no
   arma nada nuevo: `(eq? (cola unos) unos)` es `#t`. El flujo infinito de unos ocupa un solo par.
 - **`naturales-desde`.** Un generador: el primero es `n`, y el resto es la promesa de los naturales
@@ -59,8 +59,8 @@ solución, su largo no se puede medir con la definición inductiva de `largo`, q
   Como los flujos, no tiene caso base. Es la misma definición de la sección 6.2.
 - **Lo que se calcula.** En `inversos`, el elemento de la posición 2 es $1/0$. `(elemento inversos
   1)` llega a la posición 1 sin armar el par de la 2, y da $-1$; para llegar a la posición 3, en
-  cambio, hay que armar ese par, y `mapa-flujo` calcula su cabeza al armarlo: error. `primeros`
-  tiene una sorpresa: `(primeros 2 inversos)` da error, aunque pide dos elementos. El orden
+  cambio, hay que armar ese par, y `mapa-flujo` calcula su cabeza al armarlo: error. Con `primeros`
+  hay un caso inesperado: `(primeros 2 inversos)` da error, aunque pide dos elementos. El orden
   aplicativo de la sección 6.1 calcula el argumento `(cola s)` antes de la llamada en la que `n` ya
   es 0, y esa cola es el par de la posición 2.
 
@@ -168,7 +168,7 @@ como se describe: nunca hace falta decir hasta qué número se criba.
   que 1000, y la suma. Nadie dice cuántos impares hacen falta, porque el corte está en el valor y no
   en la posición. Con listas, habría que calcular antes que el último impar es 31.
 
-¿Qué plegados tienen sentido sobre un flujo? Ninguno de los de la sección 5.6, aplicado al flujo
+Ningún plegado de la sección 5.6 tiene sentido aplicado al flujo
 entero: `plegar-derecha` y `plegar-izquierda` recorren hasta el final, que no existe, y no terminan.
 Un flujo se pliega **después** de cortarlo, con `primeros` o `primeros-mientras`, como en la
 tubería. Lo que sí tiene sentido sobre un flujo infinito son los resultados **parciales**: el flujo
@@ -367,14 +367,14 @@ misma búsqueda calcula solo lo que se mira.
 - **Un flujo que puede terminar.** Las soluciones de un tablero son finitas, y puede no haber
   ninguna, como en el de 3 por 3. El flujo de éxitos es `'()` o un par con la cola prometida, como
   `por-colas` del ejercicio 6-2-01. `flujo-de-lista` convierte una lista en un flujo así.
-- **`concatenado-diferido`.** El `append` de dos flujos, con el segundo prometido: lo fuerza recién
+- **`concatenado-diferido`.** El `append` de dos flujos, con el segundo prometido: lo fuerza solo
   cuando el primero se acaba. Si nadie llega al final del primero, el segundo no se calcula.
 - **`mapeo-aplanado-flujo`.** El `mapeo-aplanado` de la sección 5.2, con `concatenado-diferido`: lo
   que producen los elementos que siguen queda prometido.
 - **`colocaciones-perezosas`.** Es `colocaciones` de la sección 5.9 palabra por palabra, salvo que
   el filtro de las colocaciones seguras se aplica a las extensiones de cada colocación (una lista de
   a lo sumo `n`), y el aplanado es perezoso. Pedir la primera colocación de `k` columnas pide la
-  primera de `k − 1`, la extiende y filtra; si ninguna extensión es segura, recién entonces pide la
+  primera de `k − 1`, la extiende y filtra; si ninguna extensión es segura, solo entonces pide la
   segunda de `k − 1`. La búsqueda recorre el árbol de colocaciones en profundidad, y se detiene en
   la primera hoja que es solución.
 
@@ -390,7 +390,7 @@ Para probar una variante: pedir la primera solución de 12 reinas; pedir las dos
 ### La función de Ackermann, fila por fila
 
 La función de Ackermann del ejercicio 6-1-08 crece tan rápido que su recursión, escrita como en sus
-ecuaciones, repite cálculos sin fin: $A(3,3)$ hace unas dos mil quinientas llamadas. Las ecuaciones,
+ecuaciones, repite muchas veces los mismos cálculos: $A(3,3)$ hace unas dos mil quinientas llamadas. Las ecuaciones,
 leídas con el primer argumento fijo, describen **filas**: la fila $m$ es el flujo $A(m,0), A(m,1),
 A(m,2), \ldots$, y cada fila se calcula a partir de la anterior.
 

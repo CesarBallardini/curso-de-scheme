@@ -1,7 +1,7 @@
 ; fuentes: FRBA-Final-2017
 ; Un depósito guarda su inventario como una lista de pares: la cantidad de
 ; cada producto y su nombre. misterio recorre esa lista. Predecir el valor
-; de tres llamadas, y después elegir el nombre que dice lo que devuelve.
+; de cuatro llamadas, y después elegir el nombre que dice lo que devuelve.
 ;;; contexto
 (define (misterio inventario)
   (cond ((null? inventario) #t)
@@ -13,7 +13,7 @@
 (misterio '((12 . yerba) (0 . cafe) (3 . azucar))) ; ⇒ #f
 ; Después del 12, el segundo par tiene 0: la segunda cláusula no se cumple y la del else responde #f, sin mirar el azúcar.
 (misterio '())                                 ; ⇒ #t
-; Un inventario vacío: la primera cláusula. No hay ningún producto sin stock.
+; Un inventario vacío: la primera cláusula. No hay ningún producto agotado.
 (misterio '((-2 . te) (5 . mate)))             ; ⇒ #f
 ; El primer par ya tiene una cantidad que no es positiva.
 ;;; clasificar

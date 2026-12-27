@@ -141,8 +141,8 @@ numeros                                ; ⇒ (5 (3 (1) (4) (2)) (8) (6 (7)))
 (altura-nario instrumentos)            ; ⇒ 2
 
 ; Otra representación: el nodo como lista de dos elementos, el valor y
-; la lista de hijos. Se cambian los tres nombres de la barrera, y nada
-; más.
+; la lista de hijos. Se vuelven a definir las funciones de la barrera, y
+; nada más.
 (define (crea-nodo v hijos)
   (list v hijos))
 

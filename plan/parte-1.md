@@ -2,21 +2,29 @@
 
 ## Próximo paso
 
-**Para seguir (desde el 24/12/2026), en este orden:**
+> **PRÓXIMO PASO (25/12/2026): fusionar la revisión de los capítulos 1 a 9**, que está
+> aplicada y verificada en la rama `docs/revision-capitulos-1-a-9` (`make check` y `make bdd`
+> pasan). Falta: (1) el commit, el push y el pull request; (2) que el autor lea «Para el
+> autor» en cada `.progreso/aplicar-revision-capitulo-NN.md` y la lista «Revisión de los
+> capítulos 1 a 9» de «Decisiones pendientes de confirmar»; (3) regenerar las claves del
+> asistente (341 secciones desactualizadas, `make asistente-claves`). Después: la 9.8, el
+> cierre del capítulo 9 y el capítulo 10.
 
-1. **La 9.7, en `feat/seccion-9-7`**, escrita y verificada (notas `.progreso/seccion-9-7.md`,
-   `Done`; `make check` y `make bdd` pasan): falta el commit, el push, el pull request y la
-   fusión.
-2. **La revisión de los capítulos 1 a 9 contra la bibliografía** (pedido del autor,
-   24/12/2026): los hallazgos están en `.progreso/revision-capitulo-01.md` a `-09.md` (484, 18
-   de severidad alta; pedido común `.progreso/brief-revision.md`). Falta aplicarlos, en
-   `docs/revision-capitulos-1-a-9`, que el autor crea desde `main` ya con la 9.7: un agente
-   por capítulo, primero contenido y fuentes, después explicaciones y ejemplos, después
-   lenguaje; `make check` y `make bdd` al final. No se aplican sin el autor: las palabras de
-   todo el curso («chico», «saltear», «de a uno», «turnero»), los nombres de funciones, los
-   datos tomados de las fuentes que también usan las pruebas ocultas, y los hallazgos que
-   dependen de fuentes que no están en el repositorio.
-3. **La 9.8, «Un evaluador por sustitución con primitivas»** (optativa), en
+**En detalle, en este orden:**
+
+1. **La revisión de los capítulos 1 a 9 contra la bibliografía** (pedido del autor,
+   24/12/2026), aplicada el 25/12/2026. Hallazgos: `.progreso/revision-capitulo-01.md` a
+   `-09.md` (484, 18 de severidad alta). Un agente por capítulo los verificó contra el
+   archivo y la fuente y los aplicó (pedido común `.progreso/brief-aplicar-revision.md`;
+   notas `.progreso/aplicar-revision-capitulo-NN.md`, el 4 en `-04-a` y `-04-b`): ninguno
+   rechazado, unos 15 dejados al autor, y unas 110 correcciones más al leer las soluciones
+   que la revisión no había leído. El 27/12/2026 se leyeron enteras las que faltaban (3.1 a
+   3.6, 3.8 a 3.10, las diecinueve de 4.5, 6.3, 6.4 y 6.6: 395 soluciones, 114 correcciones,
+   ningún error de código ni de valores; pedido común
+   `.progreso/brief-lectura-soluciones.md`, notas `.progreso/lectura-soluciones-<tramo>.md`). Los documentos se pusieron al día con el código
+   (`.progreso/docs-al-dia.md`). Lo que no se aplicó está en «Decisiones pendientes de
+   confirmar».
+2. **La 9.8, «Un evaluador por sustitución con primitivas»** (optativa), en
    `feat/seccion-9-8`, con `.progreso/pedido-seccion.md`; después el cierre del 9 y el
    capítulo 10. **Para el cierre del 9:** en «Firmas», los tipos `ficha`, `fallo`, `lectura`
    y `contexto`, el tipo `grafo` ampliado (en 4.7 sus nodos son símbolos comparados con
@@ -24,7 +32,7 @@
    tener índices libres; el desplazamiento puede ser negativo); y en `docs/notacion.md`, el
    grafo de (λx.x ((λy.y) z)) dibujado con 4 nodos, dos de ellos α-equivalentes, que con la
    convención de 9.6 son 3.
-4. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
+3. **Para la próxima pasada de pruebas, tipos y documentos:** las firmas de los capítulos
    cerrados que escriben uniones en prefijo (4-5-33 `(o s-expresion #f)`, 5-7-08 y 5-7-16
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
    el capítulo 8 al cerrarlo.
@@ -38,7 +46,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5 (`5afbd8b`). La 9.6 (`9688124`). La 9.7, escrita y verificada en `feat/seccion-9-7`, a la espera del commit.
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5 (`5afbd8b`). La 9.6 (`9688124`). La 9.7 (`7eafeda`).
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1875,6 +1883,64 @@ cuyos catálogos ya se cerraron, están solo aquí.
   - 9-6-04: las funciones reciben la tabla, no el término (así el tope no se mezcla con la
     distancia); `reduccion-mas-corta` se prueba por propiedades; la tabla `predecir` usa un contexto
     compacto con `pasos-mas-corto` por niveles, que no es la solución pedida (sobre la tabla).
+- **Revisión de los capítulos 1 a 9** (25/12/2026). Se tomó por defecto, y el autor puede
+  vetar:
+  - las trazas del capítulo 1 escriben `=` entre pasos, como el capítulo 2, y `⇒` solo para el
+    valor (165 renglones); `docs/notacion.md` lo dice;
+  - «recién» (por «solo», «apenas») y «andar» (por «funcionar») toman la forma neutra en todos
+    los capítulos; en el 6 las notas de la revisión pedían dejar «recién»;
+  - 6.4 y 9.2: la convención de no contar el sitio de ligadura queda como del curso, con una
+    nota de cómo cuenta la cátedra;
+  - datos nuevos en ejemplos que copiaban los de una fuente y que nadie más usaba:
+    `3-5-insertar`, `3-8-conjuntos`, `5-4-filtrar`, `5-7-secuencias-por-mensajes` (del 7 al
+    250, antes del 3 al 100 de *Concrete Abstractions*);
+  - 5-7-13: la fila «(constante k) e identidad…» pasa a «nunca», sin tocar el enunciado;
+  - títulos cambiados sin cambiar archivos ni anclas: 1-8-01, 1-6-38, 7-4-04 («El mejor
+    primero»), 9-5-02; el encabezado de 8.2 «Recursión y orden superior, comparados» sí cambia
+    su ancla;
+  - los seis ejemplos de 1.9 llevan `; fuentes: —`;
+  - el recuadro de Haskell de 4.7 usa `type Nodo = String`;
+  - 8.2 ya no atribuye el modelo de grafos a la guía de FRBA (no está en el repositorio).
+
+  Sin aplicar, a decidir por el autor:
+  - el vocabulario de todo el curso: «chico», «saltear», «de a uno» (en el 1 se cambiaron
+    solo las variantes «de a dos», «de a pares»), «turnero», «dar vuelta» (unas 245
+    apariciones; en 4.5–4.7 se cambiaron unas pocas por «invertir»), «achicar», «se traba»;
+  - la notación de firmas «t o #f» de los capítulos 2 a 4 frente a `(o-falso t)`;
+  - los datos de las fuentes que usan las pruebas ocultas: Fixnum Days en 1.2–1.7; L-99 en
+    3-3-15, 3-7-02, 3-7-33 y 3-6-02; MacLennan 10.8 en 4-6-11; *Concrete Abstractions* en
+    4-6-08;
+  - lo que depende de fuentes que no están en el repositorio: AIMA (F-07-007, F-07-009), las
+    citas de L-99 en 4-2-14, la afirmación sobre el examen en 4-4-30, y unas trece
+    afirmaciones sobre las fuentes en la práctica de 5.1–5.3;
+  - comentarios y nombres dentro de las pruebas ocultas («andando», «bisabuela» en 4-2-09,
+    cadenas sin tilde en el capítulo 1);
+  - 4-1-47 (el título dice dos variantes y el enunciado tres), 4-2-10 (la alternativa
+    `cuatro-casos` usa `error`), el arreglo en código de `tabla-de-verdad` sobre una hoja
+    sola;
+  - de la lectura completa de las soluciones (27/12/2026):
+    - 6-3-37: la prueba «el producto de dos reales cercanos a 10» usa errores de signo
+      opuesto y deja pasar el producto sin corrimiento; solo la del producto negativo lo
+      rechaza (cambiarla es cambiar una prueba oculta);
+    - 6-4-11: la fila «renombrar x como y ⇒ cambia» vale para la estructura de ligaduras, pero
+      los dos términos reducen a la misma forma normal; λx.λy.(y x) cambiaría también el
+      valor;
+    - 4-5-25: con un `meta` que tiene la propiedad y no tiene `content`, la solución da `#f` y
+      sigue buscando; ninguna prueba lo fija;
+    - `ROJ-P6` (racionales como pares de enteros) está acreditado a 6-6-15 y parece de
+      6-6-17;
+    - el molde «máximo» se atribuye a 3.1 en la página de 3-9-31 y 3-9-33 y a 3.4 en el
+      comentario de 3-9-31;
+    - el título de 3-2-06 dice «tres respuestas distintas» y los valores son dos; 3-5-45
+      nombra `big-bang`, que el curso no presenta;
+    - unas treinta afirmaciones sobre las fuentes que no se pueden confirmar en el
+      repositorio, listadas en «Para el autor» de cada nota;
+    - sin medir en Hoot: `mí` como símbolo (3-5-34), los tiempos de 6-3-13 y 3-10-09;
+  - sin medir: «altura 10» y «unas siete comparaciones» en 8.8, y que Hoot lea `jardín` como
+    símbolo (8.7, visto solo en Racket);
+  - para el cierre del 9: en `plan/cursos-anteriores.md`, el «formato 4» atribuye la validez
+    al ejercicio 2 del parcial; en el borrador del catálogo quedan dos menciones de
+    «Church-Rosser» por la unicidad de la forma normal.
 - **Capítulo 9, sección 9.7** (24/12/2026):
   - la escritura sin nombres es la del ejercicio 6-4-20, sin cambios: `(λ M)`, índices desde 0 y las
     libres con su nombre, sin el contexto de nombres de Pierce. Ese contexto lo hace la lista

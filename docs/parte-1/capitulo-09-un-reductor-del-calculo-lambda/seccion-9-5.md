@@ -9,16 +9,19 @@ next:
 
 # 9.5 La forma normal con un tope
 
-El reductor mecánico de MacLennan tiene tres piezas: buscar un redex, reducirlo y **repetir**. La
-etapa 9.4 escribió las dos primeras, que juntas son un paso. Esta escribe la tercera: repetir el
-paso hasta la forma normal, y anotar los términos por los que pasa. Es el Ej. 2c de los parciales
-entero, la reducción paso a paso con la estrategia indicada, que el ejercicio 6-5-02 hizo a mano.
+La reducción mecánica que describe MacLennan tiene tres piezas: buscar un redex, reducirlo y
+**repetir**. La etapa 9.4 escribió las dos primeras, que juntas son un paso. Esta escribe la
+tercera: repetir el paso hasta la forma normal, y anotar los términos por los que pasa. Es el inciso
+c del ejercicio 2 de los parciales entero, la reducción paso a paso con la estrategia indicada, que
+el ejercicio 6-5-02 hizo a mano.
 
 Repetir tiene un problema que un paso no tenía: puede no terminar nunca. El paso de $\Omega$ es
-$\Omega$, y hay términos que crecen en cada paso. La solución es una idea de David Turner, de su
+$\Omega$, y hay términos que crecen en cada paso. La salida adapta una idea de David Turner, de su
 artículo sobre la programación funcional total: un algoritmo del que se conoce una cota de pasos se
 vuelve una recursión que siempre termina, con un contador que empieza en la cota y baja en cada
-llamada.
+llamada. Para la reducción no hay tal cota, así que aquí el tope es arbitrario, y la función con
+tope ya no calcula lo mismo que la función sin él: cuando el tope no alcanza, responde que no
+llegó.
 
 ::: actividad Antes de empezar
 Con lápiz y papel:
@@ -31,7 +34,7 @@ Con lápiz y papel:
 4. Si una función que repite el paso no termina con $\Omega$, ¿se podría escribir antes otra que
    diga si un término tiene forma normal, para no llamar a la primera en vano?
 
-La pregunta 4 tiene una respuesta sorprendente, que da la sección.
+La respuesta a la pregunta 4 es negativa, y la sección dice por qué.
 :::
 
 ## Repetir el paso
@@ -55,9 +58,10 @@ siempre. Por eso el bloque no es ejecutable.
 La función no es **estructural**: su llamada recursiva no recibe una parte del argumento, como la
 cola de una lista o el cuerpo de una λ, sino el término que sale del paso, que puede ser igual de
 grande, o más. Las recursiones de los capítulos 3 y 4 terminan porque el argumento se achica en
-cada llamada; esta no tiene ninguna medida que baje. Es una recursión **general**, como el largo de la
-sucesión de Collatz del ejercicio 6-3-09, que repite un paso hasta llegar a 1: nadie sabe demostrar
-que llegue siempre.
+cada llamada; esta no tiene ninguna medida que baje. Es una recursión **general**, como la que
+calcula el largo de la sucesión de Collatz: desde un natural, se repite un paso (la mitad si es par,
+el triple más uno si es impar) hasta llegar a 1, y no se conoce una demostración de que se llegue
+siempre. Es el ejercicio 6-3-09, que no hace falta haber resuelto.
 
 Y no hay manera de arreglarlo preguntando antes. Ningún programa puede decidir, para cualquier
 término, si tiene forma normal: es uno de los primeros problemas que se demostraron indecidibles,
@@ -66,11 +70,11 @@ demostración. Lo único que se puede hacer es reducir y ver si se llega.
 
 ## Un contador que asegura el final
 
-La idea de Turner es ponerle un límite al trabajo. La función recibe un **tope**, la cantidad de
-pasos que se permite dar. Cada llamada recursiva recibe el tope menos uno, y cuando el tope llega a
-cero y todavía queda un paso, la función se rinde y responde el símbolo `sin-forma-normal`. Ahora la
-recursión sí es estructural, sobre el contador: un natural que baja de a uno, como en el capítulo 2,
-llega a cero en a lo sumo `tope` llamadas, sea cual sea el término.
+La idea que se toma de Turner es ponerle un límite al trabajo. La función recibe un **tope**, la
+cantidad de pasos que se permite dar. Cada llamada recursiva recibe el tope menos uno, y cuando el
+tope llega a cero y todavía queda un paso, la función deja de reducir y responde el símbolo
+`sin-forma-normal`. Ahora la recursión sí es estructural, sobre el contador: un natural que baja de
+a uno, como en el capítulo 2, llega a cero en a lo sumo `tope` llamadas, sea cual sea el término.
 
 Los casos, en orden:
 
@@ -130,11 +134,11 @@ etapa recibe la estrategia, `paso-normal` o `paso-aplicativo`, como cualquier ot
 
 ## La reducción entera
 
-El Ej. 2c no pide solo la forma normal, sino cada término por el que pasa la reducción, uno por
-renglón. Con el mismo contador, la función que los junta devuelve la **lista** de los términos,
-desde el primero hasta la forma normal. Para el término del ejercicio 6-5-02 es esta, que tiene la
-misma forma que la solución hecha a mano, salvo el nombre nuevo, que ahí era $w$ y aquí es el de
-Verificar:
+El inciso c del ejercicio 2 no pide solo la forma normal, sino cada término por el que pasa la
+reducción, uno por renglón. Con el mismo contador, la función que los junta devuelve la **lista** de
+los términos, desde el primero hasta la forma normal. Para el término del ejercicio 6-5-02 es esta,
+que tiene la misma forma que la solución hecha a mano, salvo el nombre nuevo, que ahí era $w$ y aquí
+es el de Verificar:
 
 $$
 \begin{aligned}
@@ -182,9 +186,10 @@ del tope, $\Omega$, $(\lambda x.a\;\;\Omega)$ y Y en orden aplicativo; y comprue
 sus propiedades: empieza en el término, cada término sale del anterior por un paso de la
 estrategia, el último no tiene paso, y no tiene más de `tope` más un términos.
 
-<small>Fuentes: ML-11.2, que pide pasar a Scheme el reductor del capítulo 11 de MacLennan;
-FRSF-guia1-ej6, el ejercicio 6 de la Guía 1 de la cátedra, reducir a forma normal paso a paso, que
-es el Ej. 2c de sus parciales.</small>
+<small>Fuentes: ML-11.2, que pide pasar a Scheme el reductor del capítulo 11 de MacLennan, hecho con
+contextos de ligaduras; aquí se programa, con sustitución, la reducción que la sección 11.2 de ese
+capítulo describe; FRSF-guia1-ej6, el ejercicio 6 de la Guía 1 de la cátedra, reducir a forma normal
+paso a paso, que es el inciso c del ejercicio 2 de sus parciales.</small>
 :::
 
 [Solución del ejercicio 9-5-01](./soluciones-9-5.md#ejercicio-9-5-01)
@@ -216,7 +221,7 @@ cátedra del ejercicio 6-6-12.</small>
   $F = \lambda f.\lambda n.(((\mathsf{ES\text{-}CERO?}\;n)\;\mathsf{UNO})\;\;((\mathsf{PRODUCTO}\;n)\;(f\,(\mathsf{PREDECESOR}\;n))))$.
   El booleano elige entre sus dos argumentos, así que no hace falta ningún $\mathsf{SI}$.
 - **$((\mathsf{Y}\;F)\;\mathsf{TRES})$** llega a $\mathsf{SEIS}$ en orden normal. Son 646 pasos, con
-  términos de hasta 1430 nodos en el camino; el factorial de dos tarda 127. Cada vuelta de la
+  términos de hasta 1430 nodos en el camino; el factorial de dos tarda 127. En cada vuelta de la
   recursión, $(A\,A)$ se convierte en $(F\,(A\,A))$ solo cuando el orden normal llega a él, como en
   la sección 6.7, y en el caso base la rama recursiva se descarta sin reducirse. El bloque tarda un
   par de segundos en ejecutarse.
@@ -240,10 +245,10 @@ tiene dos topes: **1000 pasos y 2000 nodos**, y responde que no hay forma normal
 cualquiera de los dos. El factorial de tres entra: 646 pasos y 1430 nodos. El de cuatro necesita
 3873 pasos, y no entraría.
 
-El motor lee además dos cosas que el reductor de las etapas no lee: los números, como constantes
-que no se reducen, y las aplicaciones de más de dos términos, como $(\lambda x.(+\;x\;5))$, que se
-leen a la izquierda. La práctica 9-5-05 amplía el reductor hasta que da exactamente lo mismo que
-Verificar.
+El motor lee además dos cosas que el reductor de las etapas no lee: los números, como constantes que
+no se reducen, y las aplicaciones de más de dos términos, como la $(+\;x\;5)$ de $\lambda
+x.(+\;x\;5)$, que asocian a la izquierda: se lee $((+\;x)\;5)$. La práctica 9-5-05 amplía el
+reductor hasta que da exactamente lo mismo que Verificar.
 
 ::: haskell
 **El tope en Haskell.** La firma de un paso que puede no existir usa `Maybe`, que es el `(o-falso
@@ -262,15 +267,17 @@ formaNormal paso tope t =
 ```
 
 Aquí `Nothing` hace de `sin-forma-normal`, y el tipo obliga a quien llama a mirar los dos casos. En
-Haskell, que es perezoso, la reducción entera también se puede escribir como una lista infinita
-que se corta: `iterate` repite una función sin fin, y `take (tope + 1)` toma los primeros términos.
+Haskell, que es perezoso, la reducción entera también se puede escribir como una lista que se arma
+mientras haya paso y se corta después: `unfoldr`, de `Data.List`, agrega un término por cada `Just`
+y termina en el primer `Nothing`, y `take (tope + 1)` toma los primeros términos. Si el término no
+tiene forma normal, la lista no tiene fin, y `take` no la recorre entera.
 :::
 
 ## Lo que viene
 
 La práctica predice cuántos pasos da cada orden en una tabla, donde `sin-forma-normal` se escribe
-tal cual, como el símbolo que es; resuelve el Ej. 2 de los parciales entero, desde el texto del
-término; lee los numerales y los booleanos de una forma normal, y calcula con ellos la suma, el
+tal cual, como el símbolo que es; resuelve el ejercicio 2 de los parciales entero, desde el texto
+del término; lee los numerales y los booleanos de una forma normal, y calcula con ellos la suma, el
 producto y la potencia; y amplía el reductor a lo que lee Verificar: constantes, aplicaciones
 currificadas y el tope de nodos.
 

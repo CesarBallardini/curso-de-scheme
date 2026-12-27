@@ -13,8 +13,10 @@ La etapa 9.5 siguió una estrategia: en cada término, el redex que elige el ord
 aplicativo, y nada más. El **grafo de reducción** de la sección 6.5 sigue todos: sus nodos son los
 términos a los que se llega desde el primero, y sale una flecha por cada redex de cada nodo. La
 sección 6.5 lo dibujó a mano, y el ejercicio 6-5-06 armó los sucesores de cada nodo en una lista.
-Esta etapa lo calcula, y con él comprueba en cada término el teorema de Church-Rosser: en todo
-grafo completo hay a lo sumo una forma normal.
+Esta etapa lo calcula. El teorema de Church-Rosser de esa sección dice, sobre el grafo, que dos
+términos a los que se llega desde el primero se reducen siempre a un término común. Su primera
+consecuencia es que en todo grafo completo hay a lo sumo una forma normal, y es lo que la etapa
+comprueba en cada término.
 
 Para el programa, el grafo es una tabla de adyacencia de la sección 4.7, una fila
 `(nodo sucesor …)` por nodo, y se arma con el recorrido en anchura de esa sección. La diferencia
@@ -93,8 +95,8 @@ El ejemplo muestra los tres arreglos que le faltan a esta tabla para ser el graf
 1. **Todos los redex.** Las estrategias eligen uno; el grafo sigue cada uno. Por eso faltaba un nodo
    del grafo de 6-5-06.
 2. **Los nodos salvo α.** $(\lambda y.y\;a)$ y $(\lambda x.x\;a)$ son el mismo término: tienen que
-   ser un solo nodo. Si no, el último término parece tener dos formas normales, y el teorema de
-   Church-Rosser dice que eso no pasa. Las dos son la misma, salvo el nombre.
+   ser un solo nodo. Si no, el último término parece tener dos formas normales, y por el teorema de
+   Church-Rosser eso no pasa. Las dos son la misma, salvo el nombre.
 3. **Un tope.** El recorrido termina solo si se llega a una cantidad finita de términos. Con un
    término que crece en cada paso, la cola no se vacía nunca:
 
@@ -138,11 +140,11 @@ crece cada vez que se lo reduce, y la forma normal, $a$, está a un paso. Un gra
 tope está completo: tiene todos los términos a los que se llega.
 
 En un grafo completo, las **formas normales** son los nodos sin sucesores. El teorema de
-Church-Rosser dice que hay a lo sumo una, y el de normalización, de la sección 6.5, agrega que si hay
-una, el orden normal llega a ella. Verificar comprueba las dos cosas en cada grafo completo de las
-colecciones. No es una demostración, porque mira solo esos grafos, pero sí una buena prueba del
-programa: un `sucesores` que olvida un redex, o dos filas α-equivalentes, suelen dar una forma normal
-de más o de menos.
+Church-Rosser tiene como consecuencia que hay a lo sumo una, y el de normalización, de la sección
+6.5, agrega que si hay una, el orden normal llega a ella. Verificar comprueba las dos cosas en cada
+grafo completo de las colecciones. No es una demostración, porque mira solo esos grafos, pero sí una
+buena prueba del programa: un `sucesores` que olvida un redex, o dos filas α-equivalentes, suelen
+dar una forma normal de más o de menos.
 
 ## La etapa
 
@@ -177,8 +179,9 @@ Verificar compara los sucesores de términos con cero, uno, dos y tres redex, y 
 colecciones del capítulo, con los de la referencia, en orden y salvo α. Compara cada grafo con el de
 la referencia salvo α, sin mirar el orden de las filas ni el de los sucesores de cada fila, y mira
 que la primera fila sea la del término; prueba el borde del tope con grafos de 1, 6 y 10 nodos, y
-`demasiados-nodos` con un término que crece y con Y. Y comprueba Church-Rosser: en cada grafo
-completo de las colecciones, a lo sumo una forma normal, la misma que da el orden normal.
+`demasiados-nodos` con un término que crece y con Y. Y comprueba la consecuencia de Church-Rosser:
+en cada grafo completo de las colecciones, a lo sumo una forma normal, la misma que da el orden
+normal.
 
 <small>Ejercicio propio del curso: el grafo de reducción de la sección 6.5, que la Unidad 6 de la
 cátedra nombra, calculado con la anchura de la sección 4.7.</small>
@@ -250,14 +253,14 @@ notación de la cátedra en lugar de las fórmulas.
 `sucesores` es una ecuación, y cada `map` de la versión en Scheme es una lista por comprensión:
 
 ```haskell
-data Termino = Var String | Abs String Termino | App Termino Termino
+data Termino = Var String | Abs String Termino | Apl Termino Termino
 
 sucesores :: Termino -> [Termino]
 sucesores (Var _)       = []
 sucesores (Abs x m)     = [Abs x m' | m' <- sucesores m]
-sucesores t@(App m n)   = [reducido t | esRedex t]
-                       ++ [App m' n | m' <- sucesores m]
-                       ++ [App m n' | n' <- sucesores n]
+sucesores t@(Apl m n)   = [reducido t | esRedex t]
+                       ++ [Apl m' n | m' <- sucesores m]
+                       ++ [Apl m n' | n' <- sucesores n]
 ```
 
 `[reducido t | esRedex t]` es una lista de un elemento si la condición se cumple, y vacía si no: el

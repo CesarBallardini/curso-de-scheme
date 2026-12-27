@@ -1,6 +1,7 @@
 ; fuentes: ML-11-ej1
-; Buscar el redex y reducirlo. El reductor mecánico de MacLennan busca
-; un redex, lo reduce con la sustitución y repite. Aquí, un solo paso,
+; Buscar el redex y reducirlo. La reducción mecánica que describe
+; MacLennan (sección 11.2) busca un redex, lo reduce con la sustitución
+; y repite. Aquí, un solo paso,
 ; sobre un término con dos redex, en los dos órdenes, hecho a mano con
 ; los selectores para seguir la búsqueda.
 

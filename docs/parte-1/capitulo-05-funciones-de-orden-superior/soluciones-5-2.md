@@ -61,7 +61,7 @@ La `lambda` está escrita adentro de `arbol-mapeo`, y ve su `f`, como la `lambda
 
 1. El resultado esperado es `(25 (9 (1) (16) (4)) (64) (36 (49)))`.
 2. El valor es 5 y los hijos son tres árboles.
-3. Se supone que `arbol-mapeo` ya anda con cada hijo: el `map` da
+3. Se supone que `arbol-mapeo` ya funciona con cada hijo: el `map` da
    `((9 (1) (16) (4)) (64) (36 (49)))`.
 4. Falta armar el nodo con `(f 5)`, que es 25, y ese bosque nuevo, con `crea-nodo`.
 
@@ -162,7 +162,7 @@ empieza en `a`:
 (suma-de-pares 1 10)   ; ⇒ 25: suma 1 + 3 + 5 + 7 + 9, los impares
 ```
 
-Si `a` es impar, de 2 en 2 se recorren los impares. El arreglo es empezar en el primer par que no es
+Si `a` es impar, de 2 en 2 se recorren los impares. La corrección es empezar en el primer par que no es
 menor que `a`: `a` si es par, y si no, `a + 1`. Eso vale también para los negativos: el primer par
 desde −3 es −2, y `(suma-de-pares -3 5)` es $-2 + 0 + 2 + 4 = 4$. Si no hay ningún par en el
 intervalo (`(suma-de-pares 3 3)`), el inicio, 4, ya pasa a `b`, y la suma vacía vale 0.
@@ -188,9 +188,9 @@ cotas son 0 y `n`:
 
 Con exactos, cada suma parcial es un racional. Con `n` = 15, el racional ya difiere de $e$ en
 menos de una billonésima: `(exact->inexact (e-por-la-serie 15))` es 2,71828182845899… La serie
-converge mucho más rápido que la sucesión $(1 + 1/n)^n$ del ejercicio 3-7-28, que con mil términos
-todavía erra en el tercer decimal. El nombre no es `e-aproximado` porque ese nombre ya existe,
-en 3-7-28 y 5-1-25, con otro argumento: una cota, no una cantidad de términos.
+converge mucho más rápido que la sucesión $(1 + 1/n)^n$ del ejercicio 3-7-28, que con $n = 1000$
+todavía difiere de $e$ en el tercer decimal. El nombre no es `e-aproximado` porque ese nombre ya
+existe, en 3-7-28 y 5-1-25, con otro argumento: una cota, no una cantidad de términos.
 
 ::: solucion 5-2-02
 :::
@@ -248,7 +248,7 @@ dato.
 
 **Lo que Verificar no ve.** Las pruebas comparan valores: no pueden ver si las sumas de A a D usan
 `sumatoria` o tienen su propia recursión, ni si el proceso de `sumatoria-iterativa` es iterativo.
-Hoot y Racket aguantan recursiones de un millón de niveles, así que una versión que deja sumas
+Hoot y Racket admiten recursiones de un millón de niveles, así que una versión que deja sumas
 pendientes también pasa. Que la llamada recursiva quede en posición de cola lo comprueba quien lee
 el código.
 
@@ -378,7 +378,7 @@ Tres preguntas ayudan con cada fila:
 
 **Una lista de procedimientos no es un procedimiento.** `multiplicadores` vale una lista de tres
 funciones, cada una armada por la `lambda` de afuera con su `k`. Por eso `(length
-multiplicadores)` es 3, y recién `(car multiplicadores)` es un procedimiento, que se aplica con un
+multiplicadores)` es 3, y solo `(car multiplicadores)` es un procedimiento, que se aplica con un
 par de paréntesis más.
 
 **MacLennan.** El libro escribe $x \mapsto 1/x$ y `map` sobre secuencias entre ángulos; las filas
@@ -511,7 +511,8 @@ receta: una función nueva de la misma familia cuesta una línea.
 le hace a cada elemento: `(* (car l) (car l))` o `(invertida (car l))`. Esta vez el parámetro nuevo
 es un procedimiento, `f`, y en el cuerpo se aplica: `(f (car l))`. El cuadrado no tiene nombre, y se
 pasa como `lambda`; `invertida` sí, y se pasa por su nombre. La función general es `mapeo`, la misma
-del ejemplo 5-2-lambda-sin-nombre y del ★ 5-1-01: con la receta se llega otra vez a ella.
+del ejemplo 5-2-lambda-sin-nombre y del ★ 5-1-01: con la receta se llega otra vez a ella. La fuente
+61A-H2.2 la llama `every`.
 
 **C. La búsqueda general ya está.** `contiene?` es la abstracción de `contiene-perro?` y
 `contiene-gato?`, con el valor buscado como parámetro, y cada búsqueda particular lo fija. La
@@ -675,7 +676,7 @@ filas piden una llamada a `argumento-maximo`.
 
 **Referencias.** El mínimo de una lista con `let` y sin él es el ejercicio 3-10-09; el entero de un
 intervalo donde una función es mínima, el ejercicio 5-1-13, que es este mismo problema sobre un
-intervalo en lugar de una lista. `argumento-minimo` vuelve en la sección 5.9, en el ejemplo
+intervalo en lugar de una lista. `argumento-maximo` vuelve en la sección 5.9, en el ejemplo
 5-9-mochila, para elegir la mejor caja de bombones.
 
 ## Ejercicio 5-2-09 — Sustituir y quitar con insertado-segun {#ejercicio-5-2-09}
@@ -703,7 +704,7 @@ resto: `viejo` no aparece en el resultado. Que una función reciba un argumento 
 bien: la forma de la función de armar la fija `insertado-segun`, que la llama siempre con tres.
 
 **Una versión que falla.** Una función de armar de dos parámetros, `(lambda (nuevo resto) …)`, se
-ve más prolija, pero `insertado-segun` la llama con tres argumentos, y es un error en cuanto
+ve más ordenada, pero `insertado-segun` la llama con tres argumentos, y es un error en cuanto
 encuentra a `viejo`. Si `viejo` no está, la función de armar nunca se llama, y el error no aparece:
 por eso las pruebas tienen casos donde está.
 
@@ -797,7 +798,7 @@ que ahorra.
 $(x \circ x) \circ (x \circ x)$. Si $\circ$ es asociativa, los dos agrupamientos dan lo mismo. No
 hace falta que sea conmutativa: todas las copias son el mismo `x`, así que el orden de los operandos
 nunca cambia. Con `-`, que no es asociativa, la rápida da $(10 - 10) - (10 - 10) = 0$ en lugar de
-−20; la tabla de clasificar lo recorre operación por operación. El promedio es la sorpresa: no es
+−20; la tabla de clasificar lo recorre operación por operación. El promedio es un caso aparte: no es
 asociativo, pero aquí solo promedia valores iguales a `x`, y siempre da `x`.
 
 **C. Contar en lugar de medir.** Cada llamada que no es el caso base aplica `op` una vez, en las
@@ -822,11 +823,11 @@ ahorra espacio (no deja operaciones pendientes), no aplicaciones.
 **CA-5.3: qué calcula `misterio`.** `(misterio a b)` suma `b` copias de `a`: es $a \cdot b$. Con
 `copias-juntadas`, multiplicar por un millón cuesta 999 999 sumas; con `copias-juntadas-rapida` en
 su lugar, 25. El libro propone medir el tiempo con valores de diez mil a un millón: la tabla de C
-dice lo mismo sin reloj, y no depende de la máquina. Ojo con qué argumento decide el costo: es `b`,
+dice lo mismo sin reloj, y no depende de la máquina. El argumento que decide el costo es `b`,
 la cantidad de copias, no `a`, el número que se copia.
 
 **Lo que Verificar no ve.** Que el proceso de `copias-juntadas-iterativa` sea iterativo, y que la
-rápida haga pocas aplicaciones: las pruebas comparan valores. Hoot y Racket aguantan un millón de
+rápida haga pocas aplicaciones: las pruebas comparan valores. Hoot y Racket admiten un millón de
 niveles de recursión, así que una versión lineal también pasa la prueba de un millón de copias,
 aunque tarde más. Las cuentas de C sí se comprueban, y son las que dicen cuánto trabaja cada
 versión.
@@ -909,7 +910,7 @@ segunda vuelta.
 **Ambigüedades.** Las dos listas de **B** y **C** tienen el mismo largo, como en la fuente. Si la
 primera es más corta, la recursión termina con ella y el resto de la segunda no se mira; si es más
 larga, `car` de la lista vacía da error. En **A**, el mes y el día se validan con meses de 30 días,
-como en el ejercicio 5-1-16; un calendario de verdad necesitaría el mes para saber el último día.
+como en el ejercicio 5-1-16; un calendario de verdad miraría el mes para saber el último día.
 
 **Lo que Verificar no ve.** Las pruebas comparan valores: una `transaccion-valida?` o una
 `aciertos` copiadas de las dadas, con su recursión o su `and` completo, pasan igual. Que cada una se
@@ -931,7 +932,7 @@ sección 5.4, `parejas-segun` deja de necesitar su recursión: es el filtro de l
 
 ## Ejercicio 5-2-12 — Tabular, mínimo y máximo, el primero o un valor por defecto {#ejercicio-5-2-12}
 
-Los ocho grupos siguen la misma receta: poner las funciones una al lado de la otra, marcar lo que
+Los siete grupos siguen la misma receta: poner las funciones una al lado de la otra, marcar lo que
 cambia, volverlo parámetro y comprobar que las dadas salen como casos particulares. Lo que cambia es
 cada vez de otra clase: una comparación, una función de un argumento, una prueba y un valor, una
 operación, una forma de juntar dos resultados.
@@ -1002,7 +1003,7 @@ ignora las distancias, una varilla igual, una varilla con las distancias por `k`
 son los parámetros `en-hoja` y `en-varilla`. En `aligerado`, `en-varilla` es `crea-varilla` mismo:
 recibe justo los cuatro valores en el orden de sus campos.
 
-**Una versión que falla.** En cualquiera de los ocho, olvidar el parámetro nuevo en la llamada
+**Una versión que falla.** En cualquiera de los siete, olvidar el parámetro nuevo en la llamada
 recursiva, `(tabulada (- n 1))`, es un error de cantidad de argumentos en la segunda vuelta. Y en
 **H**, `en-varilla` recibe los **resultados** de los lados, no los móviles: en `peso`, `izq` y `der`
 ya son números.
@@ -1068,7 +1069,7 @@ sea menor que el techo:
 acotar. En A la cuenta está fija, `(+ h n)`; si pasa a ser un parámetro, `f`, sale
 `habilidades-cambiadas`. Para comprobar que `habilidades-subidas` es un caso particular, se la
 redefine: la cuenta es una `lambda` que usa el `n` del parámetro. `elevadas-a-cuatro` es otro caso,
-con `(lambda (h) (max h 4))`: `max` con 4 sube a 4 lo que está debajo, el mismo truco de **B**.
+con `(lambda (h) (max h 4))`: `max` con 4 sube a 4 lo que está debajo, el mismo recurso de **B**.
 
 **D. Registros.** Cambiar la habilidad de un jugador es armar un jugador **nuevo** con el mismo
 nombre y la habilidad acotada; el equipo original no cambia. Es la cuenta de un elemento de **C**,
@@ -1177,7 +1178,7 @@ detecta: los trapecios tienen que dar el área exacta, 10, con cualquier `n`.
 
 **Índices o puntos.** Una ambigüedad de cualquier fuente: ¿se recorren los índices $k$ o los puntos
 $x$? Con argumentos exactos da lo mismo. Con inexactos, sumar `h` una y otra vez acumula errores de
-redondeo, y el último punto puede quedar un poquito por encima de $b - h$: la cota `(- b h)` lo
+redondeo, y el último punto puede quedar apenas por encima de $b - h$: la cota `(- b h)` lo
 dejaría afuera, y faltaría un término. Recorrer los índices, que son enteros exactos, evita el
 problema; la alternativa recorre los puntos y se protege con una cota de $b - h/2$.
 
@@ -1238,11 +1239,12 @@ se marcan las diferencias:
 | `(lista-de numero)` | `(lista-de cadena)` |
 | `-> (lista-de numero)` | `-> (lista-de cadena)` |
 
-Cambian seis lugares, y en todos cambia lo mismo: `numero` por `cadena`. Una sola variable de tipo,
-`a`, ocupa los seis: `(a -> a) (lista-de a) -> (lista-de a)`. La comprobación es la de siempre:
-instanciar `a` con `numero` da la primera, y con `cadena`, la segunda. La abstracción sale tan
-general como las dos firmas que se compararon, no más: no sirve para `string-length`, que recibe una
-cadena y devuelve un número. La firma de `mapeo` del ejercicio 5-1-17, con dos variables, sí sirve.
+Cambian cuatro lugares, y en todos cambia lo mismo: `numero` por `cadena`. Una sola variable de
+tipo, `a`, ocupa los cuatro: `(a -> a) (lista-de a) -> (lista-de a)`. La comprobación es la de
+siempre: instanciar `a` con `numero` da la primera, y con `cadena`, la segunda. La abstracción sale
+tan general como las dos firmas que se compararon, no más: no sirve para `string-length`, que recibe
+una cadena y devuelve un número. La firma de `mapeo` del ejercicio 5-1-17, con dos variables, sí
+sirve.
 
 **Instanciar una clase.** `(par-de t u)` tiene dos parámetros, y cada instancia elige una clase para
 cada uno; pueden ser iguales (`(par-de numero numero)`) o instancias de otra clase
@@ -1284,8 +1286,9 @@ primera pregunta ya respondería `#t`; con bases que no son listas, las dos clá
 resultados posibles, y de ella salen los casos: la vacía no tiene a `x`, así que da `#f`; si el
 primero es `x`, el sufijo es la lista entera; si no, el sufijo está en el resto. El resultado nunca es
 ambiguo: cuando `x` está, el sufijo empieza con `x` y no es vacío, y `(sufijo-que-empieza-con #f '(1
-#f 2))` da `(#f 2)`, que es una lista y no `#f`. How to Design Programs pide otra cosa con el mismo
-nombre: el resto **después** de `x`; con la definición de aquí, ese resto es el `cdr` del sufijo.
+#f 2))` da `(#f 2)`, que es una lista y no `#f`. How to Design Programs, que llama `occurs` a esta
+función, pide en su ejemplo otra cosa: el resto **después** de `x`; con la definición de aquí, ese
+resto es el `cdr` del sufijo.
 
 **Otras soluciones.** `sufijo-que-empieza-con` es `member`, de R5RS, que compara con `equal?` y
 devuelve el sufijo o `#f` (sección 3.2). Y `en-capas?` se escribe también con `cond`, una cláusula
@@ -1382,7 +1385,7 @@ y las dos ramas se reducen a una: `((atomo? e) (f e))`.
        l))
 ```
 
-Anda con `'(1 (2 (3)) 4)`, pero `(mapeo-profundo abs '(-1 () (-2)))` es un error: el `()` del medio
+Funciona con `'(1 (2 (3)) 4)`, pero `(mapeo-profundo abs '(-1 () (-2)))` es un error: el `()` del medio
 es un átomo para `atomo?`, y le llega a `abs`. Falta la pregunta de la lista vacía, antes que la del
 átomo. Hecha después, no serviría: `'()` ya habría entrado por la rama del átomo.
 
@@ -1390,7 +1393,7 @@ es un átomo para `atomo?`, y le llega a `abs`. Falta la pregunta de la lista va
 
 1. El resultado esperado es `(1 () (2 ()))`.
 2. `l` tiene tres elementos: un número, una sublista vacía y una sublista con algo.
-3. Se supone que `mapeo-profundo` ya anda con la sublista `(-2 ())`: da `(2 ())`.
+3. Se supone que `mapeo-profundo` ya funciona con la sublista `(-2 ())`: da `(2 ())`.
 4. Falta decidir qué es cada elemento del resultado: `(abs -1)`, `'()` y `(2 ())`. `map` los junta
    en una lista, en el mismo orden.
 
@@ -1604,9 +1607,9 @@ llama `subsequences`, y da otro orden.
 :::
 
 **Referencias.** `combinaciones` y `mapeo-aplanado` son del ejemplo 5-2-combinaciones, e `intervalo`
-de la sección 3.6; el ejercicio 3-10-17 cuenta las combinaciones de $k$ elementos, y el 3-10-15
-cuenta los subconjuntos. `subconjuntos` vuelve en la sección 5.9: generar todos los subconjuntos y
-quedarse con los que cumplen una condición.
+de la sección 3.6; el ejercicio 3-10-17 cuenta las combinaciones de $k$ elementos, y el 3-10-15,
+los subconjuntos de premios que suman un monto. `subconjuntos` vuelve en la sección 5.9: generar
+todos los subconjuntos y quedarse con los que cumplen una condición.
 
 ## Ejercicio 5-2-19 — Producto cartesiano {#ejercicio-5-2-19}
 
@@ -1703,8 +1706,8 @@ tabla misma, porque es una lista: `(map car precios)` da sus claves.
 | `((mapeo-de-tabla precios 0) '(leche pan pan))` | `(1500 1200 1200)` |
 | `((seleccion-de '(a b c d)) '(3 2 1 0))` | `(d c b a)` |
 
-**A.** Es la última fila de la tabla de arriba, con la tabla, el valor por omisión y la lista de
-claves como parámetros: `(map (lambda (clave) (valor-de clave tabla por-omision)) claves)`.
+**A.** Es la quinta fila de la tabla de predecir, la del `map` con una `lambda`, con la tabla, el
+valor por omisión y la lista de claves como parámetros: `(map (lambda (clave) (valor-de clave tabla por-omision)) claves)`.
 
 **B. Convertir la tabla en un procedimiento.** La `lambda` de A ya es la tabla convertida en un
 procedimiento de un argumento: B la devuelve en lugar de pasarla a `map`, como `de-numero-a-funcion`
@@ -1802,8 +1805,8 @@ los valores correctos. Aparecen con el primer cambio, y de maneras distintas.
 
 - **Compartir lo que coincide por casualidad.** Un cambio pedido para una de las dos cambia también la
   otra, en un lugar que quien hace el cambio no está mirando: el recargo sube y el IVA sube con él. El
-  error es un efecto a distancia. Se arregla fácil una vez encontrado (se vuelve a escribir la función
-  por separado), pero el síntoma aparece lejos de la causa.
+  error es un efecto a distancia. Se corrige sin dificultad una vez encontrado (se vuelve a escribir
+  la función por separado), pero el síntoma aparece lejos de la causa.
 - **Duplicar lo que es igual por necesidad.** Un cambio en una copia no llega a la otra, y las dos se
   separan: el alta acepta un número de documento que el cambio de datos rechaza. El error es una
   omisión, y nada en el código señala la segunda copia: para encontrarla hay que saber que existe.
@@ -1937,7 +1940,7 @@ ordenar con `mayor?` da el orden inverso.
 
 **Una versión que falla.** `(sort l (menor? x y))` aplica `menor?` antes de tiempo: `x` e `y` no
 existen, y aunque existieran, `sort` recibiría un booleano, no una función. Y un `menor?` que
-pregunta por los talles primero, con `(symbol? x)`, anda igual, pero uno que pregunta
+pregunta por los talles primero, con `(symbol? x)`, funciona igual, pero uno que pregunta
 `(memq x talles)` para cualquier `x` hace el trabajo de buscar en la lista también para los números.
 
 ::: solucion 5-2-26
@@ -2017,7 +2020,8 @@ un error, `(lambda () (car '()))`, en una búsqueda que encuentra la clave.
 **C. Lo que se hace al cumplir.** La Tarea 1 del curso de lenguajes de programación de la Universidad
 de Chile recorre este camino con listas: escribe `filtrar`, después la búsqueda del primero que
 cumple una prueba con `filtrar`, y nota que esa búsqueda recorre la lista entera aunque el primero
-ya cumpla. La salida es abstraer lo que se hace cuando un elemento cumple la prueba.
+ya cumpla. La salida es abstraer lo que se hace cuando un elemento cumple la prueba, en una función
+que la tarea llama `process` y aquí es `procesado`.
 
 Las dos funciones de partida comparten el recorrido: con la lista vacía dan una respuesta fija (`()`
 o `#f`), un elemento que no cumple se saltea, y uno que cumple decide. Difieren en qué hace ese
@@ -2166,7 +2170,7 @@ de abajo. La solución hace lo mismo con `map`, como `cantidad-nodos-nario` del 
 1. El resultado esperado es 2.
 2. `l` tiene tres elementos: el 1, que es de la clase, y dos que no lo son, `()` y `(2 (()))`, y
    que por eso son listas.
-3. Se supone que la función ya anda con cada lista: `()` da 0, y `(2 (()))` da 1.
+3. Se supone que la función ya funciona con cada lista: `()` da 0, y `(2 (()))` da 1.
 4. El `map` da `(1 0 1)`, y `apply +` lo suma.
 
 **Una versión intermedia que falla.** Preguntar primero si el elemento es una lista:
@@ -2180,11 +2184,11 @@ de abajo. La solución hace lo mismo con `map`, como `cantidad-nodos-nario` del 
                 l)))
 ```
 
-Con números y símbolos anda, pero `(cantidad-puntos (list (crea-punto 1 2)))` da 3: el punto es un
+Con números y símbolos funciona, pero `(cantidad-puntos (list (crea-punto 1 2)))` da 3: el punto es un
 par, entra a la recursión, y se cuentan `punto`, 1 y 2. Además, el parámetro no se usa: la función
-cuenta los átomos de `atomo?` para cualquier clase, y con `number?`, `(1 () 2)` da 3. La pregunta por la clase
-tiene que ir primero, porque un átomo de la clase puede ser una lista; solo lo que no es de la clase
-es una lista que hay que recorrer.
+cuenta los átomos de `atomo?` para cualquier clase, y con `number?`, `(1 () 2)` da 3. La pregunta
+por la clase tiene que ir primero, porque un átomo de la clase puede ser una lista; solo lo que no es
+de la clase es una lista que hay que recorrer.
 
 ::: solucion 5-2-24
 :::
@@ -2278,7 +2282,7 @@ recibe. No hace falta contar niveles.
 
 1. El resultado esperado es `(-1 (2 (-3)) (4))`.
 2. El valor es 1; los hijos son `(-2 (-3))` y `(4)`.
-3. Se supone que la función ya anda con cada hijo y la lista `(abs)`: da `(2 (-3))` y `(4)`. En el
+3. Se supone que la función ya funciona con cada hijo y la lista `(abs)`: da `(2 (-3))` y `(4)`. En el
    primero, el -3 recibe la lista vacía, y queda.
 4. Falta armar el nodo con `(- 1)` y ese bosque nuevo.
 
@@ -2289,7 +2293,7 @@ El caso que no se reduce es la lista vacía de funciones: entonces el árbol que
 - Pasar `fs` a los hijos, en lugar de `(cdr fs)`: todos los nodos usan la primera función, y la
   función es `arbol-mapeo` con `(car fs)`. La prueba con tres funciones da
   `(-10 (-4 (-1) (-7)) (-6) (-3 (-2 (-5))))`.
-- Olvidar la pregunta de la lista vacía: anda mientras haya tantas funciones como niveles, pero con
+- Olvidar la pregunta de la lista vacía: funciona mientras haya tantas funciones como niveles, pero con
   menos, `(car fs)` se pide sobre `'()`, y es un error.
 
 ::: solucion 5-2-25

@@ -32,8 +32,8 @@ pierde sentido.
 **La guía.** De punta a punta, en el peor caso, se mira cada uno de los 2600 comercios. Con un
 índice por letra, se busca primero la pestaña (a lo sumo 26) y después el nombre entre los 100 de esa
 letra: 126 pasos. Parece otro orden, pero no lo es: $26 + n/26$ sigue creciendo como $n$. Con una
-guía cien veces más grande, el índice por letra da 10 026 pasos, casi cien veces más. Dividir por una
-constante no cambia el orden.
+guía cien veces más grande, el índice por letra da 10 026 pasos, unas ochenta veces más. Dividir por
+una constante no cambia el orden.
 
 **Índices dentro de índices.** Si dentro de cada letra hay otro índice por la segunda letra, y dentro
 de ese otro por la tercera, cada nivel divide lo que queda por 26. Para llegar a un solo comercio hacen
@@ -69,8 +69,8 @@ cuánto cuesta cada vuelta, mientras sea una cantidad fija.
 
 **Los enteros como listas de cifras.** Es la cuenta que dejó pendiente la solución del ejercicio
 3-4-32. `suma-grande` llama a `suma-con-acarreo` una vez por posición: con dos números de $n$ cifras,
-$n$ llamadas, y una más si al final queda un acarreo; cada una hace dos sumas, un `remainder` y un
-`quotient`. Sumar es lineal en la cantidad de cifras. `producto-grande` llama a sí misma una vez por
+$n$ llamadas, cada una con dos sumas, un `remainder` y un `quotient`, y una última que cierra la
+lista, con el acarreo si quedó alguno. Sumar es lineal en la cantidad de cifras. `producto-grande` llama a sí misma una vez por
 cifra de `b`, y en cada llamada multiplica `a` por una cifra, unas $n$ llamadas de
 `por-cifra-con-acarreo`, y suma ese resultado con el producto por el resto, que tiene hasta $2n$
 cifras. Son $n$ vueltas de a lo sumo unos $3n$ pasos: del orden de $n^2$. Con 3 cifras, por ejemplo
@@ -319,7 +319,7 @@ digraph {
 Cada llamada que no es el caso base hace una multiplicación: siete. Partir el exponente por la mitad
 achica el árbol en altura, pero cada nivel tiene el doble de llamadas, y las dos mitades se calculan
 por separado, de principio a fin. Con cualquier exponente, la cuenta da $n$ más la mayor potencia de 2
-que no pasa a $n$, menos 1: entre $n$ y $2n - 1$, lineal.
+que no supera a $n$, menos 1: entre $n$ y $2n - 1$, lineal.
 
 **Lo que falta: calcular la mitad una vez.** `potencia-rapida` de la sección 3.10 supone resuelto lo
 mismo, $b^{n/2}$, pero llama una sola vez y eleva el resultado al cuadrado con `cuadrado`. Así el árbol
@@ -491,8 +491,8 @@ sin volver a llamar. Una llamada por elemento: con $n$ elementos, $n$ llamadas.
 (llamadas-de-minimo-sin-let '(3 2 1))
 ```
 
-Da 3, y la función hace 7 llamadas. La tercera rama de `minimo-sin-let` tiene dos llamadas escritas, y
-la cuenta tiene que sumar las dos.
+Da 3, y la función hace 7 llamadas. Cuando llega a la tercera rama, `minimo-sin-let` hace dos llamadas
+sobre el resto, la de la comparación y la que devuelve, y la cuenta tiene que sumar las dos.
 
 **Para elegir la rama, el mínimo del resto.** La cuenta pregunta lo mismo que la función: si el `car`
 es menor que el mínimo del resto. Ese mínimo lo puede dar `minimo-sin-let`, pero también `minimo`, que
@@ -520,12 +520,13 @@ que liga el nombre al valor ya calculado.
 
 **Lo que cuesta la cuenta.** La solución llama a `minimo` en cada paso, que recorre todo el resto:
 $n + (n - 1) + \cdots + 1$ pasos, del orden de $n^2$. Es mucho menos que los $2^n$ que cuenta, y por
-eso la cuenta de una lista de treinta elementos termina enseguida, aunque la función tardaría horas.
+eso la cuenta de una lista de treinta elementos termina enseguida, aunque la función haría más de mil
+millones de llamadas.
 
 **Otras soluciones.** La cuenta puede copiar la forma de `minimo-sin-let` tal cual, con las dos
-llamadas sobre el resto y `minimo-sin-let` en la comparación. Da los mismos números, pero hace tantas
-llamadas como la función que mide: con veinte elementos de mayor a menor, tarda lo mismo que ella. Por
-eso las pruebas no pasan de doce elementos.
+llamadas sobre el resto y `minimo-sin-let` en la comparación. Da los mismos números, pero hace al menos
+tantas llamadas como la función que mide: con veinte elementos de mayor a menor, tarda más que ella.
+Por eso las pruebas no pasan de doce elementos.
 
 ::: solucion 3-10-09 con-dos-llamadas
 :::
@@ -640,9 +641,9 @@ solución del ejercicio [3-6-09](./soluciones-3-6.md#ejercicio-3-6-09): del orde
 y de $n$ la segunda; el detalle de la multiplicación de más aparece al contar. Se podría evitar
 preguntando si $k = n$ antes de multiplicar, pero una multiplicación de más no cambia el orden.
 
-**La primera tabla.** Las sumas de factoriales de *Concrete Abstractions* (CA-4.11) son la misma
+**La primera tabla.** Las sumas de factoriales de *Concrete Abstractions* (ejercicio 4.11) son la misma
 cuenta: sumar en lugar de juntar en una lista no cambia cuántas veces se multiplica. `(* (factorial 10)
-n)` hace once multiplicaciones con cualquier `n`: constante. La última fila (CA-4.14) calcula
+n)` hace once multiplicaciones con cualquier `n`: constante. La última fila (ejercicio 4.14) calcula
 $n! + (n!)^n$ multiplicando $n$ veces por `(factorial n)`, que se calcula de nuevo cada vez: $n$
 factores de $n$ multiplicaciones cada uno, más una para juntarlos, son $n(n+1)$, y $n$ más del
 primer sumando. Cuadrático. Calculando el factorial una vez, con `let`, sería lineal.
@@ -781,7 +782,7 @@ de `a` al medio y del siguiente a `b`, tienen al menos un número.
 (suma-por-mitades -3 -2)
 ```
 
-Con naturales anda, pero con negativos `quotient` redondea hacia el cero: `(quotient -5 2)` es −2, y la
+Con naturales funciona, pero con negativos `quotient` redondea hacia el cero: `(quotient -5 2)` es −2, y la
 primera mitad del intervalo de −3 a −2 es otra vez el de −3 a −2. La llamada se repite con los mismos
 argumentos y no termina: ejecutar el bloque y apretar **Detener**. Con `a + (b - a)/2` el redondeo siempre es hacia `a`.
 
@@ -910,7 +911,7 @@ Así no se cuentan dos veces las que solo difieren en el orden: cada camino deci
 orden de la lista, primero cuántos del primero, después cuántos del segundo.
 
 **Los casos base.** Cada llamada achica el monto o la lista, y los precios son positivos: la recursión
-termina cuando el monto llega a 0, cuando se pasa a negativo o cuando la lista se vacía (CA-7.15).
+termina cuando el monto llega a 0, cuando se pasa a negativo o cuando la lista se vacía.
 
 - **Monto 0:** se gastó justo, y la única manera de completar es no llevar nada más. Vale 1: la
   combinación vacía.
@@ -966,10 +967,10 @@ combinaciones. El árbol de llamadas de ese cálculo tiene 3 391 nodos: cada com
 vale 1, y las demás hojas, las que valen 0, son caminos que se pasaron o se quedaron sin premios.
 
 **El cambio en monedas.** Las monedas son premios de los que se puede llevar cualquier cantidad, y dar
-un peso es gastar 100 centavos: `(combinaciones '(25 10 5 1) 100)` vale 242 (CA-7.21). Es el contador
-de cambio de SICP, sección 1.2.2; con la moneda de 50 centavos, 292. La lista de monedas como argumento
-es la versión de SICP 2.19 (61A-L3.3). El ejercicio 3-10-16 cuenta sus llamadas, y muestra que el
-orden de las monedas cambia cuántas hace.
+un peso es gastar 100 centavos: `(combinaciones '(25 10 5 1) 100)` vale 242. Es el contador de cambio
+de SICP, sección 1.2.2; con la moneda de 50 centavos, 292. La lista de monedas como argumento es la
+versión del ejercicio 2.19 de SICP. El ejercicio 3-10-16 cuenta sus llamadas, y muestra que el orden
+de las monedas cambia cuántas hace.
 
 **Una recursión en árbol.** Como `fibonacci`, `combinaciones` hace dos llamadas, y el árbol crece
 rápido: con monedas de 50, 25, 10, 5 y 1 para un peso, 15 499 llamadas. Y como en `fibonacci`, muchas
@@ -1251,7 +1252,7 @@ bordes:
 La primera pregunta tiene que ir antes que las otras, para que `(0 0)` dé 1.
 
 **La versión intermedia que falla.** `intento`, de la tabla, no pregunta por `k` mayor que `n`. Con
-`k` menor o igual que `n` anda, porque el borde `(k k)` la detiene antes de que `k` pase a `n`. Pero
+`k` menor o igual que `n` funciona, porque el borde `(k k)` la detiene antes de que `k` pase a `n`. Pero
 `(intento 2 3)` no termina: la llamada que conserva `k` sigue con `n` igual a 1, 0, −1…, y `k` nunca
 vuelve a ser igual a `n`.
 
@@ -1322,7 +1323,7 @@ ayer, con $P(d-1)$ pasos, `(giro d)`, la de ayer otra vez, y `(salto d)`. `paso-
 qué tramo cae `i`: si es uno de los tres pasos propios, lo devuelve; si cae en una rutina de ayer,
 sigue en ella con la posición corrida, restando los pasos que quedaron antes. En el diseño en cuatro
 pasos, el resultado del día anterior **es** el resultado, con otro número de paso: no hay que
-combinar nada. Cada llamada baja un día: a lo sumo $d + 1$ llamadas.
+combinar nada. Cada llamada baja un día, y la del día 1 responde sin llamar: a lo sumo $d$ llamadas.
 
 **El patrón del día 100.** La rutina del día 100 empieza con `(palmas 100)`, y sigue con la del día
 99, que empieza con `(palmas 99)`, y así: los primeros cien pasos son las palmas de 100 a 1, y el
@@ -1341,7 +1342,7 @@ $2^d$ directamente. `paso-de-rutina` sigue igual, y las pruebas son las mismas.
 :::
 
 **Las tablas.** Los pasos y los `cons` crecen como $2^d$: exponencial. Buscar un paso hace a lo sumo
-$d + 1$ llamadas, lineal en `d`, aunque la rutina sea enorme. Con la versión recursiva de
+$d$ llamadas, lineal en `d`, aunque la rutina sea enorme. Con la versión recursiva de
 `pasos-de-rutina`, cada llamada la recorre de nuevo, y el total de pasos es cuadrático; con la
 fórmula, lineal.
 
@@ -1562,7 +1563,7 @@ y gana desde la 5: la respuesta es 5, no 1, porque desde la 1 no gana **siempre*
    la lista entera gana desde la 1. Si no, la posición del resto se corre en uno: 4 + 1 = 5.
 
 Las listas vacías no tienen ninguna posición donde la primera pierda: la respuesta es 1, la primera
-posición después de todas las que hay. Es lo que hace andar el caso de un elemento: con `(9)` y `(1)`,
+posición después de todas las que hay. Es lo que hace funcionar el caso de un elemento: con `(9)` y `(1)`,
 el resto da 1, y 9 gana, así que 1; con `(1)` y `(5)`, 1 + 1 = 2, el largo más 1.
 
 ::: solucion 3-10-23
@@ -1580,7 +1581,7 @@ que la ventana no engaña.
 - **$n!$ y $2^n$, desde 4.** $4! = 24 > 16$, y de $n$ a $n + 1$ el factorial se multiplica por
   $n + 1 \ge 5$, y la potencia, por 2.
 
-Una ventana sola no alcanza: $n \log_2 n$ y $100n$ empatan recién en $n = 2^{100}$, y ninguna lista
+Una ventana sola no alcanza: $n \log_2 n$ y $100n$ empatan solo en $n = 2^{100}$, y ninguna lista
 llega tan lejos. Con una ventana de mil valores, `desde-cuando` respondería «después del final».
 
 **La tabla de órdenes.** Se busca el término que manda, y se olvida su constante: en
@@ -1780,7 +1781,8 @@ elemento.
 
 **El largo, una vez.** `ordenada-por-mezcla-sin-copiar` calcula `(length l)` y se lo pasa a
 `primeros-ordenados`, que desde ahí solo lo parte con `quotient`. Volver a calcular el largo en cada
-llamada recorrería cada tramo una vez más, que es lo que COMP210 pide evitar: un cálculo repetido.
+llamada recorrería cada tramo una vez más: es el cálculo repetido que pide evitar la tarea del curso
+COMP 210 de la Universidad Rice de la que sale este ejercicio.
 
 **Cuánto se ahorra.** Con 64 números:
 
@@ -1800,8 +1802,8 @@ del reparto. Pero `list-tail` sigue caminando con `cdr` hasta la segunda mitad: 
 en cada nivel. Los recorridos bajan a la mitad; los pares que hay que armar, de $n \log_2 n$ a $n$.
 
 **Otras soluciones.** Si `primeros-ordenados` no la usa nadie más, puede ir adentro de
-`ordenada-por-mezcla-sin-copiar`, como `define` interno: así queda escondida, como pide COMP210. Aquí
-quedó afuera porque su cuenta la llama para obtener las mitades ordenadas.
+`ordenada-por-mezcla-sin-copiar`, como `define` interno: así queda escondida, como pide esa tarea.
+Aquí quedó afuera porque su cuenta la llama para obtener las mitades ordenadas.
 
 ```scheme
 (define (mezcla a b)
@@ -2353,7 +2355,7 @@ con conteos llevaría cuatro cuentas: una tabla de frecuencias de cuatro claves,
 3.9, que se actualiza en un paso por semana si las claves son pocas y fijas.
 
 **Referencias.** Las pruebas sortean las jugadas del vecino con `aleatorio` y una semilla, de la
-biblioteca del curso. La tabla de ganancias de dos almacenes es la del ejercicio 3-9-04.
+biblioteca del curso. La tabla de ganancias de dos comercios es la del ejercicio 3-9-04.
 
 ## Ejercicio 3-10-34 — Fuerza bruta {#ejercicio-3-10-34}
 
@@ -2581,7 +2583,7 @@ cada una un par `(n . k)` que todavía hay que contar, y lleva en `contadas` las
 - una tarea que no sirve ($n < 0$ o $k = 0$) se descarta;
 - cualquier otra se reemplaza por sus dos subtareas, `(n - k . k)` y `(n . k - 1)`.
 
-Las cuatro llamadas a `maneras-pendientes` están en posición de cola: ninguna deja una suma
+Las tres llamadas a `maneras-pendientes` están en posición de cola: ninguna deja una suma
 pendiente. La traza de `(maneras-de-sumar-de-cola 2)`:
 
 ```scheme sin-ejecutar

@@ -1,7 +1,7 @@
 ; fuentes: COMP210-S03-Ex1-4, COMP210-S03-HW5-2
 ;;; propuesto
-; Parte A. Un equipo es una lista de nombres (símbolos), y una lista de
-; equipos es una lista de equipos. Un nombre puede repetirse: dos
+; Parte A. Un equipo es una lista de nombres (símbolos), y las funciones
+; reciben una lista de equipos. Un nombre puede repetirse: dos
 ; personas con el mismo nombre, en el mismo equipo o en otro.
 ; apariciones-en-equipos: cuántas veces aparece nombre, en todos.
 ; equipos-con: los equipos en los que está nombre, en el mismo orden.
@@ -43,11 +43,11 @@
 (define (cantidad-de-integrantes equipos)
   ...)
 
-; firma: cualquiera -> booleano
+; firma: valor -> booleano
 (define (curso? x)
   ...)
 
-; firma: cualquiera -> booleano
+; firma: valor -> booleano
 (define (escuela? x)
   ...)
 
@@ -95,14 +95,14 @@
          (cantidad-de-integrantes (cdr equipos)))))
 
 ; Un curso es la lista vacía o un par con una cadena y un curso.
-; firma: cualquiera -> booleano
+; firma: valor -> booleano
 (define (curso? x)
   (cond ((null? x) #t)
         ((pair? x) (and (string? (car x)) (curso? (cdr x))))
         (else #f)))
 
 ; Una escuela es la lista vacía o un par con un curso y una escuela.
-; firma: cualquiera -> booleano
+; firma: valor -> booleano
 (define (escuela? x)
   (cond ((null? x) #t)
         ((pair? x) (and (curso? (car x)) (escuela? (cdr x))))
@@ -158,13 +158,13 @@
       (+ (length (car equipos))
          (cantidad-de-integrantes (cdr equipos)))))
 
-; firma: cualquiera -> booleano
+; firma: valor -> booleano
 (define (curso? x)
   (cond ((null? x) #t)
         ((pair? x) (and (string? (car x)) (curso? (cdr x))))
         (else #f)))
 
-; firma: cualquiera -> booleano
+; firma: valor -> booleano
 (define (escuela? x)
   (cond ((null? x) #t)
         ((pair? x) (and (curso? (car x)) (escuela? (cdr x))))

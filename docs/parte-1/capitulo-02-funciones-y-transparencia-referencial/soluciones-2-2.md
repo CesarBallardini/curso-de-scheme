@@ -39,7 +39,7 @@ de un nombre:
 (define p 5)
 (define q 3)
 (define r 4)
-(- (* p (+ 3 2)) (* 3 4))
+(- (* p (+ 3 2)) (* 3 r))
 ```
 
 La expresión vale 13, así que **Comprobar** la aceptaría como paso 1. Pero son dos pasos en uno, y
@@ -47,7 +47,7 @@ además el `q` de la izquierda se reemplazó antes que `r`, que está más a la 
 cambió porque la expresión es pura: justamente por eso Verificar no puede ver el error.
 
 **La traza completa.** Lo de más a la derecha es `r`. Después, `q` en `(* q r)`, y entonces
-`(* 3 4)` ya se puede aplicar. La subexpresión derecha quedó en 12, y recién ahora se baja a la
+`(* 3 4)` ya se puede aplicar. La subexpresión derecha quedó en 12, y solo ahora se baja a la
 izquierda, donde lo último es `(+ q 2)`: su 2 ya es un número, así que el siguiente paso reemplaza
 `q`.
 
@@ -110,8 +110,9 @@ las variables en 0:
 - `acumulado(5)` deja `total` en 5 y da 5; si después viene `acumulado(2)`, deja `total` en 7 y da
   7. En el otro orden, `acumulado(2)` da 2 y `acumulado(5)`, 7.
 
-**El método.** Para cada fila se hace una tabla de dos columnas, el estado de las variables y el
-valor de cada operando, en el orden que pide la fila. Recién al final se aplica la operación. Con
+**El método.** Para cada fila se hace una tabla con una línea por operando, en el orden que pide
+la fila: qué se evalúa, cuánto vale y cómo quedan las variables. Solo al final se aplica la
+operación. Con
 `siguiente() - siguiente()` y el operando derecho primero:
 
 | Paso | Qué se evalúa | Valor | `contador` después |

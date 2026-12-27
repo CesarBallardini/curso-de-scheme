@@ -6,10 +6,10 @@
 ; valor en cada nodo es el valor ubicado (valor (x . y)).
 ; A. disposicion-por-inorden: x es la posición del nodo en el inorden,
 ;    desde 1.
-; B. disposicion-espaciada: en cada nivel, los nodos vecinos están a la
-;    misma distancia horizontal; en el nivel más hondo esa distancia es
-;    1, y se duplica en cada nivel hacia arriba. El primer nodo de la
-;    izquierda tiene x = 1.
+; B. disposicion-espaciada: cada nodo queda a la misma distancia
+;    horizontal de sus dos hijos; esa distancia es 1 si los hijos están
+;    en el nivel más hondo, y se duplica en cada nivel hacia arriba. El
+;    primer nodo de la izquierda tiene x = 1.
 ; (disposicion-por-inorden (crea-arbol 6 (crea-hoja 2) arbol-vacio))
 ; ; ⇒ ((6 (2 . 1)) ((2 (1 . 2)) () ()) ())
 ; (disposicion-espaciada (crea-arbol 6 (crea-hoja 2) (crea-hoja 9)))
@@ -175,8 +175,8 @@
       0
       (+ d (corrimiento-izquierdo (arbol-izq a) (quotient d 2)))))
 
-; Con altura h, la raíz está a distancia 2^(h-1) de sus hijos, y en el
-; nivel más hondo los vecinos quedan a distancia 1.
+; Con altura h, la raíz está a distancia 2^(h-1) de sus hijos, y los
+; padres de los nodos del nivel más hondo, a distancia 1 de los suyos.
 ; firma: (arbol-de a) -> (arbol-de ubicado)
 (define (disposicion-espaciada a)
   (if (arbol-vacio? a)

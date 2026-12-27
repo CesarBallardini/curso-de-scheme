@@ -39,8 +39,10 @@ izquierda del otro al rebalancear, y `(registros-de-clave 'borges por-autor)`, l
 
 <small>Fuentes: CA-13.25, CA-13.26, CA-13.23. La inserción en un diccionario de *Concrete
 Abstractions*, que en el libro modifica el árbol, aquí devuelve el índice nuevo; la recuperación de
-un diccionario; y la recuperación de todos los registros de una clave con un parámetro «sobre» en
-lugar de `append` (véase 4-3-06).</small>
+un diccionario, que en el libro devuelve todos los registros de la clave y aquí es
+`registros-de-clave` (`registro-de-clave`, que devuelve uno solo, es propio); y la recuperación en
+el árbol de todos los registros de una clave con un parámetro «sobre» en lugar de `append` (véase
+4-3-06).</small>
 :::
 
 [Solución del ejercicio 8-8-01](./soluciones-8-8.md#ejercicio-8-8-01)
@@ -64,8 +66,8 @@ Escribir:
     mirado, hasta ese inclusive, o una por registro si no hay ninguno.
 
 Los dos índices pueden cargarse en cualquier orden: el árbol cambia, y lo que devuelven no. En el
-barrio, `molina` es el quinto autor de la lista, y uno de sus libros está en la raíz del índice por
-autor: cinco comparaciones contra una.
+barrio, el primer libro de `molina` es el quinto de la lista, y uno de sus libros está en la raíz
+del índice por autor: cinco comparaciones contra una.
 
 <small>Fuentes: CA-13.27. La carga de la base de películas en sus dos diccionarios, que en *Concrete
 Abstractions* usa `for-each` por su efecto, aquí con un plegado que devuelve el índice; las cuentas

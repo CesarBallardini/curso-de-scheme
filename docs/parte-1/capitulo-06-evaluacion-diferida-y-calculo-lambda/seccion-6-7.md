@@ -56,7 +56,7 @@ nombre a sí misma.
 ## Una torre de largos
 
 El primer intento es modesto: un largo que sirva solo para listas cortas. Para el caso de una lista
-que no se sabe medir hace falta algo que poner, y lo más honesto es una función que no termine
+que no se sabe medir hace falta algo que poner, y lo adecuado es una función que no termine
 nunca, `eternidad`. En Scheme se escribe sin nombrarse a sí misma, con el $\Omega$ de la sección 6.5.
 
 ::: ejemplo 6-7-largo-sin-nombre El largo sin define
@@ -105,7 +105,7 @@ Para probar una variante: escribir `largo-hasta-2` con dos copias; cambiar la f�
 sí misma para que cuente solo los símbolos de la lista; aplicar `largo-sin-nombre` a una lista de
 listas y predecir si cuenta los elementos de adentro.
 
-El truco no depende del largo. Cualquier procedimiento que necesite llamarse a sí mismo puede
+La técnica no depende del largo. Cualquier procedimiento que necesite llamarse a sí mismo puede
 recibirse como argumento, y pasarse otra vez en cada llamada. *The Scheme Programming Language*, de
 Kent Dybvig, lo usa para escribir un procedimiento recursivo dentro de un `let`, que no deja que una
 `lambda` vea su propio nombre.
@@ -183,7 +183,8 @@ MIC-ej-funcion-recursiva, MIC-ej-lambda-en-ml.</small>
   1 es punto fijo de `(lambda (x) (* x x))`, y 2 lo es de `(lambda (x) (- 6 (* 2 x)))`. El
   factorial es un punto fijo del funcional: aplicado al factorial, el funcional devuelve una
   función que calcula otra vez el factorial. Aplicado a otra función, como la que siempre da 1, el
-  funcional devuelve otra cosa: $6 \cdot 1$. `z` encuentra el punto fijo de cualquier funcional, y
+  funcional devuelve una función distinta de la que recibió: con 6 da $6 \cdot 1 = 6$, y no 1. `z`
+  encuentra el punto fijo de cualquier funcional, y
   por eso se lo llama un **combinador de punto fijo**.
 - **Dos argumentos.** `z` arma funciones de un argumento, porque la `lambda` de la expansión η tiene
   uno. Una función de dos argumentos se currifica, como en la sección 6.4: `potencia` recibe la base
@@ -285,8 +286,10 @@ $$
 $$
 
 $\lambda v.((x\,x)\,v)$ es una abstracción, y Scheme no entra en ella hasta que se la llama. En el
-cálculo lambda, que también reduce dentro de las abstracciones, $(\mathsf{Z}\;F)$ tampoco tiene forma
-normal: Z funciona en Scheme porque Scheme se detiene ante una `lambda`, como dijo la sección 6.5.
+cálculo lambda, que también reduce dentro de las abstracciones, $(\mathsf{Z}\;F)$ no tiene forma
+normal cuando $F$ es un funcional como el del factorial, y $(\mathsf{Y}\;F)$ tampoco: la llamada
+recursiva queda en el cuerpo de la función y se despliega sin fin. Z funciona en Scheme porque
+Scheme se detiene ante una `lambda`, como dijo la sección 6.5.
 
 ## Los combinadores con nombre
 
@@ -349,7 +352,7 @@ $(\omega\;M) \to_\beta (M\,M)$. Con la identidad llega a la identidad, $(\omega\
 `(lambda (fabrica) (fabrica fabrica))` de esta sección. Algunos libros la llaman $\mathsf{M}$.
 
 **Ω, la que no termina.** $\Omega = (\omega\;\omega)$ es la autoaplicación aplicada a sí misma, de la
-sección 6.5: $\Omega \to_\beta \Omega$, sin forma normal. Es el corazón de `eternidad`.
+sección 6.5: $\Omega \to_\beta \Omega$, sin forma normal. Es lo que calcula `eternidad`.
 
 **Y, el punto fijo de Curry.** $(\mathsf{Y}\;F) = (F\;(\mathsf{Y}\;F))$, como se vio arriba. Es una
 igualdad, no una reducción: $(\mathsf{Y}\;F)$ y $(F\;(\mathsf{Y}\;F))$ se reducen a un término común,
@@ -402,7 +405,7 @@ estos combinadores y arma unos con otros.
 $\Omega$, $\mathsf{Y}$ y $\Theta$ no terminan en Scheme porque Scheme calcula cada argumento antes
 de llamar. La sección 6.5 imitó el orden normal pasando el argumento dentro de una `lambda` sin
 parámetros, que ya es un valor. La misma regla, aplicada con cuidado, hace correr a los tres: el
-argumento que podría no terminar se pasa demorado, y se llama, con un par de paréntesis, recién
+argumento que podría no terminar se pasa demorado, y se llama, con un par de paréntesis, solo
 donde se usa.
 
 ::: ejemplo 6-7-orden-normal Y, Θ y Ω con el orden normal imitado
@@ -432,8 +435,8 @@ los paréntesis de `(largo)` en la fábrica demorada y predecir el error.
 
 ::: warning Esto no es R5RS: Racket con `#lang lazy`
 El bloque de abajo no corre en este sitio: el Scheme del navegador no tiene un lenguaje perezoso. Se
-puede probar en DrRacket, el entorno que usa la cátedra: DrRacket lee el lenguaje de la primera
-línea del archivo, `#lang lazy`. Racket trae un lenguaje, `#lang lazy`, que evalúa **por necesidad**: en orden normal, y
+puede probar en DrRacket, el entorno que usa la cátedra, que lee el lenguaje de la primera línea
+del archivo. Ese lenguaje, `#lang lazy`, evalúa **por necesidad**: en orden normal, y
 cada argumento una sola vez. Con él, $\mathsf{Y}$, $\Theta$ y $\mathsf{K}$ aplicado a $\Omega$
 corren tal como se escriben en el cálculo lambda, sin ninguna demora a mano. El programa fuerza su
 resultado con `!!`; sin él, Racket escribiría promesas sin cumplir. Escribe `'(3 4 a)`.

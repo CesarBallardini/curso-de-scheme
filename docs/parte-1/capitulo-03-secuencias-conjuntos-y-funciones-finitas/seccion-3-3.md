@@ -54,7 +54,9 @@ C211-24-Lec21, RFSE-ej-append.</small>
   `(concatenada '() l2)` es `l2`, y `(concatenada (cons x r) l2)` es `(cons x (concatenada r l2))`.
   La primera dice que la vacía es el **neutro** de la concatenación, como el 0 de la suma: no
   agrega nada. El archivo muestra que lo es de los dos lados, aunque la función solo pregunte por el
-  izquierdo.
+  izquierdo. La concatenación es además **asociativa**, como la suma:
+  `(concatenada a (concatenada b c))` y `(concatenada (concatenada a b) c)` valen lo mismo. No es
+  conmutativa: el orden de las dos listas importa.
 - **La traza.** Cada paso usa una de las dos ecuaciones:
 
   ```text

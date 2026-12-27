@@ -22,8 +22,8 @@ no importa, las pruebas la ordenan antes de compararla, o preguntan el valor de 
 `asociacion-clave` y `asociacion-valor`, ya escritos con pares con punto. Escribir `valor-de`, con la
 misma firma que la del texto, y `extendida`, que pone una asociación nueva adelante de una tabla,
 usando solo el constructor y los selectores para tocar una asociación: ni `car` ni `cdr` sobre ella
-(sobre la tabla, que es una lista, sí). Verificar las prueba con esta representación y con otra, en
-la que cada asociación es una lista `(clave valor)`.
+(sobre la tabla, que es una lista, sí). El botón Verificar las prueba con esta representación y con
+otra, en la que cada asociación es una lista `(clave valor)`.
 
 <small>Fuentes: 61A-MT1-3.P7a, L11-ej6.</small>
 :::
@@ -54,7 +54,7 @@ expresión para cada pedido; `p` es una pista ya definida.
 [Solución del ejercicio 3-9-03](./soluciones-3-9.md#ejercicio-3-9-03)
 
 ::: ejercicio 3-9-04 Claves de todo tipo
-**(1)** Dos almacenes vecinos deciden cada semana si bajan el precio o lo mantienen, y la tabla
+**(1)** Dos comercios vecinos deciden cada semana si bajan el precio o lo mantienen, y la tabla
 `ganancias` dice cuánto gana uno según su jugada y la del vecino: la clave es la lista `(mia otra)`.
 Escribir `ganancia`, con `assq`, `assv` o `assoc` (¿cuál sirve?). Después, escribir `costo`, el costo
 de una expresión dada como lista de símbolos, como `(x + y * z)`, sumando el costo de cada símbolo
@@ -123,8 +123,8 @@ cada una como un predicado que dice si se cumple para los datos que recibe:
 `vacia-da-por-omision?` (buscar en la tabla vacía da el valor por omisión), `encuentra-lo-puesto?`
 (buscar la clave con la que se acaba de extender da su valor), `respeta-las-otras?` (extender con una
 clave no cambia lo que se encuentra al buscar otra) y `quitar-deshace-extender?` (quitar la clave con
-la que se acaba de extender devuelve una lista igual a la tabla de antes). Verificar los prueba con
-las operaciones del texto, que cumplen las cuatro reglas, y con versiones equivocadas, en las que
+la que se acaba de extender devuelve una lista igual a la tabla de antes). El botón Verificar los
+prueba con las operaciones del texto, que cumplen las cuatro reglas, y con versiones equivocadas, en las que
 alguna falla: cada predicado tiene que descubrirlas.
 
 <small>Fuentes: ML-4.66, ML-4.67, ML-4.68, ML-4.69.</small>
@@ -144,8 +144,8 @@ fila, y después contestar la pregunta.
 colores, una entrada por media: `(gris negro gris)`. Escribir `hay-media-sin-par?`, que dice si algún
 color tiene una cantidad impar de medias, usando solo esas cuatro operaciones. Después, cambiar la
 representación: reemplazar las cuatro definiciones por otras en las que el cajón es una tabla
-color–cantidad, con un par por color, sin tocar `hay-media-sin-par?`. Verificar prueba la función con
-las dos representaciones.
+color–cantidad, con un par por color, sin tocar `hay-media-sin-par?`. El botón Verificar prueba la
+función con las dos representaciones.
 
 <small>Fuentes: 61A-MT1-2.P6a, 61A-MT1-2.P6b.</small>
 :::
@@ -157,8 +157,8 @@ las dos representaciones.
 `grupo-de-cada-integrante`, que devuelve la tabla inversa: cada integrante asociado con su grupo, en
 el orden de los grupos y, dentro de cada grupo, en el orden de sus integrantes. Las asociaciones son
 el tipo abstracto del ejercicio 3-9-02: se arman con `asociacion` y se leen con `asociacion-clave` y
-`asociacion-valor`, nunca con `car` ni `cdr`. Verificar cambia la representación de las asociaciones
-y vuelve a probar la función.
+`asociacion-valor`, nunca con `car` ni `cdr`. El botón Verificar cambia la representación de las
+asociaciones y vuelve a probar la función.
 
 <small>Fuente: 61A-MT1-3.P7b.</small>
 :::
@@ -178,7 +178,7 @@ actas, con un par por candidato. El orden de los candidatos en el escrutinio no 
 [Solución del ejercicio 3-9-12](./soluciones-3-9.md#ejercicio-3-9-12)
 
 ::: ejercicio 3-9-13 Una ruta circular
-**(2)** Un colectivo da vueltas a una laguna por una ruta circular de `vuelta` kilómetros, y puede ir
+**(2)** Un autobús da vueltas a una laguna por una ruta circular de `vuelta` kilómetros, y puede ir
 en los dos sentidos. La tabla `paradas` da, para cada parada, a cuántos kilómetros está de la
 terminal, medidos en un sentido. Escribir `distancia-entre`, los kilómetros entre dos paradas por el
 lado más corto (una parada que no está en la tabla es un error), y `parada-cercana`, la parada más
@@ -296,8 +296,8 @@ inicial, `espera-bcd` y `terminado`.
 1. Escribir `pauta`, su tabla de transiciones, y `sigue-la-pauta?`, que dice si una cadena lleva al
    autómata a `terminado`. Simular la lectura de «abbcd» con `estado-final`.
 2. Escribir `casos-de-estado-siguiente`, una lista de casos de prueba `(estado letra esperado)` para
-   `estado-siguiente` con la tabla `pauta`. Verificar los corre contra cuatro versiones equivocadas
-   de `estado-siguiente`: una que no mira la letra, una que no mira el estado, una que devuelve el
+   `estado-siguiente` con la tabla `pauta`. El botón Verificar los ejecuta contra cuatro versiones
+   equivocadas de `estado-siguiente`: una que no mira la letra, una que no mira el estado, una que devuelve el
    mismo estado cuando no hay transición, y una que busca la clave con `assq`. Cada una tiene que
    fallar en al menos un caso.
 3. Una regla `(estado letras siguiente)` dice que desde el estado, con cualquiera de las letras, se

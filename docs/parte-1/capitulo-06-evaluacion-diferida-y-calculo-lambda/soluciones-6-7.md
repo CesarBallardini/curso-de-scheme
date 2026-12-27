@@ -79,7 +79,7 @@ común, y `z`, escrito dentro del `let`, hace el resto.
 ::: solucion 6-7-01 con-z
 :::
 
-**Referencias.** El truco es el de *The Scheme Programming Language*, de Kent Dybvig (sección 3.2):
+**Referencias.** La técnica es la de *The Scheme Programming Language*, de Kent Dybvig (sección 3.2):
 un `let` no deja que la `lambda` se nombre a sí misma, y se le pasa el procedimiento como argumento.
 *Concrete Abstractions* escribe así el factorial, con una fábrica dentro de un `let`. McCarthy, en
 el artículo que fundó Lisp, notó que la notación λ no alcanza para nombrar una función recursiva y
@@ -101,7 +101,7 @@ llama a `eternidad`, o si un argumento vuelve a pedir el mismo cálculo que lo c
   elemento; con `(fabrica fabrica)`, para cualquier lista.
 - **Sacar la autoaplicación.** La versión con `(fabrica fabrica)` como argumento de la `lambda` de
   `largo` no termina **ni con la lista vacía**: el operador de la aplicación es lo primero que Scheme
-  calcula, y nunca termina de calcularse. Es la sorpresa del capítulo 9 de *The Little Schemer*.
+  calcula, y nunca termina de calcularse. Es el caso inesperado del capítulo 9 de *The Little Schemer*.
 - **Y y Z.** `(combinador-y fabrica-de-largo)` no termina sin que se le dé ninguna lista: el
   argumento de la fábrica, `(x x)`, se calcula antes, y da otra vez lo mismo. `(z fabrica-de-largo)`
   da un procedimiento, el largo.
@@ -120,7 +120,7 @@ Cada paso calcula el argumento de la $F$ de más adentro, que es otra vez $(A\,A
 llega a aplicarse. En Hoot, cada vuelta deja pendiente la aplicación de una $F$, y la pila se acaba:
 Verificar lo informa como `no-termina`, igual que un cálculo que se corta por tiempo.
 
-**El tipo de la autoaplicación.** Ningún lenguaje con tipos acepta `(fabrica fabrica)`, como dice
+**El tipo de la autoaplicación.** Haskell y ML no aceptan `(fabrica fabrica)`, como dice
 el recuadro de la sección: `fabrica` tendría que ser a la vez una función y su propio argumento.
 Barendregt y Barendsen lo muestran para $\lambda x.(x\,x)$ y para los términos que la contienen.
 *Types and Programming Languages*, de Pierce, pregunta por qué su factorial usa un condicional
@@ -369,7 +369,7 @@ que el curso deja para el capítulo 9.
 **Dos funciones, un punto fijo.** Cada predicado necesita al otro. La fábrica se recibe a sí misma y
 devuelve **la lista de los dos**; cuando `par?` necesita a `impar?`, vuelve a armar la lista con
 `(fabrica fabrica)` y toma el segundo. La autoaplicación está dentro de las `lambda` de `n`, así que
-Scheme la calcula recién cuando se llama a un predicado: no hace falta ninguna expansión η.
+Scheme la calcula solo cuando se llama a un predicado: no hace falta ninguna expansión η.
 
 El intento que no termina saca la autoaplicación afuera, como en la sección:
 

@@ -320,7 +320,7 @@
         ((antes-por-cuenta? (car tabla) mejor) (el-mejor (car tabla) (cdr tabla)))
         (else (el-mejor mejor (cdr tabla)))))
 
-; Sin ordenar toda la tabla: una sola recorrida que se queda con el mejor.
+; Sin ordenar toda la tabla: un solo recorrido que se queda con el mejor.
 ; firma: natural (lista-de venta) (tabla-de simbolo numero) -> simbolo
 (define (vendedor-del-mes mes ventas precios)
   (let ((importes (importes-del-mes mes ventas precios)))

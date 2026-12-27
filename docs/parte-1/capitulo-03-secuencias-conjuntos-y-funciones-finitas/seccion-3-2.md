@@ -45,7 +45,7 @@ corta:
 (pertenece? "Elena" '("Ana" "Bruno" "Carla" "Dario"))
 ```
 
-Con Carla funciona. Con Elena, el intérprete responde con un error: después de mirar a Dario, la
+Con Carla funciona. Con Elena, el intérprete responde con un error: después de mirar a Darío, la
 llamada recibe la lista vacía y pide su `car`, que no existe. A esta versión le falta el caso que la
 plantilla pone primero.
 
@@ -172,8 +172,8 @@ CHI-EJ-2.1, FRM-examen.</small>
 - **¿Y si la lista es corta?** `(n-esimo rios 5)` pide la posición 5 de una lista de cinco
   elementos, que tiene las posiciones 0 a 4. Hay tres respuestas razonables, y cada curso elige una:
   1. **Una precondición.** El contrato de `n-esimo` dice `0 <= n < (length l)` (sección 2.8), y la
-     función no se ocupa del resto. Con la precondición, la fila de la vacía no pasa nunca, y bastan
-     dos cláusulas. Si se la llama igual, la lista se acaba y el `car` de la vacía es un **error**,
+     función no se ocupa del resto. Con la precondición, la fila de la vacía no se presenta nunca, y
+     bastan dos cláusulas. Si se la llama fuera de la precondición, la lista se acaba y el `car` de la vacía es un **error**,
      que es lo que hace `list-ref`.
   2. **Un valor especial.** `n-esimo-o-falso` responde `#f`. Es cómodo, pero ambiguo: en
      `(n-esimo-o-falso '(#t #f) 1)`, el `#f` es el elemento, y no se distingue de «no hay».
@@ -225,10 +225,12 @@ devuelve la llamada, con `cons`:
 (else (cons (car l) (sin-primero x (cdr l))))
 ```
 
-*The Little Schemer* llega a la función de otra manera: escribe primero un `cond` dentro de otro,
-uno para la pregunta por la vacía y otro para la pregunta por el primero, y solo cuando la función
-ya anda funde los dos en uno. Es su sexto mandamiento: **simplificar solo cuando la función es
-correcta**.
+*The Little Schemer* recorre el mismo camino con `rember`: su primera versión también pierde los
+elementos anteriores, y la corrige con `cons` (su segundo mandamiento: **usar `cons` para construir
+listas**). Además escribe primero un `cond` dentro de otro, uno para la pregunta por la vacía y otro
+para la pregunta por el primero, y solo cuando la función es correcta funde los dos en uno, porque
+hasta entonces conviene que la estructura de la función coincida con la del dato. Es su sexto
+mandamiento: **simplificar solo cuando la función es correcta**.
 
 ```scheme sin-ejecutar
 (define (sin-primero x l)
@@ -251,7 +253,7 @@ MIC-ej-borrar.</small>
   = (yerba queso)
   ```
 
-  La segunda llamada encuentra `pan` y devuelve su resto, `(queso)`. Recién entonces el `cons`
+  La segunda llamada encuentra `pan` y devuelve su resto, `(queso)`. Solo entonces el `cons`
   pendiente vuelve a poner `yerba` adelante. Cada elemento anterior al buscado deja un `cons`
   pendiente, y por eso no se pierde.
 - **Lo que se comparte.** El resultado no copia lo que viene después de `pan`: el par de `queso` es

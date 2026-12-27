@@ -93,8 +93,8 @@ y `union-por-agregado`, con la recursión sobre `b`, agregando a `a` cada elemen
 [Solución del ejercicio 3-8-06](./soluciones-3-8.md#ejercicio-3-8-06)
 
 ::: ejercicio 3-8-07 Subconjunto
-**(1)** Una materia se puede cursar si todas sus correlativas están aprobadas; las materias se
-identifican por su número. Escribir `puede-cursar?`, que recibe las correlativas y las aprobadas.
+**(1)** Una materia se puede cursar si todas sus correlativas (las materias que hay que aprobar
+antes) están aprobadas; las materias se identifican por su número. Escribir `puede-cursar?`, que recibe las correlativas y las aprobadas.
 Después, escribir `subconjunto-ordenado?` para dos conjuntos ordenados de menor a mayor, desde estas
 reglas:
 

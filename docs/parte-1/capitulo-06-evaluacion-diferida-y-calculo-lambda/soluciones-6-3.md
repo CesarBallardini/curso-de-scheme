@@ -43,7 +43,7 @@ elementos:
 pero aplica `f` una vez de más: el par de la posición $k$ ya calculó el elemento $k+1$. Con una `f`
 que da error en algún punto, el flujo falla un elemento antes de lo debido, y Verificar lo prueba con
 `(cabeza (iterado (lambda (n) (/ n 0)) 7))`, que debe dar 7. Dentro del `delay`, `(f x)` se calcula
-recién cuando alguien pide la cola.
+solo cuando alguien pide la cola.
 
 **`primero-en-flujo`.** Dos casos, según la cabeza: si cumple, es la respuesta; si no, la respuesta
 está en la cola. Es `dia-del-primer-domingo` del ejemplo 6-3-turnos sin la cuenta de los días, y con
@@ -161,7 +161,7 @@ zipWith (+) fibonacci (tail fibonacci)`, del recuadro de la sección.
 
 **Qué se calcula y qué no.** Un par de un flujo se arma con su cabeza ya calculada: `mapa-flujo`
 hace `(cons (f (cabeza s)) (delay …))`, y `cons` calcula sus dos argumentos. Por eso un elemento que
-da error no molesta mientras nadie arme su par, y lo molesta a todo el que tenga que pasar por él.
+da error no molesta mientras nadie arme su par, y molesta a todo el que tenga que pasar por él.
 `elemento` arma los pares hasta la posición que pide; `primeros n` arma uno más, el par $n$, porque
 pide la cola del último antes de llamarse con 0.
 
@@ -233,8 +233,8 @@ tiene su valor.
 ::: solucion 6-3-04 a-partir-de-si-mismos
 :::
 
-Las tres dan los mismos valores. La primera calcula cada elemento desde la posición, con `expt`; las
-otras dos, desde el anterior, con una sola suma o un solo producto.
+Las tres dan los mismos valores. La primera calcula cada elemento desde su posición (las
+potencias, con `expt`); las otras dos, desde el anterior, con una sola suma o un solo producto.
 
 **Lo que Verificar no ve.** Las pruebas comparan los primeros elementos y algunos lejanos: no ven si
 los flujos se armaron con `mapa-flujo`, como pide la parte B.
@@ -458,7 +458,7 @@ devuelvan. Después del tramo, la solución arma un par más, el de la posición
 pone el error un par más allá, donde ninguna solución llega.
 
 **Otras soluciones.** Con `elemento` sobre cada posición, y `map`: es directa, pero cada elemento
-recorre el flujo desde el principio, y el tramo de 200 a 203 hace cuatro recorridos de unos 200
+recorre el flujo desde el principio, y el tramo de 200 a 203 hace tres recorridos de unos 200
 pasos en lugar de uno. Como los pares ya armados guardan su valor, el costo es de recorrer, no de
 volver a calcular.
 
@@ -547,7 +547,7 @@ definición pediría el valor de `lucas` para calcularlo.
 
 `define` calcula el lado derecho antes de darle el nombre, y `cons` calcula sus argumentos: la suma
 pide `lucas` cuando todavía no existe. Es el `unos-sin-promesa` del ejemplo 6-3-flujos. Con las
-colas demoradas, la suma se calcula recién cuando alguien pide el elemento 2, y para entonces
+colas demoradas, la suma se calcula solo cuando alguien pide el elemento 2, y para entonces
 `lucas` ya es un par.
 
 ::: solucion 6-3-10
@@ -561,7 +561,7 @@ alternativa del ★ 6-3-02:
 
 Y a partir de `fibonacci`: desde la posición 1, cada número de Lucas es la suma de los dos números
 de Fibonacci vecinos de su posición, $L_k = F_{k-1} + F_{k+1}$. En el flujo, eso es sumar
-`fibonacci` con su cola corrida dos lugares:
+`fibonacci` con la cola de su cola, que es el mismo flujo corrido dos lugares:
 
 ::: solucion 6-3-10 desde-fibonacci
 :::
@@ -584,8 +584,8 @@ lucas = 2 : 1 : zipWith (+) lucas (tail lucas)
 `zipWith (+)` es `sumar-flujos`, y `tail`, `cola`.
 
 **Referencias.** `fibonacci` y los dobles factoriales del ★ 6-3-02 usan la misma técnica; la prueba
-de que la posición 20 es el cuadrado de la 10 menos 2 es una de las identidades que relacionan las
-dos sucesiones.
+de que la posición 20 es el cuadrado de la 10 menos 2 usa una identidad de los números de Lucas,
+$L_{2k} = L_k^2 - 2 \cdot (-1)^k$, con $k = 10$.
 
 ## Ejercicio 6-3-11 — Secuencias como funciones de la posición {#ejercicio-6-3-11}
 
@@ -641,8 +641,9 @@ calculando `(- (largo-secuencia s) 1)`, y restar 1 a un símbolo da error. No es
 interfaz: una lista con todos los elementos de una secuencia infinita no existe. Cualquier
 operación que necesite el largo como número tiene que preguntar antes si es `infinito`.
 
-**Las tres, comparadas.** La función de la posición llega a un elemento lejano sin pasar por los
-anteriores (`(factoriales-como-funcion 20)` no calcula 19!), pero no recuerda nada: pedir dos veces
+**Las tres, comparadas.** La función de la posición llega a un elemento lejano sin armar los pares
+anteriores (`((potencias-como-funcion 3) 20)` no pasa por las potencias menores; el factorial, por su
+recursión, sí calcula los anteriores), pero no recuerda nada: pedir dos veces
 el mismo elemento hace el trabajo dos veces. El flujo recorre las posiciones anteriores, y a cambio
 guarda lo que calculó, y cada elemento sale del anterior con una suma o un producto. La secuencia
 de 6-2-05 es la función de la posición más un largo; con el largo infinito, tiene las mismas
@@ -776,7 +777,7 @@ nombre para que su cola pueda referirse a él.
 
 Da los valores correctos, pero cada cola arma un flujo de sumas **nuevo**, desde el principio: el
 elemento $k$ hace del orden de $k^2$ sumas en lugar de $k$. Verificar no lo ve, porque compara
-valores; con el elemento 500 se nota en el tiempo.
+valores; con un elemento lejano se nota en el tiempo.
 
 **B: el acumulado como argumento.** Los acumulados no se leen del propio flujo: se lleva lo
 acumulado hasta ahora, `inicial`, que es el primero, y el resto son los acumulados que empiezan en
@@ -909,8 +910,9 @@ medida que se escribe: el elemento de la posición 4 es el de la posición 1, qu
 elemento pida solo elementos anteriores. En `eco`, la posición $2k+2$ pide la posición $k$, que es
 anterior. En `bits`, el filtro de las `x` encuentra cada `x` nueva entre los elementos que ya se
 escribieron, porque al menos la mitad de los elementos que se agregan son `x`. Si un elemento pidiera uno
-posterior, o el mismo, la promesa que lo calcula tendría que cumplirse a sí misma: R5RS no dice qué
-pasa entonces, y cada intérprete hace algo distinto. Por eso la tabla no tiene filas así.
+posterior, o el mismo, la promesa que lo calcula tendría que cumplirse a sí misma: forzarla pide
+forzarla otra vez, sin fin, y el valor es $\bot$, como en la versión que falla del ★ 6-3-02 (el sitio
+lo corta; Racket sigue hasta que se lo detiene). Por eso la tabla no tiene filas así.
 
 **Lo que se repite.** En `eco`, las posiciones 0, 2, 6, 14, 30, … valen 0: cada una es la $2k+2$ de
 la anterior. Es un flujo **autosemejante**: borrando el primero y las posiciones impares, queda el
@@ -1314,7 +1316,7 @@ función, que espera un pedido.
 problema es el mismo con el 0: $(\textit{rest}\ S)_0$ es $S_1$. La corrección es la misma, con
 otro límite: `(< i 1)`.
 
-**Otras soluciones.** Separar los dos arreglos: `protegida` convierte cualquier secuencia en una
+**Otras soluciones.** Separar los dos pasos: `protegida` convierte cualquier secuencia en una
 que rechaza las posiciones negativas, y el resto protegido es la protegida del resto del ejemplo.
 `protegida` sirve también para `antepuesta`, que en $-1$ devuelve el cuadrado de $-2$:
 
@@ -1323,8 +1325,9 @@ que rechaza las posiciones negativas, y el resto protegido es la protegida del r
 
 **Las frases.** Casi todas las leyes de las listas valen para las secuencias infinitas, salvo las
 que hablan del final: el largo, el último, la lista vacía, invertir y comparar con un recorrido que
-termina. Al revés, dos leyes de las secuencias infinitas fallan con las listas, por la lista vacía:
-que haya elemento en cada posición, y que toda secuencia sea su primero antepuesto a su resto.
+termina. Al revés, tres frases valen solo para las secuencias infinitas: que haya elemento en cada posición
+natural y que exista la que repite un valor sin decir cuántas veces, porque una lista se acaba; y
+que toda secuencia sea su primero antepuesto a su resto, por la lista vacía.
 
 **Lo que Verificar no ve.** El mensaje del error: `probar-error` solo comprueba que haya un error.
 
@@ -1338,7 +1341,7 @@ pertenezca.
 
 **Las tablas primero.** `intercalar-flujos` no tiene caso base: supone que los dos flujos son
 infinitos. Con `respuestas`, que tiene dos cadenas, la mezcla da bien las cuatro primeras, y el par 4
-pide la cabeza de `'()`. El error aparece recién cuando alguien arma ese par: `elemento` hasta la
+pide la cabeza de `'()`. El error aparece solo cuando alguien arma ese par: `elemento` hasta la
 posición 3 no lo arma, y `primeros 4`, que arma uno de más, sí. La segunda tabla es la pregunta de
 si la diferencia de lenguajes se puede calcular: depende de que la pregunta «¿está esta cadena en
 $T$?» termine, y con $T$ infinito, cuando la cadena no está, no termina.
@@ -1949,7 +1952,7 @@ hamming = 1 : mezcla (map (2*) hamming) (mezcla (map (3*) hamming) (map (5*) ham
 **A. La exponencial a partir de sí misma.** `integral-de-serie` de $e^x$ divide el coeficiente $k$
 por $k+1$ y lo corre una posición: de $1, 1, 1/2, 1/6$ da $1/1, 1/2, 1/6, 1/24$, que son los
 coeficientes de $e^x$ desde la posición 1. Falta el término constante, 1, que se antepone. La
-ecuación es la de la tabla:
+ecuación es la del enunciado:
 
 $$
 e^x = 1 + \int_0^x e^t\,dt
@@ -2062,7 +2065,7 @@ misma idea, sin el primer par armado a mano: la primera fila entera, con su cabe
 los pares de las colas. Pero `intercalar-flujos` es un procedimiento, y calcula sus dos argumentos
 antes de entrar: el segundo es otra llamada a `pares-sin-demora`, que calcula los suyos, y así sin
 fin. En `pares-intercalados`, en cambio, la llamada recursiva está dentro del `delay` del primer
-par: se hace recién cuando se pide la cola. Es la misma lección que la del `nuevo-si` del ejercicio
+par: se hace solo cuando se pide la cola. Es la misma lección que la del `nuevo-si` del ejercicio
 6-1-02: una llamada recursiva en un argumento se calcula siempre.
 
 ```scheme sin-ejecutar
@@ -2075,7 +2078,7 @@ y los pares desde la fila $i + 1$ en los pares, desde el 2. El lugar $m$ de los 
 $i + 1$ es entonces el lugar $2m + 2$ de los pares desde la fila $i$, y bajando hasta la fila 1, el
 lugar $m$ de los pares desde la fila $i$ es el lugar $2^{i-1}(m + 2) - 2$ del flujo entero.
 
-- $(1, j)$, con $j > 1$, está en el lugar $2(j - 1) - 1$ de la fila: $(1, 100)$ tiene 197 pares
+- $(1, j)$, con $j > 1$, está en el lugar $2(j - 1) - 1$ del flujo: $(1, 100)$ tiene 197 pares
   antes.
 - $(i, i)$ está en el lugar 0 de los pares desde la fila $i$: tiene $2^i - 2$ pares antes. Para
   $(5, 5)$, 30; para $(100, 100)$, $2^{100} - 2$, un número de 31 cifras.
@@ -2127,7 +2130,7 @@ finita, que sale de `hanoi`:
 donde `destino` es la varilla de llegada de los $n$ discos y `otra`, la de los $n-1$. El flujo es el
 bloque 1, seguido del bloque 2, seguido del bloque 3, … Un generador con $n$, `destino` y `otra` como
 argumentos arma cada bloque, y lo pone delante de la promesa del siguiente con
-`concatenado-diferido`, que fuerza esa promesa recién cuando el bloque se acaba. Del bloque $n$ al
+`concatenado-diferido`, que fuerza esa promesa solo cuando el bloque se acaba. Del bloque $n$ al
 $n+1$, `destino` y `otra` se intercambian.
 
 **La versión que falla.** Cada prefijo es una lista que se sabe armar, y la primera idea es el flujo
@@ -2238,7 +2241,8 @@ al primero del largo siguiente. Todas las listas son los iterados desde la vací
 :::
 
 Aquí el filtro trabaja sobre un flujo infinito, y termina porque de cada largo hay patrones: entre
-dos que cumplen, hay a lo sumo tres que no.
+dos que cumplen, hay a lo sumo dos que no, la lista de todos `abajo` de un largo y la de todos
+`arriba` del siguiente.
 
 **Referencias.** Es el problema 7 de un examen de *CS 61A* de Berkeley. Las listas de un largo son
 las palabras de un alfabeto de dos letras, como las cadenas de los lenguajes del ejercicio 6-3-23:
@@ -2407,7 +2411,7 @@ corrida.
 corrida empieza en la cabeza, y se cuenta cuántos de los que siguen son iguales a ella. La cuenta
 termina en dos situaciones: el resto se acabó, o empieza con otro elemento. En las dos, la corrida
 está contada, y el resultado es su codificación seguida de la promesa de las corridas del resto.
-Como en el ejercicio 6-3-34, una corrida se conoce recién al ver el elemento que la corta, y no hace
+Como en el ejercicio 6-3-34, una corrida se conoce solo al ver el elemento que la corta, y no hace
 falta mirar más allá.
 
 **La versión que falla.** Sin preguntar si el resto se acabó,
@@ -2487,8 +2491,9 @@ factores.
 
 **La versión que falla.** El producto posición por posición, sin correr nada,
 `(multiplicar-flujos x y)`, da un flujo que converge al producto, pero sin la garantía: con dos
-reales cercanos a 10, su elemento $k$ puede estar a unos $20/2^k$ de 100. Verificar lo prueba con
-esos reales.
+reales cercanos a 10, su elemento $k$ puede estar a unos $20/2^k$ de 100. Verificar lo
+detecta con el producto de $-3$ por un real cercano a 10: sin corrimiento, el elemento $k$ queda a
+$3/2^k$ de $-30$.
 
 **D. La comparación.** $x_k$ e $y_k$ están a $1/2^k$ o menos de $x$ y de $y$. Si $y_k - x_k > 2/2^k$,
 entonces $y - x > 0$: con lo que se sabe, $x < y$. Al revés, `mayor`. Si la diferencia es $2/2^k$ o
@@ -2549,7 +2554,7 @@ de $s_1$, y así.
        (delay (concatenacion-de-lenguajes (cola a) b)))))
 ```
 
-Con `b` finito anda. Con `b` infinito, las cadenas de $s_0$ no se acaban nunca, y `(x a)` con $x$
+Con `b` finito funciona. Con `b` infinito, las cadenas de $s_0$ no se acaban nunca, y `(x a)` con $x$
 distinto del primero no aparece en ninguna posición: el flujo es infinito pero le faltan cadenas.
 Es el problema de la unión del ejercicio 6-3-23, ahora en dos dimensiones: los pares $(i, j)$
 forman una tabla infinita hacia abajo y hacia la derecha, y recorrerla por filas no sale de la
@@ -2632,8 +2637,8 @@ intercalar, y da las mismas cadenas en otro orden:
 ::: solucion 6-3-38 por-intercalado
 :::
 
-**Referencias.** La diagonal es la manera de enumerar los pares de naturales, la misma del
-ejercicio 6-3-31 con los pares de enteros. El orden de la diagonal es el que sugiere MacLennan; el
+**Referencias.** La diagonal es la manera de enumerar los pares de naturales que la solución del
+ejercicio 6-3-31 compara con el intercalado. El orden de la diagonal es el que sugiere MacLennan; el
 de la segunda alternativa, el de *Structure and Interpretation of Computer Programs*, sección 3.5.3.
 `flujo-de-lista` y `concatenado-diferido` son del ejemplo 6-3-primera-solucion.
 
@@ -2701,7 +2706,7 @@ Es el error de `(define unos (cons 1 unos))`: para armar el nodo, `crea-arbol` p
 argumentos, que piden el valor de `cadenas-binarias`, que todavía no tiene valor. Y aunque lo tuviera,
 el mapa de un árbol sin fin no termina.
 
-**El tipo y la firma (ML-7.53).** `cadenas-binarias` es un `(arbol-infinito-de (lista-de natural))`,
+**El tipo y la firma.** `cadenas-binarias` es un `(arbol-infinito-de (lista-de natural))`,
 y la firma del mapa es
 
 ```scheme sin-ejecutar

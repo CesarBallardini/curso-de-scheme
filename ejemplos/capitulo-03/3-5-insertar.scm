@@ -7,7 +7,8 @@
         ((equal? (car l) viejo) (cons viejo (cons nuevo (cdr l))))
         (else (cons (car l) (insertado-a-la-derecha nuevo viejo (cdr l))))))
 
-(insertado-a-la-derecha 'e 'd '(a b c d f g))  ; ⇒ (a b c d e f g)
+(insertado-a-la-derecha 'jueves 'miercoles '(lunes martes miercoles viernes))
+; ⇒ (lunes martes miercoles jueves viernes)
 (insertado-a-la-derecha 'dulce 'leche '(pan con leche y queso)) ; ⇒ (pan con leche dulce y queso)
 (insertado-a-la-derecha 'z 'x '(a b c))        ; ⇒ (a b c)
 (insertado-a-la-derecha 'y 'x '(x a x))        ; ⇒ (x y a x)
@@ -19,7 +20,8 @@
         ((equal? (car l) viejo) (cdr l))
         (else (cons (car l) (primer-intento nuevo viejo (cdr l))))))
 
-(primer-intento 'e 'd '(a b c d f g))          ; ⇒ (a b c f g)
+(primer-intento 'jueves 'miercoles '(lunes martes miercoles viernes))
+; ⇒ (lunes martes viernes)
 
 ; Segundo intento: el nuevo va delante del resto, pero el viejo sigue
 ; perdido. El nuevo ocupa su lugar.
@@ -28,7 +30,8 @@
         ((equal? (car l) viejo) (cons nuevo (cdr l)))
         (else (cons (car l) (segundo-intento nuevo viejo (cdr l))))))
 
-(segundo-intento 'e 'd '(a b c d f g))         ; ⇒ (a b c e f g)
+(segundo-intento 'jueves 'miercoles '(lunes martes miercoles viernes))
+; ⇒ (lunes martes jueves viernes)
 
 ; El segundo intento no inserta, pero sustituye: con su nombre propio,
 ; es una función útil.

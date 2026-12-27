@@ -49,8 +49,8 @@
 
 ; La potencia modular: el resto de b elevado a n en la división por m.
 ; La operación multiplica y se queda con el resto, y se escribe en el
-; lugar, con una lambda sin nombre que usa la m del parámetro. Así los
-; números nunca pasan de m · m.
+; lugar, con una lambda sin nombre que usa la m del parámetro. Así, si b
+; es menor que m, los números nunca pasan de m · m.
 ; firma: entero natural-positivo natural-positivo -> natural
 (define (potencia-modular b n m)
   (copias-juntadas (lambda (x y) (remainder (* x y) m)) b n))

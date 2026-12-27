@@ -11,7 +11,8 @@ de un ejercicio de «predecir el valor» muestra su tabla con el valor de cada f
 
 Casi todas las respuestas salen de tres reglas de la sección:
 
-- el contrato del par: `(car (cons a b)) ⇒ a` y `(cdr (cons a b)) ⇒ b`, sean `a` y `b` lo que sean;
+- las dos reglas del par: `(car (cons a b)) = a` y `(cdr (cons a b)) = b`, sean `a` y `b` lo que
+  sean;
 - una lista de n elementos son n pares encadenados por el cdr, y el cdr del último es `()`;
 - el intérprete escribe cada par como `(car . cdr)`, pero omite el punto y los paréntesis cuando el
   cdr es otro par, y omite el cdr cuando es `()`.
@@ -98,9 +99,9 @@ restricción de usar solo `cons` la controla quien resuelve el ejercicio.
 
 ### Parte A
 
-La parte A no pide calcular nada: el contrato del par dice que `(car (cons x l))` es siempre `x`, y
-que `(cdr (cons x l))` es siempre `l`. Cada fila se responde copiando los datos. Escrito como dos
-igualdades, el contrato es todo lo que hace falta saber de un par:
+La parte A no pide calcular nada: las dos reglas del par dicen que `(car (cons x l))` es siempre
+`x`, y que `(cdr (cons x l))` es siempre `l`. Cada fila se responde copiando los datos. Escritas
+como dos igualdades, esas reglas son todo lo que hace falta saber de un par:
 
 ```text
 (car (cons x l)) = x
@@ -121,8 +122,8 @@ se desarma con `car` y `cdr`, y quien lo usa solo necesita estas dos reglas.
 
 Las dos últimas filas parecen trampas, pero no lo son. Con `x` y `l` vacías, `(cons x l)` es
 `(())`, una lista cuyo único elemento es la lista vacía; su car es ese elemento, `()`, y su cdr es el
-resto, también `()`. Con 3 y 4, `(cons 3 4)` es el par `(3 . 4)`, que no es una lista, pero el
-contrato vale igual: `cons` acepta cualquier par de valores.
+resto, también `()`. Con 3 y 4, `(cons 3 4)` es el par `(3 . 4)`, que no es una lista, pero las
+dos reglas valen igual: `cons` acepta dos valores cualesquiera.
 
 ### Parte B
 
@@ -321,7 +322,7 @@ un par (su primer par), y la lista vacía es una lista pero no un par.
 | `(cons (list 1 2) 3)` | `((1 2) . 3)` | el car es una lista; el cdr, un número |
 | `(list 1 (cons 2 3))` | `(1 (2 . 3))` | una lista de dos elementos; el segundo es un par |
 | `(cons '() '())` | `(())` | una lista cuyo único elemento es `()` |
-| `(cdr (cons '() '()))` | `()` | el contrato: el cdr es el segundo argumento |
+| `(cdr (cons '() '()))` | `()` | la regla del cdr: es el segundo argumento |
 | `(car '((1 . 2) 3))` | `(1 . 2)` | el primer elemento |
 | `(cdr '(1 . (2 . 3)))` | `(2 . 3)` | el cdr del par de afuera |
 | `(caaddr '(a b ((c d) e)))` | `(c d)` | ver abajo |
@@ -539,8 +540,8 @@ La alternativa escribe los selectores sin abreviar.
 ## Ejercicio 1-3-12 — Un nombre completo de dos maneras {#ejercicio-1-3-12}
 
 **Ejemplos primero.** Con `"Julio"` y `"Cortazar"`, el resultado es
-`"Julio Cortazar o Cortazar, Julio"`. Se compone de seis partes: el nombre, un espacio, el apellido,
-`" o "`, el apellido, `", "` y el nombre. `string-append` recibe todas juntas.
+`"Julio Cortazar o Cortazar, Julio"`. Se compone de siete partes: el nombre, un espacio, el
+apellido, `" o "`, el apellido, `", "` y el nombre. `string-append` recibe todas juntas.
 
 **Un primer intento** olvida el espacio entre el nombre y el apellido:
 
@@ -582,7 +583,7 @@ elemento. El primero agrega `enero`; el segundo, la sublista citada `'(febrero m
 ```
 
 **Con `append`.** `append` junta los elementos de listas, así que cada argumento tiene que ser una
-lista. Un primer intento cita las palabras de a grupos:
+lista. Un primer intento cita las palabras por grupos:
 
 ```scheme
 (append '(enero) '(febrero marzo) '(abril))

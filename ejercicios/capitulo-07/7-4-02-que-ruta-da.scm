@@ -122,7 +122,7 @@
   (visitadas-con-agenda (list (list inicio)) combinacion mapa '()))
 ;;; predecir
 (orden-de-visita 'arad en-profundidad rumania-noroeste) ; ⇒ (arad sibiu oradea zerind rimnicu-vilcea timisoara)
-; De arad sale primero sibiu, la primera vecina, y de sibiu, oradea (arad ya está visitada). De oradea se pasa a zerind, que no tiene adónde seguir. Recién entonces sale el otro camino que dejó sibiu, el de rimnicu-vilcea, y al final timisoara, que esperaba desde el primer paso.
+; De arad sale primero sibiu, la primera vecina, y de sibiu, oradea (arad ya está visitada). De oradea se pasa a zerind, que no tiene adónde seguir. Solo entonces sale el otro camino que dejó sibiu, el de rimnicu-vilcea, y al final timisoara, que esperaba desde el primer paso.
 (orden-de-visita 'arad en-anchura rumania-noroeste) ; ⇒ (arad sibiu timisoara zerind oradea rimnicu-vilcea)
 ; Primero las tres vecinas de arad, en el orden de su fila; después las ciudades que están a dos tramos, oradea y rimnicu-vilcea, que entraron a la agenda cuando salió sibiu.
 (busqueda 'timisoara (lambda (ciudad) (eq? ciudad 'zerind)) en-profundidad rumania-noroeste) ; ⇒ (timisoara arad sibiu oradea zerind)
@@ -164,4 +164,4 @@
 "En un mapa con ciclos, una ciudad puede aparecer dos veces en el orden de visita." ; ⇒ falsa
 ; Una ciudad puede estar en la agenda varias veces, como extremo de caminos distintos, pero solo la primera vez que sale se visita: las otras, el camino se descarta.
 "Con la misma agenda y las mismas visitadas, las dos búsquedas sacan en el paso siguiente el mismo camino." ; ⇒ verdadera
-; Las dos sacan siempre el primero de la agenda. Lo que cambia es dónde ponen las extensiones, y eso se nota recién en los pasos que siguen.
+; Las dos sacan siempre el primero de la agenda. Lo que cambia es dónde ponen las extensiones, y eso se nota solo en los pasos que siguen.

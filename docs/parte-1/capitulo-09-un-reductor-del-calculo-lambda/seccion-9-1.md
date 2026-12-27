@@ -17,8 +17,8 @@ de la cadena a la lista. Es el camino inverso de `texto-del-termino`, del ejempl
 que iba de la lista a la cadena.
 
 Leer tiene una segunda utilidad. Un texto que no es un término, como `"(x y z)"`, no se puede
-leer, y el lector lo dice. Así, el mismo programa responde la primera pregunta del ejercicio 2 de
-los parciales, «¿es un término válido?», que la tabla del ejercicio 6-4-01 respondía a mano.
+leer, y el lector lo dice. Así, el mismo programa responde la pregunta del ejercicio 1 de la Guía 1
+de la cátedra, «¿es un término válido?», que la tabla del ejercicio 6-4-01 respondía a mano.
 
 ::: actividad Antes de empezar
 Con lápiz y papel:
@@ -103,8 +103,8 @@ vuelve una forma de Scheme:
   cuando no puede, lo leído es la lista vacía.
 
 Los reconocedores de MacLennan, en la práctica de la sección 5.9, devolvían la lista de todos los
-restos posibles, por si había que volver atrás. Esta gramática no lo necesita: la primera ficha decide siempre, así que hay a lo sumo un
-resto, y la respuesta es ese par o `#f`.
+restos posibles, por si había que volver atrás. Esta gramática no lo necesita: la primera ficha
+decide siempre, así que hay a lo sumo un resto, y la respuesta es ese par o `#f`.
 
 ::: ejemplo 9-1-gramatica La gramática de los términos, hecha funciones
 <small>Fuentes: BB-ej-2.13. De Barendregt y Barendsen, que piden escribir la gramática que genera
@@ -131,7 +131,8 @@ los términos tal como se escriben; aquí, la de la cátedra, convertida en func
   de una abstracción: la λ, un nombre y un punto. Si el primer carácter no es λ, o lo que sigue no
   es un nombre, o después del nombre no viene un punto, la respuesta es `#f`. El `let` guarda lo que
   leyó `nombre-y-resto`, y el `and` mira, en orden, que haya leído algo, que quede un carácter y que
-  ese carácter sea el punto. Si todo anda, devuelve el nombre y lo que sigue al punto.
+  ese carácter sea el punto. Si las tres condiciones se cumplen, devuelve el nombre y lo que sigue
+  al punto.
 - **La lectura de `λx.(x y)`.** Las últimas formas recorren el texto con esas funciones. La tabla
   muestra qué se lee en cada lugar y qué ficha da, que es lo que hace el ejercicio 9-1-01 con el
   texto entero:
@@ -219,15 +220,15 @@ verdadera en un `if`, porque solo `#f` es falso. Así, `(if resto … …)` dist
 tiene fichas», que es `()`, y «el resto tiene un error», que es `#f`.
 
 La barra `\` no es una λ para este lector. En el sitio, la tecla `\` escribe una λ en las celdas de
-las tablas de términos y en los bloques de código que tienen una λ, porque una λ es difícil de
-tipear; pero eso lo hace el editor, no Scheme, y dentro de una cadena la tecla deja la barra. En una
-cadena de Scheme, la barra se escribe doble, `"\\x.x"`, porque una barra sola anuncia un carácter
-especial, como en `"\""`. Esa cadena empieza con una barra, que no es una ficha, y `fichas` responde
-`#f`.
+las tablas de términos y en los bloques de código que tienen una λ, porque la λ no está en la
+mayoría de los teclados; pero eso lo hace el editor, no Scheme, y dentro de una cadena la tecla deja
+la barra. En una cadena de Scheme, la barra se escribe doble, `"\\x.x"`, porque una barra sola
+anuncia un carácter especial, como en `"\""`. Esa cadena empieza con una barra, que no es una ficha,
+y `fichas` responde `#f`.
 
 ::: ejercicio 9-1-01 Fichas
 ★ **(2)** Escribir `fichas`, que recibe una cadena y devuelve la lista de sus fichas, o `#f` si
-tiene un carácter que no va:
+tiene un carácter que no está admitido:
 
 - el carácter λ da el símbolo `λ`;
 - el punto y los paréntesis dan los caracteres `#\.`, `#\(` y `#\)`, tal cual;
@@ -294,7 +295,7 @@ antemano, y por eso sirve con los términos que no se ven.
   reciben una lista de fichas y devuelven `(termino . fichas-que-sobran)`, o `#f` si no pueden leer
   un término al principio;
 - `termino-de-texto`, el término de una cadena, como lista, o `#f` si la cadena no es un término
-  (porque tiene un carácter que no va, porque no sigue la gramática o porque le sobran fichas);
+  (porque tiene un carácter no admitido, porque no sigue la gramática o porque le sobran fichas);
 - `texto-valido?`, que responde `#t` si la cadena es un término y `#f` si no.
 
 El bloque trae `fichas`, de la etapa anterior, los constructores de los términos y

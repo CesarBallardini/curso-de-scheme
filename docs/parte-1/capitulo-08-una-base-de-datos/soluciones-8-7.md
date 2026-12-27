@@ -69,7 +69,7 @@ la lista vacía, para que la respuesta siga siendo `no-se`; con dos o más, la l
 esconder ninguna respuesta. Devolver `#f` para la lista vacía haría que la respuesta fuera `#f`, que
 no es ni una respuesta ni `no-se`; dar un error haría que una pregunta por un título que no está
 detuviera toda la sesión. En `reglas-de-la-biblioteca`, la regla de `(quien escribio ...)` cambia, y
-las demás quedan: es la primera de la lista, así que basta con ponerle adelante la regla nueva al
+las demás quedan: es la primera de la lista, así que basta con poner la regla nueva delante del
 `cdr` de `reglas-ampliadas`.
 
 **Ambigüedades.** Si un socio se llevó dos veces el mismo libro, el enunciado dice «uno por
@@ -202,7 +202,7 @@ sirve para los dos: se la define una vez, en un `let`, y las dos reglas la compa
 ::: solucion 8-7-03
 :::
 
-**`regla-entre`: en cualquier orden.** `(<= desde (libro-anio l) hasta)` deja afuera todos los libros
+**`regla-entre`: en cualquier orden.** `(<= desde (libro-anio l) hasta)` deja fuera todos los libros
 si los años vienen al revés: con 1990 y 1980, ningún año está entre los dos en ese orden. La
 solución acepta los dos órdenes con un `or`; la alternativa, con `min` y `max`.
 
@@ -277,16 +277,16 @@ lista de todas las soluciones: la lista vacía es el fracaso, y cada elemento, u
 - el patrón se terminó: si la pregunta también, hay **un** juego, el que no sustituye nada,
   `(list '())`; si no, ninguno, `'()`. Confundir los dos hace que nada coincida nunca;
 - el patrón empieza con `...`: para cada k de 1 al largo de la pregunta, los juegos del resto del
-  patrón con la pregunta sin sus primeras k palabras, cada uno con esas k palabras adelante;
+  patrón con la pregunta sin sus primeras k palabras, cada uno con esas k palabras delante;
   `juegos-del-comodin` junta todo con `append`;
 - el patrón empieza con un elemento de una palabra que la cubre: los juegos de los restos, con la
-  palabra adelante si el elemento es un comodín, y tal cual si no;
+  palabra delante si el elemento es un comodín, y tal cual si no;
 - en otro caso, ninguno.
 
 **El comodín de frases, en la misma función.** Una lista de listas: se lo reconoce porque es un par
 cuyo primer elemento también es un par, y su caso va antes que el de `cubre?`, que lo tomaría por un
 comodín de lista. Para cada frase que está al principio de la pregunta (`al-principio?`), los juegos
-del resto del patrón con la pregunta sin esas palabras, cada uno con la frase adelante. Como las
+del resto del patrón con la pregunta sin esas palabras, cada uno con la frase delante. Como las
 frases pueden tener distinto largo, también pueden dar varios juegos.
 
 **`respuesta-por-juegos`: sin `coincide?`.** Una regla coincide si tiene algún juego, así que

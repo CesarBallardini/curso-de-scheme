@@ -1,7 +1,7 @@
 ; fuentes: —
 ; El orden normal, imitado en Scheme: el argumento que podría no
 ; terminar se pasa demorado en una lambda sin parámetros, y se llama
-; recién donde se usa. Así corren Ω, Y y Θ, que en orden aplicativo no
+; solo donde se usa. Así corren Ω, Y y Θ, que en orden aplicativo no
 ; terminan.
 
 ; firma: a -> (b -> a)

@@ -132,7 +132,7 @@ CS017-F07-HW2, FRSF-rkt01, DP-ej-coordenadas, MIC-ej-valores-compuestos.</small>
   pueden quedar racionales: el punto medio de `lado` tiene abscisa 5/2.
 - **Un empleado.** Cuatro campos: nombre, apellido, tarifa por hora y horas del mes. El cuarto campo
   está en el quinto lugar de la lista, después de la etiqueta, y su selector necesita
-  `(car (cddddr e))`. Es feo, pero está escrito una sola vez, adentro del selector.
+  `(car (cddddr e))`. Se lee mal, pero está escrito una sola vez, adentro del selector.
 - **Funciones sobre un empleado.** `sueldo`, `supera-el-minimo?` y `de-apellido?` usan los
   selectores de los campos que necesitan, y `supera-el-minimo?` usa además `sueldo`. Ninguna sabe en
   qué lugar de la lista está la tarifa.
@@ -147,10 +147,10 @@ Las firmas usan el nombre del registro como tipo: `punto -> numero` es la firma 
 
 ::: tip La regla de oro
 Cada campo de un registro tiene su selector, y **fuera del constructor, los selectores y el
-predicado, nadie usa `car`, `cdr`, `cadr` ni sus parientes sobre el registro**. Es la regla de oro de
+predicado, nadie usa `car`, `cdr`, `cadr` ni sus combinaciones sobre el registro**. Es la regla de oro de
 la cátedra de la FRSF, que la sección 3.1 aplicó a las pelotas. Si mañana el empleado guarda el
 apellido antes que el nombre, o el punto pasa a ser un par con punto, cambian el constructor y los
-selectores, y nada más: `sueldo` y `longitud-de-segmento` siguen andando sin tocar una letra. Y el
+selectores, y nada más: `sueldo` y `longitud-de-segmento` siguen funcionando sin ningún cambio. Y el
 código dice lo que hace: `(empleado-tarifa e)` se entiende; `(cadddr e)`, no.
 :::
 
@@ -199,8 +199,8 @@ MIC-ej-coincidencia-generalizada.</small>
 
 Un lenguaje con asignación ofrece otra manera: un procedimiento que cambia el título del libro en
 su lugar, de modo que el libro viejo deja de existir. Scheme puede hacerlo, con procedimientos cuyo
-nombre termina en `!`; la Parte II los presenta, junto con lo que se pierde al usarlo: cualquiera que tuviera el libro viejo
-ve aparecer el título nuevo sin haberlo pedido.
+nombre termina en `!`; la Parte II los presenta, junto con lo que se pierde al usarlos: cualquiera
+que tuviera el libro viejo ve aparecer el título nuevo sin haberlo pedido.
 
 Para probar una variante: escribir `libro-con-paginas`; predecir el valor de
 `(punto-escalado (punto-escalado a 2) 1/2)` y compararlo con `a` usando `equal?`.
@@ -249,8 +249,10 @@ MIC-ej-ml-listas-y-tuplas, MIC-ej-ml-tipos-nuevos.</small>
   cuadrado se pasó, devuelve el error `no-es-cuadrado`. Un número negativo da otro error, con otro
   motivo.
 - **Comparar dos resultados.** `mismo-resultado?` compara primero las variantes: dos números se
-  comparan con `=`, dos errores por su motivo, y un número nunca es igual a un error. `equal?` daría
-  lo mismo con esta representación; `mismo-resultado?` sigue valiendo si la representación cambia.
+  comparan con `=`, dos errores por su motivo, y un número nunca es igual a un error. Con esta
+  representación, `equal?` daría lo mismo mientras los números sean exactos: `(numero 4)` y
+  `(numero 4.0)` son el mismo resultado para `=` y dos datos distintos para `equal?`.
+  `mismo-resultado?` sigue valiendo, además, si la representación cambia.
 
 Los errores como datos vuelven en el proyecto del capítulo 10, donde un evaluador responde
 `(error variable-no-definida)` en lugar de detenerse.
@@ -322,8 +324,10 @@ genérica. La Parte III presenta otras organizaciones, en las que la operación 
 busca en una tabla.
 
 ::: haskell
-Un `data` con varios constructores, cada uno con sus campos, es una suma de productos. Los campos
-pueden tener nombre, y entonces Haskell escribe los selectores:
+Un `data` con varios constructores, cada uno con sus campos, es una suma de productos, con los
+nombres de MacLennan: cada constructor con sus campos es el **producto directo** de los tipos de
+esos campos, como un registro, y el tipo entero, la **suma directa** (o unión discriminada) de sus
+variantes. Los campos pueden tener nombre, y entonces Haskell escribe los selectores:
 
 ```haskell
 data Articulo
@@ -433,13 +437,15 @@ valor y dos subárboles, con esta misma plantilla:
 :::
 
 ::: tip Reglas de la recursión
-Las de la sección 3.5, con dos cambios y una regla nueva:
+Las de la sección 3.5, con tres cambios y una regla nueva:
 
 1. **Una pregunta por cada variante del dato.** Una lista es `'()` o un par; un circuito es una
    resistencia, una serie o un paralelo.
 2. **Una llamada recursiva por cada parte del mismo tipo**, que es más chica que el dato: el `cdr`
    de una lista, cada mitad de un circuito.
-3. **El caso base devuelve el neutro de la combinación:** 0 para `+`, 1 para `*`, `'()` para `cons`.
+3. **El caso base devuelve el neutro de la combinación** cuando la variante base no lleva datos:
+   0 para `+`, 1 para `*`, `'()` para `cons`. Cuando los lleva, como la resistencia sola de un
+   circuito, devuelve lo que esa variante vale por sí misma.
 4. **Para construir una lista, se describe su primer elemento típico** y se lo agrega con `cons`
    al resultado de la recursión natural.
 5. **Los datos compuestos se usan a través de sus selectores**, y se construyen con su constructor.

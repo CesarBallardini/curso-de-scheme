@@ -15,7 +15,7 @@ un error, `error`, y si la evaluación no termina nunca, `no-termina`.
 Casi todos los ejercicios piden escribir un procedimiento recursivo. Antes de escribir el cuerpo
 conviene hacer lo que la sección enseñó: elegir un ejemplo con su resultado, preguntar qué parte es
 el mismo problema más chico, **aceptar** la respuesta de esa llamada y decidir cómo combinarla, y
-recién entonces escribir el caso base. Para probarlo con **Ejecutar**, agregar al final del bloque
+solo entonces escribir el caso base. Para probarlo con **Ejecutar**, agregar al final del bloque
 llamadas con un dato de cada caso y con los **bordes**: el 0, la lista vacía, la lista de un solo
 elemento.
 
@@ -26,7 +26,7 @@ escribió el código: la restricción es parte del ejercicio, y la controla quie
 
 ## ★ Imprescindibles
 
-::: ejercicio 1-8-01 Los dos últimos pares
+::: ejercicio 1-8-01 Los dos últimos elementos
 ★ **(1)** Escribir `ultimos-dos`, que devuelve la lista de los dos últimos elementos de una lista.
 Con menos de dos elementos, el procedimiento da un error. El caso base de una recursión sobre una
 lista no tiene por qué ser `'()`.
@@ -197,8 +197,9 @@ escribir el procedimiento corregido. Verificar comprueba las dos cosas.
 [Solución del ejercicio 1-8-16](./soluciones-1-8.md#ejercicio-1-8-16)
 
 ::: ejercicio 1-8-17 Potencias menores que un límite
-**(1)** Escribir `potencias-menores`, que devuelve la lista de las potencias de `n` (con `n` al
-menos 2) menores que un límite, desde `n` a la 0.
+**(1)** Escribir `potencias-menores`, que devuelve la lista de las potencias de `n` (con `n`
+mayor o igual que 2) menores que un límite, en orden creciente y empezando por n⁰ = 1:
+`(potencias-menores 3 100) ⇒ (1 3 9 27 81)`.
 
 <small>Fuente: FRSF-varios-ej3.</small>
 :::
@@ -284,7 +285,8 @@ mismas pruebas. La restricción de forma no se controla.
 
 ::: ejercicio 1-8-46 Contar cifras
 **(1)** Con `quotient` y `remainder`, escribir cuántas veces aparece una cifra dada en un natural
-(A), cuántas cifras impares tiene (B) y la suma de sus cifras (C). Ojo con el 0: tiene una cifra.
+(A), cuántas cifras impares tiene (B) y la suma de sus cifras (C). El 0 es un caso aparte: tiene una
+cifra.
 
 <small>Fuentes: CA-2.9, CA-2.10, CA-2.11.</small>
 :::
@@ -370,9 +372,9 @@ sugerencia es armar primero el número con las cifras al revés, `invertido`.
 [Solución del ejercicio 1-8-30](./soluciones-1-8.md#ejercicio-1-8-30)
 
 ::: ejercicio 1-8-31 La ficha que salta
-**(2)** Una ficha parte de la casilla `i` y salta de a `s` casillas. Escribir `ficha-que-salta`, que
-devuelve la primera casilla que es múltiplo de `m` (contando la de partida), o `#f` si no la
-alcanza en `tope` saltos. Con un `let` con nombre.
+**(2)** Una ficha parte de la casilla `i` y avanza `s` casillas en cada salto. Escribir
+`ficha-que-salta`, que devuelve la primera casilla que es múltiplo de `m` (contando la de partida),
+o `#f` si no la alcanza en `tope` saltos. Con un `let` con nombre.
 
 <small>Fuente: FRBA08-G3-1.23.</small>
 :::
@@ -389,8 +391,8 @@ que queda sin ella (B).
 [Solución del ejercicio 1-8-32](./soluciones-1-8.md#ejercicio-1-8-32)
 
 ::: ejercicio 1-8-33 Paridad con sumas y restas
-**(2)** Sin `even?`, `odd?`, `remainder`, `quotient` ni `modulo`: la paridad restando de a 2 (A),
-con un acumulador dentro de un `letrec` (B), y extendida a enteros negativos (C).
+**(2)** Sin `even?`, `odd?`, `remainder`, `quotient` ni `modulo`: la paridad restando 2 cada vez
+(A), con un acumulador dentro de un `letrec` (B), y extendida a enteros negativos (C).
 
 <small>Fuentes: FRBA08-G3-1.13, 6090-HW2-3.</small>
 :::

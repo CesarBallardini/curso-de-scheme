@@ -228,10 +228,10 @@ en la aplicación de un `lambda`. El resto es aritmética:
 
 ```text
 (let ((a (+ 2 3)) (b 4)) (* a (- a b)))
-⇒ (let ((a 5) (b 4)) (* a (- a b)))
-⇒ (* 5 (- 5 4))
-⇒ (* 5 1)
-⇒ 5
+= (let ((a 5) (b 4)) (* a (- a b)))
+= (* 5 (- 5 4))
+= (* 5 1)
+= 5
 ```
 
 **B. Un `define` interno.** Al aplicar `diferencia-de-cuadrados`, el cuerpo se escribe con 5 y 3 en
@@ -241,12 +241,12 @@ derecha, cada una en dos pasos:
 
 ```text
 (diferencia-de-cuadrados 5 3)
-⇒ (- (cuadrado 5) (cuadrado 3))
-⇒ (- (* 5 5) (cuadrado 3))
-⇒ (- 25 (cuadrado 3))
-⇒ (- 25 (* 3 3))
-⇒ (- 25 9)
-⇒ 16
+= (- (cuadrado 5) (cuadrado 3))
+= (- (* 5 5) (cuadrado 3))
+= (- 25 (cuadrado 3))
+= (- 25 (* 3 3))
+= (- 25 9)
+= 16
 ```
 
 **C. Un `let*`.** El segundo paso ya está dado: el `let*` se escribe como dos `let` anidados. El de
@@ -255,10 +255,10 @@ lugar de `a`. Ahí, `(* 2 2)` es la expresión de `b`:
 
 ```text
 (let ((a 2)) (let ((b (* a a))) (+ a b)))
-⇒ (let ((b (* 2 2))) (+ 2 b))
-⇒ (let ((b 4)) (+ 2 b))
-⇒ (+ 2 4)
-⇒ 6
+= (let ((b (* 2 2))) (+ 2 b))
+= (let ((b 4)) (+ 2 b))
+= (+ 2 4)
+= 6
 ```
 
 El enunciado fija el orden de izquierda a derecha porque R5RS no lo fija (sección 1.4); con otro
@@ -383,7 +383,7 @@ responde `✗ variable no inicializada: y`, y DrRacket, `y: undefined; cannot us
 initialization`: dentro del cuerpo, `y` ya es una variable local, pero todavía sin valor. Con la
 definición global, el sitio responde `✗ variable no definida: lista`, y DrRacket,
 `lista: undefined; cannot reference an identifier before its definition`: `define` evalúa primero
-la expresión, y recién después crea la variable. La pregunta 8 es la del ejercicio de *How to
+la expresión, y solo después crea la variable. La pregunta 8 es la del ejercicio de *How to
 Design Programs*; si el mismo bloque ya hubiera definido otra `lista`, la expresión usaría esa, y
 no habría error.
 

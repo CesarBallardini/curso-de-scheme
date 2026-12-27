@@ -1,3 +1,4 @@
+; fuentes: —
 ; delay y force: una promesa es un cálculo que se pospone.
 (define promesa (delay (* 6 7)))
 (force promesa)                            ; ⇒ 42

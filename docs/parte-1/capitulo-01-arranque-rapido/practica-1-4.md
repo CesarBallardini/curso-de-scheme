@@ -14,9 +14,10 @@ una cita adentro, el intérprete la escribe con la forma larga, `(a (quote b))`,
 puede usar también la abreviatura: `(a 'b)` es el mismo dato.
 
 Dos ejercicios piden armar un valor de una manera determinada: con `list` y con cuasicita (1-4-08),
-o sin cuasicita (1-4-11). **Verificar** y el botón de cada fila comparan valores, y no pueden ver con
-qué se armó cada uno: la restricción es parte del ejercicio, y la controla quien lo resuelve. Las pruebas comparan con los datos que
-tiene el bloque, así que un valor escrito a mano deja de pasar en cuanto se cambian esos datos.
+o sin cuasicita (1-4-11). **Verificar** y el botón de cada fila comparan valores, y no pueden ver
+con qué se armó cada uno: la restricción es parte del ejercicio, y la controla quien lo resuelve.
+Las pruebas comparan con los datos que tiene el bloque, así que un valor escrito a mano deja de
+pasar en cuanto se cambian esos datos.
 
 ## ★ Imprescindibles
 

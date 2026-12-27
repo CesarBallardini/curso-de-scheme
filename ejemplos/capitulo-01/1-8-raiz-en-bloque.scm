@@ -1,4 +1,4 @@
-; fuentes: L5-ej3, CHI-RAM-2
+; fuentes: L5-ej3, CHI-RAM-2, SICP-ej-raiz-por-aproximaciones
 ; La misma raíz, con los auxiliares dentro de raiz: x es libre en ellos.
 (define (raiz x)
   (define (suficiente? estimacion)

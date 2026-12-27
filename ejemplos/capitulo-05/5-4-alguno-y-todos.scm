@@ -14,6 +14,10 @@
 (alguno? negative? '(4 0 7))                   ; ⇒ #f
 (alguno? negative? '())                        ; ⇒ #f
 
+; alguno? devuelve lo que devuelve p en el primero que cumple: con
+; member, una lista.
+(alguno? (lambda (l) (member 'b l)) '((a) (a b c) (b)))  ; ⇒ (b c)
+
 ; todos?: en la vacía no hay ninguno que falle, así que todos cumplen.
 ; Si no, el primero cumple y todos los del resto cumplen. and deja de
 ; mirar en cuanto uno falla.

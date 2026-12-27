@@ -1,7 +1,7 @@
 ; fuentes: UCO-P1-E3, CHI-EJ-1.1, COMP210-S03-HW1-1, TSPL-2.2.1, FT96-PS1-E1
 ;;; propuesto
 ; Escribir cada fórmula en notación prefija, como una sola expresión.
-; No vale calcular a mano una parte y escribir el resultado: la
+; No se admite calcular a mano una parte y escribir el resultado: la
 ; expresión tiene que hacer todas las operaciones de la fórmula.
 
 ; 1.  (3 + 5) × (7 − 2)

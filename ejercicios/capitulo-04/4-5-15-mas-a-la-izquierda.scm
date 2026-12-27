@@ -67,7 +67,7 @@
 (primer-atomo '((mate) (con (leche)) tostadas))  ; ⇒ mate
 ; El car es (mate), una lista: se busca en ella, y su car, mate, es un átomo.
 (primer-atomo '((((te)) con) limon))             ; ⇒ te
-; Baja tres veces por el car: ((te)) con, (te), y te, que es un átomo. El resto de la lista no se mira nunca.
+; Baja tres veces por el car: a (((te)) con), a ((te)) y a (te), cuyo car, te, es un átomo. El resto de la lista no se mira nunca.
 (primer-atomo '(((() cuatro)) 17 (diecisiete)))  ; ⇒ ()
 ; Baja dos veces y llega a (() cuatro), cuyo car es (). Para atomo?, la lista vacía es un átomo, y es la respuesta. Con el átomo de The Little Schemer, que no incluye (), la búsqueda bajaría a () y pediría su car: no hay respuesta.
 (primer-atomo '())                               ; ⇒ error

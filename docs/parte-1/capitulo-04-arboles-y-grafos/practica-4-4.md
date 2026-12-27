@@ -877,17 +877,18 @@ Verificar repite algunas pruebas con el registro `prefijo` escrito de otra maner
 [Solución del ejercicio 4-4-28](./soluciones-4-4.md#ejercicio-4-4-28)
 
 ::: ejercicio 4-4-29 Ramas fractales
-**(3)** Una **planta fractal** empieza como un segmento. En cada nivel, cada segmento de una punta
-echa **brotes**: un segmento nuevo por cada punto de un **prototipo**, que nace en su extremo. El
-prototipo se describe respecto del segmento unidad, de `(0, 0)` a `(0, 1)`: el punto `(1/2, 1/2)`
-es un brote que sale hacia la derecha y hacia adelante, de la mitad de largo en cada dirección. Para
-un segmento cualquiera, `segmento-desde-extremo`, que está escrita, gira, estira y lleva el brote al
-extremo. Una planta es un segmento, o una **rama**, el registro `(rama segmento brotes)` con
-`crea-rama`, `rama-segmento`, `rama-brotes` y `rama?`, donde `brotes` es una lista de plantas. Los
+**(3)** Una **planta fractal** empieza como un segmento. En cada nivel, cada **punta**, un segmento
+que todavía no tiene brotes, echa **brotes**: por cada punto de un **prototipo**, un segmento nuevo
+que nace en su extremo. El prototipo se describe respecto del segmento unidad, de `(0, 0)` a
+`(0, 1)`: el punto `(1/2, 1/2)` es un brote que sale hacia la derecha y hacia adelante, de la mitad
+de largo en cada dirección. Para un segmento cualquiera, `segmento-desde-extremo`, que está escrita,
+gira, estira y lleva el brote al extremo. Una planta es un segmento, o una **rama**, el registro
+`(rama segmento brotes)` con `crea-rama`, `rama-segmento`, `rama-brotes` y `rama?`, donde `brotes`
+es una lista de plantas. Los
 puntos y segmentos son los de la sección 4.1. Escribir:
 
 - **A.** `brotes`, la lista de los segmentos que echa un segmento según un prototipo;
-- **B.** `crecido`, la planta con un nivel más: cada segmento de una punta pasa a ser una rama con
+- **B.** `crecido`, la planta con un nivel más: cada punta pasa a ser una rama con
   sus brotes, con `crecido-bosque` para una lista de plantas;
 - **C.** `fractal`, la planta que resulta de hacer crecer `n` niveles un segmento solo (con 0 niveles,
   el segmento);

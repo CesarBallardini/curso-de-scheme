@@ -48,7 +48,7 @@ digraph {
 El curso escribe un nodo como la lista de tres elementos `(valor izq der)`: el valor, el subárbol
 izquierdo y el derecho. La hoja del 7 es un nodo con dos árboles vacíos, y el vacío se puede
 escribir de dos maneras. Las guías de la cátedra de la FRSF y los problemas de L-99 usan la lista
-vacía, `'()`; la clase del 24 de noviembre y un parcial de 2023 de la misma cátedra usan el símbolo
+vacía, `'()`; una clase de noviembre de 2026 y un parcial de 2023 de la misma cátedra usan el símbolo
 `nil`, que es el nombre de la lista vacía en Lisp. Las dos sirven.
 
 ::: ejemplo 4-2-dos-arboles-vacios el mismo árbol en las dos notaciones
@@ -60,8 +60,8 @@ vacía, `'()`; la clase del 24 de noviembre y un parcial de 2023 de la misma cá
   falta un hijo: `()` en una, `nil` en la otra.
 - **Llegar a un nodo.** `cadr` da el subárbol izquierdo y `caddr`, el derecho, en las dos notaciones.
   El 4 está en la raíz del derecho del izquierdo: `(car (caddr (cadr con-listas)))`. La expresión
-  se lee de adentro hacia afuera, y ya se ve el problema que resuelve la próxima subsección: nadie
-  quiere escribir ni leer eso.
+  se lee de adentro hacia afuera, y muestra el problema que resuelve la próxima subsección: una
+  cadena de `car` y `cdr` es difícil de escribir y de leer.
 - **La pregunta por el vacío.** En la primera notación, un subárbol vacío se reconoce con `null?`;
   en la segunda, con `(eq? x 'nil)`. Todo el resto del código es igual.
 - **¿Es un árbol?** `arbol?` recibe un dato cualquiera y sigue la definición: es el vacío, o una
@@ -101,7 +101,7 @@ digraph {
 }
 ```
 
-Una hoja ocupa tres pares, y cuatro de sus seis mitades van a tierra. En el árbol dibujado con
+Una hoja ocupa tres pares, y tres de sus seis mitades van a tierra. En el árbol dibujado con
 círculos, en cambio, los vacíos no se ven: están en cada lugar donde falta una flecha.
 
 Para probar una variante: escribir como lista, en las dos notaciones, el árbol que tiene un 1 en la
@@ -132,7 +132,7 @@ ML-5.22, C211-24-Lec19, UA-P09-E5/E6, CS017-F17-HW11.</small>
   pregunta por variante, y una llamada recursiva por cada parte que es un árbol, como
   `resistencia-total` en la sección 4.1.
 - **Pertenencia, con `if`.** `pertenece-arbol-con-if?` hace las preguntas en orden. Primero, la
-  **guarda** del vacío: un árbol vacío no tiene nada. Recién después mira la raíz, porque
+  **guarda** del vacío: un árbol vacío no tiene nada. Solo después mira la raíz, porque
   `(arbol-raiz '())` es `(car '())`, un error. Si la raíz no es `x`, busca en el izquierdo, y solo si
   ahí tampoco está, en el derecho. Compara con `equal?`, como `pertenece?` de la sección 3.2, para
   que sirva con números, símbolos y cadenas.
@@ -208,7 +208,9 @@ es una **variable de tipo**: `Arbol a` es un tipo **polimórfico**, y `Arbol Int
 son dos tipos concretos. Un mismo árbol no puede mezclar números y cadenas; en Scheme sí puede,
 porque nadie lo comprueba. `cantidadNodos` sirve para árboles de cualquier tipo, igual que la firma
 `(arbol-de a) -> natural` de `cantidad-nodos`; `perteneceArbol` necesita que los valores se puedan
-comparar con `==`, y eso dice `Eq a`. En OCaml, la variable de tipo va delante:
+comparar con `==`, y eso dice `Eq a`. El árbol con enteros solo en las hojas, sin árbol vacío,
+cambia las variantes y conserva la recursión: `data ArbolH = Hoja Int | Rama ArbolH ArbolH`. En
+OCaml, la variable de tipo va delante:
 
 ```ocaml
 type 'a arbol = Vacio | Nodo of 'a * 'a arbol * 'a arbol
@@ -234,10 +236,11 @@ Un árbol se mide de varias maneras: cuántas hojas tiene, cuán alto es, cuánt
   nodo solo tiene altura 0, porque el camino no tiene ninguna arista; `ejemplo` tiene altura 2, de
   la raíz al 7 o al 4. La altura de un nodo es uno más que la del más alto de sus hijos, y `max`
   elige al más alto.
-- **El vacío mide −1.** Es la convención que hace andar la regla anterior también para la hoja:
+- **El vacío mide −1.** Es la convención que hace valer la regla anterior también para la hoja:
   $1 + \max(-1, -1) = 0$. Algunos libros cuentan nodos en lugar de aristas, y entonces la hoja mide
   1 y el vacío 0; el capítulo usa siempre la primera convención, la de *Concrete Abstractions* y la
-  de MacLennan.
+  de MacLennan. Esos dos libros no definen la altura del árbol vacío; el −1 es lo que hay que
+  agregar para que la plantilla, que llega hasta los vacíos, dé la misma altura.
 - **La suma.** `suma-de-arbol` es `cantidad-nodos` con la raíz en lugar del 1, y su traza con un
   árbol de tres nodos muestra cómo se abre en dos en cada nodo:
 
@@ -302,7 +305,8 @@ donde cambiar un campo era construir otro registro, el árbol que recibe no camb
 - **El espejo.** `espejo` es el árbol que se ve al poner el original frente a un espejo vertical: la
   raíz queda en su lugar, y lo que estaba a la izquierda pasa a la derecha, en todos los niveles.
   Por eso el nuevo izquierdo no es el viejo derecho, sino **su espejo**: las dos llamadas
-  recursivas van cruzadas. El caso del vacío devuelve `arbol-vacio`, el neutro de un árbol.
+  recursivas van cruzadas. El caso del vacío devuelve `arbol-vacio`: el espejo de un árbol sin
+  nodos es el mismo árbol vacío.
 - **Pensar en una capa.** Si se supone que `(espejo (arbol-der a))` ya es el derecho reflejado, y
   lo mismo con el izquierdo, solo falta armar el nodo con la misma raíz y los dos resultados en el
   orden contrario.
@@ -418,12 +422,24 @@ digraph {
   nodo es menor que el del nodo, y cada valor del derecho, mayor. Su inorden sale ordenado de menor a
   mayor: primero todo lo menor que la raíz, ya ordenado, después la raíz, después todo lo mayor. La
   sección 4.3 se dedica a esos árboles.
-- **Sin concatenar.** Cada `append` copia su primera lista entera, como en la sección 3.3, y en una
-  cadena larga eso suma muchas copias. `preorden-sobre` evita todas: recibe además una lista `resto`
+- **Sin concatenar.** Cada `append` copia su primera lista entera, como en la sección 3.3, y en un
+  árbol alto que baja por la izquierda eso suma muchas copias: cada nodo vuelve a copiar el
+  recorrido de todo lo que tiene debajo. `preorden-sobre` evita todas: recibe además una lista `resto`
   y devuelve el preorden del árbol **puesto delante** de ella. Para un nodo, primero recorre el
   derecho sobre `resto`, después el izquierdo sobre lo que quedó, y pone la raíz adelante con
   `cons`. Es la idea de `invertida-sobre` de la sección 3.7: el parámetro extra junta el resultado,
-  y el preorden de siempre es `(preorden-sobre a '())`.
+  y el preorden de siempre es `(preorden-sobre a '())`. En la traza, con `izq` por el subárbol
+  `(2 (7 () ()) (4 () ()))`, la lista se arma de derecha a izquierda y solo con `cons`:
+
+  ```text
+  (preorden-sobre ejemplo '(fin))
+  = (cons 6 (preorden-sobre izq (preorden-sobre (9 () ()) '(fin))))
+  = (cons 6 (preorden-sobre izq '(9 fin)))
+  = (cons 6 (cons 2 (preorden-sobre (7 () ()) (preorden-sobre (4 () ()) '(9 fin)))))
+  = (cons 6 (cons 2 (preorden-sobre (7 () ()) '(4 9 fin))))
+  = (cons 6 (cons 2 '(7 4 9 fin)))
+  = (6 2 7 4 9 fin)
+  ```
 
 Para probar una variante: escribir `posorden-sobre`, con la misma idea; predecir los tres
 recorridos de `(espejo ejemplo)`, y comprobar que el inorden del espejo es la reversa del inorden.
@@ -438,6 +454,6 @@ desde dos de sus recorridos, el recorrido por niveles y la disposición de un á
 dibujarlo.
 
 La sección 4.3 ordena los valores: en un **árbol binario de búsqueda**, buscar un valor baja por una
-sola rama, y cada comparación descarta la mitad del árbol.
+sola rama, y cada comparación descarta uno de los dos subárboles.
 
 Ejercicios de esta sección: [Práctica 4.2](./practica-4-2.md).

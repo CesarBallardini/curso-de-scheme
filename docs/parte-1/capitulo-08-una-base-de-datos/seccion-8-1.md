@@ -15,7 +15,7 @@ préstamos. Esta primera etapa del proyecto escribe esas tres listas como datos 
 las primeras preguntas, con lo que ya se sabe: un registro de la sección 4.1 para cada libro, socio
 o préstamo, y la recursión del capítulo 3 para recorrer las listas.
 
-La idea que importa en esta etapa es la misma que la de la sección 7.1, y la cátedra la llama
+La idea que importa en esta etapa es la de la sección 4.1, y la cátedra la llama
 **regla de oro**: cada campo de un registro se lee con su selector, y fuera de la barrera nadie usa
 `car` ni `cadr` sobre un registro. Las consultas de todo el proyecto, de la 8.1 a la 8.8, se
 escriben en el idioma de la biblioteca, con `libro-titulo` y `prestamo-devolucion`, y no saben en
@@ -114,9 +114,10 @@ Abstractions*, con otro dominio y datos propios.</small>
 - **Los registros, sin etiqueta.** `crea-libro` arma la lista `(codigo titulo autor anio genero)`, y
   los cinco selectores leen cada campo: `libro-anio` es `cadddr`, y `libro-genero`, el `car` de
   `cddddr`, porque R5RS no tiene un `caddddr`. Los registros no llevan una etiqueta al principio,
-  como el tramo de la sección 7.1 y `crea-par` de la sección 4.1: en la biblioteca un libro nunca se
-  mezcla con un socio en la misma lista, y la etiqueta no agregaría nada. El precio aparece en la
-  práctica: nada impide aplicarle a un libro el selector de un socio.
+  como `crea-par` de la sección 4.1 (y como el tramo de la sección 7.1, para quien hizo ese
+  proyecto): en la biblioteca un libro nunca se mezcla con un socio en la misma lista, y la etiqueta
+  no agregaría nada. El precio aparece en la práctica: nada impide aplicarle a un libro el selector
+  de un socio.
 - **La base, un registro de tres listas.** `crea-base` junta los libros, los socios y los
   préstamos, y `base-libros`, `base-socios` y `base-prestamos` los devuelven. Una consulta que
   necesita una sola lista la recibe a ella; una que cruza dos recibe la base entera.
@@ -145,10 +146,11 @@ Abstractions*, con otro dominio y datos propios.</small>
   préstamo por el título de su libro, que busca en la lista de libros con `libro-de-codigo`. Por
   eso recibe la base: necesita los préstamos y los libros.
 
-Para probar una variante: escribir `socios-de-barrio`, los socios que viven en un barrio dado, con
-el molde «filtrar»; cambiar `titulos-prestados-a` para que dé los títulos de los préstamos todavía
-abiertos de un socio; y mirar qué pasa con `titulos-prestados-a` si un préstamo tiene el código de
-un libro que no está en la lista de libros.
+Para probar una variante: evaluar `(titulos-prestados-a 1 biblioteca-del-barrio)`, la pregunta 1 de
+la actividad con la base completa, que da cuatro títulos; escribir `socios-de-barrio`, los socios
+que viven en un barrio dado, con el molde «filtrar»; cambiar `titulos-prestados-a` para que dé los
+títulos de los préstamos todavía abiertos de un socio; y mirar qué pasa con `titulos-prestados-a` si
+un préstamo tiene el código de un libro que no está en la lista de libros.
 
 ## La regla de oro
 
@@ -159,9 +161,11 @@ del código nunca `cadr` sobre un registro. Tiene tres ventajas:
 
 - **Se lee en el idioma del problema.** `(prestamo-devolucion p)` dice qué se busca, y `(cadddr p)`
   obliga a contar.
-- **Se puede cambiar la representación** tocando solo la barrera, como hizo el ejercicio 7-1-05 con
-  el tramo. Si un día los libros llevan además la editorial, se cambian `crea-libro` y un selector,
-  y ninguna consulta se entera.
+- **Se puede cambiar la representación** tocando solo la barrera, como hace en el otro proyecto el
+  ejercicio 7-1-05 con el tramo. Si un día los campos de un libro se guardan en otro orden, o en un
+  vector, se cambian `crea-libro` y los selectores, y ninguna consulta cambia. Agregar un campo,
+  como la editorial, pide algo más: un parámetro en `crea-libro`, un selector nuevo y el dato de
+  cada libro; las consultas ya escritas tampoco cambian.
 - **Un error se ve en el nombre.** `(socio-nombre (car (base-libros b)))` está mal, y se nota al
   leerlo: se le pide el nombre de socio a un libro. Con `cadr` en los dos lugares, el error sería
   invisible.
@@ -175,9 +179,9 @@ proyecto la disciplina está en los nombres.
 
 El ejercicio 4 de los parciales de la cátedra pide, sobre una base como esta, una serie de
 consultas, cada una una función con su firma y su propósito: buscar un registro por su clave,
-quedarse con los que cumplen algo, contar, encontrar el mayor. Con recursión, cada consulta es uno de
-los moldes que la cátedra enseña en su primera clase de Scheme, y que el capítulo 3 usó sin
-nombrarlos así:
+quedarse con los que cumplen algo, contar, encontrar el mayor. Con recursión, cada consulta es uno
+de los moldes que la cátedra enseña en su primera clase de Scheme, y que el capítulo 3 presentó con
+esos mismos nombres:
 
 | Molde | Caso base | Caso recursivo | En esta etapa |
 |---|---|---|---|
@@ -191,10 +195,10 @@ y el resto), el resultado de la consulta sobre el resto, y cómo combinarlo con 
 pregunta que decide cada caso usa siempre un selector: `(libro-autor (car libros))`, nunca
 `(caddr (car libros))`.
 
-En el molde «máximo», el empate pide una decisión. Si dos libros tienen el año más chico, ¿cuál es
-el más antiguo? El enunciado del ejercicio 8-1-01 lo fija: el que aparece primero en la lista. Con
-`<=` al comparar el primero con el más antiguo del resto, el primero gana los empates; con `<`,
-ganaría el del resto, que está más atrás.
+En el molde «máximo», el empate pide una decisión. Si dos libros tienen el año más chico, hay que
+decidir cuál de los dos es el más antiguo. El enunciado del ejercicio 8-1-01 lo fija: el que aparece
+primero en la lista. Con `<=` al comparar el primero con el más antiguo del resto, el primero gana
+los empates; con `<`, ganaría el del resto, que está más atrás.
 
 Cada una de estas consultas lleva su pregunta escrita adentro: `libros-de-autor` compara el autor,
 y `prestamos-abiertos` mira la devolución. Son de **primer orden**. La sección 8.2 las escribe otra
@@ -242,11 +246,11 @@ vacías, un socio sin préstamos y empates en el más antiguo.
 - `el-mas-antiguo`, el libro de menor año de una lista; si hay varios, el que aparece primero, y
   `#f` si la lista está vacía.
 
-En la base del barrio, `(socio-de-numero 3 (base-socios biblioteca-del-barrio))` es
-`(3 "Carla Benítez" centro)`, `(prestado? 106 (base-prestamos biblioteca-del-barrio))` es `#t`, y
-`(prestado? 101 (base-prestamos biblioteca-del-barrio))` es `#f`: el 101 se prestó dos veces, y
-volvió las dos. Cuidado con un libro que se prestó varias veces: que su primer préstamo esté cerrado no
-dice nada del último.
+En la base del barrio, `(socio-de-numero 3 (base-socios biblioteca-del-barrio))` es `(3 "Carla
+Benítez" centro)`, `(prestado? 106 (base-prestamos biblioteca-del-barrio))` es `#t`, y `(prestado?
+101 (base-prestamos biblioteca-del-barrio))` es `#f`: el 101 se prestó dos veces, y volvió las dos.
+Un libro puede haberse prestado varias veces: que su primer préstamo esté cerrado no dice nada del
+último.
 
 <small>Fuentes: FRSF-tp3-2C2025-C-1..9, FRSF-parcial-1C2026-biblioteca. Con el formato del trabajo
 práctico y de los parciales de la cátedra, y datos propios.</small>

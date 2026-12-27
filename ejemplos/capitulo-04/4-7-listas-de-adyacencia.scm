@@ -82,7 +82,7 @@
   '((ana bruno carla dario eva fabio)
     ((ana bruno) (ana carla) (bruno dario) (carla dario) (eva fabio))))
 
-; invertidas: cada arista dada vuelta.
+; invertidas: cada arista con sus extremos cambiados de lugar.
 ; firma: (lista-de (lista-de nodo)) -> (lista-de (lista-de nodo))
 (define (invertidas aristas)
   (if (null? aristas)

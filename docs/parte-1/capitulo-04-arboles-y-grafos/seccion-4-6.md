@@ -15,7 +15,7 @@ sus operandos son sus hijos, y los números están en las hojas. Con esa lectura
 de una expresión, se la escribe en otras notaciones y se arma la tabla de verdad de una fórmula
 lógica.
 
-Son los primeros pasos de un intérprete, en el orden en que los presenta MacLennan en el capítulo 5
+Son los primeros pasos de un intérprete, los que presenta MacLennan en las secciones 5.5 a 5.9
 de *Functional Programming*. La representación queda escondida detrás de selectores, como en las
 secciones 4.1 a 4.4, y *The Little Schemer*, en su capítulo 6, muestra para qué sirve: para cambiar
 de representación se cambian solo los selectores. El proyecto del capítulo 10 sigue este camino hasta
@@ -42,7 +42,7 @@ suma.
 
 Hay otras dos maneras de escribirla. En notación **prefija**, cada operador va antes de sus operandos:
 «× + 2 3 − 7 4». En notación **posfija**, va después: «2 3 + 7 4 − ×». Ninguna de las dos necesita
-paréntesis, siempre que cada operador tenga una cantidad fija de operandos, como aquí, que tienen dos.
+paréntesis, siempre que cada operador tenga una cantidad fija de operandos, como aquí, donde todos tienen dos.
 La prefija también se llama notación polaca, por el lógico Jan Łukasiewicz, y la posfija, polaca
 inversa.
 
@@ -108,7 +108,7 @@ DP-Q3.1-1, SICP-ej-derivacion-simbolica.</small>
   árbol de un nodo.
 - **Otra representación.** *Concrete Abstractions* y *The Little Schemer* escriben el operador en el
   medio: `((2 + 3) * (7 - 4))`. Para pasar a esa representación se cambian `crea-operacion`, `operador`
-  y `primer-operando`, y todo lo que está escrito con la barrera sigue andando sin tocarlo. El
+  y `primer-operando`, y todo lo que está escrito con la barrera sigue funcionando sin cambios. El
   ejercicio ★ de la sección lo comprueba, y el ejercicio 4-6-04 de la práctica lo hace con el valor.
 
 Para probar una variante: armar $1 / (1 + 1)$ con `crea-operacion` y predecir cómo se escribe;
@@ -137,7 +137,8 @@ abajo hacia arriba: una hoja vale el número que tiene, y una operación aplica 
 de sus dos operandos. La función tiene un caso por cada forma de la expresión. MacLennan lo llama el
 principio de la estructura del dominio: la forma de una función la determina la forma de sus datos.
 
-*The Little Schemer* empieza con una versión que se equivoca, y el ejemplo la muestra primero.
+Para la representación prefija, *The Little Schemer* escribe primero una versión que se equivoca, y
+el ejemplo la muestra antes que la correcta.
 
 ::: ejemplo 4-6-valor el valor de una expresión constante
 <small>Fuentes: ML-5-ej8, ML-5.41, CA-ej-arbol-expresion, HtDP2e-ej-347, HtDP2e-ej-346, HtDP1e-ext-9,
@@ -146,7 +147,7 @@ HtDP2e-ej-402, MIC-9.6.</small>
 :::
 
 - **La versión que falla.** `valor-con-cdr` está escrita sin barrera, y toma `(cdr e)` como primer
-  operando. Con una constante anda; con `(+ 2 3)`, no: `(cdr '(+ 2 3))` es `(2 3)`, una lista que no
+  operando. Con una constante funciona; con `(+ 2 3)`, no: `(cdr '(+ 2 3))` es `(2 3)`, una lista que no
   es una expresión. Su `car` es `2`, el `case` no tiene ninguna cláusula para `2`, y el valor que
   devuelve no está especificado. Al recibirlo, `+` da un error. La recursión bajó a una parte que no
   es de la misma naturaleza que el todo, y la regla 6 lo prohíbe. Con un selector que se llama
@@ -230,8 +231,9 @@ usa `car` o `cdr` no las pasa.
 ## De árbol a posfija
 
 La notación posfija es la de las calculadoras de pila: cada número se apila, y cada operador saca dos
-números de la pila y apila el resultado. También es el orden en que una computadora hace las cuentas:
-un compilador suele pasar las expresiones a posfija justo antes de generar el código de máquina.
+números de la pila y apila el resultado. También es el orden en que una máquina de pila ejecuta las
+operaciones, y por eso MacLennan (sección 5.5) señala que la posfija sirve de forma intermedia en los
+compiladores.
 
 Pasar un árbol a posfija es recorrerlo en posorden: primero los hijos, de izquierda a derecha, y
 después el nodo. Así se numeran los nodos de `ejemplo` en el orden en que aparecen en la posfija:
@@ -270,9 +272,19 @@ digraph {
   3 menos 1: es $(7 - 4) - 1$, que vale 2. El orden de los símbolos ya dice qué va con qué.
 - **Sin `append`.** `posfija-sobre` recibe una lista `resto` y pone la posfija de `e` delante. Para
   una operación, pone primero el operador sobre `resto`, después el segundo operando sobre eso y, al
-  final, el primer operando, que queda adelante de todo. Cada símbolo se agrega con un solo `cons`.
+  final, el primer operando, que queda al frente de la lista. Cada elemento se agrega con un solo `cons`.
   Es la idea de `preorden-sobre`, de la sección 4.2, y de `aplanada-sobre`, de la 4.5; *Concrete
-  Abstractions* la usa para este mismo problema.
+  Abstractions* la usa para este mismo problema. La traza de `(posfija-sobre '(+ 2 3) '(fin))`
+  muestra el orden:
+
+  ```text
+  (posfija-sobre (+ 2 3) (fin))
+  = (posfija-sobre 2 (posfija-sobre 3 (cons + (fin))))
+  = (posfija-sobre 2 (posfija-sobre 3 (+ fin)))
+  = (posfija-sobre 2 (3 + fin))
+  = (2 3 + fin)
+  ```
+
 - **Ecuaciones o condicional.** MacLennan escribe la conversión con una ecuación por cada forma del
   árbol, en notación matemática:
 
@@ -301,7 +313,9 @@ Lo mismo sirve para la lógica. Una **fórmula** se arma con las constantes `#t`
 Una fórmula con variables no tiene valor hasta que las variables lo tienen. La sección 4.5 adelantó
 cómo dárselo: `sustituida` pone `#t` en lugar de cada `a`, y la fórmula que queda es constante. La
 **tabla de verdad** de una fórmula es su valor para cada combinación de valores de sus variables. Con
-dos variables, son cuatro filas. Es el problema 47 de L-99.
+dos variables, son cuatro filas. Es el problema 47 de L-99, que escribe las fórmulas con el conectivo
+en el medio; aquí van en prefija, como el resto de la sección, y pasar de una representación a la
+otra es cambiar la barrera.
 
 ::: ejemplo 4-6-tabla-de-verdad el valor de una fórmula y su tabla de verdad
 <small>Fuentes: L99-P47, HtDP2e-ej-348, ML-5.23.</small>
@@ -321,8 +335,10 @@ dos variables, son cuatro filas. Es el problema 47 de L-99.
   sus conectivos, escribirla en posfija, cambiarle una variable.
 - **Lo que `sustituida` no sabe.** `sustituida` no usa la barrera: mira cada átomo de la lista, sin
   saber cuál es un conectivo y cuál una variable. Una variable que se llamara `o` se confundiría con
-  el conectivo, y por eso las variables son `a` y `b`. Dar valor a las variables sin reescribir la
-  fórmula es tarea del capítulo 10.
+  el conectivo, y por eso las variables son `a` y `b`. Tampoco acepta una fórmula que sea una hoja
+  sola: `(tabla-de-verdad 'a)` da un error, porque `sustituida` recibe una lista y le pide el `car`
+  a un símbolo. El ejercicio 4-6-06 escribe la sustitución con la barrera, que no tiene ninguno de
+  los dos problemas. Dar valor a las variables sin reescribir la fórmula es tarea del capítulo 10.
 - **Leyes que se leen en la tabla.** La tabla de `(o a (y a b))` tiene la misma última columna que
   la primera: la fórmula vale lo mismo que `a`, y es la ley de absorción. La de `(o a (no a))` es
   verdadera en las cuatro filas: es una **tautología**. Dos fórmulas son equivalentes cuando sus tablas
@@ -349,8 +365,9 @@ valor (Prod a b) = valor a * valor b
 `Suma (Num 2) (Num 3)` es la expresión $2 + 3$. `valor` es la de la sección escrita con ecuaciones,
 como las de MacLennan: la coincidencia de patrones reemplaza a la vez la pregunta `constante?`, el
 `case` sobre el operador y los selectores. El operador ya no es un símbolo que se compara, sino el
-nombre del constructor. Si falta la ecuación de una variante, el compilador lo advierte, y nunca se
-evalúa un `case` sin cláusula. En OCaml, el tipo y la función son casi iguales:
+nombre del constructor. Si falta la ecuación de una variante, el compilador puede advertirlo antes
+de ejecutar el programa; en Scheme, un `case` sin cláusula para el operador se descubre solo al
+evaluarlo. En OCaml, el tipo y la función son casi iguales:
 
 ```ocaml
 type expr = Num of int | Suma of expr * expr | Prod of expr * expr
@@ -378,7 +395,7 @@ justos, las apariciones de cada identificador de una expresión, el tipo de cada
 definición y expresiones de conjuntos guardadas como árboles.
 
 El proyecto del capítulo 10 parte de aquí y escribe las etapas que esta sección deja afuera. Da valor
-a las variables con un **entorno**, una lista de asociación como la del ejercicio 3-9-26, en lugar de
+a las variables con un **entorno**, una lista de asociación como las tablas de la sección 3.9, en lugar de
 reescribir la expresión. Busca los operadores en una tabla, agrega el `if` y devuelve los errores como
 símbolos. Lee una expresión escrita en posfija o en infija y arma su árbol, que es el camino inverso
 del de esta sección. Y deriva expresiones simbólicas, como en la sección 2.3.2 de *Structure and

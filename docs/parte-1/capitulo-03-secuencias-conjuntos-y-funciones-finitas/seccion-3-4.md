@@ -69,11 +69,11 @@ lugares:
 termina la recursión devuelve 0; con `*`, devuelve 1; con `cons`, devuelve `'()`. La regla vale
 para cualquier operación que combine:
 
-| Operación que combina | Neutro | Una reducción con ella |
+| Operación que combina | Valor del caso base | Una reducción con ella |
 |---|---|---|
 | `+` | `0` | `suma`, `largo` |
 | `*` | `1` | `producto` |
-| `cons` | `'()` | `copia`, de la sección 1.8 |
+| `cons` | `'()`, que no es un neutro: es la lista a la que todavía no se le antepuso nada | `copia`, de la sección 1.8 |
 | `concatenada` | `'()` | `aplanada-un-nivel`, del ejercicio 3-3-01 |
 | `and` | `#t` | ¿son todos verdaderos? |
 | `or` | `#f` | ¿alguno es verdadero? |
@@ -169,8 +169,8 @@ la pregunta es qué hacer con un caso que no tiene respuesta.
 El archivo muestra tres salidas:
 
 1. **Dejar que falle.** `promedio` divide `(suma '())` por `(largo '())`, 0 por 0, y la división da
-   un error. Es honesto, porque no hay respuesta, pero el error habla de una división y no del
-   promedio: quien lo lee tiene que adivinar qué pasó.
+   un error. Es correcto, porque no hay respuesta, pero el error nombra una división y no el
+   promedio: quien lo lee tiene que deducir qué ocurrió.
 2. **Devolver otra cosa.** `promedio-o-falso` pregunta primero por la vacía y devuelve `#f`, un valor
    que no es un número. La firma lo dice: `numero o #f`. Quien la llama tiene que mirar qué le
    devolvieron antes de usarlo, como con `member` en la sección 3.2.
@@ -209,7 +209,7 @@ para la vacía, como el promedio, el máximo o el último, y es mejor decirlo en
 inventar un valor.
 
 Para probar una variante: cambiar el caso base de `cantidad` a `((null? l) 0)` con la plantilla de
-siempre, y ver que la función sigue andando con listas no vacías y ahora también con la vacía;
+siempre, y ver que la función sigue dando lo mismo con listas no vacías y ahora también con la vacía;
 predecir `(promedio '(1 2))` y `(promedio '(1.0 2))`.
 
 El mínimo es el máximo dado vuelta:

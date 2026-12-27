@@ -88,8 +88,7 @@
 (define (minutos-volados-con-plegado itinerario)
   ...)
 
-; C. pares-consecutivos: cada elemento con el siguiente, como en la
-;    sección 7.2.
+; C. pares-consecutivos: cada elemento con el siguiente.
 ;    (pares-consecutivos '(a b c)) ; ⇒ ((a b) (b c))
 ; firma: (lista-de a) -> (lista-de (lista a a))
 (define (pares-consecutivos l)

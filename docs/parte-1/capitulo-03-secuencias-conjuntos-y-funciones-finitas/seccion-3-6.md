@@ -109,7 +109,7 @@ Para probar una variante: escribir `copias-intercaladas`, que alterna dos datos 
 ### Buscar entre los naturales
 
 Generar también sirve para buscar: se prueban los candidatos 2, 3, 4, … hasta encontrar uno que
-cumple. El segundo ★ de la sección es una conjetura que nadie demostró:
+cumple. El segundo ★ de la sección trata de una conjetura que todavía no se demostró:
 
 ::: ejercicio 3-6-02 La conjetura de Goldbach
 ★ **(2)** La conjetura de Goldbach dice que todo par mayor que 2 es la suma de dos primos. Escribir
@@ -203,8 +203,9 @@ igualdad que conviene para cada pregunta.
 
 ::: haskell
 En Haskell, `==` compara por contenido, como `equal?`, y solo acepta dos valores del mismo tipo:
-`2 == 2.0` ni siquiera compila si uno es entero y el otro no. No hay una igualdad de identidad como
-`eq?`. Los intervalos tienen notación propia, y `replicate` es `copias`:
+`(2 :: Int) == (2.0 :: Double)` ni siquiera compila. Escrita con los literales solos, `2 == 2.0`
+compila y vale `True`, porque Haskell lee los dos literales con el mismo tipo. No hay una igualdad
+de identidad como `eq?`. Los intervalos tienen notación propia, y `replicate` es `copias`:
 
 ```haskell
 [1 .. 5]          -- [1, 2, 3, 4, 5]
@@ -243,7 +244,7 @@ está ordenada**.
 Con `insertado-en-orden` escrita, ordenar una lista es otra vez el diseño en cuatro pasos. Para
 `(7 2 9 4 2)`, el resto ordenado es `(2 2 4 9)`, y falta poner el 7 en su lugar: eso es justo lo
 que hace `insertado-en-orden`. La función auxiliar salió del paso 4 de la otra. La traza del
-archivo se lee de abajo hacia arriba:
+archivo empieza por la llamada más profunda, la del resto más corto, y sube hacia la primera:
 
 | Llamada | Resto ordenado | Se inserta | Resultado |
 |---|---|---|---|

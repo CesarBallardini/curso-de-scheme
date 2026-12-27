@@ -10,7 +10,7 @@ next:
 # 5.1 Funciones como valores
 
 Un número se puede guardar con un nombre, pasar a una función, recibir como resultado y meter en
-una lista. Nadie lo piensa dos veces: para eso están los valores. Desde el capítulo 1, un
+una lista. Para eso están los valores. Desde el capítulo 1, un
 procedimiento también es un valor. La sección 1.5 pasó `+` y `cons` como argumentos, y guardó
 operaciones en una lista; la sección 1.7 escribió `sumador`, que devuelve un procedimiento; la 1.8
 usó `map`, que recibe uno. Fueron casos sueltos. Esta sección los convierte en una manera de
@@ -321,7 +321,7 @@ espera la lista. La sección 5.3 explica esa idea, la **currificación**, en Sch
 Una lista de Haskell es **homogénea**: todos sus elementos tienen el mismo tipo. `potencias` es una
 lista de funciones de `Double` en `Double`, y el compilador rechaza `[(\x -> x * x), length]`,
 porque `length` recibe listas. En Scheme, `(list cuadrado length 7)` es una lista válida, y el
-error aparece recién cuando se aplica la función equivocada. En OCaml, `List.map` tiene el tipo
+error aparece solo cuando se aplica la función equivocada. En OCaml, `List.map` tiene el tipo
 `('a -> 'b) -> 'a list -> 'b list`, y `let dos_veces f = fun x -> f (f x)` tiene
 `('a -> 'a) -> 'a -> 'a`: la flecha agrupa a la derecha, así que los paréntesis del resultado
 sobran.
@@ -332,10 +332,11 @@ sobran.
 La práctica empieza con preguntas sobre qué es un valor y qué devuelve una expresión con `lambda`,
 trazas con funciones como argumento y la firma de funciones de orden superior. Sigue con muchas
 conversiones de listas con `map` (de una lista, de dos y de listas de listas), funciones guardadas
-en pares y en registros, la operación que corresponde a un símbolo, funciones numéricas que reciben
-funciones (el mínimo en un intervalo, la fracción continua, el límite de una sucesión, la búsqueda
-binaria en una tabla), y las estrategias del juego: la que gana siempre que puede, las que juegan al
-azar con una semilla, y la partida con jugadas leídas de una lista.
+en pares y en registros, y la operación que corresponde a un símbolo. Después vienen funciones
+numéricas que reciben funciones: el mínimo en un intervalo, la fracción continua, el límite de una
+sucesión y la búsqueda binaria en una tabla. Termina con las estrategias del juego: la que gana
+siempre que puede, las que juegan al azar con una semilla, y la partida con jugadas leídas de una
+lista.
 
 La sección 5.2 hace con la abstracción lo que esta sección hizo con `mapeo`, pero con funciones que
 se parecen menos: sumatorias, combinaciones, y `map` sobre los hijos de un árbol n-ario, que hace

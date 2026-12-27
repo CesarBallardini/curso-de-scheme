@@ -267,7 +267,7 @@
          (prefijas-seguidas? (cdr secuencia) (+ n 1)))
         (else #f)))
 
-; Dada vuelta, una posfija es una prefija con los operandos
+; Invertida, una posfija es una prefija con los operandos
 ; intercambiados: (2 3 + 7 4 - *) da (* - 4 7 + 3 2).
 ; firma: (lista-de atomo) -> booleano
 (define (secuencia-posfija? secuencia)

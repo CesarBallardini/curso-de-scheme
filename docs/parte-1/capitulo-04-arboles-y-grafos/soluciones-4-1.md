@@ -31,7 +31,7 @@ $2(a + h)$ y $a \cdot h$ para el rectángulo.
 
 **¿Contiene?** Para el círculo, el punto está adentro o en el borde si su distancia al centro es a
 lo sumo el radio. La distancia lleva una raíz cuadrada, pero no hace falta calcularla: dos números
-positivos se comparan igual que sus cuadrados, y $dx^2 + dy^2 \le r^2$ dice lo mismo sin `sqrt`. Así
+no negativos se comparan igual que sus cuadrados, y $dx^2 + dy^2 \le r^2$ dice lo mismo sin `sqrt`. Así
 la cuenta queda exacta con datos enteros. Para el rectángulo, la abscisa del punto tiene que estar
 entre la de la esquina y la de la esquina más el ancho, y lo mismo la ordenada con el alto. `<=` con
 tres argumentos pregunta si están en orden: `(<= x0 x (+ x0 ancho))`.
@@ -51,7 +51,7 @@ cláusula para `trasladada`:
   (list (car f) (punto-desplazado (cadr f) dx dy) (caddr f)))
 ```
 
-Con el círculo anda, pero con el rectángulo pierde el alto: `(trasladada mesa 1 1)` da
+Con el círculo funciona, pero con el rectángulo pierde el alto: `(trasladada mesa 1 1)` da
 `(rectangulo (punto 1 1) 4)`, una lista que ningún selector de rectángulo sabe leer, y la prueba «el
 rectángulo trasladado» falla. Además rompe la regla de oro: depende de dónde guarda cada variante
 cada campo.
@@ -281,7 +281,7 @@ distingue.
   variantes, la vacía y el par, y por eso los ejemplos piden una entrega sin ejercicios, una con uno
   y una con varios. El campo `fecha` es otro registro, armado con `crea-fecha`.
 - **El estado de un juego** guarda un punto y un natural. El caso especial es el juego terminado,
-  con 0 vidas: es el ejemplo que más falla en las funciones que se escriban después.
+  con 0 vidas: es el caso en el que más fallan las funciones que se escriben después.
 - **Una enumeración** (los colores) tiene exactamente tres valores: los tres ejemplos son ellos.
 - **Un intervalo** (las temperaturas) tiene sus casos difíciles en los bordes: -10 y 45, y uno del
   medio. Un número fuera del intervalo, como 46, no es un ejemplo: es un dato que la definición
@@ -291,7 +291,7 @@ distingue.
 ::: solucion 4-1-05
 :::
 
-**La tabla de coordenadas.** Las filas fáciles son las que caen en una variante: -7 es negativo, 2.5
+**La tabla de coordenadas.** Las filas directas son las que caen en una variante: -7 es negativo, 2.5
 es positivo y `(crea-punto 0 0)` es un punto. Las otras muestran lo que la definición deja afuera:
 
 - **0** no es negativo ni positivo, así que no es una coordenada, aunque el origen sí lo es escrito
@@ -311,7 +311,7 @@ de oro vale también para los datos de ejemplo.
 :::
 
 **Lo que Verificar no ve.** Las pruebas miran la forma de cada ejemplo y que cubra los casos pedidos,
-no si los datos son verosímiles: un teléfono con característica 10 pasa, aunque no exista.
+no si los datos son verosímiles: un teléfono con código de área 10 pasa, aunque no exista.
 
 **Referencias.** El ejercicio 3-1-06 pedía tres listas de ejemplo de la misma manera. Las uniones
 de números y registros vuelven en el ejemplo `4-1-numero-o-error`, y las fechas con variantes, en el
@@ -346,7 +346,7 @@ del segmento, y después su abscisa. Cada selector baja un nivel.
 3. los cuatro selectores dan `(sqrt (+ (* 1 1) (* 2 2)))`;
 4. la suma da `(sqrt 5)`, la distancia.
 
-La raíz de 5 es inexacta, y la fila la compara con `(sqrt 5)` en lugar de pedir sus dieciséis
+La raíz de 5 es inexacta, y la fila la compara con `(sqrt 5)` en lugar de pedir sus quince
 cifras. La última fila usa el punto `(3 4)`, cuya distancia es 5: Racket da `5`, exacto, y el sitio
 da `5.0`, porque su `sqrt` devuelve siempre un inexacto. `=` compara números por su valor, y responde
 `#t` con los dos.
@@ -553,7 +553,7 @@ vector de partida, y una prueba lo comprueba.
 **`punto-movido`, por casos.** La dirección es un símbolo de cuatro valores posibles, una
 enumeración: un `case` con una cláusula por valor, como el despacho del ejemplo
 `4-1-catalogo-etiquetado`. Cada cláusula es un desplazamiento, y `punto-desplazado` del texto ya lo
-hace; mover a la derecha es lo que el ejemplo de HtDP llama desplazar en x.
+hace; mover a la derecha es lo que un ejemplo de *How to Design Programs* llama desplazar en x.
 
 **La parte B, al revés de lo acostumbrado.** Las tres operaciones se escriben antes que la
 representación, como recomienda *Concrete Abstractions*: solo hace falta saber qué funciones hay, no
@@ -572,10 +572,10 @@ A, que tienen que pasar sin cambiar una letra de lo escrito. Una `suma-de-puntos
 `(cadr p)` en lugar de `(punto-x p)` pasa la primera tanda y falla en la segunda: con la lista sin
 etiqueta, `cadr` es la ordenada.
 
-**Si cambia la representación.** Es la respuesta de la pregunta de 6.001: cuando la representación
-de un vector cambia, ¿qué más hay que cambiar? Nada más que el constructor y los selectores, si el
-resto del programa los usa a ellos. La etiqueta no cambia esa respuesta: lo que se gana con ella es
-el predicado `punto?`.
+**Si cambia la representación.** Es la respuesta a una pregunta del curso 6.001 del MIT: cuando la
+representación de un vector cambia, ¿qué más hay que cambiar? Nada más que el constructor y los
+selectores, si el resto del programa los usa a ellos. La etiqueta no cambia esa respuesta: lo que se
+gana con ella es el predicado `punto?`.
 
 **Otras soluciones.** La resta es la suma del opuesto, y el opuesto es el vector escalado por -1.
 Moverse es sumar un vector de largo 1, el de la dirección, escalado por la distancia: el `case` elige
@@ -618,7 +618,7 @@ el primer punto de la lista y `punto-x` mira adentro de él.
   aparte: `en-el-rectangulo?` compara cada coordenada con `<=` de tres argumentos, que dice si el
   número está entre los dos bordes, incluidos.
 - **`telefonos-con-area`** vuelve a ser «transformar»: cada teléfono pasa a ser el mismo, o uno
-  nuevo con la característica cambiada. Los que no cambian se devuelven tal cual: no hace falta
+  nuevo con el código de área cambiado. Los que no cambian se devuelven tal cual: no hace falta
   copiarlos.
 
 Separar la función sobre un elemento de la recursión sobre la lista es la regla de la plantilla del
@@ -685,7 +685,7 @@ La primera hace la comparación una vez por pareja; la segunda, una vez por sele
 se lee muchas veces, conviene la primera.
 
 **La versión intermedia que falla.** Un primer intento de la segunda versión copia los selectores de
-la primera: `(define (menor-b p) (cadr p))`. Con `(crea-pareja-b 3 7)` anda, y con
+la primera: `(define (menor-b p) (cadr p))`. Con `(crea-pareja-b 3 7)` funciona, y con
 `(crea-pareja-b 7 3)` da 7. Los selectores de la primera versión solo son correctos porque su
 constructor cumple el invariante: sin él, no.
 
@@ -853,14 +853,14 @@ no puede saber si los casos se calcularon a mano o con la función.
 **A. Una cláusula de `case` por variante.** Cada animal necesita un lugar distinto, calculado con sus
 propios campos. `lugar-necesario` despacha por la etiqueta, como `precio` en
 `4-1-catalogo-etiquetado`, y `cabe?` solo compara. Separar la cuenta de la comparación deja
-`lugar-necesario` lista para otras preguntas: cuál animal ocupa más, cuánto lugar necesita todo el
+`lugar-necesario` lista para otras preguntas: qué animal ocupa más, cuánto lugar necesita todo el
 zoológico.
 
 **B. Predicados para un valor cualquiera.** `animal?` recibe cualquier cosa: un número, una cadena,
 la lista vacía. Si no es un par, no tiene `car`, y `(car 7)` daría un error. Por eso primero
 `(pair? x)`, y solo si es un par, la etiqueta. `case` admite varias etiquetas en una misma cláusula:
 `((elefante boa tortuga) #t)`. La versión intermedia que falla es `(eq? (etiqueta x) 'elefante)`
-sin el `pair?`: anda con los animales y da un error con `7`, justo el valor que la función debe
+sin el `pair?`: funciona con los animales y da un error con `7`, justo el valor que la función debe
 rechazar. Es la diferencia entre `punto?`, que recibe cualquier cosa, y `numero?` de
 `4-1-numero-o-error`, que solo recibe resultados.
 
@@ -943,8 +943,8 @@ constructor con el campo nuevo y copia los otros tres con sus selectores. El cas
 las dos listas: si cualquiera se terminó, no hay más pares.
 
 **La versión intermedia que falla.** `(cons (list (car empleados) (car horas)) …)` empareja bien, pero
-da pares `(empleado horas)`, no empleados: `sueldo` sobre uno de ellos toma la tarifa con `cadddr` y
-encuentra otra cosa. El ejercicio pide registros, y el registro se arma con su constructor.
+da listas `(empleado horas)`, no empleados: `sueldo` sobre una de ellas pide la tarifa con `cadddr`,
+y la lista tiene solo dos elementos: da un error. El ejercicio pide registros, y el registro se arma con su constructor.
 
 **D. Acumular con una condición.** Como `titulos-de-peliculas` en `4-1-catalogo-etiquetado`, pero
 sumando: si el puesto es de la sucursal, su sueldo cuenta; si no, se sigue con el resto. Un puesto
@@ -1002,8 +1002,9 @@ la función **devuelve** la cadena, y quien la llama decide qué hacer con ella,
 :::
 
 **Ambigüedades del enunciado.** «Mismo nombre» se toma letra por letra: `"Ana"` y `"ana"` no son
-tocayas con `string=?`; con `string-ci=?`, que no distingue mayúsculas, lo serían. ¿Y los nombres
-compuestos, como «Ana María» y «Ana»? El enunciado compara el campo entero. Con 30 años, la persona ya
+tocayas con `string=?`; con `string-ci=?`, que no distingue mayúsculas, lo serían. Los nombres
+compuestos no tienen trato aparte: «Ana María» y «Ana» no son tocayas, porque se compara el campo
+entero. Con 30 años, la persona ya
 no es joven: «menos de».
 
 **Otras soluciones.** `equal?` compara cadenas como `string=?`. El singular puede resolverse dentro de
@@ -1101,8 +1102,9 @@ hacen falta cuatro cláusulas:
 El orden de las preguntas decide qué error gana cuando los dos lo son: el primero.
 
 **La versión intermedia que falla.** Una `suma-de-resultados` que devuelve `(crea-error 'suma)` cuando
-alguno es un error pasa las pruebas que solo preguntan si hubo error, pero pierde el motivo: quien
-recibe `(error suma)` no sabe que se dividió por cero. Propagar es devolver el **mismo** error.
+alguno es un error avisa que hubo un error, pero pierde el motivo: quien recibe `(error suma)` no
+sabe que se dividió por cero. Las pruebas comparan el error entero, y fallan. Propagar es devolver
+el **mismo** error.
 
 **C. El molde «acumular» con resultados.** El neutro ya no es 0: es `(numero 0)`, un resultado; y la
 combinación ya no es `+`: es `suma-de-resultados`. Cada error de la lista se propaga por todas las
@@ -1220,7 +1222,7 @@ del texto, el error se quedaría en su montón: `(-2 . 2)`. En las dos, el estad
 **A. Ejemplos primero.** `(crea-estado-b 3 25)` es 325, y `(fichas-en-b 9942 2)` es 42. Es la
 representación del texto con 100 en lugar de 10: cada montón ocupa dos cifras, y `quotient` y
 `remainder` por 100 las separan. Solo cambian el constructor y el selector; `total-de-fichas`,
-`estado-sin-fichas` y `estado-siguiente` siguen andando sin tocar una letra, y las pruebas de Verificar
+`estado-sin-fichas` y `estado-siguiente` siguen funcionando sin tocar una letra, y las pruebas de Verificar
 lo comprueban: después de las primeras, redefinen `crea-estado` y `fichas-en` con las de cuatro
 cifras y repiten la batería.
 
@@ -1231,7 +1233,7 @@ no cambia. Como `estado-sin-fichas` usa solo `crea-estado` y `fichas-en`, la cor
 todas las representaciones a la vez.
 
 **La versión intermedia que falla.** Una `estado-sin-fichas` corregida con la cuenta a mano,
-`(- estado (* 10 sacadas))` para el montón 1, anda con dos cifras y falla con cuatro: sabe cómo está
+`(- estado (* 10 sacadas))` para el montón 1, funciona con dos cifras y falla con cuatro: sabe cómo está
 guardado el estado. Las pruebas «con 99» la descubren.
 
 **C. Un tipo nuevo, desde su interfaz.** La jugada tiene dos datos, y la interfaz es un constructor y
@@ -1291,7 +1293,7 @@ el constructor. Así, `(suma-racional 1/2 1/2)` da `(racional 1 1)` y no `(racio
 2. Dividir los dos por él reduce sin tocar los signos: 3/−6 pasa a 1/−2.
 3. Si el denominador es negativo, se cambian los dos de signo: −1/2.
 
-`quotient` alcanza para dividir, porque el divisor es exacto: `g` divide a los dos.
+`quotient` alcanza para dividir, porque la división no deja resto: `g` divide a los dos.
 
 **La versión intermedia que falla.** Un `crea-racional` que reduce y no mueve el signo da
 `(racional 1 -2)` para `(crea-racional 1 -2)` y `(racional -1 2)` para `(crea-racional -1 2)`: dos
@@ -1303,7 +1305,7 @@ racionales no estuvieran reducidos. Con el invariante, comparar numerador con nu
 con denominador también sirve.
 
 **B. Respetar la interfaz.** La `producto-de-todos` dada sabe que el numerador es el `cadr` de la
-lista: `(cadar l)` es el numerador del primero. Anda, pero ata la función a la representación. La
+lista: `(cadar l)` es el numerador del primero. Funciona, pero ata la función a la representación. La
 versión nueva no mira adentro de nadie: multiplica el primero por el producto del resto con
 `producto-racional`, que ya existe. Además de respetar la regla de oro, es más corta.
 
@@ -1372,7 +1374,7 @@ saben cómo está guardado el dato, y nada más.
 - **No cambia `casillero-paquetes`.** Es parte de la representación, pero su campo sigue en el mismo
   lugar.
 - **No cambian los usuarios que respetan la interfaz:** `cabe?` y `casillero-con-paquete`.
-- **Los que miran adentro son la trampa.** `sin-paquetes?` usa `caddr` y sigue andando por casualidad,
+- **Los que miran adentro son la trampa.** `sin-paquetes?` usa `caddr` y sigue funcionando por casualidad,
   porque los paquetes no se movieron. `lleno?` toma la capacidad con `cadr`, que ahora es el espacio
   libre: hay que cambiarlo, y nada avisa. Por eso la regla de oro: con ella, la lista de lo que cambia
   se lee en las definiciones del tipo, sin revisar todo el programa.
@@ -1521,11 +1523,11 @@ un registro, adentro de la plantilla de una lista.
 ::: solucion 4-1-24
 :::
 
-**El centinela anda de casualidad.** `aprobada?` compara con 6, y `(>= -1 6)` es `#f`: un parcial
+**El centinela funciona por casualidad.** `aprobada?` compara con 6, y `(>= -1 6)` es `#f`: un parcial
 ausente sin recuperatorio cuenta como desaprobado sin que nadie lo haya pedido. Pero el -1 es un
 número cualquiera para Scheme, y cualquier cuenta lo acepta: el promedio de `(crea-notas no-rindio 7
 no-rindio no-rindio)` daría $(-1 + 7) / 2 = 3$, una nota que nadie sacó. Y `recupero?` necesita
-preguntar `rindio?` antes de `aprobada?` solo por prolijidad: con -1, `aprobada?` ya da `#f`. El
+preguntar `rindio?` antes de `aprobada?` solo por claridad: con -1, `aprobada?` ya da `#f`. El
 centinela obliga a recordar, en cada función, que una nota puede no ser una nota.
 
 **Ambigüedades del enunciado.** «Si se rindió el recuperatorio, su nota reemplaza a la del parcial,
@@ -1627,7 +1629,7 @@ puna», «Salinas» y «Cuesta arriba». De ellas, las escuchadas después del 1
 colección es una lista de tres listas: las tres de «Ruta 40», las dos de «Costa y monte» y la de
 «Nocturnos».
 
-**A, B y C son moldes conocidos.** `tiempo-total` es el molde «reducir» de la sección 3.4, con un
+**A, B y C son moldes conocidos.** `tiempo-total` es el molde «acumular» de la sección 3.4, con un
 selector delante del `car`: se suman los segundos, no las pistas. `pistas-del-album` es el molde
 «filtrar» de la sección 3.5, con la pregunta `(string=? (pista-album (car pistas)) album)`; los
 álbumes son cadenas, y se comparan con `string=?`, no con `eq?`. `escuchadas-despues` filtra con dos
@@ -1639,7 +1641,7 @@ su última escucha: `(fecha-anterior? fecha (pista-escuchada p))`, con los argum
 revés, `(fecha-anterior? (pista-escuchada p) fecha)`, daría las escuchadas **antes**: la prueba
 «escuchadas después de una fecha» lo descubre. El mismo día no cuenta como después.
 
-**D, en dos pasos.** Agrupar es más fácil si se sabe de antemano qué grupos hay:
+**D, en dos pasos.** Agrupar es más sencillo si se sabe de antemano qué grupos hay:
 
 1. **Los nombres de los álbumes, sin repetir.** `nombres-de-albumes` da uno por pista,
    `("Ruta 40" "Costa y monte" "Ruta 40" …)`, y `sin-repetidos`, la del ejemplo `3-9-frecuencias`,
@@ -1721,7 +1723,7 @@ pisos de un coche, las camas de un dormitorio y el carbón de una locomotora.
 
 **Otras soluciones.** Todo con aportes: cada medida es una función sobre **un** vehículo, con una
 cláusula de `case` por variante (las variantes que no aportan dan 0), y una suma sobre el tren. Hasta
-`todos-simples?` se escribe así: la suma de los pisos de más es 0. Las seis sumas son iguales salvo
+`todos-simples?` se escribe así: la suma de los pisos de más es 0. Las siete sumas son iguales salvo
 por el aporte; escribirlas una sola vez, con el aporte como argumento, es del capítulo 5.
 
 ::: solucion 4-1-27 un-aporte-por-variante
@@ -1743,7 +1745,7 @@ $-1 + 1 = 0$, el despegue no necesita un caso propio: el cohete queda volando a 
 tiene dos variantes, la cadena y el cruce, y el cruce se parte en dos: el 0, que pasa a `"pare"`, y
 los demás, que descuentan.
 
-**La condición precisa.** HtDP pregunta por qué falla una función que empieza con
+**La condición precisa.** *How to Design Programs* pregunta por qué falla una función que empieza con
 `(string=? "en reposo" c)`: con un número, `string=?` da un error, porque solo compara cadenas. Que el
 resultado de la pregunta fuera a ser `#f` no importa: la primitiva no llega a contestar. La condición
 precisa pregunta primero la clase y después el valor, `(and (string? c) (string=? c "en reposo"))`, y
@@ -1843,7 +1845,7 @@ como en 3-3-19.
 ::: solucion 4-1-29
 :::
 
-**Las tres representaciones, comparadas.** Con la misma interfaz, `editado` anda con las tres, pero
+**Las tres representaciones, comparadas.** Con la misma interfaz, `editado` funciona con las tres, pero
 con la C pasa por cadenas en cada tecla: `crea-editor-c` da vuelta lo de antes, y `editor-c-antes` lo
 vuelve a dar vuelta. La interfaz de cadenas esconde la representación, y también su ventaja.
 `editado-c` habla el idioma de su representación y aprovecha la ventaja, a cambio de depender de ella.
@@ -1934,7 +1936,7 @@ si además tiene un misil; un misil a punto de dar en el ovni sigue siendo un es
 velocidad del tanque); lo que no cambia es una constante del programa (la distancia de impacto, cuánto
 baja el ovni, la altura del suelo).
 
-**El calentamiento.** Las dos funciones reciben un registro y devuelven otro, del mismo tipo, armado
+**La preparación.** Las dos funciones reciben un registro y devuelven otro, del mismo tipo, armado
 con el constructor: es la plantilla de la sección para «cambiar» un campo. `max` evita que la
 felicidad baje de 0. El personaje se mueve con un `case` sobre su dirección, una cláusula por símbolo,
 y `punto-desplazado`, del ejemplo `4-1-registro-nuevo`, arma la posición nueva.
@@ -2033,7 +2035,7 @@ un paso `(dx dy)`, y el tablero como un predicado, `en-el-tablero?`, completan l
 ::: solucion 4-1-32 segmento-a-segmento
 :::
 
-**Referencias.** `sin-ultimo` es la del ejercicio 3-10-16, y `pertenece?` la del ejemplo
+**Referencias.** `sin-ultimo` es la del ejercicio 3-2-10, y `pertenece?` la del ejemplo
 `3-2-pertenece`; el personaje del ejercicio 4-1-31 se mueve con el mismo `case` sobre la dirección.
 
 ## Ejercicio 4-1-33 — Cartas y mazos {#ejercicio-4-1-33}
@@ -2079,7 +2081,7 @@ que se haga con ellas:
 - **Para escribir la tabla.** La lista de valor y cantidades es más corta cuando casi todos los
   valores tienen premios, pero obliga a escribir un 0 por cada valor sin premios, y a mantener el
   orden: un número de más o de menos corre todos los que siguen, sin que nada avise. La lista de
-  pares se puede escribir en cualquier orden, y un valor sin premios simplemente no aparece.
+  pares se puede escribir en cualquier orden, y un valor sin premios no aparece.
 - **Para el código que la usa.** Armar la lista de valores con los pares es una recursión sobre la
   tabla que repite cada valor tantas veces como dice su cantidad. Con la otra representación, el
   valor de cada cantidad no está escrito: hay que llevarlo en un argumento que baja de a uno.
@@ -2092,7 +2094,7 @@ la lista de pares, y el código dice `(premios-valor p)` en lugar de `(car p)`.
 **Otras soluciones.** `flor?` compara cada carta con el palo de la primera, con una auxiliar que
 recibe el palo, y `mitad-de-arriba` toma las cartas solo con la interfaz del mazo: `tope`,
 `mazo-sin-tope` y `mazo-con-carta`, sin mirar la lista de cartas. Así, si el mazo cambiara de
-representación, `mazo-de-arriba` seguiría andando.
+representación, `mazo-de-arriba` seguiría funcionando.
 
 ::: solucion 4-1-33 por-la-interfaz
 :::
@@ -2117,11 +2119,11 @@ arman surtidos. `surtido-vacio` empieza con 0 y 0, y `surtido-con-bombon` suma e
 preferencia del bombón nuevo a los totales del surtido que recibe. `surtido-desde-bombones` es la
 plantilla de una lista, con `surtido-vacio` y `surtido-con-bombon` en lugar de `'()` y `cons`: como
 cada surtido intermedio cumple el invariante, el último también. `crea-surtido` no se usa fuera de
-`surtido-con-bombon`: si otra función lo llamara con totales inventados, el invariante se rompería.
+`surtido-vacio` y `surtido-con-bombon`: si otra función lo llamara con totales inventados, el invariante se rompería.
 
 **Elegir el mejor.** `mejor-surtido` devuelve uno de sus dos argumentos, entero, y no arma nada. Lee
 la preferencia total con un selector: un paso, cuando sin el total guardado tendría que recorrer las
-dos listas. El empate decide el `>=`: con `>`, ganaría el segundo.
+dos listas. El empate lo decide el `>=`: con `>`, ganaría el segundo.
 
 **B, el predicado.** `conjunto?` recibe un dato cualquiera, y la versión con el error toma el `car`
 sin preguntar antes si es un par: con `'()` o con 7 da un error, en lugar de `#f`. Es la diferencia
@@ -2187,7 +2189,7 @@ las funciones de la parte A no lo saben: siguen pasando por los selectores.
 ::: solucion 4-1-35
 :::
 
-**Por qué anda con las dos.** Las pruebas redefinen `crea-monto`, `monto-pesos` y `monto-centavos`
+**Por qué funciona con las dos.** Las pruebas redefinen `crea-monto`, `monto-pesos` y `monto-centavos`
 con las de la parte B, y repiten la batería. Cada función de la parte A llama a esos tres nombres,
 así que usa la definición vigente: la suma da 525, y no `(monto 5 25)`, pero `(crea-monto 5 25)`
 también es 525, y las comparaciones siguen dando bien. La acción no cambió de representación: sus
@@ -2236,10 +2238,10 @@ con igualdades que valen para toda pila `p` y todo `x`:
 
 $$
 \begin{aligned}
-\text{altura}(\text{pila-vacia}) &= 0 \
-\text{altura}(\text{apilada}(x, p)) &= \text{altura}(p) + 1 \
-\text{desapilada}(\text{apilada}(x, p)) &= p \
-\text{cima}(\text{apilada}(x, p)) &= x \
+\text{altura}(\text{pila-vacia}) &= 0 \\
+\text{altura}(\text{apilada}(x, p)) &= \text{altura}(p) + 1 \\
+\text{desapilada}(\text{apilada}(x, p)) &= p \\
+\text{cima}(\text{apilada}(x, p)) &= x \\
 \text{pila-vacia?}(p) &= (\text{altura}(p) = 0)
 \end{aligned}
 $$
@@ -2310,7 +2312,7 @@ rearmando un curso con `crea-curso` en cada paso, y entra en cada alumno con
 `(alumno-temas (car (curso-alumnos c)))`. Debería delegar: una auxiliar que cuente sobre la lista de
 alumnos, y un `sabe?` sobre un alumno; la del curso solo le pasa su lista. La tercera,
 `nombre-del-docente`, da bien con esta representación, pero `(cadr (cadr c))` rompe la regla de oro:
-no dice qué toma, y deja de andar si el curso o el docente cambian de representación. Se escribe
+no dice qué toma, y deja de funcionar si el curso o el docente cambian de representación. Se escribe
 `(docente-nombre (curso-docente c))`. La cuarta es incorrecta: devuelve una lista de temas, no un
 alumno, porque le falta el constructor, y además repite un tema que el alumno ya sabía.
 
@@ -2379,8 +2381,8 @@ acumuladores y el `let` con nombre de la sección 3.7.
 
 **Ejemplos primero.** Un equipo que ganó 3 y perdió 1 ganó el 75 % de sus partidos; uno que ganó 2
 y perdió 1, el 200/3 %, un número exacto que Scheme escribe como fracción. Si el primero de los
-tres amigos fue un día en que los otros dos también fueron, y faltó un día en que no fue ninguno de
-los dos pero sí el tercero, su cuadro es `(cuadro (cuenta 1 0) (cuenta 0 1) (cuenta 0 0))`.
+tres amigos fue un día en que los otros dos también fueron, y faltó un día en que, de los otros
+dos, solo fue el tercero, su cuadro es `(cuadro (cuenta 1 0) (cuenta 0 1) (cuenta 0 0))`.
 
 **A, el balance.** `porcentaje-de-victorias` divide los ganados por los jugados y multiplica por 100.
 Con `/` sobre enteros, el resultado es exacto: 75 o 200/3. Con 0 partidos jugados, la división
@@ -2436,8 +2438,8 @@ $h$, y para todo empleado $e$:
 $$
 \begin{aligned}
 \text{empleado-nombre}(\text{crea-empleado}(n, a, t, h)) &= n
-  \quad \text{(y lo mismo con los otros tres selectores)} \
-\text{crea-empleado}(\text{empleado-nombre}(e), \ldots, \text{empleado-horas}(e)) &= e \
+  \quad \text{(y lo mismo con los otros tres selectores)} \\
+\text{crea-empleado}(\text{empleado-nombre}(e), \ldots, \text{empleado-horas}(e)) &= e \\
 \text{empleado-tarifa}(\text{empleado-con-tarifa}(e, t)) &= t
 \end{aligned}
 $$
@@ -2509,7 +2511,7 @@ vez:
 - **cómo se llaman sus campos:** `n` es el nombre, y `t`, la tarifa de la situación. En Scheme, cada
   nombre del patrón es un selector, o dos encadenados: `n` es `(persona-nombre p)`, y `t`,
   `(activo-tarifa (persona-situacion p))`;
-- **qué campos no se usan:** `_`, las horas. En Scheme, simplemente no se llama a su selector.
+- **qué campos no se usan:** `_`, las horas. En Scheme, no se llama a su selector.
 
 La segunda ecuación es la otra cláusula, con `retirado?`. El lado derecho, `(n, t)`, es un par, que en
 Scheme se arma con `cons`. Las dos ecuaciones de `ingreso` dan las dos cláusulas de `ingreso`, con
@@ -2684,9 +2686,10 @@ concatenar.
 ::: solucion 4-1-43 por-tramos
 :::
 
-**Referencias.** En MacLennan, las operaciones que reemplazan el primero y el resto modifican la lista
-en su lugar, y por eso llevan `!` en el nombre. Aquí devuelven una lista nueva, como todos los cambios
-de la sección 4.1; las versiones que modifican son de la Parte II.
+**Referencias.** En MacLennan, estas operaciones se llaman `first!` y `rest!`, y tampoco modifican la
+lista: son funciones de sustitución, que devuelven otra lista con ese componente reemplazado, como
+aquí. El `!` de sus nombres no es el de Scheme, que marca los procedimientos que modifican un dato en
+su lugar; esos son de la Parte II.
 
 ## Ejercicio 4-1-48 — Coordenadas polares y cartesianas {#ejercicio-4-1-48}
 

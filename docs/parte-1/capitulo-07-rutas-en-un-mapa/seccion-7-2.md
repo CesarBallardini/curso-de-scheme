@@ -9,12 +9,12 @@ next:
 
 # 7.2 Recorridos
 
-Una ruta, para el proyecto, es una lista de ciudades: de dónde se sale, por dónde se pasa y adónde
-se llega. Pero no toda lista de ciudades es una ruta. Entre cada ciudad y la siguiente tiene que
-haber una carretera, y una lista que salta de `arad` a `oradea` sin pasar por `zerind` no se puede
-manejar. Esta segunda etapa del proyecto decide si una lista de ciudades es un **recorrido** del
-mapa y, si lo es, cuánto mide y cuánta tierra pisa. Las búsquedas de las etapas siguientes
-devuelven recorridos, y estas funciones son las que dicen si una respuesta es correcta.
+Una ruta, para el proyecto, se escribe como una lista de ciudades: de dónde se sale, por dónde se
+pasa y adónde se llega. Pero no toda lista de ciudades es una ruta. Entre cada ciudad y la siguiente
+tiene que haber una carretera, y una lista que salta de `arad` a `oradea` sin pasar por `zerind` no
+se puede recorrer. Esta segunda etapa del proyecto decide si una lista de ciudades es un
+**recorrido** del mapa y, si lo es, cuánto mide y cuánta tierra pisa. Las búsquedas de las etapas
+siguientes devuelven recorridos, y estas funciones son las que dicen si una respuesta es correcta.
 
 El ejercicio 4-7-03 hizo algo parecido con un proceso productivo: una lista de actividades sirve si
 cada una sale del estado en que dejó la anterior. Aquí cada paso es un tramo del mapa, y lleva dos
@@ -50,7 +50,7 @@ Responder mirando el dibujo:
 
 1. ¿Cuántos kilómetros mide el recorrido resaltado? ¿Cuántos son de tierra?
 2. ¿Es `(arad oradea sibiu)` un recorrido del mapa? ¿Y `(sibiu oradea zerind arad timisoara)`?
-3. ¿Qué pasa con `(arad zerind oradea sibiu arad)`: se puede manejar? ¿En qué se distingue de los
+3. ¿Qué pasa con `(arad zerind oradea sibiu arad)`: se puede recorrer? ¿En qué se distingue de los
    otros?
 4. Para responder la pregunta 1, ¿qué se miró de la lista, ciudad por ciudad o de a dos?
 

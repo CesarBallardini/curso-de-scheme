@@ -12,7 +12,7 @@ next:
 El proyecto respondió su pregunta de dos maneras. La sección 7.3 arma todos los caminos y después
 elige uno: simple, pero arma todos aunque se pida uno solo. La sección 7.5 saca los caminos de una
 agenda ordenada y se detiene en el primero que sirve: trabaja poco, pero la pregunta (el destino y el
-tope) quedó metida dentro de la búsqueda, y para otra pregunta, como «las tres rutas más cortas», hay
+tope) quedó incorporada a la búsqueda, y para otra pregunta, como «las tres rutas más cortas», hay
 que escribir otra búsqueda.
 
 Esta etapa junta las dos ventajas con los flujos del capítulo 6. La misma agenda ordenada de la
@@ -149,12 +149,13 @@ camino, y el camino que ese par entrega. Cada fila es una `cola` más:
 | 9 | `(zerind oradea sibiu arad)` 362<br>`(rimnicu-vilcea sibiu oradea zerind arad)` 377 | `(arad sibiu oradea zerind)` |
 | 10 | `(rimnicu-vilcea sibiu oradea zerind arad)` 377 | `(arad zerind oradea sibiu rimnicu-vilcea)` |
 
-Las cinco primeras filas son las de la tabla de la sección 7.5 sin la lista de visitadas: es la
-misma búsqueda. La diferencia está en lo que pasa con cada camino que sale. La búsqueda le
-preguntaba si llegaba; el flujo lo entrega y sigue. En el par 6 sale `(arad sibiu rimnicu-vilcea)`,
-la ruta más corta sin tope, y en el par 10, la de 377 km, la más corta con un tope de 60. Después
-del par 10 la agenda queda vacía, porque `(rimnicu-vilcea sibiu oradea zerind arad)` no tiene
-extensiones sin ciclos: la cola de ese par es `'()`.
+Las cinco primeras filas son las de la primera tabla de la sección 7.5, la de la búsqueda sin tope,
+sin su columna de visitadas: es la misma búsqueda. La diferencia está en lo que pasa con cada camino
+que sale. La búsqueda le preguntaba si llegaba; el flujo lo entrega y sigue. En el par 6 sale
+`(arad sibiu rimnicu-vilcea)`, la ruta más corta sin tope, y en el par 10, la de 377 km, la más
+corta con un tope de 60. Después del par 10 la agenda queda vacía, porque
+`(rimnicu-vilcea sibiu oradea zerind arad)` no tiene extensiones sin ciclos: la cola de ese par es
+`'()`.
 
 Lo que la tabla no muestra es **cuándo** se calcula cada fila: solo cuando se pide la cola del par
 anterior. `(cabeza (caminos-por-longitud 'arad rumania-noroeste))` calcula la fila 1 y nada más.
@@ -170,9 +171,9 @@ tomar elementos:
 - **todas las rutas, en orden**, son el flujo filtrado entero, que se va pidiendo a medida que hace
   falta.
 
-¿Por qué el primero del flujo filtrado es la ruta más corta? Por la misma razón de la sección 7.5:
-el flujo entrega los caminos en orden de longitud, todos, y el filtro conserva el orden. El primero
-que cumple es el más corto de los que cumplen. Aquí ni siquiera hace falta el argumento sobre los
+El primero del flujo filtrado es la ruta más corta por la misma razón de la sección 7.5: el flujo
+entrega los caminos en orden de longitud, todos, y el filtro conserva el orden. El primero que
+cumple es el más corto de los que cumplen. Aquí ni siquiera hace falta el argumento sobre los
 caminos que pasan el tope: el flujo genera todos, y el filtro descarta.
 
 **Lo que cuesta.** El flujo calcula solo hasta donde se le pide. De `arad` a `bucharest` en el mapa
@@ -227,11 +228,13 @@ finito.
 Un flujo infinito sigue sirviendo para tomar los primeros: el sexto recorrido desde `arad`, de
 150 km, es `(arad zerind arad)`, que cabe antes que `(arad sibiu rimnicu-vilcea)`, de 220. Y sirve
 para buscar: el recorrido más corto que sale de `arad` y vuelve es la cabeza de un filtro. Lo que
-ya no se puede es responder «no hay». En el este del mapa, `giurgiu` no tiene carreteras: ningún
-recorrido que sale de `urziceni` llega a ella. Sobre el flujo de caminos, que se acaba, el filtro
-llega al final y responde con el flujo vacío. Sobre el flujo de recorridos, el filtro busca para
-siempre: es lo que la sección 6.3 dijo de un flujo infinito, en el que «no hay ninguno» no se puede
-responder. La práctica 7-6-02 escribe ese flujo y predice qué preguntas terminan.
+ya no se puede es responder «no hay». Sirve de ejemplo `rumania-este`, un mapa que la práctica
+7-6-02 trae en su contexto: es el este de Rumania sin `bucharest`. En el mapa entero, la única
+carretera de `giurgiu` llega a `bucharest`, de modo que en `rumania-este` su fila queda vacía, y
+ningún recorrido que sale de `urziceni` llega a ella. Sobre el flujo de caminos, que se acaba, el
+filtro llega al final y responde con el flujo vacío. Sobre el flujo de recorridos, el filtro busca
+para siempre: es lo que la sección 6.3 dijo de un flujo infinito, en el que «no hay ninguno» no se
+puede responder. La práctica 7-6-02 escribe ese flujo y predice qué preguntas terminan.
 
 ## La etapa optativa
 

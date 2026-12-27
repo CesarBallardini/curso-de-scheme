@@ -16,17 +16,19 @@ lápiz y papel. Aquí lo hace un programa: un **reductor** escrito en Scheme, qu
 como texto, en la notación de la cátedra, y lo lleva hasta su forma normal.
 
 Es el ejercicio 2 de los parciales de la cátedra resuelto por funciones. Ese ejercicio da un término
-y pide decir si es válido, marcar sus redex, armar la tabla de variables libres y ligadas, y
-reducirlo hasta la forma normal con la estrategia indicada, paso por paso. Cada una de esas
-preguntas es una etapa del proyecto. Al final, el programa reduce los numerales de Church de la
+y pide marcar sus redex, armar la tabla de variables libres y ligadas, y reducirlo hasta la forma
+normal con la estrategia indicada, paso por paso. Cada una de esas preguntas es una etapa del
+proyecto, y la primera etapa agrega la pregunta del ejercicio 1 de la Guía 1 de la cátedra: si un
+texto es un término válido. Al final, el programa reduce los numerales de Church de la
 sección 6.6 y el combinador Y de la 6.7 sin que nadie imite nada a mano: $((\mathsf{Y}\;F)\;3)$
 llega a su valor.
 
 El reductor sigue la misma especificación que usa **Verificar** para corregir las tablas de términos
 del capítulo 6: el orden normal, la manera de elegir un nombre nuevo cuando hay que renombrar y un
 tope de pasos. Así, las formas normales que calcula son las mismas que esas tablas aceptan. Las
-máquinas abstractas que evalúan términos sin sustituir (las máquinas CC, CK y CEK de Felleisen y
-Flatt) no forman parte del proyecto: son de la Parte IV.
+máquinas abstractas de Felleisen y Flatt no forman parte del proyecto: son de la Parte IV. Las
+máquinas CC y CK evitan buscar el redex desde la raíz en cada paso, pero todavía sustituyen; la
+CEK, además, cambia la sustitución por un entorno.
 
 Un proyecto se lee y se trabaja distinto que los capítulos 1 a 6:
 
@@ -59,6 +61,8 @@ El proyecto supone:
   prueba;
 - [4.5 Listas anidadas como árboles](../capitulo-04-arboles-y-grafos/seccion-4-5.md): recorrer un
   término es recorrer una S-expresión;
+- [4.7 Grafos](../capitulo-04-arboles-y-grafos/seccion-4-7.md): la tabla de adyacencia y el
+  recorrido en anchura con una cola, para el grafo de reducción de la etapa 9.6;
 - el capítulo 5, desde
   [5.1 Funciones como valores](../capitulo-05-funciones-de-orden-superior/seccion-5-1.md): la
   estrategia de reducción llega como argumento, y los plegados de
@@ -85,8 +89,8 @@ Al terminar el capítulo, quien lo estudia puede:
 - encontrar los redex de un término y dar un paso en orden normal o en orden aplicativo;
 - llegar a la forma normal con un tope de pasos que asegura que el programa termina, y responder
   `sin-forma-normal` cuando el tope se alcanza;
-- armar el grafo de reducción de un término chico y comprobar en él el teorema de Church-Rosser
-  de la sección 6.5;
+- armar el grafo de reducción de un término chico y comprobar en él la unicidad de la forma
+  normal, consecuencia del teorema de Church-Rosser de la sección 6.5;
 - (optativo) reducir términos sin nombres, con índices de De Bruijn, y evaluar programas con números
   y primitivas por sustitución.
 
@@ -127,7 +131,8 @@ referencia de todos modos.
   argumento; los numerales de Church y el factorial con Y como datos de prueba.
 - [9.6 El grafo de reducción](./seccion-9-6.md): los sucesores de un término, uno por redex, y el
   grafo recorrido en anchura como tabla de adyacencia, con los términos salvo renombre como nodos y
-  un tope de nodos; el teorema de Church-Rosser, comprobado en cada grafo.
+  un tope de nodos; la unicidad de la forma normal, consecuencia del teorema de Church-Rosser,
+  comprobada en cada grafo.
 - [9.7 Términos sin nombres](./seccion-9-7.md) (optativa): los términos con índices de De Bruijn y
   la vuelta a los nombres; el desplazamiento, la sustitución y la regla β sin renombrar nada; un
   reductor sin nombres que da la forma normal de la etapa 9.5, pasada a índices.
@@ -137,7 +142,8 @@ referencia de todos modos.
 <!-- Al cerrar el capítulo van aquí ## Ejercicios, ## Resumen y ## Temas que se retoman. -->
 
 <small>La notación de los términos y el formato del ejercicio 2 de los parciales son los de
-Paradigmas de Programación de la UTN Santa Fe; el reductor sigue el reductor mecánico del capítulo 11
-de *Functional Programming: Practice and Theory*, de Bruce MacLennan. Fuentes: FRSF-guia1-ej1,
-FRSF-guia1-ej2, FRSF-guia1-ej4, FRSF-guia1-ej5, FRSF-guia1-ej6, FRSF-lambda-sust,
+Paradigmas de Programación de la UTN Santa Fe; el reductor programa la reducción mecánica que
+describe la sección 11.2 de *Functional Programming: Practice and Theory*, de Bruce MacLennan, con
+la sustitución que el reductor de ese capítulo cambia por contextos de ligaduras. Fuentes:
+FRSF-guia1-ej1, FRSF-guia1-ej2, FRSF-guia1-ej4, FRSF-guia1-ej5, FRSF-guia1-ej6, FRSF-lambda-sust,
 ML-11.2.</small>

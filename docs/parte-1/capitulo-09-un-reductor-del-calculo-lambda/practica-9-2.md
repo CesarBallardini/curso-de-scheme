@@ -60,7 +60,8 @@ variable `libre`.
 **B.** Escribir `tabla-de-apariciones`, que devuelve una fila `(x libres ligadas)` por cada
 variable que aparece en el término, con las dos cantidades, y las filas en orden alfabético. Como
 en la sección, el parámetro de una λ no es una aparición: en $\lambda x.y$, la única fila es la de
-$y$.
+$y$. La cátedra sí cuenta ese lugar, como una ocurrencia ligada: su tabla tiene, entre las ligadas
+de cada variable, una más por cada λ que la liga.
 
 ```scheme sin-ejecutar
 (tabla-de-apariciones '((λ x (y x)) (λ y (x y))))   ; ⇒ ((x 1 1) (y 1 1))
@@ -71,8 +72,8 @@ El bloque trae los constructores de los términos, `sin-repetidos` del ejercicio
 `nombre-anterior?`, para ordenar con `sort`.
 
 <small>Fuentes: HtDP2e-ej-515. *How to Design Programs* pide marcar cada aparición como libre o
-ligada; la tabla, en el formato `((x 1 2) (y 0 1))`, es la del Ej. 2b de los parciales de la
-cátedra, que el ejercicio 6-5-02 acredita.</small>
+ligada; la tabla, en el formato `((x 1 2) (y 0 1))`, es la del inciso b del ejercicio 2 de los
+parciales de la cátedra, que el ejercicio 6-5-02 acredita.</small>
 :::
 
 [Solución del ejercicio 9-2-02](./soluciones-9-2.md#ejercicio-9-2-02)

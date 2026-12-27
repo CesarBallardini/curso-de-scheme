@@ -36,7 +36,7 @@ que arma el ejemplo 7-1-de-carreteras-a-mapa con la respuesta tiene las mismas f
 ## Dificultad (2)
 
 ::: ejercicio 7-1-04 Abrir y cortar carreteras
-**(2)** Una carretera nueva se inaugura, una creciente corta otra, y una tercera se asfalta. Escribir
+**(2)** Una carretera nueva se inaugura, una crecida corta otra, y una tercera se asfalta. Escribir
 tres funciones que devuelven un mapa nuevo, sin cambiar el que reciben:
 
 - `mapa-con-carretera`, que recibe dos ciudades `a` y `b`, los kilómetros, la tierra y un mapa, y
@@ -63,9 +63,10 @@ guardada; y `tramo?` reconoce un tramo por su etiqueta, como los predicados de l
 `(crea-tramo 'sibiu 140 50)` es `(tramo sibiu 140 90)`, y su tierra sigue siendo 50.
 
 El resto del bloque es el de la sección y la solución del ejercicio 7-1-01, **sin ningún cambio**, y
-tiene que seguir andando: el mapa se arma con `mapa-de-carreteras`, a partir del registro de carreteras,
-porque una tabla escrita a mano con la representación vieja no serviría. **Verificar** prueba la
-barrera nueva, y repite las preguntas del ejercicio 7-1-01 sobre los cuatro mapas armados con ella.
+tiene que seguir funcionando: el mapa se arma con `mapa-de-carreteras`, a partir del registro de
+carreteras, porque una tabla escrita a mano con la representación vieja no serviría. **Verificar**
+prueba la barrera nueva, y repite las preguntas del ejercicio 7-1-01 sobre los cuatro mapas armados
+con ella.
 :::
 
 [Solución del ejercicio 7-1-05](./soluciones-7-1.md#ejercicio-7-1-05)

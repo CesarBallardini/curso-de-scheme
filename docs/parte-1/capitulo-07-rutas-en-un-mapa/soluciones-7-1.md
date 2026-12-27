@@ -60,7 +60,7 @@ el tramo esté:
 `(tramo-entre 'arad 'oradea rumania-noroeste)` recorre los tres tramos de `arad` sin encontrar
 `oradea` y termina pidiendo el `car` de la lista vacía: un error, en lugar de `#f`.
 
-**`km-entre`.** La tentación es `(tramo-km (tramo-entre a b mapa))`, que anda con dos vecinas y da
+**`km-entre`.** La tentación es `(tramo-km (tramo-entre a b mapa))`, que funciona con dos vecinas y da
 error con dos que no lo son, porque `tramo-km` recibe `#f`. Hay que mirar el resultado antes de
 usarlo: `let` le da un nombre, y el `if` separa los dos casos. Es lo mismo que hacía `peso` en el
 ejercicio 4-7-09.
@@ -79,7 +79,7 @@ es vacía y la tierra total es 0, sin un caso aparte.
 **Lo que Verificar no ve.** Las pruebas comparan valores: no ven si `tierra-total-desde` usa un
 plegado, ni si las funciones respetan la barrera. `(assq b (tramos-desde a mapa))` también encuentra
 el tramo, porque un tramo es una lista que empieza con su destino, y pasa todas las pruebas; pero
-deja de andar en cuanto el tramo se escribe de otra manera, como en el ejercicio 7-1-05.
+deja de funcionar en cuanto el tramo se escribe de otra manera, como en el ejercicio 7-1-05.
 
 **Otras soluciones.** `tramo-entre` con `filtrar`: los tramos de `a` que llegan a `b` son a lo sumo
 uno, y la respuesta es el primero o `#f`. Recorre toda la fila aunque el tramo esté al principio,
@@ -113,9 +113,9 @@ peso por arista.
 | `()` | `#t` | `#t` | `()` |
 
 En `mapa-con-errores`, el tramo de `arad` a `zerind` no tiene vuelta, porque la fila de `zerind`
-está vacía. En el tercer mapa la vuelta existe, pero con 17 km en lugar de 71: un error de tipeo que
-una búsqueda no advertiría. El cuarto es simétrico pero tiene más tierra que largo, y el quinto, una
-carretera de 0 km.
+está vacía. En el tercer mapa la vuelta existe, pero con 17 km en lugar de 71: un error de escritura
+que una búsqueda no advertiría. El cuarto es simétrico pero tiene más tierra que largo, y el quinto,
+una carretera de 0 km.
 
 **Los casos.** Las tres preguntas recorren las ciudades del mapa y, en las dos primeras, los tramos
 de cada una. «Todos los tramos de todas las ciudades» es un `todos?` adentro de otro, de la sección
@@ -150,8 +150,9 @@ vez. `ciudades-aisladas` filtra las ciudades cuya lista de tramos es vacía.
 **Ambigüedades.** Un tramo hacia una ciudad sin fila no tiene vuelta, así que `simetrico?` responde
 `#f`: no hace falta una pregunta aparte. El mapa vacío es simétrico y tiene datos válidos, porque
 `todos?` de la lista vacía es `#t`: no hay ningún tramo que lo contradiga. Una ciudad aislada no
-rompe nada: el mapa del este, con `giurgiu` sin tramos, está bien formado. El enunciado no considera
-una ciudad con dos filas ni un tramo de una ciudad a sí misma; las pruebas no los usan.
+rompe nada: el mapa del este de las pruebas ocultas, que no incluye a `bucharest` y deja a `giurgiu`
+sin tramos, está bien formado. El enunciado no considera una ciudad con dos filas ni un tramo de una
+ciudad a sí misma; las pruebas no los usan.
 
 **Otras soluciones.** La vuelta esperada se puede armar con el constructor y comparar entera con
 `equal?`: si no hay vuelta, `equal?` compara `#f` con un tramo y da `#f`, sin un caso aparte. Sirve
@@ -269,7 +270,7 @@ pregunta negada, que conserva el orden de los demás.
                mapa))
 ```
 
-Anda con dos ciudades del mapa, pero `(mapa-sin-carretera 'bucharest 'arad rumania-noroeste)` no da
+Funciona con dos ciudades del mapa, pero `(mapa-sin-carretera 'bucharest 'arad rumania-noroeste)` no da
 el mismo mapa: `sobrescrita` agrega al final una fila `(bucharest)`, porque la ciudad no estaba.
 Hay que preguntar antes si la ciudad tiene fila, con `memq` sobre `(ciudades mapa)`.
 
@@ -333,10 +334,10 @@ los dos tramos de asfalto parecen todos de tierra.
 ::: solucion 7-1-05
 :::
 
-**Por qué el resto anda sin cambios.** Las funciones del ejercicio 7-1-01 y `mapa-de-carreteras` usan
-solo `crea-tramo` y los tres selectores: ninguna sabe en qué lugar de la lista está cada dato. Si
-`tramo-entre` se hubiera escrito con `assq`, que busca una lista cuyo primer elemento es el destino,
-no encontraría nada: ahora el primer elemento es la etiqueta `tramo`.
+**Por qué el resto funciona sin cambios.** Las funciones del ejercicio 7-1-01 y `mapa-de-carreteras`
+usan solo `crea-tramo` y los tres selectores: ninguna sabe en qué lugar de la lista está cada dato.
+Si `tramo-entre` se hubiera escrito con `assq`, que busca una lista cuyo primer elemento es el
+destino, no encontraría nada: ahora el primer elemento es la etiqueta `tramo`.
 
 **Por qué el mapa se arma con `mapa-de-carreteras`.** Una tabla escrita a mano tiene los tramos en la
 representación vieja: con la barrera nueva, `(tramo-destino '(sibiu 140 50))` es `140`. El mapa

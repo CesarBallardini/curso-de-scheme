@@ -21,7 +21,7 @@ misma aplicación por tres caminos. El segundo muestra qué hace falta para romp
 Dos personas calculan juntas, en un pizarrón, el valor de $(2 \cdot 4 + 1) \cdot (3 \cdot 4 - 5)$:
 una se ocupa del primer paréntesis y la otra del segundo, al mismo tiempo. ¿Necesitan ponerse de
 acuerdo sobre quién empieza? ¿Qué tiene que esperar cada una, y qué puede hacer sin esperar a nadie?
-Ahora piensen en las dos líneas del cajero de la sección 2.1, `saldo := saldo - 100` y
+Considerar ahora las dos líneas del cajero de la sección 2.1, `saldo := saldo - 100` y
 `comision := saldo / 100`, ejecutadas por dos personas a la vez sobre la misma cuenta. ¿Qué cambió?
 :::
 
@@ -133,9 +133,10 @@ cada paso de cada reducción se puede ejecutar.
   }
   ```
 
-  Las reglas de cada paso se escriben y se numeran en la sección 2.6, que es el **modelo de
-  sustitución**. Las dos maneras de empezar tienen nombre, **orden aplicativo** (el operando primero)
-  y **orden normal** (el operando sin calcular), y son el tema de la sección 6.1.
+  Las reglas de cada paso se escriben y se numeran en la sección 2.6, con el nombre de
+  **modelo de sustitución**. Las dos maneras de empezar tienen nombre, **orden aplicativo** (el
+  operando primero) y **orden normal** (el operando sin calcular): la sección 2.6 escribe las reglas
+  de las dos, y la sección 6.1 estudia en qué se diferencian.
 
 ### Por qué no importa
 
@@ -187,7 +188,7 @@ orden de izquierda a derecha, y lo necesita: en Java una expresión puede tener 
 orden fijo el resultado cambiaría de una máquina a otra.
 
 La propiedad tiene un nombre, **propiedad de Church-Rosser**, y se estudia en la sección 6.5, en
-el cálculo lambda. Allí se ve también su letra chica: si dos órdenes llegan a un valor, es el mismo
+el cálculo lambda. Allí se ve también su límite: si dos órdenes llegan a un valor, es el mismo
 valor; pero un orden puede llegar a un valor y otro no. En `((lambda (x) 1) (/ 1 0))`, el orden de
 Scheme calcula primero el operando y da un error de división por cero, mientras que el orden normal
 reemplaza `x` en el cuerpo, donde no aparece, y da 1. Por la misma razón, cuando una expresión tiene

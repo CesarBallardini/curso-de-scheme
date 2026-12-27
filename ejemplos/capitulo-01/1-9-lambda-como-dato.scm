@@ -1,3 +1,4 @@
+; fuentes: —
 ; λ es un símbolo corriente: dentro de una cita, solo un dato.
 'λ                                         ; ⇒ λ
 (symbol? 'λ)                               ; ⇒ #t

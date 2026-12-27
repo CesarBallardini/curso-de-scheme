@@ -35,7 +35,7 @@ DP-Q5.1-6, SICP-ej-factorial-dos-procesos.</small>
 - **La traza del factorial.** Cada renglón del archivo vale 24. Los primeros cinco crecen hacia la
   derecha: `(factorial 4)` no puede multiplicar todavía, porque le falta el factorial de 3, y deja
   pendiente un `(* 4 …)`. Cuando la llamada llega a `(factorial 0)`, hay cuatro multiplicaciones
-  esperando, y recién entonces se hacen, de adentro hacia afuera. La traza tiene forma de punta de
+  esperando, y solo entonces se hacen, de adentro hacia afuera. La traza tiene forma de punta de
   flecha: se ensancha y se angosta. Ese ancho es lo que el intérprete tiene que recordar, y crece con
   `n`.
 - **La traza del iterativo.** `producto` es el factorial con acumulador de la sección 1.8, escrito
@@ -142,9 +142,12 @@ llamada recursiva.
   iterativo aunque el procedimiento sea recursivo, y Scheme no necesita `while` ni `for`. Muchos
   lenguajes no garantizan eso, y en ellos un proceso iterativo se escribe con un ciclo que modifica
   variables. En Scheme, cada vuelta del ciclo es una llamada con valores nuevos.
-- **¿Y no hacer nada antes de la llamada?** Ese esquema, el opuesto, no ahorra nada: el trabajo de
-  antes de la llamada es calcular sus argumentos, y se hace y se olvida antes de llamar. Lo que el
-  proceso tiene que recordar es solo lo que falta hacer **después**.
+- **Sin trabajo antes de la llamada.** Una llamada recursiva tiene trabajo antes, que es calcular
+  sus argumentos nuevos, como `(cdr l)` o `(- k 1)`, y puede tener trabajo después, como el
+  `(+ 1 …)` de `largo`. Sin el de después, la llamada está en cola. Sin el de antes, la llamada
+  recibe los mismos argumentos que la anterior: no se acerca al caso base, y el proceso no termina.
+  Por eso el esquema opuesto no interesa. El trabajo de antes se hace y se olvida antes de llamar;
+  lo que el proceso tiene que recordar es solo lo que falta hacer **después**.
 
 El intérprete del sitio y Racket guardan las operaciones pendientes en una memoria que crece según
 haga falta, y `largo` recorre una lista de un millón de elementos sin error; otros intérpretes se
@@ -172,7 +175,7 @@ MIC-ej-cadena-a-numero.</small>
 - **El invariante del factorial.** `producto-por-factorial` se llama así por lo que devuelve: `a`
   por el factorial de `k`. Esa frase es su **invariante**, una igualdad que vale en **todas** las
   llamadas de la traza. Con `(producto-por-factorial 30 4)`, el invariante dice que el resultado es
-  `30 · 4! = 720`, y la penúltima fila del archivo lo comprueba con `(* 30 (factorial 4))`. En cada
+  `30 · 4! = 720`, y el archivo lo comprueba al final de la traza con `(* 30 (factorial 4))`. En cada
   paso, `k` baja hacia el caso base, y `a` compensa lo que `k` pierde: `30 · 4!` es lo mismo que
   `120 · 3!`.
 - **Por qué es correcto.** Si el invariante vale en una llamada, vale en la siguiente, porque
@@ -231,10 +234,10 @@ Con un acumulador, los elementos se procesan de izquierda a derecha, y cada resu
 
 - **Al revés.** `cuadrados-invertidos-sobre` es `cuadrados`, de la sección 3.5, con un acumulador:
   no deja ningún `cons` pendiente, pero `(1 2 3)` da `(9 4 1)`. La traza lo explica: el 1 entra
-  primero en `hechos`, el 4 se pone delante del 1, y el 9, delante de los dos. El nombre dice la
-  verdad, y el invariante también: el resultado es la lista de los cuadrados, invertida, delante de
+  primero en `hechos`, el 4 se pone delante del 1, y el 9, delante de los dos. El nombre lo dice,
+  y el invariante también: el resultado es la lista de los cuadrados, invertida, delante de
   `hechos`.
-- **El arreglo obvio no arregla.** Si el problema es que el cuadrado queda adelante, se puede
+- **La corrección inmediata no alcanza.** Si el problema es que el cuadrado queda adelante, se puede
   intentar ponerlo atrás, cambiando el orden de los argumentos de `cons`:
   `(cons hechos (* (car l) (car l)))`. El resultado se escribe `(((() . 1) . 4) . 9)`, y no es una
   lista: `list?` responde `#f`. Cada par tiene el acumulador en el car y el cuadrado en el cdr, y la
@@ -334,7 +337,8 @@ let rec largo_desde l n =
   | _ :: resto -> largo_desde resto (n + 1)
 ```
 
-En Haskell hay una sorpresa. Como evalúa de manera perezosa (la sección 6.4 lo explica), no calcula
+En Haskell el resultado es distinto. Como evalúa de manera perezosa (las secciones 6.1 y 6.2 lo
+explican), no calcula
 `s + x` hasta que alguien necesita el valor:
 
 ```haskell

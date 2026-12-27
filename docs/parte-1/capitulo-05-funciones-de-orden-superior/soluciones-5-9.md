@@ -400,7 +400,7 @@ clase se usan: $\binom{n+2}{2}$, es decir 6 con dos monedas, 10 con tres y 15 co
 **Un monto que se repite.** Hasta 8 monedas, cada elección da un monto distinto. Con 9 aparecen dos
 elecciones con el mismo monto: nueve monedas de 5 y cuatro de 10 con cinco de 1 dan 45 las dos, y la
 lista tiene 55 montos con 54 distintos. El enunciado pide un monto por elección, así que el 45 va dos
-veces; si se quisieran los montos distintos, `sin-repetidos` de la sección 3.5 se los quita.
+veces; si se quisieran los montos distintos, `sin-repetidos` de la sección 3.8 los quita.
 
 **Lo que Verificar no ve.** Las pruebas de la parte A comparan como conjuntos y miran que cada manera
 sume el monto y sea decreciente; las de la parte B ordenan los montos con `sort` antes de comparar.
@@ -1392,7 +1392,7 @@ de éxitos tiene 92 soluciones y visita 2757 tableros, demasiados para el navega
 
 La lista de éxitos es más simple de escribir y de probar; la búsqueda con `or` es la vuelta atrás de
 HtDP, que se escribe a mano. En el capítulo 6, con listas perezosas, la lista de éxitos calcula sus
-elementos recién cuando se piden: su primer elemento cuesta lo mismo que la versión con `or`, sin
+elementos solo cuando se piden: su primer elemento cuesta lo mismo que la versión con `or`, sin
 escribir una búsqueda distinta.
 
 **Ambigüedad del enunciado.** Si las reinas puestas se amenazaran entre sí, la búsqueda no lo vería:
@@ -1710,7 +1710,7 @@ la recursión que describe el enunciado: otra recursión que dé el mismo format
 llamadas pasa las pruebas de C y D, pero no las de E.
 
 **Otras soluciones.** *Concrete Abstractions* convierte primero el párrafo en la lista de los anchos
-de sus palabras, una sola vez, y busca sobre números; las cadenas vuelven recién al repartir:
+de sus palabras, una sola vez, y busca sobre números; las cadenas vuelven solo al repartir:
 
 ::: solucion 5-9-22 con-anchos
 :::
@@ -2337,7 +2337,7 @@ orden de las definiciones. Si `factor` nombra a `expresion` directamente,
 variable no definida. Tampoco sirve definir `expresion` primero, porque necesita a `termino`, que
 necesita a `factor`: la gramática es recursiva, y alguna de las tres tiene que nombrar a otra que
 todavía no existe. La `lambda` `(lambda (entrada) (expresion entrada))` es el mismo reconocedor que
-`expresion`, pero busca el nombre recién cuando recibe una entrada, y para entonces las tres ya
+`expresion`, pero busca el nombre solo cuando recibe una entrada, y para entonces las tres ya
 están definidas.
 
 **Una traza.** Los restos de `expresion` con la entrada `1+2`, paso por paso (los caracteres, como
@@ -2375,7 +2375,7 @@ una o más, y la de una o más es `r` seguido de la de cero o más. Basta una `l
 ::: solucion 5-9-30 como-maclennan
 :::
 
-Con `define` de funciones, cada nombre se busca recién al aplicarlo, y el orden de las definiciones
+Con `define` de funciones, cada nombre se busca solo al aplicarlo, y el orden de las definiciones
 deja de importar; a cambio, cada aplicación vuelve a armar los combinadores:
 
 ::: solucion 5-9-30 gramatica-con-funciones
@@ -2713,7 +2713,7 @@ números se prueban de menor a mayor:
 
 Contando las pruebas de numeraciones a medias, la poda ayuda menos de lo que parece: para el árbol
 de 6 nodos de las pruebas revisa 1156 numeraciones a medias, contra 720 completas en la solución.
-Una diferencia repetida suele aparecer recién cuando hay varios nodos numerados, y cada prueba a
+Una diferencia repetida suele aparecer solo cuando hay varios nodos numerados, y cada prueba a
 medias es más barata que una completa. Podar paga cuando la prueba descarta temprano, como en las
 reinas, donde una reina mal puesta se descubre apenas se coloca.
 
