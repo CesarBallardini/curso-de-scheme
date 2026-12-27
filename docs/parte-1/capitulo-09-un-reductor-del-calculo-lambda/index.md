@@ -136,8 +136,9 @@ referencia de todos modos.
 - [9.7 Términos sin nombres](./seccion-9-7.md) (optativa): los términos con índices de De Bruijn y
   la vuelta a los nombres; el desplazamiento, la sustitución y la regla β sin renombrar nada; un
   reductor sin nombres que da la forma normal de la etapa 9.5, pasada a índices.
-- 9.8 Un evaluador por sustitución con primitivas (optativa, en preparación): números, operaciones y
-  un condicional, evaluados por valor.
+- [9.8 Un evaluador por sustitución con primitivas](./seccion-9-8.md) (optativa): los términos con
+  números, operaciones y un condicional; la regla δ; la evaluación por valor, sin entrar en las
+  abstracciones, hasta un valor o un término trabado; el factorial con Z y con números.
 
 <!-- Al cerrar el capítulo van aquí ## Ejercicios, ## Resumen y ## Temas que se retoman. -->
 
