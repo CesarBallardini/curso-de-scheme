@@ -62,8 +62,9 @@ Una pregunta es una lista de símbolos, sin signos de pregunta ni mayúsculas ni
 número donde hace falta un año: `(que libros salieron en 1984)`. Es la forma en que Scheme lee una
 frase entre paréntesis, y la que permite recorrerla con `car` y `cdr`, como cualquier lista. Las
 palabras van en minúsculas: el informe R5RS no distingue `Quien` de `quien`, pero Hoot, el Scheme
-del sitio, sí, como mostró la sección 1.2. Las tildes no se escriben: los símbolos de R5RS son
-ASCII.
+del sitio, sí, como mostró la sección 1.2. Las tildes no se escriben: el informe R5RS solo garantiza
+en un símbolo las letras de la `a` a la `z`, los dígitos y unos pocos signos, y el proyecto escribe
+así todos los suyos, como los autores y los barrios de la base.
 
 Un **patrón** es otra lista de palabras, que puede terminar con el comodín `...`. La pregunta
 **coincide** con el patrón si las palabras del patrón están, en el mismo orden, al principio de la
@@ -89,12 +90,12 @@ sin el bucle que lee las preguntas y escribe las respuestas.</small>
   `libros-de-autores`, del ejemplo 8-2-consultas, que elige los libros de cualquiera de los autores
   de una lista.
 - **Las palabras y el título.** Los títulos de la base son cadenas, y las palabras de una pregunta,
-  símbolos. Para compararlos, `texto-de` junta las palabras en una cadena, con un espacio entre
-  cada dos: la de una palabra sola es su texto, y la de varias, el texto de la primera, un espacio
-  y el texto de las demás. `texto-de-palabra` usa `symbol->string`, de la sección 1.3, o
-  `number->string` si la palabra es un número, como el 9 de un título de la base popular.
-- **`string-ci=?`.** Es una forma nueva, de R5RS: compara dos cadenas como `string=?`, pero sin
-  distinguir mayúsculas de minúsculas. `"El faro de arena"` y `"el faro de arena"` son distintas
+  símbolos. Para compararlos, `texto-de` junta las palabras en una cadena, con un espacio entre cada
+  dos: la de una palabra sola es su texto, y la de varias, el texto de la primera, un espacio y el
+  texto de las demás. `texto-de-palabra` usa `symbol->string`, de la sección 1.3, o `number->string`
+  si la palabra es un número, como el 9 de `(poemas de la linea 9)`, la segunda llamada del ejemplo.
+- **`string-ci=?`.** Es un procedimiento nuevo, de R5RS: compara dos cadenas como `string=?`, pero
+  sin distinguir mayúsculas de minúsculas. `"El faro de arena"` y `"el faro de arena"` son distintas
   para `string=?` e iguales para `string-ci=?`. Con ella, `con-titulo` es una fábrica de criterios
   como las de la sección 8.3: recibe las palabras de un título y devuelve el criterio que cumplen
   los libros con ese título.
@@ -179,9 +180,10 @@ Es la última forma del ejemplo, que se puede ejecutar arriba.
 
 El sistema es muy rígido, y sus límites son la práctica de la etapa:
 
-- **Las tildes.** `(quien escribio el jardin de los numeros)` responde `no-se`, aunque el libro
-  está en la base: su título es «El jardín de los números», y `jardin` no es `jardín`. Una pregunta
-  no puede nombrar un título con tilde.
+- **Las tildes.** `(quien escribio el jardin de los numeros)` responde `no-se`, aunque el libro está
+  en la base: su título es «El jardín de los números», y `jardin` no es `jardín`. Con las preguntas
+  escritas sin tildes, ningún título con tilde se puede nombrar. Hoot y Racket leen el símbolo
+  `jardín`, pero el informe R5RS no lo garantiza.
 - **Los artículos.** `(quien escribio faro de arena)` también responde `no-se`: el título empieza
   con «El». El ejercicio 8-7-03 compara títulos sin mirar los artículos.
 - **Una sola forma por patrón.** `(que libro escribio ibarra)` no se entiende, porque el patrón dice
@@ -204,18 +206,21 @@ algún día no se pudiera distinguir de una persona, ¿habría que decir que ent
 responde que sí, porque entender no sería otra cosa que responder bien, que es la idea de la prueba
 de Turing; y hay quien responde que no, porque un programa que manipula símbolos según reglas no
 sabe de qué hablan los símbolos, como en el argumento de la habitación china de John Searle. La
-pregunta sigue abierta, y este sistema, por ahora, no la pone en aprietos.
+pregunta sigue abierta. *Concrete Abstractions* la plantea, con las dos posiciones, en el recuadro
+que cierra su sección sobre el sistema de consultas; el sistema de esta etapa está lejos de ese
+límite.
 
 ## Lo que viene
 
 La práctica hace crecer el sistema. El ejercicio 8-7-01, la línea principal, junta `coincide?` y
-`sustituciones` en una sola función que devuelve `#f` o las sustituciones, reescribe la respuesta con
-ella, agrega la pregunta «¿quién se llevó…?», que cruza préstamos, libros y socios, y responde con
-el único autor en lugar de una lista de uno. El 8-7-02 agrega los comodines de una palabra; el
-8-7-03, preguntas por año con «antes», «después», «desde» y «hasta», títulos sin artículos y
-reglas propias que admiten singular y plural; el 8-7-04, comodines en cualquier lugar, todas las
-maneras de coincidir, y comodines que eligen entre frases para que el singular vaya con el
-singular: `(que libro fue escrito por quintana)` y `(que libros fueron escritos por ibarra)`.
+`sustituciones` en una sola función, que devuelve `#f` o las sustituciones, y reescribe la respuesta
+con ella. Agrega además la pregunta «¿quién se llevó…?», que cruza préstamos, libros y socios, y
+responde con el único autor en lugar de una lista de uno. El 8-7-02 agrega los comodines de una
+palabra. El 8-7-03 agrega preguntas por año con «antes», «después», «desde» y «hasta», títulos sin
+artículos y reglas propias que admiten singular y plural. El 8-7-04 permite comodines en cualquier
+lugar, calcula todas las maneras de coincidir y agrega comodines que eligen entre frases, para que
+el singular vaya con el singular: `(que libro fue escrito por quintana)` y `(que libros fueron
+escritos por ibarra)`.
 
 La otra etapa optativa, la 8.8, busca registros sin recorrer la lista entera: con un índice sobre un
 árbol de búsqueda balanceado.

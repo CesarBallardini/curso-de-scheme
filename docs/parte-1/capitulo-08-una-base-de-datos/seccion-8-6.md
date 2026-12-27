@@ -9,14 +9,14 @@ next:
 
 # 8.6 La pregunta sobre una lista infinita
 
-Los parciales de programación funcional de otras facultades terminan casi siempre con la misma
+Los parciales de programación funcional de otra facultad, la UTN Buenos Aires, terminan con la misma
 pregunta: después de escribir las consultas sobre una lista de registros, «¿qué pasa si la lista es
-infinita?». En una biblioteca la pregunta tiene sentido: la base de las etapas anteriores guarda
-los préstamos que ya salieron, pero los **pedidos** siguen llegando, uno por día, y no tienen un
-último. Una consulta sobre los pedidos no puede esperar a que se terminen.
+infinita?». En una biblioteca la pregunta tiene sentido: la base de las etapas anteriores guarda los
+préstamos que ya salieron, pero los **pedidos** siguen llegando, uno por día, y no tienen un último.
+Una consulta sobre los pedidos no puede esperar a que se terminen.
 
 Esta sexta etapa, la última del núcleo del proyecto, escribe los pedidos como un **flujo** de la
-sección 6.3: un par cuya cola es una promesa, que se calcula recién cuando alguien la pide. Los
+sección 6.3: un par cuya cola es una promesa, que se calcula solo cuando alguien la pide. Los
 pedidos se sortean con `aleatorio`, de la biblioteca del curso, pasando la semilla de un pedido al
 siguiente, como en la sección 3.7: el mismo flujo, con la misma semilla, da siempre los mismos
 pedidos, y las pruebas pueden fijar los valores. Después se pregunta, para cada consulta de las
@@ -28,8 +28,8 @@ siguen llegando préstamos, uno por día, para siempre. Para cada pregunta, deci
 lee la lista de arriba abajo puede responderla en algún momento, o si tiene que seguir leyendo para
 siempre.
 
-1. ¿Cuál es el primer préstamo de Carla Benítez, el socio 3?
-2. ¿Cuántos préstamos tuvo Ana Lucero, el socio 1?
+1. ¿Cuál es el primer préstamo de Carla Benítez, la socia 3?
+2. ¿Cuántos préstamos tuvo Ana Lucero, la socia 1?
 3. ¿Algún préstamo es del libro 108?
 4. ¿Algún préstamo es de un socio que no está en la base?
 5. ¿Qué préstamos salieron hasta el día 90?
@@ -46,10 +46,10 @@ etapas anteriores escribieron para los préstamos sirve para los pedidos: `del-s
 8.3, elige los pedidos de un socio, y `del-libro-prestado`, de la 8.5, da el género o el autor del
 libro pedido.
 
-Cada día pide un socio de la base, elegido al azar, un libro de la base, también al azar. El azar
-de la sección 3.7 es puro: `(aleatorio semilla n)` devuelve el par `(k . siguiente-semilla)`, con
-`k` entre 0 y `n - 1`, y quien hace otro sorteo usa la semilla que dejó el anterior. Un flujo que
-sortea guarda en su promesa la semilla del próximo pedido, junto con su día.
+Cada día, un socio de la base elegido al azar pide un libro de la base, elegido también al azar. El
+azar de la sección 3.7 es puro: `(aleatorio semilla n)` devuelve el par `(k . siguiente-semilla)`,
+con `k` entre 0 y `n - 1`, y quien hace otro sorteo usa la semilla que dejó el anterior. Un flujo
+que sortea guarda en su promesa la semilla del próximo pedido, junto con su día.
 
 ::: ejemplo 8-6-pedidos-sin-fin pedidos que no se terminan
 <small>Propio. Los flujos son los de la sección 6.3, y el azar con semilla, el de la 3.7.</small>
@@ -58,9 +58,10 @@ sortea guarda en su promesa la semilla del próximo pedido, junto con su día.
 - **Lo que trae.** Las barreras de la sección 8.1 y la base del barrio; `cabeza`, `cola`,
   `primeros` y `mapa-flujo`, del ejemplo 6-3-flujos, y `filtrar-flujo`, del ejercicio 6-3-07, que
   elige los elementos de un flujo que cumplen un predicado y deja prometido el resto.
-- **`elegido-al-azar`.** Es la de la sección 3.7: sortea una posición entre 0 y el largo de la
-  lista menos uno, y devuelve el par del elemento de esa posición y la semilla que sigue. Aquí usa
-  `list-ref`, que cuenta las posiciones desde 0, como `aleatorio`.
+- **`elegido-al-azar`.** Es la de la sección 3.7, con las posiciones contadas de otra manera: allí
+  sumaba uno al sorteo para usar `k-esimo`, que cuenta desde 1; aquí usa `list-ref` (sección 1.3),
+  que cuenta desde 0, como `aleatorio`. Devuelve el par del elemento sorteado y la semilla que
+  sigue, y elige el mismo elemento que la versión de la 3.7.
 - **`pedidos-desde`.** Recibe el día del primer pedido, una semilla y la base. El `let*` hace dos
   sorteos en orden: primero el socio, con la semilla recibida, y después el libro, con la semilla
   que dejó el primer sorteo. Arma el pedido con `crea-prestamo`, y lo pone como cabeza de un par
@@ -76,8 +77,9 @@ sortea guarda en su promesa la semilla del próximo pedido, junto con su día.
   | 62 | 1346696428 | posición 2, el socio 3 | 1596726470 | posición 1, el 102 | 1226145185 |
   | 63 | 1226145185 | posición 2, el socio 3 | 569064490 | posición 2, el 103 | 1522220146 |
 
-  El valor de `(primeros 5 pedidos)` muestra esos tres y dos más. Nadie calculó el sexto: está
-  prometido.
+  El valor de `(primeros 5 pedidos)` muestra esos tres y dos más. El sexto no se muestra, pero ya se
+  calculó: `primeros` pide la cola del quinto antes de ver que `n` llegó a 0, como explica «Uno de
+  más». El que sigue prometido es el séptimo.
 - **Un flujo es un valor.** Volver a llamar a `pedidos-desde` con el mismo día, la misma semilla y
   la misma base da los mismos pedidos, porque no hay ningún efecto: es lo que permite que
   **Verificar** compare los resultados de las consultas con valores fijos. Con la semilla 7, los
@@ -87,7 +89,7 @@ sortea guarda en su promesa la semilla del próximo pedido, junto con su día.
   `primeros` muestra los doce primeros. Con la clave `del-libro-prestado` de la sección 8.5, el
   flujo de los géneros pedidos.
 - **Elegir filas** es `filtrar-flujo` con un criterio, como en la sección 8.2 era `filtrar`. El
-  primer pedido de Ana Lucero, el socio 1, es el del día 66: el filtro mira los cinco pedidos
+  primer pedido de Ana Lucero, la socia 1, es el del día 66: el filtro mira los cinco pedidos
   anteriores, que son de otros socios, y se detiene en el sexto. El libro 101 tarda más: lo pide por
   primera vez Diego Funes, el día 82.
 
@@ -104,9 +106,12 @@ números de los cuatro socios y los códigos de los ocho libros del barrio. Al e
 **Detener** corta la evaluación.
 
 ```scheme
-; Lo justo para armar pedidos: cabeza y cola (sección 6.3),
-; elegido-al-azar (sección 3.7), y los números de los socios y los
-; códigos de los libros de la base del barrio.
+; Lo justo para armar pedidos: crea-prestamo (sección 8.1), cabeza y
+; cola (sección 6.3), elegido-al-azar (sección 3.7), y los números de
+; los socios y los códigos de los libros de la base del barrio.
+(define (crea-prestamo codigo numero salida devolucion)
+  (list codigo numero salida devolucion))
+
 (define (cabeza s) (car s))
 (define (cola s) (force (cdr s)))
 
@@ -118,7 +123,7 @@ números de los cuatro socios y los códigos de los ocho libros del barrio. Al e
   (let* ((socio (elegido-al-azar '(1 2 3 4) semilla))
          (libro (elegido-al-azar '(101 102 103 104 105 106 107 108)
                                  (cdr socio))))
-    (cons (list (car libro) (car socio) dia #f)
+    (cons (crea-prestamo (car libro) (car socio) dia #f)
           (delay (pedidos-desde (+ dia 1) (cdr libro))))))
 
 ; La cantidad de pedidos: uno más por cada pedido, hasta el final. No
@@ -130,10 +135,10 @@ números de los cuatro socios y los códigos de los ocho libros del barrio. Al e
 ```
 
 La llamada recursiva es la última, así que la evaluación no gasta memoria al avanzar: cuenta para
-siempre, y el valor no llega. La versión sin acumulador, `(+ 1 (cantidad (cola s)))`, tampoco
-termina, pero agota la memoria de la pila antes. En los dos casos, la respuesta correcta a «¿cuántos
-pedidos hay?» no es un número: la consulta no termina, y en el texto se escribe $\bot$, como en la
-sección 6.1.
+siempre, y el valor no llega. La versión sin acumulador, `(+ 1 (cantidad (cola s)))`, tampoco da un
+valor: cada llamada deja una suma pendiente, y la evaluación se detiene con un error cuando se agota
+la memoria. En los dos casos, la respuesta correcta a «¿cuántos pedidos hay?» no es un número: la
+consulta no termina, y en el texto se escribe $\bot$, como en la sección 6.1.
 
 ## Qué consultas terminan
 
@@ -151,12 +156,12 @@ reparten así:
 | Los pedidos hasta un día | Sí | Los días crecen: el primer pedido de un día posterior termina la lista. |
 | Una columna de cada pedido (`mapa-flujo`, la proyección de 8.3) | Sí | El resultado es otro flujo, que se calcula de a uno. |
 | Cuántos pedidos cumplen algo (`cantidad-que-cumplen`, 8.2) | No | Contar es ver todos. |
-| El pedido de un libro más antiguo (`el-mayor-segun`, 8.2) | No | Siempre puede venir uno mayor. |
+| El pedido del libro más antiguo (`el-mayor-segun`, 8.2) | No | La consulta no sabe si después viene uno mayor: tiene que ver todos. |
 | El conteo por socio, el ranking (`conteo-por`, `ranking-de-socios`, 8.5) | No | Son resúmenes de todos los pedidos. |
 | Los libros que nadie pidió (`libros-nunca-prestados`, 8.5) | No | Decir «nunca» es ver todos. |
 | El conteo por socio de los pedidos hasta un día | Sí | Es un resumen de una lista finita. |
 
-Las dos últimas filas son la clave de la etapa: los resúmenes de la sección 8.5 no terminan sobre el
+Las filas de los conteos son la clave de la etapa: los resúmenes de la sección 8.5 no terminan sobre el
 flujo entero, pero sí sobre un principio suyo, y «hasta un día» es un principio que no depende de
 cuántos pedidos hay. Para elegir ese principio no sirve `filtrar-flujo`: el filtro no sabe que los
 días crecen, y después del último pedido del período sigue buscando otro para siempre. Tiene que
@@ -238,8 +243,8 @@ juguetes sin parar: la consulta de los primeros que le gustan a una mascota tien
 también cuando son justo los que hay.
 
 Con esta etapa termina el núcleo del proyecto: los ★ de las secciones 8.1 a 8.6 son una biblioteca
-consultada de cuatro maneras, resumida en un informe, y preguntada por los pedidos que no se
-terminan. Las dos etapas optativas, 8.7 y 8.8, responden preguntas escritas en castellano y buscan
-registros con un índice.
+consultada de cuatro maneras, resumida en un informe y consultada también sobre los pedidos que no
+se terminan. Las dos etapas optativas, 8.7 y 8.8, responden preguntas escritas en castellano y
+buscan registros con un índice.
 
 Ejercicios de esta sección: [Práctica 8.6](./practica-8-6.md).

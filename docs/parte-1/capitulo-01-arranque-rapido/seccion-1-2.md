@@ -32,7 +32,7 @@ aplica una operación.
 - **Un procedimiento sin tipos declarados.** `siguiente` se define con `lambda`, como `doble` en la
   sección 1.1: recibe un valor `x` y devuelve `(+ x 1)`. Nada en la definición dice que `x` tenga
   que ser un número, y el intérprete no lo controla al definir el procedimiento.
-- **Tres tipos de números.** `siguiente` sirve para un entero, `(siguiente 7) ⇒ 8`; para un
+- **Tres clases de números.** `siguiente` sirve para un entero, `(siguiente 7) ⇒ 8`; para un
   decimal, `(siguiente 4.5) ⇒ 5.5`; y para una fracción, `(siguiente 2/3) ⇒ 5/3`, porque
   2/3 + 1 = 5/3. Por sustitución, `(siguiente 2/3)` se reduce a `(+ 2/3 1)`, y la suma acepta los
   tres.
@@ -83,8 +83,9 @@ Para probar una variante: preguntar `(not (not 5))` y `(boolean? (not 5))`.
 ## Números
 
 Scheme clasifica los números en **enteros** (`42`), **racionales** (`22/7`), **reales** (`3.1416`) y
-**complejos** (`2+3i`). Cada clase incluye a la siguiente: un entero es un racional, un racional es
-un real, y un real es un complejo. Esa cadena de inclusiones se llama la **torre numérica**.
+**complejos** (`2+3i`). Cada clase está incluida en la siguiente: un entero es un racional, un
+racional es un real, y un real es un complejo. Esa cadena de inclusiones se llama la **torre
+numérica**.
 
 | Clase | Ejemplos | Predicado |
 |---|---|---|
@@ -115,9 +116,9 @@ con una cantidad fija de cifras: se escribe con punto decimal, como `3.1416`.
 - **Los predicados recorren la torre.** `(complex? 42) ⇒ #t`, porque todo número real es complejo.
   `(real? z) ⇒ #f`, porque `z` tiene parte imaginaria, y por la misma razón `(rational? z) ⇒ #f`.
   Una fracción, `22/7`, es real y racional, pero no entera.
-- **Dos sorpresas.** `(rational? 3.1416) ⇒ #t`: un decimal con una cantidad finita de cifras es una
-  fracción, 31416/10000. `(integer? 42.0) ⇒ #t`: ser entero depende del valor, y 42.0 vale
-  cuarenta y dos, aunque esté escrito con punto.
+- **Dos respuestas que conviene mirar.** `(rational? 3.1416) ⇒ #t`: un decimal con una cantidad
+  finita de cifras es una fracción, 31416/10000. `(integer? 42.0) ⇒ #t`: ser entero depende del
+  valor, y 42.0 vale cuarenta y dos, aunque esté escrito con punto.
 - **La exactitud es otra pregunta.** `exact?` e `inexact?` no miran la clase sino la exactitud.
   `42.0` es entero e inexacto a la vez, y `22/7` es racional y exacto.
 
@@ -187,8 +188,8 @@ TYS-2.1.2-ej9, TSPL-2.2-ej2, TEC-EX-01..04, C211-24-Lec1.</small>
 
   ```text
   (- 2 (* 4 1/3))             (/ (* 6/7 7/2) (- 4.5 1.5))
-  ⇒ (- 2 4/3)                 ⇒ (/ 3 3.0)
-  ⇒ 2/3                       ⇒ 1.0
+  = (- 2 4/3)                 = (/ 3 3.0)
+  = 2/3                       = 1.0
   ```
 
   En la segunda, `(* 6/7 7/2)` vale 3 exacto, pero `(- 4.5 1.5)` vale 3.0, inexacto, y el cociente
@@ -199,9 +200,10 @@ TYS-2.1.2-ej9, TSPL-2.2-ej2, TEC-EX-01..04, C211-24-Lec1.</small>
 - **`max`, `min`, `abs` y `expt`.** `max` y `min` aceptan cualquier cantidad de argumentos. `abs` es
   el valor absoluto. `(expt 2 10)` es 2 elevado a la 10, y `(expt 2 100)` muestra otra vez que los
   enteros exactos no tienen tope.
-- **Un resultado que depende del intérprete.** `(expt 4 1/2)` es la raíz cuadrada de 4. R5RS
-  permite que el resultado sea el entero exacto `2` o el decimal `2.0`: DrRacket responde `2`, y el
-  intérprete del sitio, `2.0`. Lo mismo pasa con `sqrt`, como se vio en la sección 1.1.
+- **Un resultado que depende del intérprete.** `(expt 4 1/2)` es la raíz cuadrada de 4. R5RS permite
+  que el resultado sea el entero exacto `2` o el decimal `2.0`: DrRacket responde `2`, y el
+  intérprete del sitio, `2.0`. Lo mismo pasa con `sqrt`, como muestra más abajo «Exactos frente a
+  inexactos».
 - **Predicados numéricos.** `zero?`, `positive?` y `negative?` comparan un número con cero, y
   responden `#t` o `#f`. `(zero? (- 7 7)) ⇒ #t`, porque la resta vale 0, y `(zero? 0.0) ⇒ #t`,
   porque, como `=`, `zero?` no mira la exactitud. `(positive? 1/1000) ⇒ #t`, por pequeña que sea la
@@ -279,14 +281,15 @@ De aquí sale una regla práctica: **dos inexactos no se comparan con `=`**, sin
 diferencia es pequeña. Eso hace `probar-aprox`, la forma de prueba que usan los ejercicios con
 resultados inexactos. Cuando la cuenta lo permite, conviene trabajar con exactos.
 
-Para probar una variante: sumar diez veces `0.5` en lugar de `0.1`, y comparar con `5.0`; el
-resultado es exacto, porque un medio sí tiene una escritura binaria finita. La sección 1.8 vuelve
-sobre esta suma, escrita como una recursión que suma un inexacto muchas veces.
+Para probar una variante: sumar diez veces `0.5` en lugar de `0.1`, y comparar con `5.0`; esta vez
+la suma no pierde nada, porque un medio sí tiene una escritura binaria finita. El resultado, `5.0`,
+sigue siendo un número inexacto. La sección 1.8 vuelve sobre esta suma, escrita como una recursión
+que suma un inexacto muchas veces.
 
 ## Caracteres
 
-Un **carácter** es un símbolo de escritura: una letra, un dígito, un signo o un espacio. Se escribe
-con el prefijo `#\`: el carácter c es `#\c`.
+Un **carácter** es una unidad de texto: una letra, un dígito, un signo de puntuación o un espacio.
+Se escribe con el prefijo `#\`: el carácter c es `#\c`.
 
 ::: ejemplo 1-2-caracteres Caracteres
 <small>Fuentes: TYS-2.1.3-ej1, TYS-2.1.3-ej2, TYS-2.1.3-ej3, TYS-2.1.3-ej4.</small>
@@ -298,13 +301,15 @@ con el prefijo `#\`: el carácter c es `#\c`.
 - **`char?`.** `(char? #\;) ⇒ #t`: después de `#\`, el punto y coma es un carácter y no empieza un
   comentario. `"c"` es una cadena de un carácter, no un carácter: `(char? "c") ⇒ #f`.
 - **Comparaciones.** `char=?`, `char<?` y `char>=?` comparan caracteres según su código numérico.
-  En ese código, las letras están en orden alfabético, pero todas las mayúsculas van antes que todas
-  las minúsculas: `(char<? #\Z #\a) ⇒ #t`, y por eso `(char<? #\a #\B) ⇒ #f`.
-- **Sin distinguir mayúsculas.** `char-ci=?` y `char-ci<?` comparan como si las dos letras tuvieran
-  el mismo tamaño (*ci* abrevia *case insensitive*). `(char-ci=? #\a #\A) ⇒ #t`, y
+  R5RS (6.3.4) solo exige que las mayúsculas estén en orden alfabético entre sí, y lo mismo las
+  minúsculas y los dígitos. En el código Unicode, que usan el sitio y DrRacket, además todas las
+  mayúsculas van antes que todas las minúsculas: `(char<? #\Z #\a) ⇒ #t`, y por eso
+  `(char<? #\a #\B) ⇒ #f`.
+- **Sin distinguir mayúsculas.** `char-ci=?` y `char-ci<?` comparan sin distinguir mayúsculas de
+  minúsculas (*ci* abrevia *case insensitive*). `(char-ci=? #\a #\A) ⇒ #t`, y
   `(char-ci<? #\a #\B) ⇒ #t`, porque la a va antes que la b.
-- **Mayúsculas y minúsculas.** `char-upcase` y `char-downcase` cambian el tamaño de una letra. Un
-  carácter que no es una letra, como `#\7`, queda igual.
+- **Mayúsculas y minúsculas.** `char-upcase` y `char-downcase` pasan una letra a mayúscula o a
+  minúscula. Un carácter que no es una letra, como `#\7`, queda igual.
 
 El intérprete del sitio escribe los caracteres que no están en el alfabeto inglés por su código
 hexadecimal: `#\ñ ⇒ #\xf1` y `(char-upcase #\ñ) ⇒ #\xd1`, que es la Ñ. Es la misma letra, escrita

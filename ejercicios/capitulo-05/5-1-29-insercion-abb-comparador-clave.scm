@@ -4,8 +4,10 @@
 ; de cada registro la da la función clave (libro-anio, libro-titulo,
 ; car…), y menor? es un menor estricto entre claves (<, string<?, >…).
 ; Dos registros distintos pueden tener la misma clave, y los dos se
-; guardan: en cada nodo, las claves del izquierdo son menores que la de
-; la raíz, y las del derecho, mayores o iguales.
+; guardan: el inorden da las claves de menor a mayor, y los registros de
+; una misma clave, en el orden en que se insertaron. En los árboles de
+; A, además, las claves del izquierdo son menores que la de la raíz, y
+; las del derecho, mayores o iguales.
 ; A. insertado-por-clave: el árbol a con el registro x agregado (una
 ;    clave igual a la de la raíz va a la derecha); insertados-por-clave:
 ;    a con los registros de una lista agregados en el orden de la lista;

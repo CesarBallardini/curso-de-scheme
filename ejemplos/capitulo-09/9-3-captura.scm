@@ -85,7 +85,7 @@
         (else (crea-aplicacion (reemplazado n x (operador-de m))
                                (reemplazado n x (operando-de m))))))
 
-; Mientras ninguna λ choque con las libres de n, anda.
+; Mientras ninguna λ choque con las libres de n, funciona.
 (reemplazado '(f y) 'x 'x)                    ; ⇒ (f y)
 (reemplazado '(f y) 'x '(x z))                ; ⇒ ((f y) z)
 (reemplazado '(f y) 'x '(λ x (x z)))          ; ⇒ (λ x (x z))
@@ -124,6 +124,7 @@ cuerpo-renombrado                             ; ⇒ (x y1)
 (libres '(λ y1 ((f y) y1)))                   ; ⇒ (f y)
 
 ; y1 sirve porque no está libre ni en (f y) ni en el cuerpo (x y). Si el
-; parámetro ya es y1 y choca, el nombre nuevo sale de y, sin la cifra:
+; parámetro ya es y1 y choca con una y1 libre de lo que entra, reemplazado
+; vuelve a capturar. El nombre nuevo sale entonces de y, sin la cifra:
 ; y1 está tomado, y se sigue con y2.
 (reemplazado '(f y1) 'x '(λ y1 (x y1)))       ; ⇒ (λ y1 ((f y1) y1))

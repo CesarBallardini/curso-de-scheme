@@ -40,7 +40,7 @@
 (map (seccion-izquierda = 0) '(3 0 -2))        ; ⇒ (#f #t #f)
 (map (seccion-derecha < 0) '(3 0 -2))          ; ⇒ (#f #f #t)
 (map (seccion-derecha cons '()) '(a b c))      ; ⇒ ((a) (b) (c))
-(map (seccion-izquierda cons 'x) '(1 2))       ; ⇒ ((x . 1) (x . 2))
+(map (seccion-izquierda cons 'x) '((1) (2 3))) ; ⇒ ((x 1) (x 2 3))
 (map (seccion-derecha cons 'x) '(1 2))         ; ⇒ ((1 . x) (2 . x))
 
 ; pertenece?, de la sección 3.2: si x está en l.

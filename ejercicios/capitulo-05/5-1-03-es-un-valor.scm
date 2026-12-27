@@ -38,7 +38,7 @@ cuadrado                               ; ⇒ valor
 ((lambda (x) (* x 3)) 5)               ; ⇒ aplicación
 ; La misma lambda, ahora aplicada a 5: vale 15.
 (lambda (f) (f 10))                    ; ⇒ valor
-; El cuerpo aplica el parámetro f. Es legal: f puede valer un procedimiento. Si no lo vale, el error aparece recién al aplicar la lambda.
+; El cuerpo aplica el parámetro f. Es legal: f puede valer un procedimiento. Si no lo vale, el error aparece solo al aplicar la lambda.
 (lambda (x y) (x y y))                 ; ⇒ valor
 ; Otra lambda que aplica su primer parámetro, ahora a dos argumentos. Tampoco se evalúa nada hasta aplicarla.
 (lambda () 10)                         ; ⇒ valor

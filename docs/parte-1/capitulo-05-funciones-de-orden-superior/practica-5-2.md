@@ -104,8 +104,8 @@ expresión da error, la respuesta es `error`; si su valor es un procedimiento, `
 de la sección 3.2, y `valor-de`, de la sección 3.9.
 
 - **A.** Escribir cada pedido como una sola expresión con `map` y una `lambda` sin nombre. Donde los
-  elementos son listas y la función se aplica a cada número de cada lista, hace falta un `map` por
-  nivel.
+  elementos son listas y la función se aplica a cada elemento de cada lista, hace falta un `map`
+  por nivel.
 - **B.** Predecir el valor de unas expresiones que aplican `list-ref`, el elemento de una posición
   (contando desde 0), a cada lista de `palabras`. Si una da error, la respuesta es `error`.
 
@@ -157,9 +157,9 @@ tiene un elemento por cada elemento de la lista, y cada uno sale de su elemento 
 **filtro**, el resultado tiene algunos de los elementos, sin cambiar. En una **combinación**, todos
 los elementos se juntan en un solo valor (una suma, una cadena, un booleano). Clasificar cada función
 del bloque según el patrón que sigue, u **otro** si no sigue ninguno o mezcla varios. Las funciones
-reciben oraciones, que son listas de símbolos como `(el perro ladra)`, salvo una, que recibe
-números; `letras` da la cantidad de letras de una palabra. Conviene probar cada una con una oración
-de tres palabras antes de elegir.
+reciben oraciones, que son listas de símbolos como `(el perro ladra)`, en dos de ellas con números
+entre las palabras, salvo una, que recibe una lista de números; `letras` da la cantidad de letras de
+una palabra. Conviene probar cada una con una oración de tres palabras antes de elegir.
 
 <small>Fuentes: CS3-sp01-mt2-P2a, CS3-fa02-mt2-P1b, CS3-fa03-mt2-P1.9, SS-ej-tres-patrones.</small>
 :::
@@ -240,10 +240,10 @@ mismo que `copias-juntadas`.
 [Solución del ejercicio 5-2-10](./soluciones-5-2.md#ejercicio-5-2-10)
 
 ::: ejercicio 5-2-11 Validadores y contadores con un predicado
-**(2)** El bloque trae las transacciones y los movimientos del ejercicio 5-1-16 y tres pares de
-funciones casi iguales, escritas por separado. Abstraer cada par con la receta de la sección y
-redefinir las dos funciones del par con la abstracción, sin recursión propia. La prueba que llega
-como parámetro es una función.
+**(2)** El bloque trae las transacciones y los movimientos del ejercicio 5-1-16 y cinco funciones
+escritas por separado: dos pares de funciones casi iguales y una quinta, `parejas-de-largo`, con su
+prueba fija. Escribir cada abstracción con la receta de la sección y redefinir con ella las
+funciones dadas, sin recursión propia. La prueba que llega como parámetro es una función.
 
 - **A.** `transaccion-valida?` y `movimiento-valido?` responden si un valor cualquiera es una
   transacción o un movimiento bien formado. Escribir `valido-segun?`, que recibe una prueba `p` y un
@@ -252,11 +252,13 @@ como parámetro es una función.
 - **B.** En el Mastermind, el código secreto y el intento son listas de colores del mismo largo.
   `aciertos` cuenta las posiciones con el mismo color en las dos, y `rojos-en-comun`, las que tienen
   rojo en las dos. Escribir `coincidencias-segun`, que recibe una prueba `igual?` de dos argumentos
-  y dos listas del mismo largo, y cuenta las posiciones cuyos elementos la cumplen:
+  y dos listas del mismo largo, y cuenta las posiciones cuyos elementos la cumplen. A pesar de su
+  nombre, la prueba puede ser cualquier relación, no solo una igualdad:
   `(coincidencias-segun < '(1 5 3) '(2 4 6))` es 2.
 - **C.** `parejas-de-largo` devuelve los pares `(palabra . n)` de la misma posición de dos listas en
-  que la palabra tiene `n` letras. Escribir `parejas-segun`, con la prueba como parámetro:
-  `(parejas-segun < '(1 5 3) '(2 4 6))` es `((1 . 2) (3 . 6))`.
+  que la palabra tiene `n` letras. Escribir `parejas-segun`, con la prueba como parámetro, y
+  redefinir `parejas-de-largo` con ella: `(parejas-segun < '(1 5 3) '(2 4 6))` es
+  `((1 . 2) (3 . 6))`.
 
 <small>Fuentes: CS3-fa92-f-P3a, CS3-fa92-f-P3b, CS3-fa91-f-P3a, CS3-fa91-f-P3b, UA-P05-E1c.</small>
 :::
@@ -264,15 +266,17 @@ como parámetro es una función.
 [Solución del ejercicio 5-2-11](./soluciones-5-2.md#ejercicio-5-2-11)
 
 ::: ejercicio 5-2-12 Tabular, mínimo y máximo, el primero o un valor por defecto
-**(2)** El bloque trae ocho grupos de funciones casi iguales, escritas por separado con recursión. En
-cada grupo, escribir la abstracción con la receta de la sección y redefinir con ella las funciones
-dadas, sin recursión propia. Cada abstracción lleva su firma y su propósito, que nombran los
+**(2)** El ejercicio tiene ocho partes. En siete, el bloque trae un grupo de funciones casi iguales,
+escritas por separado con recursión: escribir la abstracción con la receta de la sección y redefinir
+con ella las funciones dadas, sin recursión propia. La parte G no parte de un grupo: pide una
+función nueva, solo con `map`. Cada abstracción lleva su firma y su propósito, que nombran los
 parámetros nuevos.
 
 - **A.** `minimo` y `maximo` de una lista no vacía de números. Escribir `extremo-segun`, que recibe
   una comparación `mejor?` y una lista no vacía, y devuelve el elemento que es mejor que todos; en
   un empate, el primero. Probar `minimo` y `maximo` con las listas de 1 a 25, creciente y
-  decreciente.
+  decreciente: para que terminen a tiempo, la abstracción no puede calcular dos veces el extremo del
+  resto.
 - **B.** `tabla-de-cuadrados` y `tabla-de-mitades` dan la lista de los cuadrados y de las mitades de
   $n, n - 1, \dots, 0$. Escribir `tabulada`, que recibe una función `f` y un natural `n` y devuelve
   la lista $f(n), f(n - 1), \dots, f(0)$.

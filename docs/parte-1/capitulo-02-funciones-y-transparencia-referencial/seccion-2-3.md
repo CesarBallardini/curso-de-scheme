@@ -25,10 +25,10 @@ hechos con la misma llamada resultan intercambiables. En el tercero, un contador
 rompe la regla, y su versión pura la recupera.
 
 ::: actividad
-En una planilla de cálculo, la celda C1 tiene la fórmula `=A1+B1`, y D1 tiene `=C1*C1`. ¿Cambia el
-valor de D1 si su fórmula se reemplaza por `=(A1+B1)*(A1+B1)`? ¿Cuántas sumas hace la planilla en
-cada caso? Ahora supongan que C1 tiene `=ALEATORIO()`, que da un número al azar cada vez que se
-calcula: ¿se puede seguir reemplazando C1 por su fórmula en la de D1?
+En una hoja de cálculo, la celda C1 tiene la fórmula `=A1+B1`, y D1 tiene `=C1*C1`. ¿Cambia el
+valor de D1 si su fórmula se reemplaza por `=(A1+B1)*(A1+B1)`? ¿Cuántas sumas hace la hoja en
+cada caso? Si C1 tiene ahora `=ALEATORIO()`, que da un número al azar cada vez que se
+calcula, ¿se puede seguir reemplazando C1 por su fórmula en la de D1?
 :::
 
 ## Reemplazar iguales por iguales
@@ -130,7 +130,7 @@ cambiaría el resultado.
 
 Dos expresiones son **intercambiables** cuando se puede poner una en lugar de la otra en cualquier
 programa sin cambiar su resultado. Con la transparencia referencial, alcanza con que valgan lo mismo
-en cada contexto. Una función también es una expresión: dos funciones que dan lo mismo para todo
+en cada contexto. Lo mismo vale para las funciones: dos funciones que dan lo mismo para todo
 argumento son intercambiables, aunque calculen de otra manera.
 
 ::: ejercicio 2-3-01 El polinomio de Horner
@@ -228,7 +228,8 @@ global `n` y devuelve el valor nuevo.
 - **Tres llamadas iguales, tres valores.** `(contador)` no recibe argumentos, y sin embargo vale 1,
   después 2, después 3. Ninguna función matemática hace eso. El cuerpo de `contador` tiene dos
   expresiones: la primera, `(set! n (+ n 1))`, está solo por su efecto, y la segunda, `n`, da el
-  valor. Es un `begin` escondido, de los que la Parte I no usa (sección 2.1).
+  valor. Es un `begin` escondido: un cuerpo con más de una expresión las evalúa en orden y vale lo
+  que vale la última. La Parte I no los usa.
 - **$x + x$ ya no es $2x$.** Con `n` en 0, `(+ (contador) (contador))` vale 1 + 2 = 3, y
   `(* 2 (contador))` vale 2 · 1 = 2. Reemplazar iguales por iguales dejó de funcionar: las dos
   llamadas se escriben igual, pero no valen lo mismo, así que no se pueden juntar en una: el grafo
@@ -246,8 +247,8 @@ global `n` y devuelve el valor nuevo.
 
 Los nombres de Scheme que terminan en `!`, como `set!`, `set-car!` o `vector-set!`, son por
 convención los que modifican algo, así como los que terminan en `?` son predicados. Son justamente
-los que la Parte I no usa, y `make pureza` rechaza cualquier código que los tenga. Un nombre
-terminado en `!` avisa: con esto, la transparencia referencial se termina.
+los que la Parte I no usa, y las comprobaciones automáticas del curso rechazan cualquier código que
+los tenga. Un nombre terminado en `!` avisa: con esto, la transparencia referencial se termina.
 
 El contador se puede escribir sin asignación, como la bandera de la sección 2.2: la cuenta entra
 como argumento, y la cuenta nueva sale en el resultado.

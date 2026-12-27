@@ -67,9 +67,10 @@ un último distintos:
 :::
 
 Esta versión deja de mirar en cuanto encuentra dos puntas distintas, pero cada `ultimo` y cada
-`sin-ultimo` recorre lo que queda de la lista: hace más pasos que la primera. Es la misma idea que
-el `capicua?` de números del ejercicio 1-8-30, que comparaba un número con el que tiene sus cifras
-al revés.
+`sin-ultimo` recorre lo que queda de la lista: con una lista capicúa hace, más o menos, tantos pasos
+como la primera, cuya `reversa` recorre con `con-ultimo` lo que lleva armado por cada elemento. La
+primera solución es la misma idea que el `capicua?` de números del ejercicio 1-8-30, que comparaba un
+número con el que tiene sus cifras al revés.
 
 ## Ejercicio 3-3-03 — ¿cons, list o concatenada? {#ejercicio-3-3-03}
 
@@ -251,9 +252,9 @@ ese elemento antepuesto. En el capítulo 5 la función se escribe con `map`.
 partes: el comienzo fijo `(pero otros)`, el verbo opuesto, y el resto de la frase después del verbo,
 `(los lunes)`.
 
-**Los huecos.** El primero de `concatenada` es una lista, y el comienzo fijo lo es: `'(pero otros)`.
-El segundo argumento es la lista que sigue: el verbo opuesto delante del resto. El verbo es el
-segundo elemento de la frase, `(car (cdr frase))`, y el resto empieza después,
+**Los huecos.** El primer argumento de `concatenada` es una lista, y el comienzo fijo lo es:
+`'(pero otros)`. El segundo argumento es la lista que sigue: el verbo opuesto delante del resto. El
+verbo es el segundo elemento de la frase, `(car (cdr frase))`, y el resto empieza después,
 `(cdr (cdr frase))`.
 
 ::: solucion 3-3-09
@@ -488,7 +489,7 @@ Dados vuelta y seguidos de los posteriores, dan el texto en orden.
 
 **Por qué al revés.** El editor guarda así los caracteres para que escribir y borrar en el cursor
 sea agregar o quitar **adelante** de la primera lista, con `cons` y `cdr`, sin recorrer nada. El
-precio se paga una sola vez, al mostrar el texto. La sección 4.1 arma el editor completo.
+precio se paga una sola vez, al mostrar el texto. El ejercicio 4-1-29 arma el editor completo.
 
 **Otras soluciones.** Sin dar vuelta y concatenar: cada carácter de la primera lista, el más
 cercano al cursor primero, se pasa adelante de la segunda, como si el cursor retrocediera de a un
@@ -560,10 +561,10 @@ reemplazado por `(x)`, queda `(x c x)`.
 :::
 
 **Ambigüedades.** Con `(a a a)` y el patrón `(a a)`, hay dos apariciones que se solapan. Recorriendo
-de izquierda a derecha y salteando el patrón reemplazado, se reemplaza la primera, y queda
-`(b a)`. Y lo que se acaba de poner no se vuelve a revisar: reemplazar `(a)` por `(a a)` termina,
-porque la búsqueda sigue después del patrón, no adentro de lo nuevo. Un patrón vacío, en cambio,
-sería prefijo de todo, y la búsqueda no avanzaría nunca: por eso la precondición.
+de izquierda a derecha y salteando el patrón reemplazado, se reemplaza la primera, y con la lista
+nueva `(b)` queda `(b a)`. Y lo que se acaba de poner no se vuelve a revisar: reemplazar `(a)` por
+`(a a)` termina, porque la búsqueda sigue después del patrón, no adentro de lo nuevo. Un patrón
+vacío, en cambio, sería prefijo de todo, y la búsqueda no avanzaría nunca: por eso la precondición.
 
 ## Ejercicio 3-3-23 — El misterio de dos listas {#ejercicio-3-3-23}
 

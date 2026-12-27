@@ -115,7 +115,7 @@ valorDe x tabla porOmision =
     Just v  -> v
 ```
 
-`Maybe` resuelve el problema de la tabla `asistio` sin envolver el par: `lookup "bruno" asistio` vale
+`Maybe` resuelve el problema de la tabla `asistio` sin devolver el par: `lookup "bruno" asistio` vale
 `Just False`, y `lookup "dario" asistio`, `Nothing`. El tipo obliga a tratar los dos casos antes de
 usar el valor; en Scheme, nada impide tomar el `cdr` de un `#f`, que es un error. En ML, la misma idea
 se llama `option`, con `NONE` y `SOME v`.

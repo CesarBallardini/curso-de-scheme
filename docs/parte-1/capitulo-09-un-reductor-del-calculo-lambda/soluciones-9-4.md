@@ -166,9 +166,9 @@ apareciera antes en preorden, estaría antes en la lista.
 ::: solucion 9-4-02 con-la-lista
 :::
 
-**Referencias.** El reductor mecánico del capítulo 11 de MacLennan busca el redex y lo reduce; el
-`step` del motor de Verificar es este mismo `paso-normal`, en TypeScript. Las estrategias son las de
-la cátedra y las del ejemplo 6-5-estrategias.
+**Referencias.** La reducción mecánica de la sección 11.2 de MacLennan busca el redex y lo reduce;
+el `step` del motor de Verificar es este mismo `paso-normal`, en TypeScript. Las estrategias son las
+de la cátedra y las del ejemplo 6-5-estrategias.
 
 ## Ejercicio 9-4-05 — Un paso, a mano y por programa {#ejercicio-9-4-05}
 
@@ -194,8 +194,8 @@ escribir el término entero con ese redex cambiado por su reducido, y el resto i
 que `((λ w (w x)) (λ u (u u)))` vale en la fila del renombre, como en el ejercicio 6-5-02. Cambiar
 una variable libre da ✗.
 
-**Referencias.** Es el Ej. 2c de los parciales de la cátedra, de a un paso, con los
-términos del ejercicio 6-5-01 y del ejemplo 6-5-estrategias.
+**Referencias.** Es el inciso c del ejercicio 2 de los parciales de la cátedra, de a un paso, con
+los términos del ejercicio 6-5-01 y del ejemplo 6-5-estrategias.
 
 ## Ejercicio 9-4-03 — Otras estrategias {#ejercicio-9-4-03}
 
@@ -239,10 +239,10 @@ para buscar en las partes:
              ...))
 ```
 
-Con los lugares del orden normal anda, y con los demás falla en cuanto hay que buscar adentro. Por
-valor, `(((λ x (x x)) ((λ y y) a)) b)` tiene que dar `(((λ x (x x)) a) b)`, pero el operador se
-busca con el orden normal, que copia el argumento sin reducirlo: da
-`((((λ y y) a) ((λ y y) a)) b)`. El paso de una parte es el de la misma estrategia.
+Con los lugares del orden normal funciona, y con los demás falla en cuanto hay que buscar adentro.
+Por valor, `(((λ x (x x)) ((λ y y) a)) b)` tiene que dar `(((λ x (x x)) a) b)`, pero el operador se
+busca con el orden normal, que copia el argumento sin reducirlo: da `((((λ y y) a) ((λ y y) a)) b)`.
+El paso de una parte es el de la misma estrategia.
 
 **B.** `valor?` es una disyunción, `or`. La llamada por nombre mira solo `redex` y `operador`, con
 `cualquiera`: no entra en las λ ni en el operando. La llamada por valor mira `operador`, `operando`

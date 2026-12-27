@@ -4,7 +4,7 @@
 ; (tramo destino km asfalto), que guarda los km de asfalto en lugar de
 ; los de tierra. Escribir la barrera nueva; el resto del bloque es el de
 ; la sección y el del ejercicio 7-1-01, sin cambios, y tiene que seguir
-; andando.
+; funcionando.
 ;   (crea-tramo 'sibiu 140 50)               ; ⇒ (tramo sibiu 140 90)
 ;   (tramo-tierra (crea-tramo 'sibiu 140 50)) ; ⇒ 50
 

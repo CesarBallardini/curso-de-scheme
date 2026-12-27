@@ -97,8 +97,9 @@ resultado por longitud.
   `(arad sibiu)`, con 50 km de tierra. El que da la vuelta por `zerind` y `oradea` es más largo y
   lleva 25. De `sibiu` a `rimnicu-vilcea` hay 30 más. Con un tope de 60, la ruta que sigue del
   camino directo, con 80, no sirve, y la que sigue del otro, con 55 y 377 km, sí.
-- **`extensiones-sin-ciclos`**, del ejercicio 7-4-05, sigue un camino hacia las vecinas de su
-  extremo que no están en el mismo camino. No mira ninguna lista de visitadas. Desde
+- **`extensiones-sin-ciclos`** es nueva en el proyecto (también la pide la práctica 7-4-05, que
+  es optativa). Sigue un camino hacia las vecinas de su extremo que no están en el mismo camino.
+  No mira ninguna lista de visitadas. Desde
   `(sibiu arad)` da las dos extensiones, y desde `(sibiu oradea zerind arad)`, solo la de
   `rimnicu-vilcea`: las otras dos vecinas de `sibiu` ya están en el camino. En cambio,
   `extensiones`, con `oradea` entre las visitadas, pierde una extensión de `(sibiu arad)`, la que
@@ -140,6 +141,14 @@ destino, que tendría que empezar como alguno de los caminos de la agenda y segu
 por lo menos lo mismo que el que acaba de salir. Si ese camino termina en el destino, ninguna ruta
 es más corta.
 
+Por eso la pregunta por el destino se hace cuando el camino **sale** de la agenda, y no cuando
+entra. De `arad` a `bucharest`, el camino por `fagaras`, de 450 km, entra en la agenda cuando sale
+`(fagaras sibiu arad)`, de 239 km: ya llega a `bucharest`, pero todavía no es la respuesta. En la
+agenda espera `(pitesti rimnicu-vilcea sibiu arad)`, de 317 km, que sale antes que él y deja entrar
+el camino de 418 km. Solo cuando un camino que llega al destino es el primero de la agenda se sabe
+que ningún otro lo puede mejorar. Una búsqueda que respondiera con el primer camino que entra
+daría aquí la ruta de 450 km.
+
 El mismo razonamiento dice por qué, **sin tope**, la lista de visitadas no pierde nada. La primera
 vez que sale un camino a una ciudad, es el más corto hasta ella. Otro camino que llegue después a
 esa ciudad es más largo, y todo lo que se puede hacer siguiéndolo se puede hacer, más corto,
@@ -154,7 +163,8 @@ valer.
 Edsger Dijkstra publicó en 1959 un algoritmo para la ruta más corta en un grafo con distancias, que
 hace lo mismo que esta búsqueda: avanza siempre desde la ciudad más cercana al origen que todavía no
 se visitó. Su versión guarda para cada ciudad solo la mejor distancia conocida, en lugar de una
-agenda de caminos enteros, y es la que se usa en los programas de mapas. La idea, y la razón por la
+agenda de caminos enteros, y es el punto de partida de los algoritmos que usan los programas de
+mapas. La idea, y la razón por la
 que es correcta, son las de esta sección.
 :::
 
@@ -163,7 +173,7 @@ que es correcta, son las de esta sección.
 El tope no puede ir en el objetivo: el objetivo recibe una ciudad, y la tierra es de un camino.
 Va en la combinación. Al recibir los caminos nuevos, la combinación descarta los que ya pasaron el
 tope y ordena el resto con la agenda. Descartarlos en ese momento es seguro, porque la tierra de un
-camino solo puede crecer: un camino que pasó el tope no se arregla siguiéndolo.
+camino solo puede crecer: un camino que pasó el tope no vuelve a cumplirlo por más que se lo siga.
 
 Con esa combinación y la `busqueda` de la sección 7.4, la búsqueda de `arad` a `rimnicu-vilcea`
 con un tope de 60 hace esto. Cada camino lleva su longitud y, después de la barra, su tierra:
@@ -192,7 +202,8 @@ La razón es la de la sección anterior, leída al revés. Sin tope, llegar a un
 o por otro da lo mismo, salvo por los kilómetros, y el primero que llega es el mejor. Con tope, dos
 caminos que llegan a la misma ciudad son distintos también por **cuánta tierra les queda**: el más
 corto puede haber gastado tanta que ya no puede seguir, y el más largo, no. La ciudad sola no dice
-todo lo que importa del camino. El ejercicio 7-4-05 encontró lo mismo con un límite de tramos.
+todo lo que importa del camino. La práctica 7-4-05, que no hace falta haber hecho, encuentra lo
+mismo con un límite de tramos.
 
 La solución es recordar menos: que cada camino evite solo sus propios ciclos, con
 `extensiones-sin-ciclos`, y que no haya una lista de visitadas compartida. Es otra búsqueda,
@@ -212,7 +223,8 @@ combinación, hace esto:
 
 Los cinco primeros pasos son iguales. En el paso 5, `(oradea zerind arad)` sí puede seguir a
 `sibiu`, porque `sibiu` no está en ese camino. En el paso 6 sale `(oradea sibiu arad)`, que
-también se extiende, pero sus dos extensiones pasan el tope o vuelven sobre sí mismas. En el
+también se extiende, pero no deja nada en la agenda: de las dos vecinas de `oradea`, `sibiu` ya
+está en el camino, y la extensión a `zerind` lleva 75 km de tierra y pasa el tope. En el
 paso 7, `sibiu` sale por segunda vez, ahora con 25 de tierra, y su extensión a `rimnicu-vilcea`
 cabe en el tope. En el paso 8 llega la ruta de 377 km.
 

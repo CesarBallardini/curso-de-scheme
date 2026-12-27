@@ -1,6 +1,6 @@
 ; fuentes: L99-P19, ML-3.71, FRSF-tp3-2C2025-A-1, FRSF-guia2-ej28
 ;;; propuesto
-; Para calentar, sin escribir ninguna recursión nueva, con las funciones que
+; Para empezar, sin escribir ninguna recursión nueva, con las funciones que
 ; ya están escritas:
 ; rotada-a-la-izquierda: la lista no vacía l con su primero pasado al final.
 ; rotada-a-la-derecha: la lista no vacía l con su último pasado adelante.

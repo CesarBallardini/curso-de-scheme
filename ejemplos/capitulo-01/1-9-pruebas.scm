@@ -1,3 +1,4 @@
+; fuentes: —
 ; probar, probar-aprox y probar-error escriben una línea por prueba.
 (define (cuadrado x) (* x x))
 (probar "cuadrado de 5" (cuadrado 5) 25)

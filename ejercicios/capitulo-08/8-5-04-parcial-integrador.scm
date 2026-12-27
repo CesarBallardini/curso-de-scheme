@@ -17,7 +17,7 @@
 ; firma: jugador -> natural
 (define (jugador-precio j) (cadddr j))
 
-; Un puntaje: los puntos que sacó un jugador en una fecha de la liga.
+; Un puntaje: los puntos que obtuvo un jugador en una fecha de la liga.
 ; firma: natural simbolo entero -> puntaje
 (define (crea-puntaje fecha nombre puntos)
   (list fecha nombre puntos))
@@ -267,7 +267,7 @@
 ; firma: jugador -> natural
 (define (jugador-precio j) (cadddr j))
 
-; Un puntaje: los puntos que sacó un jugador en una fecha de la liga.
+; Un puntaje: los puntos que obtuvo un jugador en una fecha de la liga.
 ; firma: natural simbolo entero -> puntaje
 (define (crea-puntaje fecha nombre puntos)
   (list fecha nombre puntos))
@@ -530,7 +530,7 @@
 ; firma: jugador -> natural
 (define (jugador-precio j) (cadddr j))
 
-; Un puntaje: los puntos que sacó un jugador en una fecha de la liga.
+; Un puntaje: los puntos que obtuvo un jugador en una fecha de la liga.
 ; firma: natural simbolo entero -> puntaje
 (define (crea-puntaje fecha nombre puntos)
   (list fecha nombre puntos))

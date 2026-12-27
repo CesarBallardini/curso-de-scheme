@@ -128,7 +128,7 @@ elegir qué conviene: la búsqueda de este ejercicio o el índice.
 
 [Solución del ejercicio 7-4-03](./soluciones-7-4.md#ejercicio-7-4-03)
 
-::: ejercicio 7-4-04 La mejor primero
+::: ejercicio 7-4-04 El mejor primero
 **(2)** Quien busca una ruta a `bucharest` con un mapa en la mano no prueba las carreteras en orden
 alfabético: prueba primero la que apunta hacia `bucharest`. La búsqueda **el mejor primero**, que
 anunció la sección 5.9, hace eso: ordena la agenda por una **estimación** de lo que le falta a cada
@@ -154,7 +154,7 @@ camino. La estimación es aquí la distancia en línea recta desde el extremo de
 tierra, dato del curso.</small>
 :::
 
-::: predecir 7-4-04 La mejor primero
+::: predecir 7-4-04 El mejor primero
 Predecir el valor de cada expresión. El contexto trae el mapa entero, la tabla y las tres funciones
 del ejercicio. Las distancias en línea recta a `bucharest` que hacen falta: `arad` 366, `sibiu`
 253, `timisoara` 329, `zerind` 374, `oradea` 380, `fagaras` 176, `rimnicu-vilcea` 193, `pitesti`

@@ -4,13 +4,13 @@
 
 ; primeros, del ejercicio 3-2-08, y sin-los-primeros, del 1-8-49: los
 ; primeros n elementos de l, y lo que queda después de ellos.
-; firma: numero (lista-de a) -> (lista-de a)
+; firma: natural (lista-de a) -> (lista-de a)
 (define (primeros n l)
   (if (or (= n 0) (null? l))
       '()
       (cons (car l) (primeros (- n 1) (cdr l)))))
 
-; firma: numero (lista-de a) -> (lista-de a)
+; firma: natural (lista-de a) -> (lista-de a)
 (define (sin-los-primeros n l)
   (if (or (= n 0) (null? l))
       l

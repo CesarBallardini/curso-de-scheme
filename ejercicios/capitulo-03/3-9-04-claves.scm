@@ -1,9 +1,9 @@
 ; fuentes: P2-1, USM-T4-10
 ;;; propuesto
-; Dos almacenes vecinos deciden, cada semana, si bajan el precio o lo
-; mantienen. La tabla ganancias da lo que gana un almacén (en miles)
+; Dos comercios vecinos deciden, cada semana, si bajan el precio o lo
+; mantienen. La tabla ganancias da lo que gana un comercio (en miles)
 ; según su jugada y la del vecino: la clave es la lista (mia otra).
-; ganancia: lo que gana un almacén con la jugada mia si el vecino juega
+; ganancia: lo que gana un comercio con la jugada mia si el vecino juega
 ; otra. Escribirla con assq, assv o assoc: ¿cuál sirve?
 ; costo: el costo de una expresión dada como lista de símbolos, sumando
 ; el costo de cada símbolo según la tabla; un símbolo que no está en la

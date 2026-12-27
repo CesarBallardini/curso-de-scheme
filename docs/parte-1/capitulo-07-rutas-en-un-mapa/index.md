@@ -11,11 +11,12 @@ next:
 
 Este capítulo es el primero de los cuatro proyectos integradores de la Parte I, y el de la
 **búsqueda**. Su mapa es el de las carreteras de Rumania con que Stuart Russell y Peter Norvig, en
-*Artificial Intelligence: A Modern Approach* (capítulo 3), plantean el problema de ir de Arad a
-Bucarest: veinte ciudades unidas por veintitrés carreteras, cada una con su largo en kilómetros. Las
-ciudades y las distancias son las del libro, tal como las escribe `romania_map` en aima-python, el
-código de los autores y colaboradores del libro (licencia MIT), y se pueden comparar con su figura
-3.1. El curso agrega un dato que el libro no trae: cuántos de esos kilómetros son de **tierra**.
+*Artificial Intelligence: A Modern Approach* (4.ª ed., capítulo 3), plantean el problema de ir de
+Arad a Bucarest: veinte ciudades unidas por veintitrés carreteras, cada una con su largo en
+kilómetros. Las ciudades y las distancias son las del libro, tal como las escribe `romania_map` en
+aima-python, el código de los autores y colaboradores del libro (licencia MIT), y se pueden comparar
+con su figura 3.1. El curso agrega un dato que el libro no trae: cuántos de esos kilómetros son de
+**tierra**.
 
 La pregunta final es la del ejercicio 33 de la Guía 2 de la cátedra: **la ruta más corta entre dos
 ciudades que no recorre más de un máximo de kilómetros de tierra**. Para llegar a ella, el capítulo
@@ -44,10 +45,15 @@ Un proyecto se lee y se trabaja distinto que los capítulos anteriores:
 
 El proyecto se puede empezar apenas se terminan los plegados de la sección 5.6. Supone:
 
+- [3.7 Recursión de cola y acumuladores](../capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-7.md):
+  el argumento que acumula, que aquí es el recorrido de la sección 7.3 y la agenda y las visitadas
+  de la 7.4;
 - [3.9 Funciones finitas](../capitulo-03-secuencias-conjuntos-y-funciones-finitas/seccion-3-9.md):
   las tablas como listas de pares, con `valor-de` y `sobrescrita`;
 - [4.1 Registros y variantes](../capitulo-04-arboles-y-grafos/seccion-4-1.md): un constructor y un
   selector por campo, y nadie más usa `car` sobre el registro;
+- [4.4 Árboles n-arios](../capitulo-04-arboles-y-grafos/seccion-4-4.md): las dos funciones que se
+  llaman una a la otra, una para un nodo y otra para la lista de sus hijos;
 - [4.7 Grafos](../capitulo-04-arboles-y-grafos/seccion-4-7.md): la lista de adyacencia, los
   recorridos con los visitados como argumento, la cola de la anchura, los caminos sin ciclos y el
   grafo con pesos del ejercicio 4-7-09;
@@ -171,7 +177,7 @@ código tienen además pruebas.
   hay? (1) y [7-3-03](./practica-7-3.md#ejercicio-7-3-03) Caminos que pasan por una ciudad o la
   evitan (2)
 - 7.4, unos cuarenta y cinco minutos: [7-4-02](./practica-7-4.md#ejercicio-7-4-02) ¿Qué ruta da
-  cada búsqueda? (1) y [7-4-04](./practica-7-4.md#ejercicio-7-4-04) La mejor primero (2)
+  cada búsqueda? (1) y [7-4-04](./practica-7-4.md#ejercicio-7-4-04) El mejor primero (2)
 - 7.5, un cuarto de hora, dentro de la semana: [7-5-02](./practica-7-5.md#ejercicio-7-5-02) ¿Qué
   cambia con el tope? (1); con más tiempo, [7-5-03](./practica-7-5.md#ejercicio-7-5-03) La ruta
   más rápida (2)

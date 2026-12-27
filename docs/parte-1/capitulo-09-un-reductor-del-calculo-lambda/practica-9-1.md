@@ -23,7 +23,7 @@ términos del capítulo.
 abreviaturas, que la sección 6.4 nombró:
 
 - **varios parámetros:** $\lambda x\,y.M$ es $\lambda x.\lambda y.M$, y así con más nombres;
-- **una aplicación de varios términos:** $(M\,N\,P)$ es $((M\,N)\,P)$: la aplicación asocia a
+- **una aplicación de varios términos:** $(M\,N\,P)$ es $((M\,N)\,P)$: la aplicación asocia a la
   izquierda, y con más términos se sigue igual.
 
 Escribir `termino-de-texto-abreviado`, que lee un texto que puede usar las dos abreviaturas y
@@ -56,8 +56,8 @@ contando desde 1, y `esperado` dice qué tendría que haber en su lugar:
 - `cierra`, después de las dos partes de una aplicación;
 - `fin`, cuando el término ya terminó y sobran fichas.
 
-Si el texto se acaba antes, `k` es la cantidad de fichas más uno. Si el texto tiene un carácter que
-no va, la respuesta es `(error k caracter)`, con `k` la posición de ese carácter en la cadena,
+Si el texto se acaba antes, `k` es la cantidad de fichas más uno. Si el texto tiene un carácter no
+admitido, la respuesta es `(error k caracter)`, con `k` la posición de ese carácter en la cadena,
 contando desde 1 y con los espacios. `(termino-o-error "λx(x y)")` es `(error 3 punto)`,
 `(termino-o-error "(x y")` es `(error 4 cierra)` y `(termino-o-error "λx.(x+y)")` es
 `(error 6 caracter)`.
@@ -73,8 +73,8 @@ contando desde 1 y con los espacios. `(termino-o-error "λx(x y)")` es `(error 3
 **(3)** La mayoría de los libros escriben los términos con menos paréntesis que la cátedra, con dos
 convenciones:
 
-- la aplicación no lleva paréntesis y asocia a izquierda: $f\;a\;b$ es $((f\,a)\,b)$, y para decir
-  $(f\,(a\,b))$ se escribe $f\;(a\;b)$;
+- la aplicación no lleva paréntesis y asocia a la izquierda: $f\;a\;b$ es $((f\,a)\,b)$, y para
+  decir $(f\,(a\,b))$ se escribe $f\;(a\;b)$;
 - el cuerpo de una λ llega hasta el final: $\lambda x.x\;y$ es $\lambda x.(x\,y)$, y una λ que no
   está al final va entre paréntesis, como en $(\lambda x.x)\;y$.
 

@@ -315,7 +315,7 @@
 ; La segunda representación guarda el espacio libre en lugar de la
 ; capacidad: (casillero libre paquetes). crea-casillero recibe lo mismo
 ; que antes y calcula el espacio libre. Para cada definición, decidir si
-; hay que cambiarla para que todo siga andando.
+; hay que cambiarla para que todo siga funcionando.
 ; opciones: cambia, no cambia
 "crea-casillero"                               ; ⇒ cambia
 ; Arma la lista nueva: guarda el espacio libre, la capacidad menos la suma de los paquetes.
@@ -330,6 +330,6 @@
 "casillero-con-paquete"                        ; ⇒ no cambia
 ; Usa el constructor y los selectores: el casillero nuevo calcula su espacio libre solo.
 "sin-paquetes?"                                 ; ⇒ no cambia
-; Mira el caddr, que sigue siendo la lista de paquetes: anda por casualidad, aunque rompe la regla de oro.
+; Mira el caddr, que sigue siendo la lista de paquetes: funciona por casualidad, aunque rompe la regla de oro.
 "lleno?"                                       ; ⇒ cambia
 ; Toma la capacidad con cadr, que ahora es el espacio libre: sin tocarla, da otra respuesta.

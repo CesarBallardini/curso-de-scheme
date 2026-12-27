@@ -33,7 +33,7 @@
 
 ; La ecuación: mapeo de f es identidad para la vacía, y el producto de f
 ; con mapeo de f para un par. La lambda que envuelve al producto hace
-; que (mapeo f) se pida recién cuando hay una lista que transformar.
+; que (mapeo f) se pida solo cuando hay una lista que transformar.
 ; firma: (a -> b) -> ((lista-de a) -> (lista-de b))
 (define (mapeo f)
   (condicional null?

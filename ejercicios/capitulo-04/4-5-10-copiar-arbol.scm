@@ -49,8 +49,8 @@
 (misterio '(a . b))                    ; ⇒ (b . a)
 ; El par se rearma con el cdr en el car y el car en el cdr: b queda adelante.
 (misterio '((a . b) . c))              ; ⇒ (c b . a)
-; Afuera, c pasa al car y el par (a . b), dado vuelta, al cdr: (c . (b . a)), que el intérprete escribe (c b . a).
+; Afuera, c pasa al car y el par (a . b), invertido, al cdr: (c . (b . a)), que el intérprete escribe (c b . a).
 (misterio '(a b))                      ; ⇒ ((() . b) . a)
-; La lista (a b) es (a . (b . ())). Cada par se da vuelta: (b . ()) pasa a ser (() . b), y el de afuera, ((() . b) . a). Ya no es una lista: es el espejo del árbol de pares.
+; La lista (a b) es (a . (b . ())). Cada par se invierte: (b . ()) pasa a ser (() . b), y el de afuera, ((() . b) . a). Ya no es una lista: es el espejo del árbol de pares.
 (misterio (misterio '((a . b) c)))     ; ⇒ ((a . b) c)
-; Dar vuelta dos veces cada par deja todo como estaba: misterio de misterio es una copia.
+; Invertir dos veces cada par deja todo como estaba: misterio de misterio es una copia.

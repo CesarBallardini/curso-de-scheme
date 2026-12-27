@@ -67,9 +67,10 @@ año negado como criterio, daría «Cartas desde la isla» en lugar de «El relo
 que da `el-mas-antiguo` de la sección 8.1. La lista vacía, otra vez, va aparte: no tiene primer
 registro para empezar.
 
-El criterio es una función del registro a un número, y eso alcanza para cualquier máximo y también
-para cualquier mínimo: el menor según `f` es el mayor según `(lambda (r) (- (f r)))`. Así,
-`el-mas-antiguo` es `el-mayor-segun` con el año negado, y Verificar lo comprueba en las tres bases.
+Este criterio no es un predicado, como los de `filtrar`, sino una función del registro a un número,
+y eso alcanza para cualquier máximo y también para cualquier mínimo: el menor según `f` es el mayor
+según `(lambda (r) (- (f r)))`. Así, `el-mas-antiguo` es `el-mayor-segun` con el año negado, y
+Verificar lo comprueba en las tres bases.
 
 **`socios-con-prestamos-abiertos`: ¿qué lista se filtra?** La primera idea sale de los préstamos:
 los abiertos, y el socio de cada uno.
@@ -191,10 +192,10 @@ función.
 ::: solucion 8-2-02 desde-la-planilla
 :::
 
-Los puntos de un ejercicio con `assq`, de la sección 1.6, que busca en una lista de pares la que
-empieza con la clave: cada nota es `(ejercicio puntos)`, una lista cuyo primer elemento es el código.
-Es más corto, pero depende de la representación de la nota, que la barrera escondía: si la nota
-cambiara de orden, `assq` dejaría de encontrarla.
+Los puntos de un ejercicio con `assq`, de la sección 1.6, que busca en una lista de pares el que
+empieza con la clave: cada nota es `(ejercicio puntos)`, una lista cuyo primer elemento es el
+código. Es más corto, pero depende de la representación de la nota, que la barrera escondía: si la
+nota cambiara de orden, `assq` dejaría de encontrarla.
 
 ::: solucion 8-2-02 con-assq
 :::
@@ -223,8 +224,8 @@ lista vacía da 0, y si no, la duración del primero más los minutos del resto.
 columna de las duraciones, sumada: `(plegar-derecha + 0 (map duracion itinerario))`. Las dos dan lo
 mismo, y Verificar las prueba con los mismos itinerarios.
 
-**`pares-consecutivos` y una versión que falla.** Es la de la sección 7.2. Hay que tener cuidado con
-el final:
+**`pares-consecutivos` y una versión que falla.** Es la del ejemplo 7-2-recorridos, del proyecto del
+capítulo 7, que no hace falta conocer. Hay que tener cuidado con el final:
 
 ```scheme sin-ejecutar
 (define (pares-consecutivos l)
@@ -251,7 +252,7 @@ por tierra sin tomar un vuelo no cuenta.
 **`nombres-que-cumplen-todos`.** Un pasajero sirve si **todos** los criterios lo aceptan: `todos?`
 recorre la lista de criterios, y la pregunta que le hace a cada uno es aplicarlo al pasajero,
 `(lambda (c) (c p))`. Es una lista de funciones, y cada elemento se usa llamándolo. Con la lista
-vacía, `todos?` da `#t`, así que todos los pasajeros sirven: ninguna condición deja a nadie afuera.
+vacía, `todos?` da `#t`, así que todos los pasajeros sirven: ninguna condición deja a nadie fuera.
 Con eso, la función es `nombres-que-cumplen` con un criterio armado en el momento.
 
 ::: solucion 8-2-03
@@ -275,5 +276,4 @@ criterio se junta con el del resto con `and`. El plegado devuelve una función, 
 :::
 
 **Referencias.** `pares-consecutivos` es la del ejemplo 7-2-recorridos; `todos?`, la de la sección
-5.4. La guía de la otra facultad propone también modelar los viajes como un grafo, como los mapas
-de la sección 4.7.
+5.4. Los viajes también se pueden modelar como un grafo, como los mapas de la sección 4.7.

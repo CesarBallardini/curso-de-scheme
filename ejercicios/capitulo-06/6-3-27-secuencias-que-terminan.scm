@@ -194,7 +194,7 @@
 "(cabeza flujo-vacio) vale '()."                                                       ; ⇒ el-contrato-no-lo-dice
 ; Ninguna ley habla de la cabeza del flujo vacío: pedirla es un error de quien la pide. Con la representación elegida, es (car '()), que da error; otra representación podría dar otra cosa.
 "(crea-flujo x p) calcula el valor de la promesa p."                                   ; ⇒ falsa
-; La última ley dice lo contrario: el valor se calcula recién cuando se pide la cola.
+; La última ley dice lo contrario: el valor se calcula solo cuando se pide la cola.
 "Si (flujo-vacio? s) vale #f, se puede pedir (cola s)."                                ; ⇒ verdadera
 ; Un flujo que no está vacío se armó con crea-flujo, y su cola es el valor de la promesa. Que ese cálculo termine es otra cuestión.
 "La cantidad de elementos de un flujo que termina se puede contar sin forzar ninguna promesa." ; ⇒ falsa

@@ -23,7 +23,7 @@ la práctica. Las bibliotecas, las prendas y los clientes son inventados.
 | `(union-de-tablas libros socios)` | `esquemas-distintos` |
 
 Las tres devuelven una tabla, o un símbolo cuando la pregunta no tiene sentido. La forma del
-resultado es lo primero que hay que cuidar: el esquema adelante, las filas detrás, siempre con
+resultado es lo primero que hay que cuidar: el esquema delante, las filas detrás, siempre con
 `crea-tabla`.
 
 **Seleccionar: `filtrar`, con el esquema a mano.** En la sección 8.2, elegir filas es `filtrar`. Aquí
@@ -94,13 +94,14 @@ conjuntos, así que `sin-repetidas`, que deja la última aparición de cada fila
 la primera están igual de bien. Sí ve que no haya filas repetidas, porque compara también la
 cantidad.
 
-**Otras soluciones.** *How to Design Programs* proyecta con una lista de booleanos, una marca por
-columna: la marca es `#t` si la columna queda. Es la proyección del ejercicio 5-6-35: las marcas se
-calculan una vez, a partir del esquema, y cada fila, y el esquema mismo, se filtran con ellas
-recorriendo la fila y las marcas a la vez. El orden de la tabla sale solo, porque se recorre la
-fila. Comparada con la de nombres, se ahorra buscar la posición de cada columna en cada fila (el
-ejercicio 8-4-03 cuenta cuánto), pero no se puede usar para cambiar el orden de las columnas (el
-ejercicio 8-4-04).
+**Otras soluciones.** *How to Design Programs* también recibe los nombres de las columnas, pero su
+versión final los convierte primero en una lista de booleanos, una marca por columna: la marca es
+`#t` si la columna queda. Es la proyección del ejercicio 5-6-35: las marcas se calculan una vez, a
+partir del esquema, y cada fila, y el esquema mismo, se filtran con ellas recorriendo la fila y las
+marcas a la vez. El orden de la tabla se obtiene sin más trabajo, porque se recorre la fila.
+Comparada con la de nombres, se ahorra buscar la posición de cada columna en cada fila (el ejercicio
+8-4-03 cuenta cuánto), pero no se puede usar para cambiar el orden de las columnas (el ejercicio
+8-4-04).
 
 ::: solucion 8-4-01 con-marcas
 :::
@@ -128,6 +129,11 @@ esté entre ellas. Es la misma idea que `sin-repetidas`, con el patrón de la se
 | `(length (tabla-filas (titulos-por-socio biblioteca-del-barrio)))` | `10` |
 | `(titulos-leidos-en 'candioti biblioteca-del-barrio)` | `((titulo) ("El faro de arena") ("Historia de un puerto") …)`, cuatro títulos |
 
+**Primero, un caso más simple.** Si cada fila de la primera tabla coincidiera con una sola de la
+segunda, reunir sería traducir: buscar esa fila por el valor de la columna, como `valor-de` en la
+sección 3.9, y agregar sus otras celdas. La reunión general cambia esa búsqueda por un `filtrar`,
+porque una fila puede coincidir con varias o con ninguna.
+
 **La reunión, en tres pasos.** Primero, dónde está la columna en cada tabla: `k1` en la primera y
 `k2` en la segunda, con `posicion-de-columna`; si alguna es `#f`, la respuesta es
 `columna-inexistente`. Segundo, el esquema nuevo: el de la primera, seguido del de la segunda sin la
@@ -142,8 +148,8 @@ Un primer intento usa una sola posición para las dos tablas, la de la primera:
          (tabla-filas t2))
 ```
 
-Con los préstamos y los libros, por `codigo`, anda: el código es la primera columna de las dos. Con
-los socios y los préstamos, por `numero`, no: el número es la primera columna de los socios y la
+Con los préstamos y los libros, por `codigo`, funciona: el código es la primera columna de las dos.
+Con los socios y los préstamos, por `numero`, no: el número es la primera columna de los socios y la
 segunda de los préstamos, así que la comparación mira el número del socio contra el código del
 libro, y casi nunca coinciden. Cada tabla tiene su posición.
 
@@ -264,9 +270,10 @@ fórmula: las pruebas solo miran los números y la tabla.
 ::: solucion 8-4-03 con-plegado
 :::
 
-**Referencias.** El ejercicio 406 de la cuarta parte de *How to Design Programs* pide sacar ese mismo
-cálculo de la proyección. Contar pasos con funciones que devuelven la cuenta junto con el resultado
-es lo que hace la sección 3.10.
+**Referencias.** El ejercicio 406 de la cuarta parte de *How to Design Programs* pide sacar de su
+proyección un cálculo de la misma clase: allí, la lista de los nombres del esquema, que se vuelve a
+armar en cada fila. Contar pasos con funciones que devuelven la cuenta junto con el resultado es lo
+que hace la sección 3.10.
 
 ## Ejercicio 8-4-05 — Talles y factura {#ejercicio-8-4-05}
 
@@ -327,7 +334,7 @@ líneas se arman con un plegado sobre la compra, para que queden en su orden y p
 que no van. Una prenda repetida en la compra da dos líneas.
 
 Hay una ambigüedad en el enunciado de *Drawing Programs*: qué hacer con una prenda sin talle. Este
-enunciado la deja afuera; otra tienda la anotaría con el talle `sin-talle` y precio 0, o avisaría
+enunciado la deja fuera; otra tienda la anotaría con el talle `sin-talle` y precio 0, o avisaría
 con un error.
 
 ::: solucion 8-4-05
@@ -368,13 +375,13 @@ con ella. La pista de *How to Design Programs* es `list-ref`: la posición de ca
 una vez, y cada fila nueva es la lista de las celdas en esas posiciones, como en el ejercicio 8-4-03.
 
 **El orden de las preguntas.** Con `'(titulo editorial)` en la tabla de libros pasan las dos cosas a
-la vez: `editorial` no es una columna, y faltan tres. El enunciado dice cuál gana: primero se pregunta
-si cada nombre existe, y solo después si falta alguno. Un `cond` con las preguntas en ese orden lo
-dice tal cual.
+la vez: `editorial` no es una columna, y faltan cuatro. El enunciado dice cuál gana: primero se
+pregunta si cada nombre existe, y solo después si falta alguno. Un `cond` con las preguntas en ese
+orden lo dice tal cual.
 
 **La ambigüedad de la lista que no nombra todas.** *How to Design Programs* pregunta qué cambiar si la
 lista nombra menos columnas que la tabla. Hay dos respuestas razonables: es un error, porque reordenar
-no debería perder datos (`reordenada`), o las otras se dejan afuera (`proyeccion-en-orden`). La
+no debería perder datos (`reordenada`), o las otras se dejan fuera (`proyeccion-en-orden`). La
 segunda es una proyección que además ordena. La diferencia con `proyeccion-de-columnas` del ejercicio
 8-4-01 es el orden: aquella sigue el de la tabla, y esta el de la lista.
 

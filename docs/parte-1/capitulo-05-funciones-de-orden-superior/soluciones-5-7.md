@@ -67,7 +67,7 @@ queda −3 y el 5 pasa a −5. Las pruebas con una sola regla lo descubren enseg
 falla usa `(constante x)` donde hacía falta `identidad`: no hay ningún `x` fijo que devolver, porque
 cada elemento tiene que quedar como él mismo.
 
-**Formato 18.** Verificar primero comprueba que `(mapeo-condicional reglas)` sea un procedimiento, y
+**Qué comprueba Verificar.** Verificar primero comprueba que `(mapeo-condicional reglas)` sea un procedimiento, y
 después lo aplica a listas con reglas distintas: números con `lambda`, símbolos con
 `symbol->string`, y una lista sin reglas. La última prueba guarda dos funciones armadas con reglas
 distintas y aplica las dos a la misma lista: cada una conserva sus reglas.
@@ -317,7 +317,7 @@ preguntar, por ejemplo con un `let`, daría un error.
 b))` puede dar `#f`. Una prueba pasa una lista como argumento especial, `(casi-igual length '(a b)
 100)`, y espera 100 con `'(a b)`.
 
-**Formato 18.** Las pruebas aplican lo que devuelven las dos fábricas, con funciones, argumentos y
+**Qué comprueba Verificar.** Las pruebas aplican lo que devuelven las dos fábricas, con funciones, argumentos y
 valores distintos (`abs`, `-`, `length`, `symbol->string`, una `lambda`), y guardan dos funciones
 fabricadas a la vez para ver que cada una conserva sus datos. También aplican una fábrica a lo que
 devolvió otra: `(predicado-ampliado (predicado-ampliado even? 1) 3)` acepta los pares, el 1 y el 3.
@@ -459,8 +459,8 @@ símbolo es un error, no un `#f`, y las dos pruebas con `probar-error` lo muestr
 `(pertenece? 'sol (union even? universal))` da un error. El enunciado no fija qué pasa fuera del
 dominio; las pruebas preguntan solo dentro de él, salvo esas dos.
 
-**Lo que Verificar no ve.** Si se escribió sin mirar el ejemplo, ni si se usaron `constante` y
-`condicional`: las pruebas comparan las respuestas de los conjuntos.
+**Lo que Verificar no ve.** Verificar no ve si la solución se escribió sin mirar el ejemplo ni si
+usa `constante` y `condicional`: las pruebas comparan las respuestas de los conjuntos.
 
 **Referencias.** El ejemplo [5-7-conjuntos-como-predicados](./seccion-5-7.md) escribe las mismas
 operaciones. La sección 3.8 representó los conjuntos finitos con listas, con los mismos nombres
@@ -581,7 +581,7 @@ pasó por `crea-punto`, como `'(3 4)`, da un error, porque `punto-y` pide el ter
 lista.
 
 `sqrt` de un número exacto cuya raíz también es exacta, como `(sqrt 25)`, da `5.0` en el navegador y
-`5` en Racket: el informe R5RS recomienda el resultado exacto, pero no lo exige (6.2.6). Por eso las
+`5` en Racket: el informe R5RS recomienda el resultado exacto, pero no lo exige (6.2.5). Por eso las
 pruebas de `distancia` usan `probar-aprox`, que acepta los dos.
 
 **B. El círculo con la distancia.** Un círculo es un conjunto de puntos, y como todo conjunto en esta
@@ -1139,12 +1139,14 @@ capítulo 6, con la evaluación perezosa, esa respuesta cambia.
 neutro de `componer` de los dos lados; y una función aplicada después de una constante es otra
 constante. Las que valen a veces fallan por una de dos razones: un dominio más chico de un lado (la
 ley de `(componer (constante k) f)`), o dos valores que coinciden solo para ciertos datos
-(`(constante k)` e `identidad` coinciden solo en `k`).
+(`(componer (constante a) (constante b))` y `(constante b)`, solo cuando `a` y `b` son iguales).
+`(constante k)` e `identidad` no dan lo mismo en cada `x` para ningún `k`: coinciden solo en `k`, y
+por eso la respuesta es «nunca».
 
 **Funciones elevadas.** MacLennan observa que una expresión como «el primero más uno» se puede leer de
 dos maneras: como un `+` que mezcla una función (el primero) con un número, o como un `+` elevado al
 nivel de las funciones que junta dos funciones, el primero y **la función constante 1**. La segunda
-lectura es la del `;;; escribir`: `((elevada +) car (constante 1))` en `x` vale `(+ (car x) 1)`. El
+lectura es la de la tabla «escribir»: `((elevada +) car (constante 1))` en `x` vale `(+ (car x) 1)`. El
 número 1 se eleva a la función que siempre da 1, igual que en `suma-de-funciones` del ejemplo
 5-7-constante-e-identidad la suma de ninguna función es `(constante 0)`.
 
@@ -1152,7 +1154,7 @@ número 1 se eleva a la función que siempre da 1, igual que en `suma-de-funcion
 un error, porque `elevada` aplica sus dos argumentos a `x`, y `(1 numeros)` no es una llamada
 posible. Del mismo modo, `((elevada cons) 0 identidad)` falla, y hace falta `(constante 0)`.
 
-**Lo que Verificar no ve.** Cada fila de `;;; escribir` compara el valor: escribir `5` en la primera
+**Lo que Verificar no ve.** Cada fila de la tabla «escribir» compara el valor: escribir `5` en la primera
 da ✓, y también `(+ (car numeros) 1)`. Que la respuesta sea una función elevada aplicada a `numeros`
 se revisa leyendo. En las afirmaciones, elegir al azar acierta una de cada tres: la fila vale por el
 razonamiento de la sustitución.
@@ -1470,7 +1472,7 @@ pregunta por la secuencia de un elemento en lugar de responder `x` directamente.
 **Referencias.** La interfaz y `secuencia-entre` son las del ejemplo 5-7-secuencias-por-mensajes;
 `secuencia-elemento`, `lista-de-secuencia` y el mensaje `elemento`, las del ejercicio 5-7-08. El
 costo cuadrático de medir una y otra vez es el de la sección 3.10. Las secuencias de A, B y C, que
-calculan cada elemento recién cuando se lo pide, anticipan los flujos del capítulo 6.
+calculan cada elemento solo cuando se lo pide, anticipan los flujos del capítulo 6.
 
 ## Ejercicio 5-7-17 — Un horario hecho de procedimientos {#ejercicio-5-7-17}
 

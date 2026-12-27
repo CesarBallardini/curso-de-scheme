@@ -2,7 +2,7 @@
 ; codificada: la codificación por corridas de l. Cada tramo de elementos
 ; iguales consecutivos se escribe como (cantidad elemento).
 ; Se arma con piezas ya escritas: empaquetada agrupa los tramos, y cada
-; paquete se transforma en su par (cantidad elemento).
+; paquete se transforma en su lista (cantidad elemento).
 
 ; firma: (lista-de a) -> numero
 (define (largo l)

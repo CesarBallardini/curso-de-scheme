@@ -30,7 +30,7 @@ eterna                          ; ⇒ procedimiento
 ; El nombre solo, sin aplicar, vale el procedimiento.
 ;;; clasificar
 ; ¿Y en orden normal? Cada argumento se pasa sin calcular, y se calcula
-; recién cuando el cuerpo necesita su valor.
+; solo cuando el cuerpo necesita su valor.
 ; opciones: 0, 1, 7, error, ⊥ (no termina)
 (prueba 0 (eterna 0))           ; ⇒ 0
 ; (eterna 0) pasa sin calcular. El cuerpo es (if (= 0 0) 0 (eterna 0)): el if elige el 0 y la rama con eterna se tira sin mirarla.

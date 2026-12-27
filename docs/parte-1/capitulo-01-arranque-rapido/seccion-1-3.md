@@ -38,11 +38,11 @@ TYS-2.2.1-ej6.</small>
 - **`string-ref`.** `(string-ref cadena i)` es el carácter de la posición `i`, y las posiciones se
   cuentan desde 0: la primera es la 0 y la última, el largo menos uno. En `aviso`, la posición 0 es
   `#\H`, la 3 es `#\;` y la 8, la última, es `#\e`.
-- **Construir cadenas.** `string-append` une cadenas, todas las que reciba. `string` arma una
-  cadena con los caracteres que recibe: `(string #\s #\o #\l) ⇒ "sol"`. `make-string` arma una
-  cadena de un largo dado, repitiendo un carácter de relleno: `(make-string 4 #\z) ⇒ "zzzz"`. Sin
-  el carácter de relleno, el contenido no está especificado; *Fixnum Days* la usa así para llenarla
-  después con `string-set!`, y por eso el curso le pasa siempre el relleno.
+- **Construir cadenas.** `string-append` une cadenas, todas las que reciba. `string` arma una cadena
+  con los caracteres que recibe: `(string #\s #\o #\l) ⇒ "sol"`. `make-string` arma una cadena de un
+  largo dado, repitiendo un carácter de relleno: `(make-string 4 #\z) ⇒ "zzzz"`. Sin el carácter de
+  relleno, el contenido no está especificado. *Fixnum Days* la usa así porque después la llena con
+  `string-set!`; el curso, que no modifica cadenas, le pasa siempre el relleno.
 - **`substring`.** `(substring cadena desde hasta)` es la parte de la cadena que va de la posición
   `desde` hasta la anterior a `hasta`: `(substring "paradigmas" 0 4)` toma las posiciones 0, 1, 2 y
   3, y vale `"para"`. El largo del resultado es `hasta` menos `desde`.
@@ -110,12 +110,12 @@ L5-ej5, CA-ej-cajas-punteros-pares.</small>
 - **El par citado.** `'(1 . #t)` es el mismo par, escrito como dato.
 - **`car` y `cdr`.** Son los **selectores**: `car` devuelve la primera parte del par y `cdr`, la
   segunda. `pair?` pregunta si un valor es un par.
-- **El contrato.** `cons`, `car` y `cdr` se definen juntos por dos igualdades, que valen para
-  cualquier par de valores `a` y `b`:
+- **Las dos reglas del par.** `cons`, `car` y `cdr` se definen juntos por dos igualdades, que valen
+  para dos valores cualesquiera `a` y `b`:
 
   ```text
-  (car (cons a b)) ⇒ a
-  (cdr (cons a b)) ⇒ b
+  (car (cons a b)) = a
+  (cdr (cons a b)) = b
   ```
 
   `cons` es el **constructor** y `car` y `cdr` son los selectores. No hace falta saber cómo guarda
@@ -182,18 +182,18 @@ número, y leer el error; definir `otro` como `(cons 'z chico)` y preguntar si c
 ## Listas
 
 Con pares se puede agrupar cualquier cantidad de valores, pero hay muchas maneras de anidarlos. Una
-**lista** es una manera convenida: los valores se encadenan por el cdr, y la cadena termina en un
-valor especial, la **lista vacía**.
+**lista** es una manera convenida: los valores se enlazan por el cdr, y la sucesión de pares termina
+en un valor especial, la **lista vacía**.
 
 ::: ejemplo 1-3-listas Listas
 <small>Fuentes: L5-ej10, L5-ej9, TYS-2.2.3-ej9, TYS-2.2.3-ej10, TYS-2.2.3-ej11, TYS-2.2.3-ej12,
 TYS-2.2.3-ej13, TSPL-2.2-ej5.</small>
 :::
 
-- **Cuatro notas, dos agrupaciones.** Las notas 7, 9, 4 y 10 se pueden agrupar de a dos y juntar
-  los dos pares, como en la primera forma, o encadenar cada nota con el par de las siguientes, como
-  en la segunda. Las dos estructuras guardan los cuatro números, pero hay que conocer la forma de
-  cada una para recorrerla. La primera es este árbol de tres pares:
+- **Cuatro notas, dos agrupaciones.** Las notas 7, 9, 4 y 10 se pueden agrupar de dos en dos y
+  juntar los dos pares, como en la primera forma, o encadenar cada nota con el par de las
+  siguientes, como en la segunda. Las dos estructuras guardan los cuatro números, pero hay que
+  conocer la forma de cada una para recorrerla. La primera es este árbol de tres pares:
 
   ```dot cajas
   digraph {
@@ -234,8 +234,9 @@ TYS-2.2.3-ej13, TSPL-2.2-ej5.</small>
   ```
 
 - **`list` y la lista citada.** Encadenar pares a mano es largo. `list` arma la lista con todos sus
-  argumentos, que se evalúan, y `'(7 9 4 10)` la escribe como dato. Las tres formas construyen la
-  misma lista. `(list)`, sin argumentos, es la lista vacía.
+  argumentos, que se evalúan, y `'(7 9 4 10)` la escribe como dato. Las tres formas dan listas
+  iguales, con los mismos elementos en el mismo orden (cada una arma sus propios pares). `(list)`,
+  sin argumentos, es la lista vacía.
 - **`car` y `cdr` de una lista.** El car de una lista es su primer elemento, y el cdr es la lista
   de los demás, el **resto**: `(cdr notas) ⇒ (9 4 10)`. El segundo elemento es el car del cdr,
   `(car (cdr notas)) ⇒ 9`.
@@ -289,8 +290,8 @@ la lista `'(8)` con `cons` y con `append`, y comparar los resultados.
 
 ## Listas impropias
 
-Una cadena de pares que no termina en la lista vacía no es una lista. Se la llama **lista impropia**,
-y el intérprete la escribe con un punto antes del último cdr.
+Una sucesión de pares enlazados por el cdr que no termina en la lista vacía no es una lista. Se la
+llama **lista impropia**, y el intérprete la escribe con un punto antes del último cdr.
 
 ::: ejemplo 1-3-listas-impropias Listas impropias y predicados
 <small>Fuentes: TYS-2.2.3-ej8, TYS-2.2.3-ej14, TSPL-2.2-ej6.</small>
@@ -387,11 +388,12 @@ El car de un par también puede ser un par. Para llegar a lo que guarda adentro 
   }
   ```
 
-  Para leer una abreviatura sobre el diagrama, se siguen las flechas de derecha a izquierda.
-  `(cadr z)` es el car del cdr: un paso por la flecha del cdr hasta el segundo par, y su car, la
-  sublista `(b c)`. `(caadr z)` agrega un car más: el primer elemento de la sublista, `b`.
-  `(cdadr z)` toma el cdr de la sublista, `(c)`, y `(cadadr z)`, su car, `c`. `(caddr z)` es el
-  tercer elemento, `d`, y `(cdddr z)`, lo que queda después de tres cdr: `()`.
+  Para leer una abreviatura sobre el diagrama, se recorren sus letras de derecha a izquierda: cada
+  `d` avanza por la flecha del cdr y cada `a` toma el car del par al que se llegó. `(cadr z)` es el
+  car del cdr: un paso por la flecha del cdr hasta el segundo par, y su car, la sublista `(b c)`.
+  `(caadr z)` agrega un car más: el primer elemento de la sublista, `b`. `(cdadr z)` toma el cdr de
+  la sublista, `(c)`, y `(cadadr z)`, su car, `c`. `(caddr z)` es el tercer elemento, `d`, y
+  `(cdddr z)`, lo que queda después de tres cdr: `()`.
 - **Hasta cuatro.** R5RS garantiza las abreviaturas con dos, tres y cuatro letras entre la `c` y la
   `r`: veintiocho en total, más `car` y `cdr`. `cadddr` es el cuarto elemento de una lista y
   `cddddr`, lo que queda después de quitar cuatro. No existe `caddddr`: para el quinto elemento se

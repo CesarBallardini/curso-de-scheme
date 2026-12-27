@@ -75,6 +75,9 @@
 (camino 'prolog 'noticias paginas)     ; ⇒ (prolog inicio noticias)
 (camino 'noticias 'inicio paginas)     ; ⇒ #f
 (camino 'c 'd red)                     ; ⇒ (c e a b d)
+; El primero en profundidad, de tres aristas; por d hay otro de dos,
+; (b d a).
+(camino 'b 'a red)                     ; ⇒ (b c e a)
 (camino 'a 'a red)                     ; ⇒ (a)
 
 ; La misma función con sus dos auxiliares adentro, como definiciones

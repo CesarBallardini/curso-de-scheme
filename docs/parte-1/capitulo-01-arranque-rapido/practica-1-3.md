@@ -191,7 +191,8 @@ CS3-sp97-mt1-P2a, CS3-sp97-mt1-P2b.</small>
 
 ::: predecir 1-3-14 De la expresión a lo que escribe el intérprete
 **(2)** Para cada una de ocho expresiones con pares y listas, predecir lo que escribe el intérprete
-(parte A) y decidir si el valor es una lista (parte B). Conviene dibujar primero el diagrama de cajas y punteros.
+(parte A) y decidir si el valor es una lista (parte B). Conviene dibujar primero el diagrama de
+cajas y punteros.
 
 <small>Fuentes: FT98-PS2-T1, FT98-Q1-1, TSPL-2.2.6, UA06-C4-E1/E2, 6090-Q1-1.</small>
 :::

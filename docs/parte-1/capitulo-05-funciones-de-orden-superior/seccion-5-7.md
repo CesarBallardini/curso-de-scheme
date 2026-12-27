@@ -19,7 +19,7 @@ dos valores.
 La segunda mitad da vuelta la idea. Si una función es un valor como cualquier otro, un dato también
 puede ser una función. Un conjunto puede ser su propia pregunta de pertenencia; una secuencia, un
 procedimiento que responde preguntas; el estado del juego de la sección 4.1, un procedimiento que
-dice cuántas fichas tiene cada montón. MacLennan sigue este camino en sus secciones 6.13, 6.14 y 7.2,
+dice cuántas fichas tiene cada montón. MacLennan sigue este camino en sus secciones 6.13, 6.14, 7.2 y 7.3,
 y *Concrete Abstractions*, en su capítulo 9.
 
 ::: actividad Antes de empezar
@@ -60,10 +60,10 @@ función.
   solución del ejercicio 5-4-06.
 - **Componer con una constante.** Si la constante va a la derecha, la otra función recibe siempre el
   mismo valor: `(componer sucesor (constante 3))` vale 4 en todas partes, es `(constante 4)`. Si va a
-  la izquierda, el resultado es siempre 3... siempre que la de la derecha no falle. El ejercicio
+  la izquierda, el resultado es 3 en todas partes, mientras la de la derecha no falle. El ejercicio
   5-7-13 estudia estas leyes.
 
-Para probar una variante: la lista de los cuadrados de `'(a b c)` hecha con `(constante 9)`; el largo
+Para probar una variante: cambiar cada elemento de `'(a b c)` por 9, con `map` y `(constante 9)`; el largo
 de una lista de listas contando solo las vacías (¿qué cambia en lugar de `(constante 1)`?); el valor
 de `((compuesta (list identidad identidad)) 'x)`.
 
@@ -139,7 +139,8 @@ Con las reglas `(list (cons negative? -) (cons even? (lambda (n) (quotient n 2))
 `(-3 8 5 -4 6)` da `(3 4 5 4 3)`: el −4 cumple las dos condiciones, y gana la primera. El bloque trae
 `constante`, `identidad`, `condicional` y `primero-que-cumple`, del ejercicio 5-4-09. Verificar
 aplica la función que devuelve `mapeo-condicional` con distintas reglas, en distinto orden, sin
-reglas, y guarda dos a la vez.
+reglas, y guarda dos de las funciones devueltas a la vez, para comprobar que cada una conserva sus
+datos.
 
 <small>Fuentes: FRSF-parcial-1C2024-map-condicional.</small>
 :::
@@ -197,8 +198,8 @@ candidatos, como hace el `map` del ejemplo. Saber si dos conjuntos son iguales e
 `vacio` y `(interseccion even? odd?)` son el mismo conjunto, pero son dos predicados escritos de
 maneras distintas. MacLennan distingue la **intensión** de una descripción (cómo está escrita, qué
 pregunta hace) de su **extensión** (qué elementos tiene). Comparar intensiones es fácil y no sirve;
-comparar extensiones sirve, y en general ningún programa puede hacerlo: es un teorema de la teoría
-de la computación, que MacLennan cita y que este curso no demuestra.
+comparar extensiones sirve, y en general ningún programa puede hacerlo: es el teorema de Rice, de la
+teoría de la computación, que MacLennan cita y que este curso no demuestra.
 
 ### Los conjuntos que no se contienen
 
@@ -227,8 +228,9 @@ conjunto y con su pareja, el de los conjuntos que sí se contienen.
 
 La sección 2.7 armó un par con procedimientos: `(par a b)` era un procedimiento que, preguntado con
 `#t`, daba `a`, y con `#f`, daba `b` (ejercicio 2-7-02). La misma idea alcanza para datos más grandes.
-*Concrete Abstractions* guarda una secuencia de enteros consecutivos, del 3 al 100, sin guardar los 98
-números: le alcanza con los dos extremos y un procedimiento que responde preguntas sobre ellos.
+*Concrete Abstractions* guarda una secuencia de enteros consecutivos sin guardar sus números: le
+alcanza con los dos extremos y un procedimiento que responde preguntas sobre ellos. La del ejemplo
+va del 7 al 250, y no guarda los 244.
 
 ::: ejemplo 5-7-secuencias-por-mensajes secuencias por mensajes y el estado del juego
 <small>Fuentes: CA-ej-secuencia-por-mensajes, CA-ej-lista-a-secuencia, CA-ej-nim-procedimental.</small>

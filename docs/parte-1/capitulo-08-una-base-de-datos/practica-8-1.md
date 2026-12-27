@@ -80,7 +80,7 @@ listas vacías.
 
 <small>Fuentes: MIC-ej-secuencias-de-registros, MIC-9.3.vi, FRSF-recup-2C2024-almacenes. Basado en
 los registros de existencias de Michaelson (*An Introduction to Functional Programming through
-Lambda Calculus*, cap. 9), sin efectos y con datos propios.</small>
+Lambda Calculus*, caps. 7 y 9), con datos propios.</small>
 :::
 
 [Solución del ejercicio 8-1-03](./soluciones-8-1.md#ejercicio-8-1-03)

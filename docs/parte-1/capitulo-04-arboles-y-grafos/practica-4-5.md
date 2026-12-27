@@ -249,7 +249,8 @@ expresión.
 `<br />` es lo mismo que `<br></br>`.
 
 Escrito como S-expresión, un elemento es una lista que empieza con su nombre, un símbolo. Si tiene
-atributos, los sigue una lista de atributos, cada uno la lista de su nombre y su valor, una cadena.
+atributos, después del nombre va la lista de atributos; cada atributo es la lista de su nombre, un
+símbolo, y su valor, una cadena.
 Después va el contenido, elemento por elemento, y el texto como cadenas:
 
 | XML | S-expresión |
@@ -360,7 +361,8 @@ aparece escrito, sin contar los paréntesis. Hace solo dos preguntas: si el prim
 :::
 
 ::: ejercicio 4-5-15 La primera hoja de cualquier S-expresión
-**C.** McCarthy escribió esta función para cualquier S-expresión, no solo para listas: la primera hoja
+**C.** John McCarthy, en el artículo de 1960 que presentó Lisp, escribió esta función, con el nombre
+`ff`, para cualquier S-expresión, no solo para listas: la primera hoja
 de un átomo es el átomo mismo, y la de un par es la primera hoja de su `car`. Escribir `primera-hoja`
 así, con dos preguntas sobre la S-expresión entera. Por ejemplo, `(primera-hoja '((mate) cocido))` es
 `mate`, `(primera-hoja 'sol)` es `sol`, y `(primera-hoja '())` es `()`.
@@ -451,7 +453,7 @@ capítulo 3, `apariciones` (3.4) y `pertenece?` (3.2).
 Las dos partes son listas de listas: una lista anidada con dos capas. El código da escritas
 `apariciones` y `pertenece?`, que sirven para una capa.
 
-- **A.** Un equipo es una lista de nombres, que son símbolos, y una lista de equipos es una lista de
+- **A.** Un equipo es una lista de nombres, que son símbolos; las funciones reciben una lista de
   equipos. Un nombre puede repetirse: dos personas pueden llamarse igual, en el mismo equipo o en
   otro. Escribir `apariciones-en-equipos`, cuántas veces aparece un nombre en todos los equipos;
   `equipos-con`, los equipos en los que está un nombre, en el mismo orden; y
@@ -472,7 +474,7 @@ Las dos partes son listas de listas: una lista anidada con dos capas. El código
 la matriz
 
 $$
-\begin{pmatrix} 1 & 2 & 3 \ 4 & 5 & 6 \end{pmatrix}
+\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}
 $$
 
 se escribe `((1 2 3) (4 5 6))`. Antes de escribir funciones, predecir lo que dan `car`, `cdr` y
@@ -680,7 +682,7 @@ Escrito como S-expresión, con la representación del ejercicio 4-5-11, es `sema
 
 - **A.** Predecir lo que devuelven los selectores del ejercicio 4-5-11 con `semaforo`, y escribir la
   configuración de la máquina **blanco y negro**, que empieza en blanco y cambia de color con cada
-  entrada. El ejercicio 4-5-34 hace andar las dos máquinas.
+  entrada. El ejercicio 4-5-34 pone en marcha las dos máquinas.
 
 <small>Fuentes: HtDP2e-ej-382.</small>
 :::
@@ -955,7 +957,7 @@ corrige cada error.
 ::: ejercicio 4-5-34 Una máquina de estados descrita en XML
 **(3)** El ejercicio 4-5-25 escribió como S-expresión la configuración de dos máquinas, el semáforo
 y la máquina blanco y negro, con un elemento `control` y una `regla` por estado. Aquí la máquina
-se hace andar. Una regla puede llevar además el atributo `entrada`: entonces vale solo para esa
+se pone en marcha. Una regla puede llevar además el atributo `entrada`: entonces vale solo para esa
 entrada; sin él, vale para cualquiera. Los estados y las entradas son cadenas. Esta puerta cambia
 de estado solo con ciertas entradas:
 

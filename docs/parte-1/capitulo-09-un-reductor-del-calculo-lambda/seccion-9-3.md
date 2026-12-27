@@ -15,12 +15,13 @@ la 6.5 las usó en cada paso de una reducción. Esta etapa escribe la sustituci�
 `sustituido`, que la etapa siguiente aplica a cada redex. Sin ella, el reductor no puede dar ningún
 paso.
 
-Copiar $N$ en lugar de cada $x$ parece fácil, y casi siempre lo es. La dificultad es la **captura**:
-una variable libre de $N$ que, al quedar adentro de una λ con su mismo nombre, pasa a estar ligada
-por ella. La sección empieza por la versión que cae en la trampa, con la prueba que la delata, y
-después la corrige como la corrige la cátedra: renombrando antes de entrar. Para renombrar hace
-falta inventar un nombre que no esté en uso, y la sección fija cómo se elige, para que el reductor
-dé las mismas respuestas que Verificar espera en las tablas de términos del capítulo 6.
+Copiar $N$ en lugar de cada $x$ parece directo, y en la mayoría de los casos lo es. La dificultad es
+la **captura**: una variable libre de $N$ que, al quedar adentro de una λ con su mismo nombre, pasa
+a estar ligada por ella. La sección empieza por la versión que cae en la trampa, con la prueba que
+la delata, y después la corrige como la corrige la cátedra: renombrando antes de entrar. Para
+renombrar hace falta inventar un nombre que no esté en uso, y la sección fija cómo se elige, para
+que el reductor dé las mismas respuestas que Verificar espera en las tablas de términos del capítulo
+6.
 
 ::: actividad Antes de empezar
 Con lápiz y papel:
@@ -50,7 +51,8 @@ $$
 \end{array}
 $$
 
-Cada regla mira la forma de $M$, el término donde se sustituye: las dos primeras, una variable; la
+Las reglas 5 y 6 valen cuando $y$ no es $x$; si lo es, vale la 4. Cada regla mira la forma de $M$,
+el término donde se sustituye: las dos primeras, una variable; la
 tercera, una aplicación; las otras tres, una abstracción. Ninguna mira la forma de $N$, el término
 que entra. $N$ viaja entero hasta las variables, y de él solo importa qué variables libres tiene,
 que es lo que preguntan las reglas 5 y 6. Por eso la función tiene la forma de las de la etapa 9.2:
@@ -73,9 +75,9 @@ La primera versión olvida la regla 6: entra en toda λ que no liga $x$, sin mir
   la regla 5: vuelve a armar la abstracción con el mismo parámetro y el cuerpo reemplazado. Las
   partes salen con los selectores, y el resultado se arma con `crea-abstraccion` y
   `crea-aplicacion`, los constructores del ejercicio 6-4-06.
-- **Mientras no hay choque, anda.** En una variable, en una aplicación y en $\lambda x.(x\,z)$ da lo
-  que dan las reglas. En $\lambda z.(x\,z)$ entra, y no pasa nada malo, porque $z$ no está libre en
-  $(f\,y)$.
+- **Mientras no hay choque, funciona.** En una variable, en una aplicación y en $\lambda x.(x\,z)$
+  da lo que dan las reglas. En $\lambda z.(x\,z)$ entra, y no pasa nada malo, porque $z$ no está
+  libre en $(f\,y)$.
 - **La captura.** En $\lambda y.(x\,y)$ entra igual, y da $\lambda y.((f\,y)\,y)$. La $y$ de
   $(f\,y)$ era una variable de afuera; ahora la liga la λ, y el término dejó de ser la función que
   aplica $x$ a su argumento para ser la que aplica $(f\,\text{argumento})$ al argumento. La
@@ -112,8 +114,8 @@ digraph {
 Hay una versión todavía más ciega, que tampoco para en $\lambda x$: reemplaza toda $x$ que encuentra,
 también las ligadas. Con ella, $[(f\,y)/x]\;\lambda x.(x\,z)$ daría $\lambda x.((f\,y)\,z)$, una
 función que no usa su argumento. *Types and Programming Languages*, de Benjamin Pierce, recorre los
-dos intentos en ese orden antes de llegar a la definición correcta. La regla 4 corrige el primero, y
-la 6, el segundo.
+dos intentos en el orden inverso al de esta sección, primero el más ciego y después el que captura,
+antes de llegar a la definición correcta. La regla 4 corrige el más ciego, y la 6, el que captura.
 
 ```scheme sin-ejecutar
 ; La versión más ciega: no mira ninguna λ.
@@ -143,12 +145,15 @@ en $[(f\,y)/x]\;\lambda x.(x\,z)$ aparecen $f$ y $y$, que no deberían estar.
 
 La regla 6 cambia el parámetro antes de entrar en el cuerpo: elige un nombre $z$ que no está libre
 ni en $N$ ni en el cuerpo, hace el renombre α $[z/y]M$, que no cambia el término (la sección 6.4), y
-recién entonces sustituye. Adentro de $\lambda z$ ya no hay ninguna λ con el nombre de una libre de
+solo entonces sustituye. Adentro de $\lambda z$ ya no hay ninguna λ con el nombre de una libre de
 $N$.
 
 La última parte del ejemplo lo hace a mano con $y_1$. `cuerpo-renombrado` es $[y_1/y](x\,y)$, que da
 $(x\,y_1)$, y la sustitución sobre ese cuerpo da $\lambda y_1.((f\,y)\,y_1)$, con las libres
-esperadas, $\{f, y\}$. El árbol muestra la $y$ que entró sin ninguna flecha, libre como estaba:
+esperadas, $\{f, y\}$. La última forma del ejemplo repite la captura con un parámetro que ya termina
+en cifra: $[(f\,y_1)/x]\;\lambda y_1.(x\,y_1)$ da con `reemplazado` $\lambda y_1.((f\,y_1)\,y_1)$, y
+el nombre que hace falta es $y_2$, como explica la sección «El nombre nuevo». El árbol muestra la
+$y$ que entró sin ninguna flecha, libre como estaba:
 
 ```dot
 digraph {

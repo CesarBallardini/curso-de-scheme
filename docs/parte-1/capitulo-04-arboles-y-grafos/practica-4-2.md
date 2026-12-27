@@ -450,8 +450,8 @@ sección, que ya están escritas:
   su altura, y se lo llama también lleno.
 - **C.** `balanceado?`: en cada nodo, las alturas de sus dos subárboles difieren a lo sumo en 1.
 
-El árbol vacío cumple los tres. Un nodo con un solo hijo cumple A si su única hoja está a la misma
-profundidad que las demás: el hijo que falta no es una hoja.
+El árbol vacío cumple los tres. Un árbol con nodos de un solo hijo puede cumplir A, si todas sus
+hojas están a la misma profundidad: el hijo que falta es un árbol vacío, no una hoja.
 
 <small>Fuentes: UA06-C6-E3, FRSF-guia2-ej10, FRSF-parcial-2C2024-balanceado.</small>
 :::
@@ -674,9 +674,9 @@ con la barrera, `cantidad-nodos` y `altura`.
   contada desde 1. Así, dos nodos nunca caen en la misma columna. En el árbol de la sección, el 7
   queda en `(1 . 3)`, el 2 en `(2 . 2)`, el 4 en `(3 . 3)`, el 6 en `(4 . 1)` y el 9 en `(5 . 2)`,
   como en el dibujo.
-- **B.** Escribir `disposicion-espaciada`: en cada nivel, dos nodos vecinos están siempre a la misma
-  distancia horizontal, que es 1 en el nivel más hondo y se duplica en cada nivel hacia arriba. Un
-  nodo queda a la misma distancia de sus dos hijos, y el nodo de más a la izquierda tiene $x = 1$.
+- **B.** Escribir `disposicion-espaciada`: cada nodo queda a la misma distancia horizontal de sus
+  dos hijos. Esa distancia es 1 cuando los hijos están en el nivel más hondo del árbol, y se
+  duplica en cada nivel hacia arriba. El nodo de más a la izquierda tiene $x = 1$.
   En el árbol de la sección, la raíz está a distancia 2 de sus hijos, y el 2, a distancia 1 de los
   suyos: el 9 pasa a `(6 . 2)`, y los demás quedan donde estaban.
 
@@ -708,10 +708,11 @@ Verificar repite algunas pruebas con `nil` como árbol vacío.
 ::: ejercicio 4-2-22 Disposición compacta
 **(3)** La disposición espaciada del ejercicio 4-2-21 deja mucho lugar vacío en un árbol con huecos.
 La **compacta** también pone cada nodo a la misma distancia de sus dos hijos, pero elige esa
-distancia en cada nodo: es la menor que deja, en cada nivel, al nodo de más a la derecha del subárbol
-izquierdo por lo menos 1 a la izquierda del nodo de más a la izquierda del subárbol derecho, y nunca
-es menor que 1. La raíz está en $y = 1$, el nodo de más a la izquierda en $x = 1$, y el resultado es
-un árbol de valores ubicados `(valor (x . y))`, como en 4-2-21. En el árbol de la sección, los dos
+distancia en cada nodo: es el menor entero, nunca menor que 1, que separa sus dos subárboles.
+Separarlos quiere decir que, en cada nivel que tienen los dos, el nodo de más a la derecha del
+subárbol izquierdo queda por lo menos 1 a la izquierda del nodo de más a la izquierda del subárbol
+derecho. La raíz está en $y = 1$, el nodo de más a la izquierda en $x = 1$, y el resultado es un
+árbol de valores ubicados `(valor (x . y))`, como en 4-2-21. En el árbol de la sección, los dos
 subárboles de la raíz quedan a distancia 1, y el 4 cae justo debajo del 6:
 
 ```dot
@@ -751,7 +752,7 @@ Verificar repite algunas pruebas con `nil` como árbol vacío.
 **(3)** Un conjunto es una lista sin repetidos, armada con `agregado` desde `conjunto-vacio`, como en
 la sección 3.8. Un árbol es el vacío o una lista de tres elementos cuyos dos últimos son árboles, como
 dice `arbol?`. Como los dos son listas, un mismo dato puede ser las dos cosas a la vez. Con las
-definiciones de arriba, predecir el valor de cada fila. Después, escribir con `agregado` un conjunto
+definiciones de abajo, predecir el valor de cada fila. Después, escribir con `agregado` un conjunto
 no vacío que también sea un árbol, con valores de nodo enteros positivos y la menor suma posible, y
 escribir el árbol que resulta.
 

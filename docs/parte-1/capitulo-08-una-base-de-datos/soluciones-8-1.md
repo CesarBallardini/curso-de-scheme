@@ -45,7 +45,7 @@ día 60 salió otra vez, al socio 2, y todavía no volvió. En la base escolar, 
 2. El primer préstamo es `(101 1 10 24)`, y el resto, los otros nueve.
 3. Se supone que la función ya da los abiertos del resto: los mismos tres, porque el primero está
    cerrado.
-4. Como el primero está cerrado, la respuesta es la del resto; si estuviera abierto, iría adelante
+4. Como el primero está cerrado, la respuesta es la del resto; si estuviera abierto, iría delante
    con `cons`.
 
 La pregunta «¿está abierto?» se escribe una vez, en una auxiliar, `prestamo-abierto?`, que usa el
@@ -95,9 +95,9 @@ isla» en lugar de «El reloj del abuelo». El enunciado fija el primero, y `<=`
 
 **Lo que Verificar no ve.** Las pruebas comparan valores: no ven si las consultas usan recursión o
 `filtrar`, ni si respetan la regla de oro. `(eq? (caddr (car libros)) autor)` pasa todas las
-pruebas, porque la representación no cambia; deja de andar el día que cambia. Tampoco ven si
-`prestado?` devuelve exactamente `#t`: una versión que devuelve el préstamo encontrado no pasa,
-porque las pruebas comparan con `#t`, pero el enunciado lo dice.
+pruebas, porque la representación no cambia; deja de funcionar el día en que cambia. Sí ven, en
+cambio, si `prestado?` devuelve exactamente `#t`: una versión que devuelve el préstamo encontrado no
+pasa, porque las pruebas comparan con `#t`, como pide el enunciado.
 
 **Otras soluciones.** El máximo con un acumulador, como la recursión de cola de la sección 3.7: el
 primer libro es el candidato, y cada libro del resto lo reemplaza solo si es **estrictamente** más
@@ -174,9 +174,9 @@ despensa, basta con pasarle la despensa que deja la primera entrada.
                 existencias))
 ```
 
-Con las entradas de la polenta y del aceite anda, pero la de la sal termina en `(+ #f 5)`: un error.
-El `let` nombra la cantidad encontrada para preguntar primero, como `nota-de-legajo` en la sección
-3.2.
+Con las entradas de la polenta y del aceite funciona, pero la de la sal termina en `(+ #f 5)`: un
+error. El `let` nombra la cantidad encontrada para preguntar primero, como `nota-de-legajo` en la
+sección 3.2.
 
 ::: solucion 8-1-03
 :::
@@ -199,8 +199,10 @@ Recorre todas las entradas una vez por artículo, pero no busca ni reemplaza nad
 ::: solucion 8-1-03 por-articulo
 :::
 
-**Referencias.** Michaelson actualiza las existencias con una lista de entradas en su capítulo 9, en
-ML. El recuperatorio de la cátedra de 2024 trabaja con almacenes en el mismo formato.
+**Referencias.** Michaelson presenta los registros de existencias en su capítulo 7 y pide
+actualizarlos con una lista de entradas en el ejercicio 9.3 (vi), en Standard ML; allí la lista de
+lo que hay que reponer tiene los registros enteros, y aquí, solo los artículos. El recuperatorio de
+la cátedra de 2024 trabaja con almacenes en el mismo formato.
 
 ## Ejercicio 8-1-04 — Prestar y devolver {#ejercicio-8-1-04}
 
@@ -240,7 +242,7 @@ se detiene en el reemplazo, como `con-cantidad` del ejercicio 8-1-03.
                     (prestamos-con-devolucion codigo dia (cdr prestamos))))))
 ```
 
-Con el 106 anda, porque tiene un solo préstamo. Con el 102 cambia el préstamo equivocado: el
+Con el 106 funciona, porque tiene un solo préstamo. Con el 102 cambia el préstamo equivocado: el
 primero del 102, que volvió el día 40, pasa a decir que volvió el día de hoy, y el abierto, el del
 día 60, sigue abierto. `(prestado? 102 …)` de la base nueva sigue dando `#t`. Es el mismo error de
 la versión que falla de `prestado?` en el ejercicio 8-1-01: lo que se busca es el préstamo

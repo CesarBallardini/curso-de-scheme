@@ -1,8 +1,8 @@
 ; fuentes: TLS-1.1-1.19
 ; En este ejercicio, un átomo es una S-expresión que no es un par: un
 ; número, un booleano, un carácter, una cadena, un símbolo o la lista
-; vacía. Es la definición del curso (el predicado atomo? de la sección
-; 1.6).
+; vacía. Es la definición del curso (el predicado atomo? del ejercicio
+; 1-6-14).
 ;;; clasificar
 ; Parte A. Cada texto se lee como lo leería el intérprete, sin evaluarlo.
 ; Todo átomo y toda lista son también S-expresiones; elegir a qué otra

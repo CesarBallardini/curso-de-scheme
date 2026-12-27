@@ -18,7 +18,7 @@ devuelve, en una frase), los **ejemplos** (unas llamadas con su valor) y, si hac
 
 El contrato se escribe **antes** que la definición. Así se usa en la receta de diseño de HtDP, que
 la sección presenta, y así sirve también para un tipo de datos entero: primero se dicen sus
-operaciones y las ecuaciones que cumplen, y recién después se elige cómo se guarda.
+operaciones y las ecuaciones que cumplen, y solo después se elige cómo se guarda.
 
 ::: actividad
 Una función `promedio` tiene la firma `(lista-de numero) -> numero`. ¿Qué devuelve
@@ -63,12 +63,12 @@ MIC-ej-tipos-y-programacion, MIC-ej-chequeo-repetido.</small>
 - **Para qué sirven los tipos.** `(siguiente 41)` vale 42, y `(siguiente "41")` es un error: `+`
   no suma cadenas. El intérprete del sitio dice
   `+: argumento de tipo incorrecto (se esperaba number): "41"`, y Racket,
-  `+: contract violation, expected: number?, given: "41"`. Un lenguaje que no controla los tipos,
-  como C, haría la suma igual, con lo que la cadena tiene guardado en la memoria, y el número sin
-  sentido que resulta seguiría viaje por el programa. El error detiene la ejecución, y por eso es
-  la última forma del ejemplo.
+  `+: contract violation, expected: number?, given: "41"`. Un lenguaje que controla los tipos
+  con menos rigor, como C, acepta la suma: le suma 1 a la dirección de memoria donde está guardada
+  la cadena, y el resultado sin sentido sigue viaje por el programa. El error detiene la ejecución,
+  y por eso es la última forma del ejemplo.
 
-Scheme controla los tipos **al ejecutar**, operación por operación: el error aparece recién cuando
+Scheme controla los tipos **al ejecutar**, operación por operación: el error no aparece hasta que
 se llega a la línea que lo tiene. Los lenguajes de la familia de ML lo controlan **antes**, cuando
 leen el programa.
 
@@ -105,7 +105,7 @@ max :: Ord a => a -> a -> a   -- cualquier tipo que se pueda ordenar
 
 `Num a =>` se lee «para todo tipo `a` que sea numérico». `siguiente 'z'` no compila: el
 compilador rechaza el programa antes de ejecutarlo, porque `Char` no es numérico. En Scheme,
-`(siguiente #\z)` es un error recién al ejecutarlo.
+`(siguiente #\z)` es un error que aparece solo al ejecutarlo.
 :::
 
 Una firma también se puede escribir para un procedimiento que no tiene nombre, una `lambda`, y
@@ -113,8 +113,8 @@ para una primitiva: el nombre `char<?` vale un procedimiento, como el de cualqui
 definida.
 
 ::: predecir 2-8-02 Dominio y recorrido
-★ **(1)** El **dominio** de un procedimiento es el tipo de lo que recibe, y su **recorrido**, el
-tipo de lo que devuelve: la firma los dice a los dos. Predecir el valor de unas llamadas a tres
+★ **(1)** El **dominio** de un procedimiento es el tipo de lo que recibe, y su **recorrido** (el
+codominio de la sección 2.5), el tipo de lo que devuelve: la firma los dice a los dos. Predecir el valor de unas llamadas a tres
 procedimientos sobre productos, tres `lambda` y una primitiva, y escribir después la firma de cada
 uno, como dato.
 
@@ -132,7 +132,7 @@ de diseño**. En el curso tiene cuatro pasos:
 2. **El propósito**, una frase que dice **qué** devuelve, no cómo lo calcula.
 3. **Los ejemplos**: llamadas con el valor que tienen que dar, calculado a mano. Se escriben con
    `probar` (sección 1.9), así que son también las pruebas, como las de Verificar.
-4. **La definición**, que recién ahora se escribe, mirando los ejemplos.
+4. **La definición**, que solo ahora se escribe, mirando los ejemplos.
 
 ::: ejemplo 2-8-receta la receta, paso a paso
 <small>Fuentes: C211-24-Lec4, C211-24-lab2, C211-24-Lec5, COMP210-S03-Lab01, PRE-4.1, L7-ej2,
@@ -244,12 +244,12 @@ palabras:
 - **El ámbito.** `lado` es el parámetro de `perimetro`: existe solo mientras se evalúa el cuerpo de
   `perimetro`. Afuera, es un nombre sin ligar.
 - **El caso base.** `(suma '())` no da error, y vale `()`, una lista: el caso base devuelve `'()`
-  donde debería devolver 0. El error aparece recién en `(suma '(1 2 3))`, cuando la última llamada
+  donde debería devolver 0. El error no aparece hasta `(suma '(1 2 3))`, cuando la última llamada
   recursiva vuelve y `+` recibe ese `'()`. La firma de `suma` promete un número, y el ejemplo de la
   lista vacía, `(probar "vacía" (suma '()) 0)`, lo habría detectado enseguida.
 
-Un error de tipeo en un nombre, como escribir `cuvo` por `cubo`, da `variable no definida: cuvo`. Y
-si el error de tipeo está en el caso base, aparece recién cuando una llamada llega a él:
+Un error al escribir un nombre, como `cuvo` por `cubo`, da `variable no definida: cuvo`. Y si el
+error de escritura está en el caso base, no aparece hasta que una llamada llega a él:
 
 ```scheme sin-ejecutar
 (define (suma lista)
@@ -283,7 +283,7 @@ esas operaciones. El ejemplo lo hace con una hora del día.
   `cdr` con otros nombres.
 - **Los clientes, antes que la representación.** `en-minutos` y `antes?` se escriben solo con
   `horas` y `minutos`, sin saber qué es una hora por dentro. Se pueden definir antes que
-  `horas` y `minutos`, porque un nombre se busca recién cuando se aplica la función.
+  `horas` y `minutos`, porque un nombre no se busca hasta que se aplica la función.
 - **Una representación.** Esta guarda la hora en un par: `(hora 9 30)` vale `(9 . 30)`. Las dos
   ecuaciones se comprueban con `probar`: **las ecuaciones son las pruebas** de la representación.
 - **Lo que depende de la representación.** `(car (hora 9 30))` vale 9, y `(+ (hora 9 30) 15)` es un

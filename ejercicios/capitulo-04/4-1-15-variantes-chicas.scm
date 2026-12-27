@@ -2,17 +2,17 @@
 ;;; propuesto
 ; Cinco tipos con variantes. Todos los registros ya están escritos, y
 ; etiqueta da la etiqueta de cualquiera de ellos.
-; A. Un animal del zoológico es un elefante, una boa o una tortuga. El
-;    elefante necesita su volumen; la boa, largo por grosor por grosor; la
-;    tortuga, el cubo de su caparazón. cabe?: si el animal cabe en una
-;    jaula del volumen dado.
+; A. Un animal del zoológico es un elefante, una boa o una tortuga. Cada
+;    uno necesita un lugar: el elefante, su volumen; la boa, su largo por
+;    su grosor por su grosor; la tortuga, el cubo del largo de su
+;    caparazón. cabe?: si el animal cabe en una jaula del volumen dado.
 ; B. animal?, vehiculo? y programa?: si un valor cualquiera es un animal,
 ;    un vehículo de la flota (auto, camioneta o colectivo) o un programa
 ;    de televisión (película o serie).
 ; C. Una película del videoclub es común o clásica. La común pierde
 ;    rebaja-anual pesos de su precio base por cada año desde el estreno,
 ;    pero nunca baja del piso; la clásica tiene un precio fijo.
-;    precio-de-pelicula: su precio en el año actual.
+;    precio-de-pelicula: su precio en el año dado.
 ; D. texto-de-mensaje ya está escrita. Escribir casos-de-texto-de-mensaje,
 ;    una lista de casos (mensaje resultado), con uno al menos por variante.
 ; E. minutos-de-programa: cuánto dura un programa (una serie, todos sus

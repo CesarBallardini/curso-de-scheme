@@ -49,7 +49,7 @@
         (error "posición negativa" i)
         (s i))))
 
-; El resto del ejemplo, protegido: la composición de dos arreglos.
+; El resto del ejemplo, protegido: la composición de dos pasos.
 (define (resto-protegido s)
   (protegida (resto-de-secuencia s)))
 ;;; pruebas

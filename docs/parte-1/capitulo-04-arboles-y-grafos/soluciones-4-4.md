@@ -119,7 +119,7 @@ pregunta ya falla: `(a)` es un par, no un valor simple.
            (bosque? (cdr x)))))
 ```
 
-anda con todas las listas, pero `(arbol-nario? '(a (b) . c))` termina pidiendo `(car 'c)`, que es un
+funciona con todas las listas, pero `(arbol-nario? '(a (b) . c))` termina pidiendo `(car 'c)`, que es un
 error, en lugar de responder `#f`. Un predicado sobre datos cualesquiera no puede suponer nada de su
 argumento.
 
@@ -183,14 +183,15 @@ sin envolverlo:
 ```
 
 `append` junta listas, y `(nodo-valor a)` no es una lista: la hoja `(c)` da `(append '() 'c)`, que es
-`c`, un símbolo y no una lista, y la `b` llega a `(append 'd 'e)`, que es un error. El valor va
-envuelto en una lista, `(list (nodo-valor a))`.
+`c`, un símbolo y no una lista, y la `b` llega a `(append 'e '())`, que es un error: el primer
+argumento de `append` tiene que ser una lista. El valor va envuelto en una lista,
+`(list (nodo-valor a))`.
 
 ::: solucion 4-4-03
 :::
 
 **La barrera.** Los hijos salen de `nodo-hijos` y el valor, de `nodo-valor`. Una versión que tome
-`(cdr a)` anda con la representación de la sección, pero falla con la que Verificar usa al final, en la
+`(cdr a)` funciona con la representación de la sección, pero falla con la que Verificar usa al final, en la
 que el nodo es `(valor (hijo …))`: allí `(cdr a)` es una lista de un solo elemento, el bosque entero, y
 la función lo trata como si fuera un árbol.
 
@@ -578,7 +579,7 @@ función del bosque.
 :::
 
 **La barrera.** Las tres últimas pruebas cambian la representación del nodo. `nodo-hoja?` pregunta con
-`nodo-hijos`, y sigue andando.
+`nodo-hijos`, y sigue funcionando.
 
 **Otras soluciones.** Con `caminos` del ejemplo 4-4-caminos, A se responde buscando la lista entre todos
 los caminos, con `pertenece?` de la sección 3.2, que compara con `equal?`. Es corto, pero arma todos los
@@ -724,7 +725,7 @@ descubre. La versión opuesta, que refleja cada árbol pero no invierte, devuelv
 :::
 
 **La barrera.** El resultado es un árbol, y se arma con `crea-nodo`. Una versión que lo arme con `cons`
-anda con la representación de la sección, pero no con la que Verificar usa al final: allí el resultado
+funciona con la representación de la sección, pero no con la que Verificar usa al final: allí el resultado
 esperado es `(b ((e ()) (d ())))`, y `cons` daría otra cosa.
 
 **Otras soluciones.** Cada `append` del bosque copia lo ya reflejado, y un nodo con $k$ hijos hace del
@@ -1484,8 +1485,9 @@ palabras. Las pruebas «101 llega a un nodo que no es hoja» y «la raíz sola n
 en cualquier nodo. «Cada palabra está representada por una rama» se lee aquí como un camino completo,
 de la raíz a una hoja: así, sus dos ejemplos son ramas, y un prefijo no es una palabra. Si se aceptara
 terminar en un nodo interno, el lenguaje tendría todos los prefijos de sus palabras, y el árbol no
-podría representar un lenguaje con 1011 y sin 101. La guía tampoco dice que la palabra vacía quede
-afuera, pero sí que la palabra es una lista no vacía; con la vacía, `(car p)` daría un error.
+podría representar un lenguaje con 1011 y sin 101. La guía tampoco dice si la palabra vacía pertenece
+al lenguaje; este enunciado la deja afuera al pedir una lista no vacía de bits: con la vacía,
+`(car p)` daría un error.
 
 **B: árbol de bits.** Un nodo cumple si su valor es un bit y su bosque cumple. Un bosque cumple si
 está vacío, o si su primer árbol cumple, su raíz no se repite en el resto y el resto cumple. Para «no
@@ -1575,7 +1577,7 @@ Aquí el paso y el recorrido van en una sola función, porque el paso necesita s
 tortuga y el resto del recorrido necesita el estado nuevo. La recursión sigue siendo la de un árbol:
 la bifurcación llama a la misma función con el recorrido de la hija.
 
-**Una ambigüedad.** El rumbo puede salir de 0 a 360 al sumar giros: −90 o 450. `punto-avanzado`
+**Una ambigüedad.** Al sumar giros, el rumbo puede quedar fuera del rango de 0 a 360: −90 o 450. `punto-avanzado`
 lo lleva a ese rango con `modulo`, que en Scheme da un resultado con el signo del divisor: `(modulo
 -90 360)` es 270, hacia abajo. Con ángulos que no son múltiplos de 90, el punto avanzado necesita
 `sin` y `cos`, que dan números inexactos; por eso el ejercicio los deja afuera.
@@ -2166,7 +2168,7 @@ es lo mismo.
 ::: solucion 4-4-28 con-orden
 :::
 
-**Referencias.** La guía telefónica de los ejercicios 4-4-18 a 4-4-27 es otro árbol de prefijos, con
+**Referencias.** La guía telefónica de los ejercicios 4-4-18, 4-4-19 y 4-4-27 es otro árbol de prefijos, con
 un hijo por tecla en lugar de uno por letra, y con todos sus hijos presentes aunque estén vacíos. Las
 palabras binarias del ejercicio 4-4-20 son un árbol de prefijos de dos letras. `con-raiz-adelante`
 está en el ejemplo 4-4-caminos, y el ordenamiento con un árbol de búsqueda, en la sección 4.3.
@@ -2215,7 +2217,8 @@ fuera una punta:
 ```
 
 en cada nivel el tronco echa otra vez los mismos dos brotes, encima de los que ya tenía: la planta de
-dos niveles tiene 9 segmentos en lugar de 7, y la prueba «crecer el de un nivel da el de dos» falla.
+dos niveles tiene 9 segmentos en lugar de 7, y las pruebas «crecido: una rama crece en las puntas» y
+«segmentos: dos niveles, cada uno antes que sus brotes» fallan.
 
 **C: una recursión sobre n.** La planta de `n` niveles es la de `n − 1` niveles, crecida una vez.
 `fractal` no recorre ningún árbol por su cuenta: es una recursión sobre un natural, del capítulo 3,

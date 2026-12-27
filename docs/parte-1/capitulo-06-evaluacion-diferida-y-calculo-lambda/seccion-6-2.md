@@ -118,7 +118,7 @@ $$
 $$
 
 donde $a : s$ es la lista que empieza con $a$ y sigue con $s$. Es una definición **recursiva de un
-dato**, no de una función: el lado derecho usa lo que se está definiendo. ¿Tiene sentido? MacLennan
+dato**, no de una función: el lado derecho usa lo que se está definiendo. Falta saber si tiene sentido. MacLennan
 lo decide calculando el segundo natural de dos maneras. Con evaluación **perezosa**, que reemplaza
 `naturales` por su definición solo cuando no hay otro modo de avanzar:
 
@@ -152,8 +152,9 @@ cada cola.
   `(force (cdr s))`. Darle un nombre ahorra escribirlo cada vez; la sección 6.3 lo usa con todos
   los flujos.
 - **`mapa-flujo`.** Hace lo que `map`, pero solo con el primer elemento: el resto queda prometido,
-  `(delay (mapa-flujo f (cola s)))`. No tiene caso base, porque la lista no tiene fin, y por eso
-  `mapa-flujo` termina siempre: cada llamada hace una sola aplicación de `f`.
+  `(delay (mapa-flujo f (cola s)))`. No tiene caso base, porque la lista no tiene fin, y aun así
+  `mapa-flujo` termina siempre: la llamada recursiva queda dentro del `delay`, y cada llamada hace
+  una sola aplicación de `f`.
 - **La definición.** `naturales` es la ecuación de arriba, con `cons` en lugar de $:$ y una promesa
   en la cola. Pedir el segundo elemento fuerza la cola, que calcula `(mapa-flujo sucesor naturales)`:
   un par cuyo `car` es `(sucesor 0)`, 1, y cuya cola es otra promesa. Pedir el tercero fuerza esa
@@ -294,7 +295,7 @@ lo mismo en el mismo entorno, así que calcularla otra vez no puede dar otra cos
 se vuelve grafo de esa sección: las copias de una expresión pasan a ser un solo nodo, y el primero
 que pide el valor lo calcula para todos. Con efectos no sería así. Si la expresión imprimiera algo
 o cambiara una variable, guardar su valor cambiaría lo que hace el programa: es una de las razones
-por las que los lenguajes perezosos, como Haskell, no tienen efectos sueltos.
+por las que los lenguajes perezosos, como Haskell, no admiten efectos en cualquier lugar del programa.
 
 **Las tres maneras de la sección 6.1.** `cuadrado-por-nombre` recibe su argumento como un
 procedimiento sin argumentos y lo llama dos veces: la suma se hace dos veces, como en orden
@@ -312,7 +313,7 @@ comparar su tiempo con el del 30.
 **La ecuación de `mapeo`, tal como se escribe.** La sección 5.8 escribió `mapeo` como una ecuación
 entre funciones, y tuvo que envolver `(mapeo f)` en una `lambda`, porque el orden aplicativo lo
 calculaba antes de tiempo. Con una promesa, la ecuación se escribe tal cual, y el producto directo
-fuerza la función del resto recién cuando hay un resto que transformar:
+fuerza la función del resto solo cuando hay un resto que transformar:
 
 ```scheme
 (define (condicional p f g)

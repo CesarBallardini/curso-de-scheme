@@ -12,9 +12,9 @@
 ; - racionales-iguales?: si dos racionales valen lo mismo.
 ; Fuera de crea-racional, numerador y denominador, nada de car ni cdr
 ; sobre un racional.
-; B. producto-de-todos, el producto de una lista de racionales, ya anda,
-;    pero mira adentro de cada racional con cadar y caddar. Escribirla de
-;    nuevo, solo con la interfaz.
+; B. producto-de-todos, el producto de una lista de racionales, ya
+;    funciona, pero mira adentro de cada racional con cadar y caddar.
+;    Escribirla de nuevo, solo con la interfaz.
 ; Verificar prueba A y B con esta representación y con otra.
 ; (crea-racional 3 -6) ; ⇒ (racional -1 2)
 ; (suma-racional (crea-racional 1 2) (crea-racional 1 3)) ; ⇒ (racional 5 6)

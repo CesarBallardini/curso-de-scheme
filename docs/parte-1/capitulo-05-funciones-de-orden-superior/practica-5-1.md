@@ -42,10 +42,10 @@ relación `r` y un tope `t` y deja los elementos `x` de la lista para los que `(
 
 Reducir por sustitución cada expresión de partida, de izquierda a derecha, como en la sección 2.2.
 Un paso reemplaza una llamada a una función del bloque por la rama de su cuerpo que corresponde, con
-los argumentos en lugar de los parámetros (las preguntas del `cond` o del `if` se responden de
-cabeza), o una primitiva aplicada a valores por su resultado. Una función que llega como argumento,
-con nombre o `lambda`, se copia en el cuerpo como cualquier otro valor. Cada fila pide un paso,
-escrito como una expresión entera.
+los argumentos en lugar de los parámetros (las preguntas del `cond` o del `if` se responden
+mentalmente, sin escribirlas), o una primitiva aplicada a valores por su resultado. Una función que
+llega como argumento, con nombre o `lambda`, se copia en el cuerpo como cualquier otro valor. Cada
+fila pide un paso, escrito como una expresión entera.
 
 **Comprobar** evalúa la expresión escrita y la compara con el valor de la de partida: comprueba que
 el paso no cambió el valor, pero no que sea el paso que corresponde.
@@ -80,7 +80,7 @@ pruebas que pasan las definiciones cortas.
 **(1)** Escribir cada pedido como una sola expresión con `map`. Una matriz es una lista de filas, y
 un arreglo de tres dimensiones, una lista de matrices: hace falta un `map` por cada nivel que se
 recorre, y una `lambda` donde la función que se aplica a cada elemento no tiene nombre. El bloque da
-escritas las funciones de capítulos anteriores que se usan (`sin-repetidos` de 3.8, `cardinal`,
+escritas las funciones de capítulos anteriores que se usan (`sin-repetidos` y `cardinal` de 3.8,
 `constante?` y `valor` de 4.6, los selectores del empleado de 4.1 y `sueldo`) y los datos.
 
 <small>Fuentes: ML-6.1, ML-6.2, ML-6.3, ML-6.4, ML-6.5, ML-6.6, ML-6.7, ML-6.8, ML-6.9, ML-6.10,
@@ -90,9 +90,9 @@ ML-6.11, ML-6.18.</small>
 [Solución del ejercicio 5-1-06](./soluciones-5-1.md#ejercicio-5-1-06)
 
 ::: predecir 5-1-07 Conversiones con map
-**(1)** Antes de las conversiones, cuatro `lambda` chicas. Escribir cada expresión pedida: las tres
-primeras aplican la `lambda` con `map`, y la última la aplica a dos artículos de la lista
-`articulos`, cuyos elementos son pares `(nombre . precio)`.
+**(1)** Antes de las conversiones, la tabla pide cuatro `lambda` chicas. Escribir cada expresión
+pedida: las tres primeras aplican la `lambda` con `map`, y la última la aplica a dos artículos de la
+lista `articulos`, cuyos elementos son pares `(nombre . precio)`.
 :::
 
 ::: ejercicio 5-1-07 Conversiones con map
@@ -623,9 +623,12 @@ los de B y C, con rangos.
 **(2)** La inserción de la sección 4.3 compara números con `<`. Para guardar registros, se le pasan
 dos funciones: `clave`, que saca la clave de un registro (`libro-anio`, `libro-titulo`, `cdr`…), y
 `menor?`, un menor estricto entre claves (`<`, `string<?`, `>`…). Dos registros distintos pueden
-tener la misma clave, y los dos se guardan: en cada nodo, las claves del subárbol izquierdo son
-menores que la de la raíz, y las del derecho, mayores o iguales. El bloque trae la barrera del árbol
-binario, `inorden`, los libros `(libro titulo anio)` y `comparacion-de-anios` del ejercicio 4-3-06.
+tener la misma clave, y los dos se guardan: el inorden del árbol da las claves de menor a mayor, y
+los registros de una misma clave, en el orden en que se insertaron. En los árboles de A, además, las
+claves del subárbol izquierdo de cada nodo son menores que la de la raíz, y las del derecho, mayores
+o iguales; en los rojinegros de C, una rotación puede dejar una clave igual a la de la raíz también
+a la izquierda. El bloque trae la barrera del árbol binario, `inorden`, los libros
+`(libro titulo anio)` y `comparacion-de-anios` del ejercicio 4-3-06.
 
 - **A.** Escribir `insertado-por-clave`, el árbol con un registro agregado (una clave igual a la de
   la raíz va a la derecha); `insertados-por-clave`, el árbol con los registros de una lista

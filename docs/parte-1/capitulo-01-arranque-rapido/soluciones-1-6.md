@@ -38,7 +38,7 @@ Funciona, pero el `if` sobra: si la condición vale `#t`, el `if` vale `#t`, y s
 
 **Dos argumentos, y su orden.** `multiplo?` generaliza el 3 a un parámetro `b`. La pregunta
 «¿`a` es múltiplo de `b`?» es «¿`b` divide a `a`?», y el resto que importa es el de `a` dividido
-por `b`. Un primer intento los da vuelta:
+por `b`. Un primer intento los intercambia:
 
 ```scheme
 (define (multiplo? a b)
@@ -303,10 +303,10 @@ La traza de la segunda llamada muestra el paso en que el `if` se reemplaza por u
 
 ```text
 (a-mas-abs-b 3 -4)
-⇒ ((if (> -4 0) + -) 3 -4)
-⇒ ((if #f + -) 3 -4)
-⇒ (- 3 -4)
-⇒ 7
+= ((if (> -4 0) + -) 3 -4)
+= ((if #f + -) 3 -4)
+= (- 3 -4)
+= 7
 ```
 
 Es el ejercicio 1.4 de *Structure and Interpretation of Computer Programs*: el operador de una
@@ -315,7 +315,7 @@ combinación es una expresión como cualquier otra, y se evalúa antes de aplica
 ### Parte B
 
 a − |b| es la operación contraria: si `b` es positivo, se resta; si no, se suma, porque restar
-|−4| es sumar −4. Basta con dar vuelta los dos operadores del `if`: `(if (> b 0) - +)`.
+|−4| es sumar −4. Basta con intercambiar los dos operadores del `if`: `(if (> b 0) - +)`.
 
 ### Parte C
 
@@ -359,9 +359,9 @@ verdadero, `manzana`. El cuerpo es entonces `(eq? x 'manzana)`, y solo reconoce 
 
 ```text
 (es-fruta? 'pera)
-⇒ (eq? 'pera (or 'manzana 'pera 'banana))
-⇒ (eq? 'pera 'manzana)
-⇒ #f
+= (eq? 'pera (or 'manzana 'pera 'banana))
+= (eq? 'pera 'manzana)
+= #f
 ```
 
 En castellano, «es manzana o pera» reparte el «es» entre las dos palabras. En Scheme, `or` combina
@@ -1161,7 +1161,7 @@ escribe en el orden del enunciado:
 (pim-pam 15)
 ```
 
-15 es múltiplo de 3, y la primera cláusula lo atrapa: `pim`. La cláusula de los dos no se elige
+15 es múltiplo de 3, y la primera cláusula lo elige: `pim`. La cláusula de los dos no se elige
 nunca, porque todo múltiplo de los dos lo es de 3. El caso más particular tiene que ir primero.
 
 **Ambigüedad.** El enunciado pide un entero positivo. El 0 es múltiplo de 3 y de 5, y daría
@@ -1205,7 +1205,7 @@ también las pasa. Que se escriba con `cond` lo controla quien resuelve.
 ::: solucion 1-6-37
 :::
 
-## Ejercicio 1-6-38 — Primeras funciones de FRC {#ejercicio-1-6-38}
+## Ejercicio 1-6-38 — Seis funciones cortas {#ejercicio-1-6-38}
 
 - **`menor-del-par`.** Un `if` que compara las dos componentes. Con iguales, devuelve el `cdr`, que
   vale lo mismo.
@@ -1215,9 +1215,9 @@ también las pasa. Que se escriba con `cond` lo controla quien resuelve.
 
   ```text
   (maximo-de-tres 2 7 5)
-  ⇒ (maximo-de-dos 2 (maximo-de-dos 7 5))
-  ⇒ (maximo-de-dos 2 7)
-  ⇒ 7
+  = (maximo-de-dos 2 (maximo-de-dos 7 5))
+  = (maximo-de-dos 2 7)
+  = 7
   ```
 
   Escribirlo con casos propios lleva seis comparaciones, o un `cond` de tres cláusulas con `and`; la

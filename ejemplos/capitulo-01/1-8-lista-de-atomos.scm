@@ -1,5 +1,5 @@
 ; fuentes: TLS-lat?, TLS-mandamiento-1a, TLS-mandamiento-4a
-; atomo? es el predicado de la sección 1.6: todo lo que no es un par, '() incluida.
+; atomo? es el predicado del ejercicio 1-6-14: todo lo que no es un par, '() incluida.
 (define (atomo? x)
   (not (pair? x)))
 

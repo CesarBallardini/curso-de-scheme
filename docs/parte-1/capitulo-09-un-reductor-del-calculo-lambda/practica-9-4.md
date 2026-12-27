@@ -29,8 +29,8 @@ Si un paso tiene que renombrar, cualquier nombre nuevo sirve: las respuestas se 
 nombre de las variables ligadas. Después, comprobar cada respuesta con `paso-normal` y
 `paso-aplicativo` del ejercicio 9-4-02.
 
-<small>Ejercicio propio del curso: el Ej. 2c de los parciales de la cátedra, de a un
-paso.</small>
+<small>Ejercicio propio del curso: el inciso c del ejercicio 2 de los parciales de la cátedra, de a
+un paso.</small>
 :::
 
 [Solución del ejercicio 9-4-05](./soluciones-9-4.md#ejercicio-9-4-05)
@@ -63,7 +63,9 @@ la etapa son dos estrategias:
 ```
 
 **B.** Escribir `valor?`, que dice si un término es un **valor**: una abstracción o una variable.
-Definir, con `paso-segun`:
+Pierce, que trabaja con términos cerrados, solo cuenta las abstracciones; aquí los términos pueden
+tener variables libres, y una variable cuenta como valor, como en Felleisen y Flatt. Definir, con
+`paso-segun`:
 
 - `paso-por-nombre`: no entra en las λ ni en el operando, y reduce el redex de afuera sin mirar su
   argumento;

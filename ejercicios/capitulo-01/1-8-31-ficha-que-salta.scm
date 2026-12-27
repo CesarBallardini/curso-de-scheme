@@ -1,7 +1,8 @@
 ; fuentes: FRBA08-G3-1.23
 ;;; propuesto
-; Una ficha parte de la casilla i y salta de a s casillas. Se detiene en la
-; primera casilla que es múltiplo de m, contando la casilla de partida.
+; Una ficha parte de la casilla i y avanza s casillas en cada salto. Se
+; detiene en la primera casilla que es múltiplo de m, contando la casilla
+; de partida.
 ; ficha-que-salta devuelve esa casilla, o #f si no la alcanza en tope
 ; saltos. Usar un let con nombre.
 ; (ficha-que-salta 2 3 7 10) ; ⇒ 14, que es 2, 5, 8, 11, 14

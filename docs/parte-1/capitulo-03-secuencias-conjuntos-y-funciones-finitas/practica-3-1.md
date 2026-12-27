@@ -12,8 +12,8 @@ Cómo se resuelve un ejercicio se explica en la
 
 Varios ejercicios piden escribir una expresión «solo con `car` y `cdr`» o «solo con `cons`».
 Verificar compara el **valor** de la expresión escrita con el de la respuesta: no puede saber con
-qué se escribió, y la solución lo dice en «Lo que Verificar no ve». La restricción es parte del
-ejercicio igual.
+qué se escribió, y la solución lo dice en «Lo que Verificar no ve». De todos modos, la restricción es
+parte del ejercicio.
 
 ## Dificultad (1)
 

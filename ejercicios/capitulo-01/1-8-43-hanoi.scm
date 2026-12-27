@@ -1,7 +1,7 @@
 ; fuentes: UCO-T4-EJ1
 ;;; propuesto
 ; Torres de Hanoi: mover n discos de una varilla de origen a una de destino,
-; usando una auxiliar, de a un disco por vez y sin poner uno grande sobre
+; usando una auxiliar, un disco por vez y sin poner uno grande sobre
 ; uno chico. hanoi devuelve la lista de los movimientos, cada uno como un
 ; par (de . a).
 ; (hanoi 2 'a 'c 'b) ; ⇒ ((a . b) (a . c) (b . c))

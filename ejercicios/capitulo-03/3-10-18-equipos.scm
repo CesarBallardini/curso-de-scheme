@@ -69,7 +69,7 @@
                  (* k (intento (- n 1) k))))))
 ;;; predecir
 (intento 4 2)                                  ; ⇒ 7
-; Con k ≤ n anda: nunca llega a un par con más equipos que estudiantes, porque el par (k, k) es un caso base antes.
+; Con k ≤ n funciona: nunca llega a un par con más equipos que estudiantes, porque el par (k, k) es un caso base antes.
 (intento 3 3)                                  ; ⇒ 1
 ; Tantos equipos como estudiantes: el primer caso.
 (intento 4 0)                                  ; ⇒ 0

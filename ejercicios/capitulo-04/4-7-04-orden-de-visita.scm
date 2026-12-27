@@ -57,7 +57,7 @@
 ; distancia, en el orden en que entraron a la cola.
 (recorrido-en-profundidad 'u dibujado) ; ⇒ (u v x s t w)
 ; De u a v y a x; de x se vuelve a s, que todavía no está, y de s a t
-; (su vecino u ya está). Recién al final, de vuelta en u, se visita w.
+; (su vecino u ya está). Solo al final, de vuelta en u, se visita w.
 ; Un grafo con ciclos se recorre entero desde nodos distintos, en
 ; órdenes distintos.
 (recorrido-en-anchura 'u dibujado) ; ⇒ (u v w x s t)

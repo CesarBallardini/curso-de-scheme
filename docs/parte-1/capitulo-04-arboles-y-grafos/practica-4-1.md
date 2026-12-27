@@ -41,7 +41,7 @@ valor de cada fila.
 [Solución del ejercicio 4-1-03](./soluciones-4-1.md#ejercicio-4-1-03)
 
 ::: predecir 4-1-04 Qué genera cada definición
-**(1)** Las definiciones de arriba escriben cuatro clases de registros con las convenciones de la
+**(1)** Las definiciones de abajo escriben cuatro clases de registros con las convenciones de la
 sección. Clasificar cada nombre: ¿es un constructor, un selector, el predicado del tipo u otra
 función? Después, nombrar la idea que deja usar un dato sin saber cómo se guarda.
 
@@ -81,7 +81,7 @@ Con la definición de coordenada del ejercicio, decidir si cada dato es una coor
 [Solución del ejercicio 4-1-05](./soluciones-4-1.md#ejercicio-4-1-05)
 
 ::: predecir 4-1-06 Valores, selectores y errores
-**(1)** Con las definiciones de arriba, predecir el valor de cada fila: primero, selectores sobre
+**(1)** Con las definiciones de abajo, predecir el valor de cada fila: primero, selectores sobre
 registros simples y anidados, algunos aplicados al registro equivocado; después, los pasos de la
 traza de `(distancia-al-origen (crea-punto 1 2))`. Al final, decidir si cada expresión ya es un
 valor, se evalúa a un valor o da un error.
@@ -93,7 +93,7 @@ valor, se evalúa a un valor o da un error.
 
 ::: predecir 4-1-07 Una entrada de personal
 **(1)** Una entrada de personal es una lista de tres elementos: la lista del apellido y los nombres
-de pila, el salario y el puesto. Con la entrada `e` de arriba, escribir con `car` y `cdr` la
+de pila, el salario y el puesto. Con la entrada `e` de abajo, escribir con `car` y `cdr` la
 expresión que llega a cada dato.
 
 <small>Fuentes: Q1-7, Q1-8, FA02-Q1-10.</small>
@@ -126,12 +126,16 @@ CS2500-S23-Lab3-14, CS2500-S23-Lab3-15.</small>
 
 ::: ejercicio 4-1-09 Registros chicos con su plantilla
 **(1)** Ocho registros chicos, con su constructor, sus selectores y su predicado ya escritos. Escribir
-una función para cada uno, empezando por la plantilla del registro: `apaisada?` (si una foto es más
-ancha que alta), `distancia-al-origen-3d` (la de un punto del espacio), `horas-mensuales` (las de un
-ayudante, en un mes de cuatro semanas), `precio-final` (el de un artículo, con su descuento en por
-ciento), `doctorando-con-subsidio` (el mismo doctorando con otro subsidio), `de-coleccion?` (si una
-obra es un tomo de una colección), `puede-ser-titular?` (si un docente tiene diez años de
-antigüedad o más) y `edad-del-vehiculo` (los años de un vehículo en un año dado).
+una función para cada uno, empezando por la plantilla del registro:
+
+- `apaisada?`: si una foto es más ancha que alta;
+- `distancia-al-origen-3d`: la distancia al origen de un punto del espacio;
+- `horas-mensuales`: las horas de un ayudante en un mes de cuatro semanas;
+- `precio-final`: el precio de un artículo, con su descuento en por ciento;
+- `doctorando-con-subsidio`: el mismo doctorando con otro subsidio;
+- `de-coleccion?`: si una obra es un tomo de una colección;
+- `puede-ser-titular?`: si un docente tiene diez años de antigüedad o más;
+- `edad-del-vehiculo`: los años de un vehículo en un año dado.
 
 <small>Fuentes: CS2500-S23-Lab3-4, CS2500-S23-Lab3-5, CS2500-S23-Lab3-6, CS2500-S23-Lab3-7,
 CS2500-S23-Lab3-8, CS2500-S23-Lab3-10, CS2500-S23-Lab3-11, HtDP2e-mp-5.8, C211-24-lab4.</small>
@@ -163,12 +167,16 @@ través de los selectores.
 ::: ejercicio 4-1-11 Listas de registros
 **(1)** La recursión del capítulo 3, sobre listas cuyos elementos son registros: puntos del texto,
 teléfonos `(telefono area numero)` y ciudades `(ciudad nombre latitud longitud)`, con sus
-constructores y selectores ya escritos. Escribir `suma-de-abscisas` (la de una lista de puntos),
-`puntos-subidos` (cada punto una unidad más arriba), `puntos-en-el-rectangulo` (los que caen en el
-rectángulo de esquinas `(0, 0)` y `(ancho, alto)`, bordes incluidos), `telefonos-con-area` (la
-característica vieja cambiada por la nueva), `distancia-entre` (la de dos ciudades, la raíz de la
-suma de los cuadrados de las diferencias de latitud y de longitud) y `ciudad-mas-cercana`: la
-ciudad de una lista no vacía más cercana a una latitud y una longitud.
+constructores y selectores ya escritos. Escribir:
+
+- `suma-de-abscisas`: la suma de las abscisas de una lista de puntos;
+- `puntos-subidos`: la lista con cada punto una unidad más arriba;
+- `puntos-en-el-rectangulo`: los puntos que caen en el rectángulo de esquinas `(0, 0)` y
+  `(ancho, alto)`, bordes incluidos;
+- `telefonos-con-area`: la lista de teléfonos con el código de área viejo cambiado por el nuevo;
+- `distancia-entre`: la distancia entre dos ciudades, la raíz de la suma de los cuadrados de las
+  diferencias de latitud y de longitud;
+- `ciudad-mas-cercana`: la ciudad de una lista no vacía más cercana a una latitud y una longitud.
 
 <small>Fuentes: HtDP2e-ej-167, HtDP2e-ej-168, HtDP2e-ej-169, HtDP2e-ej-170,
 PY-sp22-lab12.city.</small>
@@ -247,9 +255,9 @@ pedido.
 **(1)** Cinco tipos con variantes, con todos sus registros ya escritos; `etiqueta` da la etiqueta de
 cualquiera de ellos.
 
-- **A.** Un animal del zoológico es un elefante, una boa o una tortuga. El elefante necesita su
-  volumen; la boa, largo por grosor por grosor; la tortuga, el cubo de su caparazón. Escribir
-  `cabe?`, que dice si el animal cabe en una jaula del volumen dado.
+- **A.** Un animal del zoológico es un elefante, una boa o una tortuga. Cada uno necesita un lugar:
+  el elefante, su volumen; la boa, su largo por su grosor por su grosor; la tortuga, el cubo del
+  largo de su caparazón. Escribir `cabe?`, que dice si el animal cabe en una jaula del volumen dado.
 - **B.** Escribir `animal?`, `vehiculo?` y `programa?`, que dicen si un valor **cualquiera** es un
   animal, un vehículo de la flota (auto, camioneta o colectivo) o un programa de televisión
   (película o serie).
@@ -325,7 +333,7 @@ singular. La descripción se devuelve, no se muestra.
 del cociente de la sección; sus definiciones ya están escritas.
 
 - **A.** Escribir `suma-de-numeros`, la suma de dos resultados que son números, como resultado. No
-  hace falta que ande con errores.
+  hace falta que funcione con errores.
 - **B.** Escribir `suma-de-resultados`, la suma de dos resultados cualesquiera: si alguno es un
   error, la suma es ese error, y si los dos lo son, el primero.
 - **C.** Escribir `total-de-resultados`, la suma de una lista de resultados, o su primer error.
@@ -393,7 +401,7 @@ escritos.
   `cociente-racional` (el divisor no es 0); `opuesto-racional`, el racional cambiado de signo; y
   `racionales-iguales?`, que dice si dos racionales valen lo mismo. Fuera de `crea-racional`,
   `numerador` y `denominador`, nada de `car` ni `cdr` sobre un racional.
-- **B.** `producto-de-todos`, el producto de una lista de racionales, ya anda, pero mira adentro de
+- **B.** `producto-de-todos`, el producto de una lista de racionales, ya funciona, pero mira adentro de
   cada racional con `cadar` y `caddar`. Escribirla de nuevo, solo con la interfaz.
 
 Verificar prueba las dos partes con esta representación y con otra.
@@ -422,7 +430,7 @@ punto.
 ::: predecir 4-1-22 Pares clave-valor con dos representaciones
 Un casillero, con su primera representación y sus usuarios, está en el código de abajo. Se lo cambia
 por una segunda representación, que guarda el espacio libre en lugar de la capacidad. Decidir qué
-definiciones hay que cambiar para que todo siga andando.
+definiciones hay que cambiar para que todo siga funcionando.
 :::
 
 [Solución del ejercicio 4-1-22](./soluciones-4-1.md#ejercicio-4-1-22)
@@ -436,9 +444,10 @@ la unidad (`m` o `cm`) y la cantidad; un componente en cero no se escribe: 1 m 7
   unidad, o 0 si el componente no está.
 - **B.** Escribir el constructor `crea-altura`, que recibe los metros y los centímetros (de 0 a 99) y
   omite los que valen 0.
-- **C.** `diferencia-de-alturas` da lo que le falta a la altura `b` para llegar a la `a`. Su primera
-  cláusula, cuando los centímetros de `a` alcanzan para restar los de `b`, ya está escrita. Completar
-  la segunda, la del «préstamo», usando solo el constructor y los selectores.
+- **C.** `diferencia-de-alturas` da lo que le falta a la altura `b` para llegar a la `a`, que no es
+  menor que `b`. Su primera cláusula, cuando los centímetros de `a` alcanzan para restar los de `b`,
+  ya está escrita. Completar la segunda, la del «préstamo», usando solo el constructor y los
+  selectores.
 
 <small>Fuentes: CS3-fa91-mt1-P3b, CS3-fa91-mt1-P3c.</small>
 :::
@@ -598,7 +607,7 @@ aplicar, como `izquierda` con el cursor al principio, deja el editor igual.
 posiciones son puntos `(punto x y)`, con `y` la altura sobre el suelo. Todos los constructores y
 selectores ya están escritos.
 
-- **A.** Para calentar: una mascota, `(mascota x felicidad)`, camina 3 a la derecha por instante y
+- **A.** Como preparación: una mascota, `(mascota x felicidad)`, camina 3 a la derecha por instante y
   pierde 2 de felicidad, sin bajar de 0; un personaje, `(personaje posicion direccion)`, avanza 1 por
   instante en su dirección, uno de los símbolos `norte`, `sur`, `este` y `oeste`. Escribir
   `mascota-siguiente` y `personaje-siguiente`.
@@ -705,7 +714,7 @@ guarda su largo: `vector-length` lo da en un paso. Escribir una expresión para 
 un monto nuevo. Una acción de la bolsa es el registro `(accion nombre simbolo minimo maximo)`, con
 el precio mínimo y el máximo del día, que son montos.
 
-- **A.** Con la representación `(monto pesos centavos)`, que ya está escrita como la acción, escribir
+- **A.** Con la representación `(monto pesos centavos)`, que ya está escrita, igual que la acción, escribir
   usando solo los constructores y los selectores: `suma-de-montos`, la suma de dos montos;
   `texto-de-monto`, la cadena que escribe un monto, como `"$12,05"`; y `precio-medio`, el promedio
   del mínimo y el máximo de una acción, como monto, redondeado hacia abajo al centavo.
@@ -726,14 +735,16 @@ primero en la lista; `crea-pila`, `pila-elementos` y `pila-vacia` ya están escr
 desapilar no cambia la pila: da otra.
 
 - **A.** Escribir `apilada`, la pila con `x` encima; `desapilada`, la pila sin la cima; `cima`, el
-  elemento de arriba (las dos, de una pila no vacía); `pila-vacia?`; `altura`, cuántos elementos
-  tiene; `elemento-en`, el elemento `i`-ésimo desde la cima, que es el 0; y `reemplazada`, la pila con
-  el elemento `i`-ésimo cambiado por `x`.
+  elemento de arriba (`desapilada` y `cima` se aplican solo a una pila no vacía); `pila-vacia?`;
+  `altura`, cuántos elementos tiene; `elemento-en`, el elemento `i`-ésimo desde la cima, que es el
+  0; y `reemplazada`, la pila con el elemento `i`-ésimo cambiado por `x`.
 - **B.** Escribir `valor-del-mensaje`, que recibe una pila, un mensaje (un símbolo) y la lista de los
-  argumentos del mensaje, y responde con `case`: a `vacia?` y a `sin-elementos?` (dos nombres para lo
-  mismo), con `pila-vacia?`; a `cima`, `altura` y `desapilada`, con la función del mismo nombre; a
-  `apilada`, con argumento `x`, con `(apilada x pila)`; a `elemento`, con argumento `i`, con
-  `elemento-en`; y a `reemplazada`, con argumentos `i` y `x`, con `reemplazada`.
+  argumentos del mensaje, y responde con un `case`, una cláusula por mensaje:
+  - `vacia?` y `sin-elementos?`, dos nombres para lo mismo: `(pila-vacia? pila)`;
+  - `cima`, `altura` y `desapilada`: la función del mismo nombre, aplicada a la pila;
+  - `apilada`, con argumento `x`: `(apilada x pila)`;
+  - `elemento`, con argumento `i`: `(elemento-en pila i)`;
+  - `reemplazada`, con argumentos `i` y `x`: `(reemplazada pila i x)`.
 
 Las pruebas comprueban que lo último que entra es lo primero que sale, y las ecuaciones que
 relacionan la altura con apilar y desapilar.
@@ -786,7 +797,7 @@ de 0, y la lista de los conceptos de los movimientos, en el mismo orden.
   balance con un partido más; y `balance-de-partidos`, el balance de una lista de partidos.
 - **B.** Tres amigos anotan cada día si van al club (`va`) o no (`falta`): son tres historiales,
   listas del mismo largo, con un día por elemento. El cuadro del primero dice qué hizo él según
-  cuántos de los otros dos fueron ese día: ambos, uno o ninguno. Es un registro de tres niveles,
+  cuántos de los otros dos fueron ese día: ambos, uno o ninguno. Es un registro con registros adentro,
   `(cuadro ambos uno ninguno)`, en el que cada campo es una cuenta, `(cuenta fue falto)`, con
   cuántas veces fue y cuántas faltó. Los dos registros ya están escritos. Escribir
   `cuadro-de-historiales`, que recibe los historiales del primero, del segundo y del tercero.
@@ -827,8 +838,8 @@ campos.
 
 - **A.** Una persona tiene un nombre y una situación: activa, con su tarifa por hora y sus horas, o
   retirada, con su haber mensual. En Scheme son los registros `(persona nombre situacion)`,
-  `(activo tarifa horas)` y `(retirado haber)`, ya escritos. `tarifa-de` devuelve el par
-  `(nombre . tarifa)`:
+  `(activo tarifa horas)` y `(retirado haber)`, ya escritos. Escribir `tarifa-de`, que devuelve el par
+  `(nombre . tarifa)`, e `ingreso`:
 
   ```haskell
   data Situacion = Activo Int Int      -- tarifa por hora y horas
@@ -929,7 +940,7 @@ selectores. Escribir, con una cláusula por variante:
 ::: ejercicio 4-1-49 Sumar y restar romanos del 1 al 9
 **(2)** Los números romanos del 1 al 9 son un tipo enumerado: los símbolos `i`, `ii`, `iii`, `iv`,
 `v`, `vi`, `vii`, `viii` e `ix`, cada uno un valor sin partes. Un valor más, `fuera-de-rango`, es el
-resultado de una cuenta que se va del 1 al 9.
+resultado de una cuenta que se sale del rango de 1 a 9.
 
 - **A.** Escribir `siguiente-romano` y `anterior-romano`, el romano que sigue y el que precede a uno
   dado. El siguiente de `ix` y el anterior de `i` están fuera de rango, y las dos dan

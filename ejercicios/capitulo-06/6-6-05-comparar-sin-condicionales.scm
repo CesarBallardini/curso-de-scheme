@@ -270,8 +270,8 @@
          (lambda () verdadero))
         (lambda () (menor? (predecesor m) (predecesor n)))))))))
 
-; Todo con menor? y no: dos naturales distintos son uno menor que el
-; otro, y m <= n es que n no sea menor que m.
+; Sin igual?, con menor?, no y o: dos naturales distintos son uno menor
+; que el otro, y m <= n es que n no sea menor que m.
 ; firma: natural-codificado natural-codificado -> booleano-codificado
 (define (distinto? m n)
   ((o (menor? m n)) (menor? n m)))

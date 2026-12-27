@@ -105,14 +105,14 @@ fuerza ninguna cola.
 :::
 
 El tope aplicado al generar. El flujo de la solución genera todos los caminos y el filtro descarta
-los que pasan el tope. Pero un camino que pasa el tope no se arregla siguiéndolo, y la sección 7.5
-lo descartaba antes de meterlo en la agenda. Con la combinación `por-longitud-con-tope` del
-ejercicio 7-5-01, el flujo `caminos-dentro-del-tope` tiene solo los caminos que caben en el tope, y
-el filtro pregunta solo por el destino. Las respuestas son las mismas; el trabajo, mucho menor
-cuando el tope es bajo. Desde `arad`, en el mapa entero, el flujo entero tiene 172 caminos; con un
-tope de 60, 33; con uno de 24, 8. Cuando no hay ninguna ruta, la diferencia se nota: el filtro
-tiene que llegar al final del flujo para saberlo. A cambio, el flujo deja de ser «todos los
-caminos»: cada tope arma el suyo.
+los que pasan el tope. Pero un camino que pasa el tope no vuelve a cumplirlo por más que se lo siga,
+y la sección 7.5 lo descartaba antes de meterlo en la agenda. Con la combinación
+`por-longitud-con-tope` del ejercicio 7-5-01, el flujo `caminos-dentro-del-tope` tiene solo los
+caminos que caben en el tope, y el filtro pregunta solo por el destino. Las respuestas son las
+mismas; el trabajo, mucho menor cuando el tope es bajo. Desde `arad`, en el mapa entero, el flujo
+entero tiene 172 caminos; con un tope de 60, 33; con uno de 24, 8. Cuando no hay ninguna ruta, la
+diferencia se nota: el filtro tiene que llegar al final del flujo para saberlo. A cambio, el flujo
+deja de ser «todos los caminos»: cada tope arma el suyo.
 
 ::: solucion 7-6-01 con-el-tope-al-generar
 :::
@@ -142,7 +142,7 @@ promete el flujo de la agenda que sigue, ordenada por `por-longitud`.
 ¿Cuándo se vacía la agenda? Solo si un recorrido sale sin dejar extensiones, y eso solo le pasa a
 uno cuyo extremo no tiene vecinas. En un mapa no dirigido, toda ciudad a la que se llegó tiene por
 lo menos una vecina, la de la que se vino. Así que el flujo se acaba solo si el origen no tiene
-carreteras, como `giurgiu` en el este: su flujo es `((giurgiu))` y nada más. Desde cualquier otra
+carreteras, como `giurgiu` en `rumania-este`: su flujo es `((giurgiu))` y nada más. Desde cualquier otra
 ciudad, el flujo es infinito.
 
 **Una versión intermedia que falla.** Sin `delay`, el auxiliar se llama a sí mismo para armar la

@@ -66,10 +66,10 @@ todas las variables: en `λx.M`, las ligadas de `M`, y además `x` si es libre e
                      (ligadas (operando-de t))))))
 ```
 
-Con `(λ x x)` anda. Con `(λ x y)` da `(x)`: cuenta el sitio de ligadura como si fuera una aparición.
-Verificar lo prueba con $\lambda x.y$ y con los términos de las colecciones que tienen parámetros sin
-usar, como $\mathsf{VERDADERO} = \lambda x.\lambda y.x$, cuya $y$ no aparece. Esta versión da las
-variables que alguna λ declara, que es otra pregunta.
+Con `(λ x x)` funciona. Con `(λ x y)` da `(x)`: cuenta el sitio de ligadura como si fuera una
+aparición. Verificar lo prueba con $\lambda x.y$ y con los términos de las colecciones que tienen
+parámetros sin usar, como $\mathsf{VERDADERO} = \lambda x.\lambda y.x$, cuya $y$ no aparece. Esta
+versión da las variables que alguna λ declara, que es otra pregunta.
 
 **Otra versión que falla.** `libre-en?` que en la abstracción no mira el parámetro:
 
@@ -106,9 +106,9 @@ respuestas con `or`, la primera con la primera y la segunda con la segunda.
 
 **Referencias.** Las cinco funciones son las del curso C311 de la Universidad de Indiana, que las
 llama `var-occurs-free?`, `var-occurs-bound?`, `unique-free-vars`, `unique-bound-vars` y
-`var-occurs-both?`. Esta última devuelve dos valores con `values`, una forma de R5RS que el curso no
-usa: una lista de dos elementos dice lo mismo. Los libros escriben el conjunto de las libres de $M$
-como $\mathrm{FV}(M)$, del inglés *free variables*.
+`var-occurs-both?`. Esta última devuelve dos valores con `values`, un procedimiento de R5RS que el
+curso no usa: una lista de dos elementos dice lo mismo. Los libros escriben el conjunto de las
+libres de $M$ como $\mathrm{FV}(M)$, del inglés *free variables*.
 
 ## Ejercicio 9-2-04 — Combinadores y términos cerrados {#ejercicio-9-2-04}
 
@@ -163,16 +163,17 @@ pruebas lo miran. Cualquier otro orden da un término cerrado también, pero dis
 y.(x\,y)$ y $\lambda y.\lambda x.(x\,y)$ son funciones distintas.
 
 **Otras soluciones.** Con las funciones de orden superior del capítulo 5: `filtrar` y `map` para la
-tabla, y para la clausura un plegado a derecha, que empieza por el término y pone primero la λ del
-último nombre, de adentro hacia afuera.
+tabla, y para la clausura un plegado a la derecha, que empieza por el término y pone primero la λ
+del último nombre, de adentro hacia afuera.
 
 ::: solucion 9-2-04 con-plegado
 :::
 
 **Referencias.** La clausura de un término es la que se usa para hablar de un término con libres
-como si fuera un combinador: las libres pasan a ser parámetros. Es lo que hace un intérprete de Scheme
-cuando arma un procedimiento: guarda, junto al `lambda`, los valores de sus variables libres, y por
-eso un procedimiento se llama **clausura** en los libros de lenguajes.
+como si fuera un combinador: las libres pasan a ser parámetros. Un intérprete de Scheme cierra un
+`lambda` de otra manera: no le agrega parámetros, sino que guarda junto a él los valores de sus
+variables libres. Los libros de lenguajes llaman **clausura** a ese par, por la misma razón: ya no
+le queda ninguna variable sin definir.
 
 ## Ejercicio 9-2-02 — La tabla de apariciones {#ejercicio-9-2-02}
 
@@ -207,7 +208,7 @@ entero con `libre-en?`:
         ...))
 ```
 
-Con `(λ x (x y))` anda. Con `((λ x (y x)) (λ y (x y)))` marca `libre` las dos `x` y las dos `y`:
+Con `(λ x (x y))` funciona. Con `((λ x (y x)) (λ y (x y)))` marca `libre` las dos `x` y las dos `y`:
 cada variable es libre en **alguna** parte del término entero, y la pregunta no dice cuál aparición
 es. Libre y ligada son propiedades de cada aparición, y la de cada una depende de su lugar.
 
@@ -221,8 +222,11 @@ con `equal?`. Las filas se arman con `map`, una por nombre.
 :::
 
 **Las ambigüedades.** El enunciado pide una fila por variable que aparece, y el parámetro de una λ
-no es una aparición: en `(λ x y)` no hay fila para `x`. Una tabla del parcial podría ponerla con
-`0` y `0`; las pruebas no lo aceptan, porque el enunciado lo dice. Y el orden alfabético es el de
+no es una aparición: en `(λ x y)` no hay fila para `x`. La cátedra cuenta el parámetro como
+una ocurrencia ligada, así que en su tabla esa `x` tiene una fila, con ninguna libre y una ligada, y
+la `x` de `(λ x x)` tiene dos ligadas donde aquí hay una. Las pruebas siguen la cuenta del curso,
+porque el enunciado lo dice; para pasar a la de la cátedra se suma, a las ligadas de cada variable,
+una por cada λ que la liga. Y el orden alfabético es el de
 `string<?` sobre los nombres: `x1` va después de `x` y antes de `y`.
 
 **Otras soluciones.** Desde el término marcado, sin otro recorrido sobre el término: una marca es una
@@ -235,9 +239,9 @@ nombre y contando las de cada clase, con el `filtrar` de la sección 5.4.
 ::: solucion 9-2-02 desde-el-marcado
 :::
 
-**Referencias.** La tabla es la del Ej. 2b de los parciales de la cátedra, en el formato que el
-ejercicio 6-5-02 usó para las reducciones. *How to Design Programs* marca las apariciones con
-`*declared` y `*undeclared`; el marcado de aquí usa las palabras de la cátedra.
+**Referencias.** La tabla es la del inciso b del ejercicio 2 de los parciales de la cátedra, en el
+formato que el ejercicio 6-5-02 usó para las reducciones. *How to Design Programs* marca las
+apariciones con `*declared` y `*undeclared`; el marcado de aquí usa las palabras de la cátedra.
 
 ## Ejercicio 9-2-03 — Libres sobre otra representación {#ejercicio-9-2-03}
 
@@ -260,8 +264,8 @@ cuidado es el parámetro de una abstracción, que es un símbolo suelto y no un 
 `symbol?` y `car`, como `texto-del-termino`, y arma con los constructores nuevos. `sin-etiquetas`
 es al revés: lee con la interfaz nueva y arma la lista de 6.4 con `list`.
 
-**Lo que se aprende.** Las funciones de la etapa 9.2 no cambian una letra y siguen andando, porque
-nunca miran una lista: preguntan con `variable?` y `abstraccion?`, y sacan las partes con los
+**Lo que se aprende.** Las funciones de la etapa 9.2 no cambian una letra y siguen funcionando,
+porque nunca miran una lista: preguntan con `variable?` y `abstraccion?`, y sacan las partes con los
 selectores. **Una versión que falla** muestra lo que pasa si no fuera así. Una `libres` escrita
 directamente sobre las listas de 6.4:
 
@@ -275,8 +279,8 @@ directamente sobre las listas de 6.4:
 Con `(var x)` no ve un símbolo ni una λ, y lo trata como una aplicación: las libres de `var` unidas a
 las de `x`, `(var x)`. Para el término etiquetado de `(λ x (x y))`, `(abs x (apl (var x) (var y)))`,
 da `(abs x)`: la etiqueta y el parámetro, como si fueran el operador y el operando, y el cuerpo no se
-mira. Con la barrera de abstracción, cambiar la
-representación es reescribir once funciones cortas; sin ella, todas las que usan los términos.
+mira. Con la barrera de abstracción, cambiar la representación es reescribir once funciones
+cortas; sin ella, todas las que usan los términos.
 
 ::: solucion 9-2-03
 :::

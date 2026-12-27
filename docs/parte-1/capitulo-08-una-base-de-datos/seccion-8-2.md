@@ -11,8 +11,8 @@ next:
 
 Las consultas de la sección 8.1 se parecen mucho entre sí. `prestamos-abiertos` y `libros-de-autor`
 tienen el mismo caso base, la misma rama que agrega el primero y la misma que lo saltea; solo cambia
-la pregunta que se le hace a cada registro. El capítulo 5 sacó esos esqueletos afuera, una vez y para
-siempre: el molde «filtrar» es `filtrar`, el molde «transformar» es `map`, y el molde «acumular» es
+la pregunta que se le hace a cada registro. El capítulo 5 separó esos esqueletos, y los escribió una
+sola vez: el molde «filtrar» es `filtrar`, el molde «transformar» es `map`, y el molde «acumular» es
 un plegado. Esta segunda etapa del proyecto escribe otra vez las consultas de la biblioteca con esas
 funciones, y compara las dos versiones.
 
@@ -126,7 +126,7 @@ Para probar una variante: escribir los libros publicados entre dos años con un 
 `and` en el criterio; los nombres de los socios de un barrio; y el total de días de los préstamos
 abiertos hasta el día 70, cambiando el criterio y la columna calculada del último resumen.
 
-## Recursión y orden superior, lado a lado
+## Recursión y orden superior, comparados
 
 La sección 8.1 escribió `prestamos-de-socio` con el molde «filtrar»:
 
@@ -145,10 +145,11 @@ Y esta sección, con `filtrar`:
   (filtrar (lambda (p) (= (prestamo-numero p) numero)) prestamos))
 ```
 
-En la primera, la pregunta, `(= (prestamo-numero (car prestamos)) numero)`, es una línea entre cinco;
-las demás son el esqueleto del molde, que hay que leer para estar seguro de que no tiene un error. En
-la segunda, el esqueleto está escrito una sola vez, en `filtrar`, y ya se sabe que anda: lo que queda
-para leer es la pregunta. Cada consulta de la sección 8.1 tiene su versión de orden superior:
+En la primera, la pregunta, `(= (prestamo-numero (car prestamos)) numero)`, es una línea entre
+cinco; las demás son el esqueleto del molde, que hay que leer para estar seguro de que no tiene un
+error. En la segunda, el esqueleto está escrito una sola vez, en `filtrar`, y ya se sabe que
+funciona: lo que queda para leer es la pregunta. Cada consulta de la sección 8.1 tiene su versión de
+orden superior:
 
 | Consulta de la 8.1 | Molde, con recursión | Con orden superior |
 |---|---|---|
@@ -210,13 +211,14 @@ manera, plegando la lista en una tabla, es el tema de la sección 8.5.
 ## La segunda etapa
 
 Las cinco funciones de la etapa son consultas generales: reciben el criterio, el selector o la
-cuenta como argumento, y sirven para cualquier lista de registros. Siguen las convenciones de la
-etapa anterior: el criterio y el selector van primero, en el orden en que se usan (primero se eligen
-las filas, después la columna), y la lista que se recorre va al final; solo la consulta que cruza
-dos listas recibe la base entera. El bloque trae las barreras, las dos bases, `filtrar`, `alguno?`,
-los plegados y `prestamo-abierto?`. **Verificar** prueba cada función sobre las tres bases y compara
-sus resultados con los de las consultas recursivas del ejercicio 8-1-01, que tiene escritas en las
-pruebas ocultas: por ejemplo, el mayor según el año negado tiene que ser el más antiguo.
+cuenta como argumento, y sirven para cualquier lista de registros. Siguen la convención de la etapa
+anterior, la lista que se recorre va al final, y agregan otra: el criterio y el selector van
+primero, en el orden en que se usan (primero se eligen las filas, después la columna); solo la
+consulta que cruza dos listas recibe la base entera. El bloque trae las barreras, las dos bases,
+`filtrar`, `alguno?`, los plegados y `prestamo-abierto?`. **Verificar** prueba cada función sobre
+las tres bases y compara sus resultados con los de las consultas recursivas del ejercicio 8-1-01,
+que tiene escritas en las pruebas ocultas: por ejemplo, el mayor según el año negado tiene que ser
+el más antiguo.
 
 ::: ejercicio 8-2-01 Consultas sin recursión
 ★ **(2)** Escribir cinco consultas sin recursión explícita, con `filtrar`, `map`, `alguno?` y los
@@ -228,9 +230,9 @@ plegados:
 - `cantidad-que-cumplen`, cuántos registros de una lista cumplen un criterio;
 - `promedio-de-anios`, el promedio de los años de una lista de libros, como número exacto, o `#f`
   si la lista está vacía;
-- `el-mayor-segun`, que recibe un criterio, una función del registro a un número, y una lista, y
-  devuelve el registro para el que el criterio da el valor más grande; si hay varios, el primero de
-  la lista, y `#f` si la lista está vacía;
+- `el-mayor-segun`, que recibe un criterio de comparación, que aquí no es un predicado sino una
+  función del registro a un número, y una lista, y devuelve el registro para el que el criterio da
+  el valor más grande; si hay varios, el primero de la lista, y `#f` si la lista está vacía;
 - `socios-con-prestamos-abiertos`, que recibe la base y devuelve los socios que tienen al menos un
   préstamo abierto, cada uno una sola vez, en el orden de la lista de socios.
 

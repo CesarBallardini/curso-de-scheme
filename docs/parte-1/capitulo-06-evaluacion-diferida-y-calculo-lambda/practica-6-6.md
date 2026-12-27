@@ -311,7 +311,7 @@ un número, que no tiene etiqueta. Supone la sección 4.1.
 [Solución del ejercicio 6-6-13](./soluciones-6-6.md#ejercicio-6-6-13)
 
 ::: ejercicio 6-6-14 Binarios como listas de booleanos
-**(3)** Los naturales de MacLennan cuentan de a uno, como palitos. Una computadora los escribe en
+**(3)** Los naturales de MacLennan cuentan de a uno, como marcas. Una computadora los escribe en
 binario, y el binario también se codifica: un natural es una lista codificada de bits, la del
 ejercicio 6-6-08, y un bit es un booleano codificado, `verdadero` para el 1 y `falso` para el 0.
 El primer elemento es el bit menos significativo: el seis, 110 en binario, es la lista

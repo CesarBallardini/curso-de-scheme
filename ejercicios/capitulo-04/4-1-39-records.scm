@@ -10,8 +10,9 @@
 ; Parte B. Tres amigos anotan cada día si van al club (va) o no (falta):
 ; tres historiales, listas del mismo largo, un día por elemento. El
 ; cuadro del primero dice qué hizo él según cuántos de los otros dos
-; fueron ese día: ambos, uno o ninguno. Es un registro de tres niveles:
-; (cuadro ambos uno ninguno), cada campo una cuenta (cuenta fue falto),
+; fueron ese día: ambos, uno o ninguno. Es un registro con registros
+; adentro: (cuadro ambos uno ninguno), cada campo una cuenta, (cuenta
+; fue falto),
 ; con cuántas veces fue y cuántas faltó. Los dos registros ya están
 ; escritos. Escribir cuadro-de-historiales, que recibe los historiales
 ; del primero, del segundo y del tercero.

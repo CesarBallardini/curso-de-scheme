@@ -77,10 +77,10 @@
                         (cdr registros))))
 
 ; A. hierro: recibe n, de 1 a 10, y devuelve el palo «hierro n», que da
-;    un tiro de velocidad igual a la fuerza del jugador por n, precisión
-;    igual al cociente entero de la del jugador por n, y altura n - 3
-;    (0 si n es 3 o menos). palos: la bolsa entera, el putter, la madera
-;    y los hierros del 1 al 10, en ese orden.
+;    un tiro de velocidad igual a la fuerza del jugador multiplicada por
+;    n, precisión igual al cociente entero de la del jugador dividida por
+;    n, y altura n - 3 (0 si n es 3 o menos). palos: la bolsa entera, el
+;    putter, la madera y los hierros del 1 al 10, en ese orden.
 ;    ((hierro 5) tomas) ; ⇒ (125 8 2)
 ; firma: natural -> (jugador -> tiro)
 (define (hierro n)

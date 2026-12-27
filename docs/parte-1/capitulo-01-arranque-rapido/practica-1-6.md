@@ -408,7 +408,7 @@ números, con `cond`.
 
 [Solución del ejercicio 1-6-37](./soluciones-1-6.md#ejercicio-1-6-37)
 
-::: ejercicio 1-6-38 Primeras funciones de FRC
+::: ejercicio 1-6-38 Seis funciones cortas
 **(1)** Escribir seis procedimientos cortos: el menor de un par, el máximo de dos y de tres
 números sin `max`, la paridad de un entero como cadena, si el cuadrado de un número es mayor que el
 de otro, y el par del anterior y el posterior de un entero.

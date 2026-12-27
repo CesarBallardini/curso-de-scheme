@@ -144,5 +144,5 @@
 ; con las dos cosas se llama completa.
 "Para que la búsqueda ingenua termine en un grafo con ciclos, alcanza con cambiar el orden de los vecinos." ; ⇒ falsa
 ; Cambiar el orden puede hacer que encuentre un camino antes de entrar en
-; un ciclo, como en la fila de d a c; pero si no hay camino, da vueltas
-; igual.
+; un ciclo: de c a d lo encuentra si los vecinos de b son (d c); pero si
+; no hay camino, da vueltas igual.

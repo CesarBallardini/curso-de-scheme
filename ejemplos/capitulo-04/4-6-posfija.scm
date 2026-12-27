@@ -47,7 +47,7 @@
 
 ; posfija-sobre: la posfija de e, puesta delante de resto. Primero se
 ; pone el operador sobre resto, después el segundo operando y, al final,
-; el primero, que queda adelante de todo. Sin append.
+; el primero, que queda al frente de la lista. Sin append.
 ; firma: expresion (lista-de atomo) -> (lista-de atomo)
 (define (posfija-sobre e resto)
   (if (constante? e)

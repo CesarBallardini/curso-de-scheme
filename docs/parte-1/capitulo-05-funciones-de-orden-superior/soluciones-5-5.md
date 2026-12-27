@@ -442,7 +442,7 @@ que esa solución anunció.
 **La conversión η.** `(define cuadruple (componer doble doble))` y
 `(define (cuadruple x) ((componer doble doble) x))` definen la misma función: la segunda recibe `x`
 solo para pasárselo a la primera. En el cálculo lambda, quitar ese paso se llama conversión η:
-$\lambda x.(M\ x)$ es $M$ cuando $x$ no aparece en $M$. El capítulo 6 la presenta con las demás
+$\lambda x.(M\ x)$ es $M$ cuando $x$ no aparece libre en $M$. El capítulo 6 la presenta con las demás
 reglas del cálculo lambda.
 
 **Ambigüedades.** «900 por hora o fracción» se lee como cada hora empezada se cobra entera; con 0
@@ -1033,7 +1033,7 @@ parámetro, y su invariante dice cuánto tiene:
 Como `apilada` y `lado-a-lado` no son conmutativas, el orden importa: cada pieza nueva se pone a la
 izquierda (o arriba) de lo hecho, y por eso el recorrido empieza por la última.
 
-**Lo que Verificar no ve.** Que las versiones de cola den procesos iterativos (Formato 17): las
+**Lo que Verificar no ve.** Que las versiones de cola den procesos iterativos: las
 pruebas comparan valores, y las recursivas de B y D dan los mismos. Tampoco ve que `colcha` use
 `columna`.
 
@@ -1366,8 +1366,9 @@ acerca a la segunda derivada; con el cubo da exactamente $6x$, y la prueba lo co
 ```
 
 Es la derivada **de la función `derivada`**: en 3, calcula `(derivada 3.00001)` y `(derivada 3)`,
-que son procedimientos, y restarlos es un error. Es lo que la fuente llama «duplicar g»:
-`(componer g g)`, que es el `dos-veces` del ejemplo 5-1-dos-veces. `(dos-veces derivada)` es la
+que son procedimientos, y restarlos es un error. La composición de una función consigo misma es lo
+que la fuente llama «duplicar g»: `(componer g g)`, que es el `dos-veces` del ejemplo
+5-1-dos-veces. `(dos-veces derivada)` es la
 misma segunda derivada.
 
 **D. Suavizar dos veces.** Ahora lo que se aplica dos veces es la operación «suavizar con paso h»,
@@ -1579,9 +1580,9 @@ Paso a paso, con `abs`, `-` y −3:
 
 $$
 \begin{aligned}
-&((\texttt{construccion-de-dos abs -})\ {-3}) \
-&\Rightarrow ((\texttt{producto-directo abs -})\ (\texttt{par-diagonal}\ {-3})) \
-&\Rightarrow ((\texttt{producto-directo abs -})\ (-3\ \ {-3})) \
+&((\texttt{construccion-de-dos abs -})\ {-3}) \\
+&\Rightarrow ((\texttt{producto-directo abs -})\ (\texttt{par-diagonal}\ {-3})) \\
+&\Rightarrow ((\texttt{producto-directo abs -})\ (-3\ \ {-3})) \\
 &\Rightarrow (\texttt{abs}\ {-3})\ \ (\texttt{-}\ {-3}) \Rightarrow (3\ \ 3)
 \end{aligned}
 $$
@@ -1625,7 +1626,7 @@ Esa ley y sus parientes se demuestran en el capítulo 6 (ejercicio 6-8-31).
 un empleado es armar **otro** empleado, con los mismos campos salvo la tarifa. El constructor nuevo,
 `con-tarifa`, lo hace con la barrera: lee cada campo con su selector y arma el registro con
 `crea-empleado`. Así, si la sección 4.1 cambiara el orden de los campos, `con-tarifa` seguiría
-andando sin tocarla.
+funcionando sin tocarla.
 
 ```scheme sin-ejecutar
 (define (con-tarifa e tarifa)
@@ -2263,8 +2264,8 @@ a mitad de camino entre la parábola y la recta, en $s = 1/2$, está el punto `(
 $\frac{x - a}{b - a}$ del camino; el resultado está en la misma proporción del camino de `c` a `d`,
 y eso es `entre-numeros`. Si `c` es mayor que `d`, la escala se da vuelta: es lo que pasa en una
 pantalla, donde la `y` crece hacia abajo, y `(cambio-de-escala -1 1 200 0)` lleva el borde de
-arriba, 1, al renglón 0. La función devuelve una función (Formato 18), y las pruebas guardan dos
-escalas a la vez.
+arriba, 1, al renglón 0. La función devuelve una función, y las pruebas guardan dos escalas a la
+vez, para comprobar que cada una conserva sus datos.
 
 `grafico` convierte una función en una curva: el parámetro `t` recorre de 0 a 1, `x` recorre de
 `a` a `b` en la misma proporción, y el punto es `(x . (f x))`. Así, los puntos de una función para

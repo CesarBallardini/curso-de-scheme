@@ -53,7 +53,7 @@ lista: es la versión 1 de la tabla.
 
 - **Versión 1, incorrecta.** Le falta el `list` de la tercera cláusula: es la versión intermedia de
   arriba.
-- **Versión 2, correcta.** Es la alternativa con `if` de más abajo, con la pregunta dada vuelta:
+- **Versión 2, correcta.** Es la alternativa con `if` de más abajo, con la pregunta invertida:
   `pair?` responde lo contrario de `atomo?`, y las dos ramas del `if` están intercambiadas.
 - **Versión 3, incorrecta.** Es la reversa de la sección 3.3: invierte el primer nivel y deja cada
   sublista como estaba. Con `((1 2) (3 4))` da `((3 4) (1 2))`.
@@ -118,12 +118,14 @@ Pero muchas tienen la misma respuesta:
 - las dos con una lista primero: los primeros tienen que ser iguales, como listas, y los restos
   también.
 
-**Cuatro preguntas.** Las tres últimas líneas comparan dos primeros, que son S-expresiones, y después
+**Cuatro combinaciones.** Las tres últimas líneas comparan dos primeros, que son S-expresiones, y después
 los restos. Si hay una función que compara **dos S-expresiones**, las tres se vuelven una: «los
 primeros son iguales y los restos son iguales». Esa función es la que pide el ejercicio, y tiene sus
 propias preguntas: dos átomos se comparan con `eqv?`; un átomo y una lista no son iguales; dos listas
 se comparan con la función de las listas. Quedan dos funciones que se llaman entre sí, como el árbol y
-el bosque de la sección 4.4: `iguales?`, con cuatro respuestas, y `listas-iguales?`, con tres.
+el bosque de la sección 4.4: `iguales?` y `listas-iguales?`, con tres preguntas cada una. Las
+combinaciones de `iguales?` son cuatro (átomo y átomo, átomo y lista, lista y átomo, lista y lista), y
+las dos mixtas, que responden `#f`, van juntas en una pregunta con `or`.
 
 **El diseño en cuatro pasos** de `listas-iguales?`, con `((a b) c)` y `((a b) c)`:
 
@@ -263,7 +265,7 @@ hijos: `a`, un punto, otro punto y `g`. El primer punto tiene otro punto, con `b
 `(a ((b c) d) (e (f)) g)`. Una forma de comprobarlo es pedir partes con `car` y `cdr`: el tercer
 elemento, `(car (cdr (cdr l)))`, tiene que ser `(e (f))`.
 
-**De la lista a los niveles.** El nivel de una hoja es la cantidad de paréntesis que la encierran,
+**De la lista a los niveles.** El nivel de una hoja es la cantidad de pares de paréntesis que la encierran,
 que es la cantidad de puntos por los que se pasa para llegar a ella desde la raíz. En
 `((1 (2)) (3 4) ((5) 6))` todos los elementos de la raíz son listas, así que el nivel 1 no tiene
 hojas, y su lista es `()`:
@@ -504,7 +506,7 @@ la tercera pregunta: un primero que es una lista se recorre.
 **B. Qué aparición encuentra.** `or` evalúa sus argumentos de izquierda a derecha, y la tercera
 cláusula pregunta primero por el `car`. Entonces la búsqueda sigue el orden en que los átomos están
 escritos, y entra hasta el fondo de cada sublista antes de pasar a la siguiente: encuentra el `mate`
-escrito primero, que puede ser el más profundo. Si se da vuelta el `or` de la tercera cláusula, una
+escrito primero, que puede ser el más profundo. Si se invierte el `or` de la tercera cláusula, una
 sublista se mira después de todo lo que la sigue, y en `(((mate)) te mate)` responde el último `mate`.
 La cláusula del átomo no cambia, así que en `(mate (mate))` sigue respondiendo el primero. El valor es
 `#t` en todos los casos: el orden solo cambia cuánto trabajo hace la función.
@@ -657,7 +659,7 @@ un valor para ella:
                    (maximo-profundo (cdr l))))))
 ```
 
-Anda con números positivos, pero `(maximo-profundo '(-3 (-1 -7)))` da 0, que no está en la lista. El
+Funciona con números positivos, pero `(maximo-profundo '(-3 (-1 -7)))` da 0, que no está en la lista. El
 0 compite con todos los números como si fuera uno más.
 
 ::: solucion 4-5-08
@@ -808,7 +810,7 @@ de tres preguntas, la versión intermedia falla justo ahí:
 
 Con `(a . b)`, el `car` es un átomo, y la segunda cláusula llama a `(copia 'b)`. `b` no es la lista
 vacía, así que la segunda pregunta pide `(car 'b)`, y eso es un error. Con listas propias, en cambio,
-anda: el último `cdr` es siempre `'()`. Las dos preguntas sirven para los dos casos porque no hacen
+funciona: el último `cdr` es siempre `'()`. Las dos preguntas sirven para los dos casos porque no hacen
 ninguna suposición sobre el `cdr`. Es el mismo esquema que la versión 4 de la tabla del ejercicio
 4-5-01, que también recibía una S-expresión cualquiera y miraba el par entero.
 
@@ -889,7 +891,7 @@ equivalente a `(ul (li "uno"))`, y por eso la tabla lo ubica en v2: en v1 no hay
 
 **Palabras.** `palabra?` recibe un dato cualquiera, así que primero se asegura de que es una lista
 antes de mirar adentro: `list?` y `length` descartan un símbolo, una cadena o un par con punto, y
-recién después se pregunta por el nombre y por el único atributo. `palabra-texto` se apoya en
+solo después se pregunta por el nombre y por el único atributo. `palabra-texto` se apoya en
 `elemento-atributos` y en `valor-del-atributo`, que busca el atributo por su nombre con `assq`, como
 en la sección 3.9. La palabra con texto vacío, `(palabra ((texto "")))`, también es una palabra: la
 definición pide una cadena, no una cadena con letras.
@@ -897,7 +899,7 @@ definición pide una cadena, no una cadena con letras.
 ::: solucion 4-5-11
 :::
 
-**Otras soluciones.** Las dos últimas preguntas de los selectores se pueden juntar en un predicado,
+**Otras soluciones.** Las dos preguntas de cada selector se pueden juntar en un predicado,
 `con-atributos?`, y cada selector queda con un solo `if`. `palabra?` también se puede escribir
 armando la palabra que debería ser, con el texto que trae, y comparándola entera con `equal?`. Esa
 versión necesita igual las preguntas del principio: sin ellas, `cadr` falla con un dato de otra
@@ -921,9 +923,9 @@ el bosque de sus hijos. Los ejercicios 4-5-23, 4-5-24, 4-5-25 y 4-5-34 usan esto
   pasa a ser una expresión entera.
 - `(sustituida-varios '() '() '(a (b c)))` es `(a (b c))`: sin cambios, la lista queda igual.
 
-**Una versión intermedia que falla.** `sustituida` ya cambia un átomo. Lo primero que se ocurre es
-hacer los cambios de a uno, como `en-cadena` en la tabla: con el primer viejo, después con el segundo
-sobre ese resultado, y así. Anda mientras ningún nuevo sea también un viejo. Con el intercambio no:
+**Una versión intermedia que falla.** `sustituida` ya cambia un átomo. La primera idea es
+hacer los cambios uno por uno, como `en-cadena` en la tabla: con el primer viejo, después con el segundo
+sobre ese resultado, y así. Funciona mientras ningún nuevo sea también un viejo. Con el intercambio no:
 `(en-cadena '(b a) '(a b) '(a b))` cambia primero las `a` por `b`, y queda `(b b)`; después cambia
 las `b` por `a`, también la que hace un momento era `a`, y el resultado es `(a a)`. El enunciado pide
 otra cosa: cada átomo de `l` se mira una sola vez y se cambia una sola vez. Por eso el recorrido tiene
@@ -958,7 +960,7 @@ de ella es la segunda pregunta, que en lugar de partirse en «es viejo» y «no 
 ::: solucion 4-5-12
 :::
 
-**Las respuestas de la tabla.** Las tres primeras filas muestran cuándo `en-cadena` anda y cuándo no.
+**Las respuestas de la tabla.** Las tres primeras filas muestran cuándo `en-cadena` funciona y cuándo no.
 `cambiada` es la forma de recorrer de la fuente que da el átomo nuevo: dos preguntas sobre el dato
 entero, como la versión 4 del ★ 4-5-01 y `copia` en el ejercicio 4-5-10. Su error está en la rama del
 átomo que no es el viejo: devuelve `viejo` en lugar del átomo que recibió. Con `x` solo no se nota,
@@ -1230,7 +1232,7 @@ está vacía, y en la otra rama, la recursión sobre las dos partes.
 **A. Una entrada que no falla.** La función nunca pregunta si algo es un átomo: con cualquier dato que
 no sea la lista vacía, pide su `car` y su `cdr`. Para que no falle, cada `car` y cada `cdr` que
 encuentre tiene que ser una lista, hasta el fondo: `(())`, `(() ())`, `((()) ())`. Todas dan `()`.
-Una lista con un solo átomo que no sea `()`, a cualquier profundidad, da error.
+Alcanza un solo átomo que no sea `()`, a cualquier profundidad, para que dé error.
 
 **B. Dónde se produce el error.** Con `(a b)`:
 
@@ -1511,14 +1513,14 @@ da un error, y la última prueba de la parte A lo comprueba.
 **Parte B: la diagonal, pensando en una capa.** La diagonal de
 
 $$
-\begin{pmatrix} 1 & 2 & 3 \ 4 & 5 & 6 \ 7 & 8 & 9 \end{pmatrix}
+\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}
 $$
 
 empieza con el $1$, el primero de la primera fila. Lo que sigue es la diagonal de la matriz que queda
 al sacar la primera fila y la primera columna:
 
 $$
-\begin{pmatrix} 5 & 6 \ 8 & 9 \end{pmatrix}
+\begin{pmatrix} 5 & 6 \\ 8 & 9 \end{pmatrix}
 $$
 
 En el código, sacar la primera fila es el `cdr`, y sacar la primera columna es `restos-de-cada-una`.
@@ -1634,9 +1636,10 @@ usa un número solo, un arreglo con una cadena, un booleano y otro arreglo adent
 arreglo y otro objeto adentro. Verificar comprueba los ejemplos con un predicado propio, no con el
 `json?` de la parte B: un ejemplo mal escrito no pasa aunque `json?` tenga el mismo error.
 
-**B: la plantilla, cláusula por cláusula.** Las tres definiciones se nombran entre sí: un valor puede
+**B: la plantilla, cláusula por cláusula.** Las definiciones se nombran entre sí: un valor puede
 ser un arreglo, que tiene una lista de valores, o un objeto, que tiene una lista de pares, y cada par
-tiene un valor. Por eso los predicados son seis funciones que se llaman entre sí, una por definición:
+tiene un valor. Por eso los predicados son seis funciones que se llaman entre sí, las cuatro del
+enunciado y una por cada lista:
 
 - `json?` responde `#t` si el dato es de alguna de las cinco clases, y para las dos compuestas
   pregunta a su predicado;
@@ -1740,8 +1743,8 @@ sección 3.4: el mayor de una lista no vacía, una suma y un `cons` por elemento
 2. La lista tiene un primer punto, con máxima 31, y un resto de dos puntos.
 3. Se supone que `mayor-maxima` del resto ya responde 33.
 4. Se combinan con `max`: `(max 31 33)` es 33. Una lista de un solo punto es el caso base, y su
-   respuesta es la máxima de ese punto: el pronóstico tiene al menos un punto, y no hay un número que
-   sirva de máximo de ninguno.
+   respuesta es la máxima de ese punto: el pronóstico tiene al menos un punto, y ningún número sirve
+   de máximo de una lista sin puntos.
 
 **Una versión intermedia que falla.** Si `puntos-del-pronostico` no le quita la etiqueta,
 
@@ -1799,7 +1802,8 @@ otra:
 
 `(())` responde por la segunda: una lista de atributos vacía y un cuerpo vacío. Ningún dato responde
 `#t` por las dos: el primer elemento de un cuerpo es una cadena o una lista que empieza con un
-símbolo, y una lista de atributos es la lista vacía o una lista que empieza con otra lista. Por eso `atributos?`, en el ejercicio 4-5-11, puede decidir con una sola mirada al primer elemento.
+símbolo, y una lista de atributos es la lista vacía o una lista que empieza con otra lista. Por eso
+`atributos?`, en el ejercicio 4-5-11, puede decidir con una sola mirada al primer elemento.
 
 **Una versión intermedia que falla.** Si `atributo?` solo pregunta por el nombre, un atributo sin
 valor pasa:
@@ -1997,19 +2001,22 @@ En `pagina`, baja por `head` hasta `title` y devuelve `#f` para todo. El resto d
 mira.
 
 **Ambigüedades.** Un `meta` con la propiedad pero sin `content` da `#f`, igual que un dato que no
-está, y la búsqueda no sigue: el enunciado pide el primero. *How to Design Programs* agrega una
-función que da un error cuando el dato no está; R5RS no tiene un procedimiento para producir un
-error, y el curso devuelve `#f`, como `assq`.
+está. Si está adentro de otro elemento, `or` toma ese `#f` como «no encontrado» y la búsqueda sigue
+con los xml siguientes, que pueden tener otro `meta` con la propiedad. Las pruebas no tienen un
+`meta` sin `content`. *How to Design Programs* agrega una función que da un error cuando el dato no
+está; R5RS no tiene un procedimiento para producir un error, y el curso devuelve `#f`, como `assq`.
 
 ::: solucion 4-5-25
 :::
 
 **Otras soluciones.** La búsqueda se puede escribir sin selectores, como en la sección: el xml es una
 lista anidada, y se recorre por el `car` y por el `cdr` con dos preguntas, si es un par o no, como
-`copia`, del ejercicio 4-5-10. Se detiene en un par que empieza con el símbolo `meta` y tiene la propiedad. Es más corta,
-pero recorre también los atributos y los textos, y confía en que nada que no sea un elemento
-empiece con el símbolo `meta`: un atributo llamado `meta` la confundiría. La versión con selectores
-solo mira lo que la definición de datos dice que es un elemento.
+`copia`, del ejercicio 4-5-10. Se detiene en un par que empieza con el símbolo `meta` y tiene la
+propiedad. Es más corta, pero recorre también los atributos y los textos, y le pregunta por la
+propiedad a todo par que empiece con el símbolo `meta`, sea o no un elemento. Con un atributo llamado
+`meta`, como `(meta "x")`, responde bien solo porque lo que sigue al nombre es una cadena y no una
+lista de atributos. La versión con selectores solo mira lo que la definición de datos dice que es un
+elemento.
 
 ::: solucion 4-5-25 sobre-car-y-cdr
 :::
@@ -2125,7 +2132,7 @@ en el lugar de la llamada, con `(car sl)` en lugar de `s`. Queda un `cond` adent
 ::: solucion 4-5-27 paso-3-sin-de-sexp
 :::
 
-*Paso 4.* Un `cond` adentro de un `+` se puede dar vuelta: la pregunta sale afuera, y el `+` entra en
+*Paso 4.* Un `cond` adentro de un `+` se puede invertir: la pregunta sale afuera, y el `+` entra en
 cada respuesta. Si el primero es un átomo, se suma 1 o 0 a lo del resto; sumar 0 es no sumar, y la
 pregunta del átomo se parte en dos. Si el primero es una lista, se suman las dos partes. Son las tres
 preguntas de la sección:
@@ -2239,8 +2246,8 @@ raíz:
 
 **Referencias.** La barrera y `hoja?`, en el ejercicio 4-2-01; el preorden y `preorden-sobre`, en el
 ejemplo 4-2-recorridos; el par de valor y estado, en `aleatorio` (sección 3.7); los caracteres y
-`string->list`, en la sección 1.3. El ejercicio 4-5-29 escribe el árbol de otra manera, más fácil de
-leer, y el 4-5-30 hace lo mismo con un árbol n-ario.
+`string->list`, en la sección 1.3. El ejercicio 4-5-29 escribe el árbol de otra manera, más
+legible, y el 4-5-30 hace lo mismo con un árbol n-ario.
 
 ## Ejercicio 4-5-29 — Un árbol binario como cadena con puntos {#ejercicio-4-5-29}
 
@@ -2381,7 +2388,7 @@ n-ario con corchetes y comas; la abreviatura de L-99 para las hojas, en el ejerc
 
 - `(cadena-escrita '(a b c))` es `"(a b c)"`.
 - `(cadena-escrita "hola")` es `"\"hola\""`: una cadena de seis caracteres, con las dos comillas.
-  Dentro de una cadena de Scheme, `\"` es una comilla, y `\`, una barra invertida.
+  Dentro de una cadena de Scheme, `\"` es una comilla, y `\\`, una barra invertida.
 - `(cadena-escrita '(1 2 . 3))` es `"(1 2 . 3)"`: el último `cdr` no es una lista, y va después de un
   punto.
 - `(cadena-mostrada '((a "b") #\c))` es `"((a b) c)"`: la cadena y el carácter, sin sus marcas.
@@ -2479,7 +2486,7 @@ las tres preguntas de la sección:
 2. un primero que es un átomo: es una hoja de este nivel, y se toma de `l1` o de `l2`;
 3. un primero que es una lista: se mezcla esa sublista con la de `l2`, y se pone adelante.
 
-**Pensar en una capa.** ¿Cómo sabe la función en qué nivel está? No hace falta que lo sepa: alcanza
+**Pensar en una capa.** La función no necesita saber en qué nivel está: alcanza
 con saber cuántos niveles le quedan hasta el límite. En la lista de afuera, las hojas están en el
 nivel 1, y vienen de `l1` si $n \geq 1$. Las hojas de una sublista están un nivel más abajo; para
 ellas el límite está un nivel más cerca, así que la sublista se mezcla con $n - 1$. El resto de la
@@ -2506,7 +2513,7 @@ mismo nivel:
 afuera porque está después de una sublista. Con `cielo` y $n = 2$ da `numeros` entera.
 
 **Los casos de `pares-de-hojas`.** Aquí las formas pueden ser distintas, y hay que mirar las dos listas.
-Se terminan los casos cuando cualquiera de las dos se vacía; con dos primeros, cada uno puede ser un
+El recorrido termina cuando cualquiera de las dos se vacía; con dos primeros, cada uno puede ser un
 átomo o una lista, y hay cuatro combinaciones que se reducen a tres respuestas:
 
 1. alguna vacía: `'()`;
@@ -2564,7 +2571,7 @@ listas al mismo paso, en `suma-de-matrices` del ejercicio 3-5-24.
 
 La respuesta es una lista que, escrita, se lee como código: `(car (car (cdr datos)))` es un dato de
 tres elementos anidados, no una llamada. Es la idea de la sección 1.4, un programa como dato, ahora
-construidos por una función.
+construido por una función.
 
 **Lo que hay que recordar en el camino.** Una función que recibe solo `n` y `l` no sabe cómo se llegó
 a `l`. Por eso la recursión lleva un parámetro más, `expresion`: una expresión cuyo valor es la `l` del
@@ -2594,7 +2601,7 @@ aparición que se encuentra es la de más a la izquierda.
 4. No es `#f`, así que `or` la devuelve, sin buscar en el resto.
 
 **Parte B: las dos predicciones que fallan.** `con-errores` es la versión de la fuente, con las letras
-como lista. Anda cuando `x` es el primero o el primero del primero. Pero con `(y)` da un error: como
+como lista. Funciona cuando `x` es el primero o el primero del primero. Pero con `(y)` da un error: como
 `y` no es `x`, la tercera pregunta busca `x` adentro de `y`. Esa llamada recibe el símbolo `y`, que no
 es la lista vacía, y `(car 'y)` falla. La primera pregunta tiene que responder `#f` con cualquier
 cosa que no se pueda recorrer, es decir, con un átomo: `(atomo? l)` en lugar de `(null? l)`, y
@@ -2651,8 +2658,8 @@ con `or` y la de más a la izquierda, en el ejercicio 4-5-06; encontrar el error
 **Un lenguaje para configurar.** Quien instala la máquina escribe un archivo XML, sin saber Scheme; el
 programa lo lee y lo **traduce** a los datos que ya sabe usar: un estado inicial y una tabla de
 transiciones, la función finita del autómata de la sección 3.9. *How to Design Programs* llama a esto
-un lenguaje específico de un dominio. Después de traducir, `estado-final`, de la sección 3.9, hace
-andar la máquina sin cambios.
+un lenguaje específico de un dominio. Después de traducir, `estado-final`, de la sección 3.9, pone
+en marcha la máquina sin cambios.
 
 **Ejemplos primero**, con la puerta:
 
@@ -2688,12 +2695,12 @@ y ninguna entrada real es `#f`. Con `'("a" "b")`, el semáforo se queda en rojo.
 cualquier entrada va primero, la luz de las pruebas, que tiene las dos clases de regla para el
 estado `"encendida"`, nunca llega a `"fuerte"`: la regla general tapa a la precisa.
 
-**D: andar.** `estado-alcanzado` traduce una vez y le pasa el estado inicial, las entradas y la tabla
-a `estado-final`, que avanza un estado por entrada. `estados-recorridos` es la misma recursión, pero
-en lugar de quedarse con el último estado los junta todos: el actual adelante, con `cons`, y después
-los que siguen desde el próximo. Con n entradas, el recorrido tiene n + 1 estados. Es lo que
-*How to Design Programs* dibuja con una animación, una pantalla por estado; aquí, una cadena por
-estado.
+**D: la máquina en marcha.** `estado-alcanzado` traduce una vez y le pasa el estado inicial, las
+entradas y la tabla a `estado-final`, que avanza un estado por entrada. `estados-recorridos` es la
+misma recursión, pero en lugar de quedarse con el último estado los junta todos: el actual adelante,
+con `cons`, y después los que siguen desde el próximo. Con n entradas, el recorrido tiene n + 1
+estados. Es lo que *How to Design Programs* dibuja con una animación, una pantalla por estado; aquí,
+una cadena por estado.
 
 ::: solucion 4-5-34
 :::

@@ -152,7 +152,7 @@ DP-ej-aplicar-a-lista, MIC-ej-curry, MIC-ej-aplicacion-parcial.</small>
   empieza con ese prefijo?», se usa así: `(map (empieza-con "con") palabras)`. Con `filtrar`, de la
   sección 5.4, la misma pregunta sirve para quedarse con las palabras que empiezan con el prefijo.
 - **`currificar`** hace la transformación para cualquier función de dos argumentos. Son dos `lambda`,
-  una dentro de la otra: la de afuera recibe `x` y devuelve la de adentro, que recibe `y` y recién
+  una dentro de la otra: la de afuera recibe `x` y devuelve la de adentro, que recibe `y` y solo
   entonces llama a `f`. Su firma, `(a b -> c) -> (a -> (b -> c))`, recibe una función y devuelve
   otra, como `dos-veces`.
 - **Partes de funciones conocidas.** `((currificar expt) 2)` es la función $n \mapsto 2^n$;
@@ -164,14 +164,14 @@ DP-ej-aplicar-a-lista, MIC-ej-curry, MIC-ej-aplicacion-parcial.</small>
   número y da tres funciones, cada una esperando su segundo argumento, como la lista de estrategias
   de la sección 5.1. Aplicadas a 5, dan `(6 15 105)`.
 
-**¿Conviene currificar todo?** Algunos lenguajes funcionales, como Haskell, Miranda y ML, lo hacen:
-toda función de varios argumentos los recibe de a uno, y la aplicación parcial sale gratis. MacLennan
-señala el precio. Currificar fija bien el **primer** argumento, pero no los otros: para fijar el
-segundo hace falta otro recurso. Una función que devuelve funciones puede ser más lenta que una de
-primer orden en algunas implementaciones. Y los argumentos juntos, como una lista o una tupla, se
-pueden manipular como un dato, lo que se pierde al repartirlos. Scheme elige no currificar: las
-funciones reciben sus argumentos juntos, y quien quiere la versión currificada la pide con
-`currificar` o la escribe.
+**¿Conviene currificar todo?** Algunos lenguajes funcionales, como Haskell y Miranda, lo hacen:
+toda función de varios argumentos los recibe de a uno, y la aplicación parcial no pide nada más. En
+ML conviven las dos maneras, como muestra el recuadro del final. MacLennan señala el precio.
+Currificar fija bien el **primer** argumento, pero no los otros: para fijar el segundo hace falta
+otro recurso. Una función que devuelve funciones puede ser más lenta que una de primer orden en
+algunas implementaciones. Y los argumentos juntos, como una lista o una tupla, se pueden manipular
+como un dato, lo que se pierde al repartirlos. Scheme elige no currificar: las funciones reciben sus
+argumentos juntos, y quien quiere la versión currificada la pide con `currificar` o la escribe.
 
 Para probar una variante: currificar `cons` y aplicarlo a `'x` y después a cada lista de una lista
 de listas; escribir `suma-c3`, la suma de tres números recibidos de a uno, y calcular
@@ -267,7 +267,7 @@ Para probar una variante: ordenar con `sort` una lista de pares `(nombre . nota)
 El problema 28 de L-99 ordena listas por su largo y por algo menos obvio: cuántas otras listas tienen
 el mismo largo.
 
-::: ejercicio 5-3-02 ordenar listas por longitud
+::: ejercicio 5-3-02 Ordenar listas por longitud
 ★ **(2)** Con `sort` de la biblioteca y un comparador escrito con `lambda`: **A.** Escribir
 `ordenada-por-largo`, que ordena una lista de listas de la más corta a la más larga. **B.** Escribir
 `ordenada-por-frecuencia-de-largo`, que pone primero las listas cuyo largo es el más raro (el que
@@ -294,7 +294,7 @@ suma x y = x + y
 suma 2 3                    -- 5
 map (suma 10) [1, 2, 3]     -- [11,12,13]: aplicación parcial
 
-map (+ 1) [4, 0, 9]         -- [5,1,10]: la sección [1 +]
+map (1 +) [4, 0, 9]         -- [5,1,10]: la sección [1 +]
 map (2 *) [4, 0, 9]         -- [8,0,18]
 map (`div` 2) [6, 8, 3]     -- [3,4,1]: la mitad entera, [/ 2]
 map (0 :) [[1, 2], [], [5]] -- [[0,1,2],[0],[0,5]]

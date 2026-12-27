@@ -52,7 +52,7 @@
 (> (pasos-exponenciales 50) edad-del-universo) ; ⇒ #f
 ; 2⁵⁰ segundos son unos 35 millones de años: todavía menos que la edad del universo.
 (> (pasos-exponenciales 60) edad-del-universo) ; ⇒ #t
-; Diez datos más multiplican el tiempo por 2¹⁰ = 1024: unos 36 000 millones de años. Con n = 100, ni hablar.
+; Diez datos más multiplican el tiempo por 2¹⁰ = 1024: unos 36 000 millones de años. Con n = 100, muchísimo más.
 ; Ahora la guía. De punta a punta, en el peor caso, se mira cada comercio.
 (pasos-lineales comercios)                     ; ⇒ 2600
 ; El comercio buscado puede ser el último.
@@ -62,7 +62,7 @@
 (pasos-lineales guia-grande)                   ; ⇒ 260000
 ; Cien veces más comercios, cien veces más pasos.
 (+ letras (quotient guia-grande letras))       ; ⇒ 10026
-; El índice por letra divide el trabajo por 26, pero con cien veces más comercios sigue dando casi cien veces más pasos.
+; El índice por letra divide el trabajo por 26, pero con cien veces más comercios sigue dando unas ochenta veces más pasos (10 026 contra 126).
 (+ letras letras (quotient guia-grande (* letras letras))) ; ⇒ 436
 ; Un índice dentro de cada letra, por la segunda letra: cada nivel de índice divide lo que queda por 26.
 (pasos-logaritmicos guia-grande)               ; ⇒ 18

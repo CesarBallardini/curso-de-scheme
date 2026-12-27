@@ -14,15 +14,15 @@
 ; otro carácter se copia.
 ; (formateada "~a + ~a = ~s" 3 4 "siete") ; ⇒ "3 + 4 = \"siete\""
 
-; firma: dato -> cadena
+; firma: valor -> cadena
 (define (cadena-escrita x)
   ...)
 
-; firma: dato -> cadena
+; firma: valor -> cadena
 (define (cadena-mostrada x)
   ...)
 
-; firma: cadena dato ... -> cadena
+; firma: cadena valor ... -> cadena
 (define (formateada formato . argumentos)
   ...)
 ;;; solucion
@@ -47,7 +47,7 @@
 
 ; La representación de x. mostrar? dice si las cadenas y los caracteres
 ; van como los escribe display (#t) o como los escribe write (#f).
-; firma: dato booleano -> cadena
+; firma: valor booleano -> cadena
 (define (cadena-del-dato x mostrar?)
   (cond ((number? x) (number->string x))
         ((symbol? x) (symbol->string x))
@@ -72,17 +72,17 @@
                              " . "
                              (cadena-del-dato (cdr x) mostrar?)))))
 
-; firma: dato -> cadena
+; firma: valor -> cadena
 (define (cadena-escrita x)
   (cadena-del-dato x #f))
 
-; firma: dato -> cadena
+; firma: valor -> cadena
 (define (cadena-mostrada x)
   (cadena-del-dato x #t))
 
 ; Si cs empieza con ~ y la letra de una directiva, el argumento va en su
 ; lugar y se sigue con los demás; si no, el carácter se copia.
-; firma: (lista-de caracter) (lista-de dato) -> cadena
+; firma: (lista-de caracter) (lista-de valor) -> cadena
 (define (texto-formateado cs argumentos)
   (cond ((null? cs) "")
         ((and (char=? (car cs) #\~) (pair? (cdr cs)) (char=? (cadr cs) #\a))
@@ -94,7 +94,7 @@
         (else (string-append (string (car cs))
                              (texto-formateado (cdr cs) argumentos)))))
 
-; firma: cadena dato ... -> cadena
+; firma: cadena valor ... -> cadena
 (define (formateada formato . argumentos)
   (texto-formateado (string->list formato) argumentos))
 ;;; alternativa sobre
@@ -114,7 +114,7 @@
 
 ; Como un búfer: los caracteres de x se ponen delante de resto, que es
 ; todo lo que se escribe después de x.
-; firma: dato booleano (lista-de caracter) -> (lista-de caracter)
+; firma: valor booleano (lista-de caracter) -> (lista-de caracter)
 (define (caracteres-del-dato-sobre x mostrar? resto)
   (cond ((number? x) (append (string->list (number->string x)) resto))
         ((symbol? x) (append (string->list (symbol->string x)) resto))
@@ -145,15 +145,15 @@
                            (cons #\space
                                  (caracteres-del-dato-sobre (cdr x) mostrar? resto))))))))
 
-; firma: dato -> cadena
+; firma: valor -> cadena
 (define (cadena-escrita x)
   (list->string (caracteres-del-dato-sobre x #f '())))
 
-; firma: dato -> cadena
+; firma: valor -> cadena
 (define (cadena-mostrada x)
   (list->string (caracteres-del-dato-sobre x #t '())))
 
-; firma: (lista-de caracter) (lista-de dato) -> (lista-de caracter)
+; firma: (lista-de caracter) (lista-de valor) -> (lista-de caracter)
 (define (caracteres-formateados cs argumentos)
   (cond ((null? cs) '())
         ((and (char=? (car cs) #\~) (pair? (cdr cs)) (char=? (cadr cs) #\a))
@@ -164,7 +164,7 @@
                                     (caracteres-formateados (cddr cs) (cdr argumentos))))
         (else (cons (car cs) (caracteres-formateados (cdr cs) argumentos)))))
 
-; firma: cadena dato ... -> cadena
+; firma: cadena valor ... -> cadena
 (define (formateada formato . argumentos)
   (list->string (caracteres-formateados (string->list formato) argumentos)))
 ;;; pruebas

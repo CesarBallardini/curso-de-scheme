@@ -91,7 +91,7 @@ DP-ej-puentes.</small>
   por cada nodo. El resultado es igual, con `equal?`, a la red escrita a mano.
 - **Un grafo no dirigido.** Las amistades se escriben una vez cada una, pero valen en los dos
   sentidos. En la lista de adyacencia, cada arista aparece dos veces: Ana está en la fila de Bruno, y
-  Bruno en la de Ana. `lista-de-adyacencia-no-dirigida` agrega las aristas dadas vuelta, con
+  Bruno en la de Ana. `lista-de-adyacencia-no-dirigida` agrega las aristas invertidas, con
   `invertidas`, y arma las filas con la lista doble. El grafo tiene dos partes que no se tocan: de
   Ana no se llega a Eva por ningún camino.
 
@@ -113,8 +113,9 @@ DP-ej-puentes.</small>
   responde `'()`.
 - **La representación que muestra la estructura.** El problema de los puentes de Königsberg, con el
   que Euler empezó la teoría de grafos en 1736, se puede dar como un mapa, como un grafo o como una
-  lista de pares de orillas. Las tres dicen lo mismo, pero solo el grafo deja ver lo que importa: qué
-  orilla toca a cuál. Elegir la representación es parte de resolver el problema.
+  lista de pares de orillas. Las tres dicen lo mismo, pero solo el grafo deja ver lo que importa:
+  cuántos puentes llegan a cada orilla. A las cuatro llega una cantidad impar, y por eso no hay paseo
+  que cruce cada puente una sola vez. Elegir la representación es parte de resolver el problema.
 
 Para probar una variante: escribir `aristas`, la vuelta, que pasa de la lista de adyacencia a la de
 aristas (es la otra mitad del problema 80); agregar a `paginas` un enlace de `noticias` a `inicio` y
@@ -143,8 +144,10 @@ hijos:
 
 En un grafo con forma de árbol funciona. En la red de la guía no termina: desde `a` va a `b`, desde
 `b` a `c`, desde `c` a `e`, y desde `e` otra vez a `a`, que empieza todo de nuevo. Cada llamada
-recibe un nodo y un grafo, y nada más: no sabe que `a` ya se visitó. El argumento no se achica, y la
-recursión no tiene por qué terminar. En un árbol, cada llamada recibe un subárbol, más chico que el
+recibe un nodo y un grafo, y nada más: no sabe que `a` ya se visitó. Cuatro llamadas después de
+`(recorrido-ingenuo 'a red)` se evalúa otra vez `(recorrido-ingenuo 'a red)`: como una función pura
+hace lo mismo cada vez que recibe los mismos argumentos (capítulo 2), la evaluación se repite sin
+fin. El argumento no se achica. En un árbol, cada llamada recibe un subárbol, más chico que el
 árbol; en un grafo, los vecinos de un nodo no son «más chicos» que el nodo. Es una recursión
 **generativa**, como la del `mcd` de la sección 2.6: hay que dar otra razón para que termine.
 
@@ -178,7 +181,7 @@ visitó agregados. Un nodo que ya está en la lista no se vuelve a recorrer.
   | desde `d`, vecino de `c` | `(c d b a)` | `(c d b a)`: ya estaba |
 
   La segunda llamada desde `d` devuelve sin hacer nada. La lista está al revés, con el último
-  visitado adelante, porque cada nodo se agrega con `cons`; `recorrido-en-profundidad` la da vuelta
+  visitado adelante, porque cada nodo se agrega con `cons`; `recorrido-en-profundidad` la invierte
   al final, con `reverse`.
 - **Por qué termina.** Cada llamada a `visitados-desde` termina enseguida o agrega a la lista un
   nodo que no estaba. Un grafo tiene una cantidad finita de nodos, así que las llamadas que agregan
@@ -254,7 +257,7 @@ vecino lleva, no hay camino desde ese nodo. *How to Design Programs* llama a est
 :::
 
 - **Alcanzables.** Son los visitados del recorrido desde `n`, con `n` incluido. Como conjunto, el
-  orden no importa, y no hace falta darlos vuelta.
+  orden no importa, y no hace falta invertirlos.
 - **Un camino o `#f`.** `camino` devuelve una lista de nodos, o `#f` si no hay ninguna. Es la
   convención de `assq` y `member`: un valor que sirve, o falso. El caso base es llegar: el camino de
   `destino` hasta `destino` es `(destino)`.
@@ -267,10 +270,13 @@ vecino lleva, no hay camino desde ese nodo. *How to Design Programs* llama a est
   1.6: si el primero da un camino, `or` lo devuelve sin evaluar el resto; si da `#f`, sigue con el
   siguiente. Con `(camino 'prolog 'noticias paginas)`, la búsqueda va de `prolog` a `inicio`, de
   `inicio` a `cursos`, a `scheme` y a `ejercicios`. Allí no hay salida: `scheme` ya está en el camino.
-  Vuelve atrás hasta `inicio`, prueba su segundo vecino, `noticias`, y llega. El resultado es
+  Vuelve atrás a `scheme`, cuyo segundo vecino, `inicio`, también está en el camino, y a `cursos`,
+  cuyo segundo vecino, `prolog`, también. De vuelta en `inicio`, prueba su segundo vecino,
+  `noticias`, y llega. El resultado es
   `(prolog inicio noticias)`.
-- **El camino que encuentra no es el más corto**, sino el primero en profundidad. En la red, el camino
-  de `c` hasta `d` es `(c e a b d)`, el único sin repetir nodos. El más corto se busca en anchura, en
+- **El camino que encuentra no siempre es el más corto**: es el primero en profundidad. En la red, el
+  camino de `b` hasta `a` es `(b c e a)`, de tres aristas, porque `c` es el primer vecino de `b`; por
+  `d` hay otro de dos, `(b d a)`. El más corto se busca en anchura, en
   la próxima parte.
 - **Definiciones internas.** `destino` y `g` no cambian de una llamada a otra. La segunda versión de
   `camino` define sus dos auxiliares adentro, con `define` internos (sección 1.7): las auxiliares ven
@@ -361,11 +367,11 @@ primero.
   El resultado es `(a b c d e)`. `d` sale antes que `e`, aunque `e` es vecino de `c`: `d` está a
   distancia 2 de `a`, igual que `c`, y `e`, a distancia 3.
 - **Por niveles.** Con un árbol escrito como grafo, `mundo`, la anchura da el mundo, después los
-  países y después las provincias y ciudades, nivel por nivel. Es el orden del árbol del mundo del
+  países, después las provincias y Montevideo, y al final Rosario, nivel por nivel. Es el orden del árbol del mundo del
   ejercicio 4-4-11, que allí no se podía escribir con la recursión sobre el árbol y el bosque.
 - **Por qué termina.** Como en la profundidad: cada vuelta visita un nodo nuevo o saca uno de la
   cola sin agregar nada. Cada nodo se visita una vez, y agrega a la cola tantos nodos como vecinos
-  tiene: la cola recibe, en total, tantos nodos como aristas, y se vacía.
+  tiene: la cola recibe, en total, el nodo de partida y a lo sumo uno por cada arista, y se vacía.
 
 Con la cola, también se encuentra el camino **más corto**, el de menos aristas. En lugar de nodos, la
 cola guarda caminos: el primero es el que tiene un solo nodo, el origen. Cada vuelta saca un camino y
@@ -395,7 +401,7 @@ graph {
 
 - **Los caminos van al revés**, con el último nodo adelante, para que seguir un paso más sea un
   `cons`. `caminos-extendidos` arma los caminos que siguen a uno, con cada vecino del último nodo que
-  no esté ya en el camino. Al encontrar el destino, el camino se da vuelta.
+  no esté ya en el camino. Al encontrar el destino, el camino se invierte.
 - **El más corto.** De `a1` a `b3`, la anchura encuentra `(a1 a2 a3 b3)`, tres pasos, el camino
   resaltado. `camino`, el de la profundidad, prueba primero el vecino `b1`, y encuentra
   `(a1 b1 c1 c2 c3 b3)`, de cinco pasos: es un camino, pero no el más corto.
@@ -410,7 +416,7 @@ pila: los vecinos se agregan adelante. El ejercicio 4-7-07 lo hace, y comprueba 
 búsqueda a la otra cambiando una línea. El proyecto del capítulo
 7, las rutas en un mapa, da un paso más: escribe una sola búsqueda que recibe como argumento la manera
 de armar la agenda, cuando ya se sabe pasar funciones como argumentos (capítulo 5), y busca la ruta
-más corta en kilómetros, que no es la de menos tramos.
+más corta en kilómetros, que puede no ser la de menos tramos.
 
 Para probar una variante: predecir `(recorrido-en-anchura 'e red)`; agregar una pared entre `a2` y
 `a3` (quitar las dos menciones) y buscar otra vez el camino más corto de `a1` a `b3`; escribir
@@ -469,7 +475,7 @@ En Haskell, una lista de adyacencia es una lista de pares, y el tipo de las firm
 sinónimo:
 
 ```haskell
-type Nodo  = Char
+type Nodo  = String
 type Grafo = [(Nodo, [Nodo])]
 
 vecinos :: Nodo -> Grafo -> [Nodo]
@@ -490,16 +496,16 @@ valores `Some vs` y `None`.
 
 La práctica empieza con el orden de visita de los dos recorridos, a mano, y con la búsqueda ingenua
 que no termina. Sigue con los ciclos que pasan por un nodo, el cambio de una línea que pasa de la
-profundidad a la anchura, las pruebas de la búsqueda de caminos, un grafo con pesos en las aristas,
-el coloreo con dos colores y con el método de Welsh y Powell, los prerrequisitos de las materias de
-un plan de estudios, con la pregunta de si alguna depende de sí misma, y el acertijo de los
-misioneros y los caníbales, un grafo que no se escribe entero, sino que se genera mientras se lo
-recorre.
+profundidad a la anchura, las pruebas de la búsqueda de caminos y un grafo con pesos en las aristas.
+Después vienen el coloreo con dos colores y con el método de Welsh y Powell, y los prerrequisitos de
+las materias de un plan de estudios, con la pregunta de si alguna depende de sí misma. Termina con
+el acertijo de los misioneros y los caníbales, un grafo que no se escribe entero, sino que se genera
+mientras se lo recorre.
 
 La lista de materiales del ejercicio 4-4-30 también es un grafo: cada producto apunta a sus partes.
 En una lista real no hay ciclos, y por eso la explosión terminaba; el ejercicio 4-7-12 busca un ciclo
-en un grafo dirigido, que en un plan de estudios es una materia que, por un camino de
-correlatividades, termina pidiéndose a sí misma.
+en un grafo dirigido, que en un plan de estudios es una materia que, por una cadena de
+prerrequisitos, termina pidiéndose a sí misma.
 
 Con esta sección termina el capítulo 4. El capítulo 5 enseña a pasar funciones como argumentos: con
 eso, profundidad y anchura se escriben como una sola búsqueda, que es una etapa del proyecto del

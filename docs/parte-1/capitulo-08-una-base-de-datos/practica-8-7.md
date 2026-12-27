@@ -123,9 +123,9 @@ patrones propios, de *Concrete Abstractions*, con la biblioteca.</small>
 
 - `coincide?` y `sustituciones` para patrones con a lo sumo un `...`, que ahora puede estar en
   cualquier lugar y sigue cubriendo una palabra o más; el bloque trae las de 8-7-02, que lo aceptan
-  solo al final, para cambiarlas. Y `regla-veces`, la regla de
-  `(cuantas veces salio ... de la biblioteca)`, con la cantidad de préstamos de los libros con ese
-  título, o la lista vacía si no hay ninguno;
+  solo al final, para cambiarlas. Y `regla-veces`, la regla de `(cuantas veces salio ... de la
+  biblioteca)`, con la cantidad de préstamos de los libros con ese título, que es 0 si nunca
+  salieron, o la lista vacía si ningún libro tiene ese título;
 - `juegos-de-sustituciones`, para patrones con varios `...`: la lista de todos los juegos de
   sustituciones con los que el patrón coincide con la pregunta, en cualquier orden, o la lista vacía
   si no coincide. `(tienen ... de ...)` coincide con `(tienen noches de laguna de ibarra)` de dos

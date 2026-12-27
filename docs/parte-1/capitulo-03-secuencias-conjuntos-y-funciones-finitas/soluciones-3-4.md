@@ -130,9 +130,9 @@ agrega solo cuando hay otro monto detrás.
 
 **Reducir con `and` y con `or`.** `todos-verdaderos?` combina el primero con el resultado del resto
 usando `and`, y `alguno-verdadero?` usando `or`. Para la vacía, el neutro de cada uno: `#t` para
-`and`, porque `(and #t x)` es `x`, y `#f` para `or`. Las otras cuatro funciones tienen la misma
-forma, con una pregunta sobre el `car` en lugar del `car` mismo. `cantidad-de-multiplos-de-3` es
-una cuenta, como `apariciones`.
+`and`, porque `(and #t x)` es `x`, y `#f` para `or`. `todos-positivos?`, `algun-negativo?` y
+`todas-de-largo-mayor?` tienen la misma forma, con una pregunta sobre el `car` en lugar del `car`
+mismo. `cantidad-de-multiplos-de-3` es una cuenta, como `apariciones`.
 
 ::: solucion 3-4-04
 :::
@@ -171,8 +171,8 @@ primero cuesta **lo mismo** que el más caro del resto, gana el primero, porque 
 ganaría el del resto, el último de los empatados.
 
 **La posición.** `posicion-del-maximo` se arma con dos piezas: `maximo`, como en la sección 1.8, y
-`posicion`, que busca el primer lugar donde aparece un número, como en 1-8-posicion. Buscar desde el
-principio resuelve el empate: la primera aparición es la que se encuentra.
+`posicion`, que busca el primer lugar donde aparece un número, como en el ejemplo 1-8-posicion. Buscar
+desde el principio resuelve el empate: la primera aparición es la que se encuentra.
 
 ::: solucion 3-4-05
 :::
@@ -331,8 +331,8 @@ función devuelve `(3 0)`. Del navegador, la 10.0 es posterior a la 9.12, porque
 mayor primero. De la planilla no hay ninguna: `#f`.
 
 **Comparar versiones.** `posterior?` es la comparación de dos números de dos partes: el mayor decide,
-y si empatan, decide el menor. Es el orden de las palabras en un diccionario, que la sección 3.6
-llama orden lexicográfico.
+y si empatan, decide el menor. Es el orden de las palabras en un diccionario, que el ejercicio
+3-6-28 llama orden lexicográfico.
 
 **Los casos de `ultima-version`.** Tres: la base vacía no tiene ninguna versión, `#f`; un hecho de
 otro programa no cuenta, y se sigue con el resto; un hecho del programa compite con la mejor versión
@@ -583,7 +583,7 @@ Con inexactos, el resultado es inexacto, y las pruebas lo comparan coordenada po
 
 ## Ejercicio 3-4-25 — El trineo {#ejercicio-3-4-25}
 
-**Ejemplos primero.** El trineo del sur aguanta 40, y sus perros corren a 32, 45 y 38: va a 32, la
+**Ejemplos primero.** El trineo del sur soporta 40, y sus perros corren a 32, 45 y 38: va a 32, la
 velocidad del más lento. Con un tope de 25, va a 25.
 
 **Un caso base que no es un neutro.** La velocidad máxima es un mínimo, y el mínimo no tiene neutro.
@@ -733,6 +733,6 @@ el cero escrito de otra manera.
 :::
 
 **Cuánto cuesta.** Sumar dos números de n cifras hace n pasos; multiplicarlos, n sumas de hasta 2n
-cifras. La sección 3.10 cuenta esos pasos y los compara. Los enteros de Scheme ya son de tamaño
-arbitrario, y por eso las pruebas pueden comparar con `*`: este ejercicio muestra cómo se hace
-adentro.
+cifras. El ejercicio 3-10-02 clasifica el orden de crecimiento de esos pasos. Los enteros de Scheme
+ya son de tamaño arbitrario, y por eso las pruebas pueden comparar con `*`: este ejercicio muestra
+cómo se hace adentro.

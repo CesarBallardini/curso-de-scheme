@@ -90,9 +90,10 @@ exactamente, y por qué no puede ser un procedimiento.
 - **El dato.** El car de `'(* 6 7)` es el símbolo `*`, no el procedimiento de multiplicar: es un
   nombre que nadie buscó. `(symbol? (car '(* 6 7))) ⇒ #t`, y el cdr es la lista de los operandos,
   `(6 7)`.
-- **Lo que arma el lector.** Cuando el intérprete lee una forma, construye el dato que el texto
-  describe: con `mate` construye un símbolo, con `16` un número, y con `(mate amargo 16)` una lista
-  de esos tres datos. `quote` devuelve ese dato. Por eso `'16` es el número 16, igual que `16`.
+- **Lo que arma el lector.** El **lector** es la parte del intérprete que lee el texto, antes de
+  evaluar nada. Cuando lee una forma, construye el dato que el texto describe: con `mate` construye
+  un símbolo, con `16` un número, y con `(mate amargo 16)` una lista de esos tres datos. `quote`
+  devuelve ese dato. Por eso `'16` es el número 16, igual que `16`.
 - **A cualquier profundidad.** En `'(mate (+ 1 2) "con azúcar")`, la sublista `(+ 1 2)` no se
   evalúa: la comilla alcanza a todo lo que está adentro. El segundo elemento es una lista de tres
   elementos, no el número 3.
@@ -117,9 +118,9 @@ En R5RS pide un segundo argumento, el **entorno** donde se buscan los nombres:
 (eval '(* 6 7) (scheme-report-environment 5))   ; ⇒ 42
 ```
 
-El intérprete del sitio no tiene `scheme-report-environment`, y su `eval` no es confiable, así que la
-Parte I no lo usa. El capítulo 10 hace algo más instructivo: escribe en Scheme un evaluador de
-expresiones que recibe el programa como dato.
+El intérprete del sitio no tiene `scheme-report-environment`, y la Parte I no usa `eval`. El
+capítulo 10 recorre el camino completo: escribe en Scheme un evaluador de expresiones que recibe el
+programa como dato.
 
 Para probar una variante: pedir el largo y el `cadr` de `'(* 6 (+ 3 4))`; citar una cadena y
 compararla con la misma cadena sin citar usando `equal?`.
@@ -176,9 +177,11 @@ La diferencia entre un dato y un programa, entonces, no está en el texto sino e
 vuelve en los proyectos: el reductor del capítulo 9 y el evaluador del capítulo 10 reciben
 programas como datos y los recorren como cualquier lista.
 
-Todo lenguaje de programación ofrece tres cosas: elementos **primitivos**, **medios de combinación**
-para armar elementos más grandes, y **medios de abstracción** para darles un nombre y usarlos como si
-fueran primitivos. La tabla ordena lo visto hasta aquí, para los datos y para los procedimientos:
+Para estudiar un lenguaje de programación, *Structure and Interpretation of Computer Programs*
+(SICP, sección 1.1) propone mirar tres cosas: sus elementos **primitivos**, sus **medios de
+combinación** para armar elementos más grandes, y sus **medios de abstracción** para darles un
+nombre y usarlos como si fueran primitivos. La tabla ordena lo visto hasta aquí, para los datos y
+para los procedimientos:
 
 | | Datos | Procedimientos |
 |---|---|---|
@@ -221,10 +224,10 @@ combinar nada.
 
   ```text
   (* (+ 2 (* 4 6)) (+ 3 5 7))
-  ⇒ (* (+ 2 24) (+ 3 5 7))
-  ⇒ (* 26 (+ 3 5 7))
-  ⇒ (* 26 15)
-  ⇒ 390
+  = (* (+ 2 24) (+ 3 5 7))
+  = (* 26 (+ 3 5 7))
+  = (* 26 15)
+  = 390
   ```
 
   El árbol de la combinación muestra lo mismo: cada nodo necesita el valor de los nodos de abajo, y
@@ -280,8 +283,8 @@ la cátedra de FRSF, con la sección donde se estudia cada una.
 | `(let ((nombre expresión) …) cuerpo)` | las expresiones, y después el cuerpo con los nombres ligados | 1.7 |
 
 R5RS tiene otras: `case` (sección 1.6), `let*` (1.7), `letrec` y el `let` con nombre (1.8), la
-cuasicita (más abajo) y `delay` (capítulo 6). Algunas, como `set!` y `begin`, existen para producir
-efectos laterales, y la Parte I no las usa.
+cuasicita (más abajo) y `delay` (sección 1.9 y capítulo 6). Algunas, como `set!` y `begin`, existen
+para producir efectos laterales, y la Parte I no las usa.
 
 ::: ejemplo 1-4-formas-especiales Formas especiales
 <small>Fuente: FRSF-clase2511-formas.</small>
@@ -315,7 +318,7 @@ efectos laterales, y la Parte I no las usa.
   evaluación diferida, en la que un procedimiento sí podría hacerlo.
 
 R5RS permite escribir un `if` sin alternativa. Si la condición es falsa, su valor no está
-especificado: cada intérprete responde lo que quiere, y el sitio no escribe nada. Como con el valor
+especificado: cada implementación decide qué responde, y el sitio no escribe nada. Como con el valor
 de un `define`, el curso no lo usa, y todos los `if` de la Parte I tienen su alternativa.
 
 ```scheme sin-ejecutar

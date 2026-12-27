@@ -213,7 +213,8 @@ cada una. Después, escribir las dos expresiones pedidas.
 ::: ejercicio 5-5-10 Giros y molinete
 Con las dos primitivas y `componer`, sin `string-append`, `map` ni `string->list`:
 
-- **A.** `media-vuelta` y `girada-izquierda`, cada una de una imagen.
+- **A.** `media-vuelta` y `girada-izquierda`, cada una de una imagen: son las del ejemplo
+  [5-5-colchas](./seccion-5-5.md), que aquí se escriben sin mirarlo.
 - **B.** `lado-a-lado`: la imagen de la izquierda y, a su derecha, la otra, de su mismo alto.
   `(lado-a-lado '("ab" "cd") '("x" "y"))` es `("abx" "cdy")`. Si cuesta ver cómo, conviene probar
   con dos cuadrados de papel con un dibujo.

@@ -137,7 +137,8 @@ escrita: una sustitución que baja los índices mayores que `j` da otra respuest
 única, así que toda solución correcta da la misma lista. La comparación con `sustituido` pone en un
 contexto a la variable sustituida y a todas las libres, para que lo que entra tenga índices libres
 y el desplazamiento se note: con la variable primero en la colección de la cátedra y en la de los
-términos codificados, y al final en la de los ocultos. No mira si `desplazado` se escribió sin mirar el ejemplo.
+términos codificados, y al final en la de los ocultos. No mira si `desplazado` se escribió sin mirar
+el ejemplo.
 
 **Otras soluciones.** Contar las λ atravesadas en un argumento más, `n`, como dice el enunciado, y
 subir `s` una sola vez, en $n$, al encontrar el índice $j + n$.

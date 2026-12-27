@@ -79,7 +79,7 @@ Por ejemplo, `(cuentas '("la" "casa" "de" "la" "abuela"))` es
 año. Puede haber varios libros del mismo año, así que el invariante es más débil que el de la
 sección: en cada nodo, los años del izquierdo son menores **o iguales** que el de la raíz, y los del
 derecho, mayores o iguales. Los nodos se comparan solo con `comparacion-de-anios`, que ya está
-escrita y devuelve uno de los símbolos `<`, `=` o `>`, según dónde va el año respecto del libro.
+escrita y devuelve uno de los símbolos `<`, `=` o `>`, según el año buscado sea menor, igual o mayor que el año del libro.
 
 - **A.** Escribir `libros-del-anio`, la lista de los libros de un año, en preorden (cada nodo antes
   que sus subárboles, el izquierdo antes que el derecho), con `append`.
@@ -160,7 +160,7 @@ Hace falta `menor-abb`, la del ejercicio 4-3-02.
 ::: ejercicio 4-3-12 Árboles rojinegros
 **(3)** Un árbol de búsqueda construido desde una lista ordenada es una cadena. Un **árbol
 rojinegro** lo evita: cada nodo tiene un color, rojo o negro, y la inserción reacomoda unos pocos
-nodos para mantener tres invariantes, que garantizan que ningún camino desde la raíz es más del
+nodos para mantener tres invariantes, que garantizan que ningún camino de la raíz a un árbol vacío es más del
 doble de largo que otro. Aquí un nodo se escribe `(color valor izq der)`, con su propia barrera, y
 el árbol vacío cuenta como negro. Un árbol es rojinegro si:
 
@@ -200,7 +200,7 @@ digraph {
 }
 ```
 
-En el dibujo, los nodos rojos tienen el borde punteado.
+En el dibujo, los nodos rojos tienen el borde de trazos.
 
 <small>Fuentes: CA-ej-red-black-insert, CA-13.15, CA-13.35.</small>
 :::

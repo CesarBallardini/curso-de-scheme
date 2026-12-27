@@ -357,7 +357,7 @@ diga, y elige sus propios nombres para las variables de tipo. En OCaml, un diale
 tiene el tipo `'a * 'b -> 'a`: las variables llevan un apóstrofo, y el par se escribe con `*`.
 
 En Scheme, la firma es un comentario, y nadie la comprueba. Un error de tipo, como `(+ 1 "dos")`,
-aparece recién al ejecutar esa línea; en Haskell, el programa ni siquiera compila. La sección 2.8
+aparece solo al ejecutar esa línea; en Haskell, el programa ni siquiera compila. La sección 2.8
 vuelve sobre los tipos y para qué sirven.
 :::
 
@@ -374,6 +374,9 @@ cualquier estructura de un programa. Las funciones puras las heredan:
   resultado, y todos son valores que se pueden escribir: su firma lo dice entero.
 - **La estructura está a la vista.** Una parte está dentro de otra si está escrita dentro de ella; lo
   que se comunica está escrito junto.
+- **Las mismas reglas valen en cada nivel.** Una expresión se arma con expresiones más chicas, y
+  lo que sirve para entender la expresión entera sirve para entender cada una de sus partes: es la
+  regla de evaluación de la sección 1.4, que se aplica a sí misma.
 
 Cuando un cálculo necesita estado, como el dado, la interfaz se ensancha: entra y sale un dato más.
 Ese es el precio de que siga a la vista.

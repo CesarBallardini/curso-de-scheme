@@ -47,8 +47,8 @@ poner.
 Da `(b c a)`: cada elemento queda en su **última** aparición. Es la primera versión de `makeset` en
 *The Little Schemer*, y es un conjunto correcto, pero no el pedido. La primera prueba falla.
 
-**Arreglar el paso 4.** Para que el primero quede adelante, hay que sacarle al resto las **otras**
-apariciones del primero, y recién entonces quitar los repetidos del resto. `sin-todos`, de la sección
+**Corregir el paso 4.** Para que el primero quede adelante, hay que sacarle al resto las **otras**
+apariciones del primero, y solo entonces quitar los repetidos del resto. `sin-todos`, de la sección
 3.5, hace justamente eso: `(sin-todos 'b '(a b c a))` es `(a c a)`, y `(sin-repetidos '(a c a))` es
 `(a c)`. Con `b` delante, `(b a c)`.
 
@@ -67,7 +67,7 @@ tiene a lo sumo los elementos del `cdr`. La lista se achica en cada paso.
 
 **Otras soluciones.** La versión intermedia conserva la última aparición. Si se invierte la lista, la
 primera aparición pasa a ser la última; se quitan los repetidos con la intermedia, y se invierte otra
-vez. Es el truco del doble `reverse`, con `invertida` de la sección 3.7:
+vez. Es el recurso del doble `reverse`, con `invertida` de la sección 3.7:
 
 ::: solucion 3-8-01 doble-invertida
 :::
@@ -82,7 +82,7 @@ que devuelve: los elementos de `l` que no están en `vistos`, sin repetir.
 **Referencias.** El ejercicio 3-5-02 quitaba solo los repetidos consecutivos, y basta en una lista
 ordenada: así arma el vocabulario el ejemplo `3-8-usos`. `conjunto-ordenado`, del ejemplo
 `3-8-ordenados`, quita los repetidos y además ordena. En el ejercicio 3-6-45, `anagramas-en` puede
-devolver una palabra dos veces; `sin-repetidos` lo arregla.
+devolver una palabra dos veces; `sin-repetidos` lo corrige.
 
 ## Ejercicio 3-8-02 — Pertenencia a un conjunto fijo {#ejercicio-3-8-02}
 
@@ -379,8 +379,8 @@ dos pares, `(a a a)` una terna, y `(a b c)` ningún repetido: las tres dan `#f`.
 ::: solucion 3-8-13
 :::
 
-**Otras soluciones.** La idea del enunciado, con `sin-primero`: la lista tiene repetidos, y quitando
-**una** aparición de algún elemento deja de tenerlos.
+**Otras soluciones.** Con `sin-primero`, que el enunciado da ya escrita: la lista tiene repetidos, y
+quitando **una** aparición de algún elemento deja de tenerlos.
 
 ::: solucion 3-8-13 quitando-uno
 :::

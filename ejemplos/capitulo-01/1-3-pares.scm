@@ -13,7 +13,7 @@
 (pair? x)                           ; ⇒ #t
 (pair? 1)                           ; ⇒ #f
 
-; El contrato: car devuelve lo primero que recibió cons, y cdr lo segundo.
+; Las dos reglas: car devuelve lo primero que recibió cons, y cdr lo segundo.
 (car (cons 'a 'b))                  ; ⇒ a
 (cdr (cons 'a 'b))                  ; ⇒ b
 

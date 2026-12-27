@@ -151,7 +151,7 @@
 ; firma: (lista-de caracter) -> (lista-de (lista-de caracter))
 (define numeral (clausura-positiva digito))
 
-; expresion se nombra dentro de una lambda: se busca recién cuando factor
+; expresion se nombra dentro de una lambda: se busca solo cuando factor
 ; recibe una entrada, y para entonces ya está definida.
 ; firma: (lista-de caracter) -> (lista-de (lista-de caracter))
 (define factor
@@ -310,7 +310,7 @@
 (define expresion
   (secuencia termino (clausura (secuencia (terminal #\+) termino))))
 ;;; alternativa gramatica-con-funciones
-; La gramática con define de funciones: cada nombre se busca recién al
+; La gramática con define de funciones: cada nombre se busca solo al
 ; aplicarlo, así que el orden de las definiciones no importa. A cambio,
 ; cada aplicación vuelve a armar los combinadores.
 ; firma: (a -> (lista-de b)) (lista-de a) -> (lista-de b)

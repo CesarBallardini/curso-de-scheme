@@ -23,7 +23,7 @@ entera                                  ; ⇒ promesa
 (car (cola por-colas))                  ; ⇒ 2
 ; Forzar la primera cola calcula solo el par siguiente, (cons 2 (delay …)): su resto queda prometido.
 (car (cola (cola por-colas)))           ; ⇒ error
-; La segunda cola es (cons (/ 6 0) (delay …)): para armar el par, cons calcula su car, y la división falla. El error está en el tercer elemento, y aparece recién cuando se lo alcanza.
+; La segunda cola es (cons (/ 6 0) (delay …)): para armar el par, cons calcula su car, y la división falla. El error está en el tercer elemento, y aparece solo cuando se lo alcanza.
 (length por-elementos)                  ; ⇒ 4
 ; La lista de promesas es una lista común, de cuatro elementos: se puede contar sin forzar ninguno.
 (car por-elementos)                     ; ⇒ promesa

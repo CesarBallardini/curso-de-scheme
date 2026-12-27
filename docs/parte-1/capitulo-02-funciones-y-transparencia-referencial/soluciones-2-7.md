@@ -74,8 +74,8 @@ procedimiento: `p` se reemplaza por la `lambda` entera, y `(p #t)` queda como un
 :::
 
 **Un paso que parece bien y no lo es.** `((par x s) #t) = (par x s #t)` junta las dos aplicaciones
-en una. Son distintas: `(par x s)` devuelve un procedimiento de un argumento, y recién ese
-procedimiento se aplica a `#t`. `(par x s #t)` llama a `par` con tres argumentos, y es un error.
+en una. Son distintas: `(par x s)` devuelve un procedimiento de un argumento, y es ese
+procedimiento el que se aplica a `#t`. `(par x s #t)` llama a `par` con tres argumentos, y es un error.
 
 **El orden de los pasos.** En la demostración, el primer paso desarrolla `primero` antes que su
 argumento, al revés que la traza. En una ecuación se puede: todas las expresiones son puras, y el

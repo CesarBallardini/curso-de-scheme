@@ -41,7 +41,7 @@ Otros documentos de esta carpeta:
   fuentes a un ítem del curso, con su rol (ejemplo en el texto, ★ o práctica). `make catalogo`
   comprueba que no falte ninguno.
 
-## Estado (21/12/2026)
+## Estado (25/12/2026)
 
 - **Decidido:**
   - **Entorno de ejecución:** Guile Hoot 0.9.0.
@@ -58,7 +58,8 @@ Otros documentos de esta carpeta:
 - **Escrito:** los capítulos 1 a 8 de la Parte I, cerrados, cada uno con su catálogo
   (`catalogo-parte-1/capitulo-01.md` a `capitulo-08.md`); el 7 y el 8 son los dos primeros
   proyectos. Los capítulos 9 y 10, los otros dos, están planificados (`borrador-capitulo-09.md` y
-  `-10.md`) y se escriben una sección a la vez; lo que sigue está en «Próximo paso» de
+  `-10.md`) y se escriben una sección a la vez: del 9 están escritas las secciones 9.1 a 9.7; lo que
+  sigue está en «Próximo paso» de
   [parte-1.md](parte-1.md).
 
 ## Hilo conductor

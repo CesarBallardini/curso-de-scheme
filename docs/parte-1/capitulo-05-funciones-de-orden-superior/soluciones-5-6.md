@@ -100,7 +100,7 @@ sentidos.
 La alternativa `con-recursion` pasa las mismas pruebas. Que cada una sea un solo plegado se revisa
 leyendo.
 
-**Otras soluciones.** Las versiones recursivas de los capítulos 3 y 5.1, la otra mitad del ejercicio:
+**Otras soluciones.** Las versiones recursivas del capítulo 3 y de la sección 5.1, la otra mitad del ejercicio:
 la misma función sin orden superior, con las mismas pruebas.
 
 ::: solucion 5-6-01 con-recursion
@@ -177,7 +177,7 @@ Da 9: es $10 - (4 - 3)$, la reducción por la **derecha**, y deja una resta pend
 Con `+` y `max` daría bien, porque son asociativas: por eso las pruebas usan también `-`, `/` y
 `list`, que dejan ver hacia dónde se anida la cuenta.
 
-**Formato 18.** Verificar primero comprueba que `(reduccion-izquierda +)` sea un procedimiento, y
+**Qué comprueba Verificar.** Verificar primero comprueba que `(reduccion-izquierda +)` sea un procedimiento, y
 después lo aplica. La última prueba guarda dos funciones, una con `+` y otra con `-`, y las aplica a
 la misma lista: cada una conserva su `f`.
 
@@ -390,7 +390,7 @@ comparación es `equal?`, para que sirva también con cadenas.
 
 **H. Completar la plantilla.** En `multiplo-de-alguno?`, la `lambda` recibe un divisor `d` y la
 respuesta del resto. La respuesta es «`n` es múltiplo de `d`, o de alguno de los otros»:
-`(or (= (remainder n d) 0) resto)`. Una versión intermedia que pasa `or` directamente no anda: `or` es
+`(or (= (remainder n d) 0) resto)`. Una versión intermedia que pasa `or` directamente no funciona: `or` es
 una forma especial, no un procedimiento, y no se puede pasar como argumento.
 
 El total de kilos se escribe de dos maneras. Con un solo plegado, la `lambda` saca los kilos del par y
@@ -400,13 +400,14 @@ suman con `+`: la `lambda` desaparece, porque `+` ya recibe dos números.
 ::: solucion 5-6-05
 :::
 
-**¿Qué dirección?** En todas las partes menos la C, las dos direcciones dan lo mismo, porque `+`,
-`max`, `union` y `agregado` no dependen del orden en que se recorre (para la unión y el conjunto
-ampliado, el orden de los elementos cambia, pero el conjunto es el mismo). La C sí depende: por la
-izquierda los elementos salen al revés, que es lo que pide.
+**¿Qué dirección?** En las partes A, B, D, E, F y H, las dos direcciones dan lo mismo, porque `+`,
+`max`, `or`, `union` y `agregado` no dependen del orden en que se recorre (para la unión y el
+conjunto ampliado, el orden de los elementos cambia, pero el conjunto es el mismo). La C y la G sí
+dependen, porque arman una lista: por la izquierda los elementos salen al revés. Es lo que pide la
+C; en la G hay que dar vuelta el resultado al final, como hace la alternativa.
 
 **Ambigüedades del enunciado.** Los conjuntos son listas sin repetidos, y su orden no está fijado: las
-pruebas los ordenan antes de comparar. La guía de MacLennan pide la «tarifa horaria promedio» sin
+pruebas los ordenan antes de comparar. El libro de MacLennan pide la «tarifa horaria promedio» sin
 decir si se pondera por las horas; aquí es el promedio simple de las tarifas.
 
 **Lo que Verificar no ve.** Las pruebas comparan valores: no ven si una función se llama a sí misma
@@ -420,7 +421,7 @@ suma las tarifas, con un par, como el ejemplo 5-6-registros.
 ::: solucion 5-6-05 otra-direccion
 :::
 
-**Referencias.** `union` y `agregado` son del ejemplo 3-8-interseccion y 3-8-conjuntos;
+**Referencias.** `union` y `agregado` son de los ejemplos 3-8-interseccion y 3-8-conjuntos;
 `invertida-sobre`, de la sección 3.7; la barrera de empleado, del ejemplo 4-1-registros;
 `multiplo-de-alguno?`, del ejercicio 3-8-20, que la escribe con recursión, y del 5-4-06, que la
 escribe con `alguno?`. Duplicar cada elemento de una lista, sin elegir cuál, es el ejercicio 3-5-01
@@ -440,7 +441,7 @@ superior:
 3. **Qué tipo tiene lo acumulado.** No tiene que ser del tipo de los elementos: en la fila del par
    `(14 . 5)` es un par que lleva la suma y la cantidad, y en las trazas, una cadena.
 
-**Las aridades equivocadas.** Una función con la aridad equivocada da un error recién cuando se la
+**Las aridades equivocadas.** Una función con la aridad equivocada da un error solo cuando se la
 llama. `(plegar-derecha car '() '(1 2))` llega a llamar `(car 2 '())`, y `filtrar` con una `lambda`
 de dos parámetros llama `((lambda (x tope) …) 3)`. Pero `(plegar-izquierda (lambda (x) (* x 2)) 1
 '())` da 1: con la lista vacía, el plegado devuelve el valor inicial sin llamar a `f`. Scheme no
@@ -771,7 +772,7 @@ función, como la identidad en **A**. La sección 5.7 da nombre a estas funcione
 **Las filas de predecir.** Plegar con `componer` sin dar vuelta sus argumentos da la `compuesta` del
 ejemplo de la sección, y la dirección del plegado no cambia el resultado. La última fila pone el
 valor inicial de la suma, 0, donde va el de la composición: el plegado arma la cadena sin quejarse, y
-el error aparece recién al aplicarla, cuando se intenta llamar a 0.
+el error aparece solo al aplicarla, cuando se intenta llamar a 0.
 
 **Lo que Verificar no ve.** Las pruebas comparan valores: no ven si las funciones se llaman a sí
 mismas, y la alternativa `con-recursion` las pasa todas. Que cada una sea un solo plegado se revisa
@@ -1219,7 +1220,7 @@ o hecha con `filtrar` y `length` también pasa las pruebas.
 **Otras soluciones.** El examen de Berkeley plantea el conteo con una reducción **sin** valor
 inicial, sobre la lista con un 0 adelante: `(cons 0 l)`. El 0 hace de valor de partida, y como es el
 primero, con `reduccion-izquierda` (ejercicio 5-6-02) la función recibe la cuenta primero y cada
-elemento después. El mismo truco sirve para `ultimo-que-cumple`, con `#f` adelante.
+elemento después. El mismo recurso sirve para `ultimo-que-cumple`, con `#f` adelante.
 
 ::: solucion 5-6-15 sin-valor-inicial
 :::
@@ -1459,7 +1460,7 @@ llega a todas las profundidades: `(b c)` sale `(c b)`. La descripción que sobra
 primer nivel», es la de `plegar-derecha` con esa misma `lambda`, que no entra en las sublistas.
 
 La que da error usa `identidad`, que no está definida: la función que deja su argumento como está
-recién tiene nombre en la sección 5.7. Mientras tanto se escribe `(lambda (x) x)`.
+no tiene nombre hasta la sección 5.7. Mientras tanto se escribe `(lambda (x) x)`.
 
 ::: solucion 5-6-18
 :::
@@ -1989,7 +1990,7 @@ palabra; `mapeo-reduccion` junta los nombres de cada palabra, en el orden de los
 las palabras.
 
 **A. Cada documento una sola vez.** Con `cons` y `'()` como reductor, un documento que repite una
-palabra aparece dos veces en su lista: en `(b (x y x))`, `x` daría `(b b)`. Hay dos arreglos. Uno es
+palabra aparece dos veces en su lista: en `(b (x y x))`, `x` daría `(b b)`. Hay dos correcciones. Una es
 que el mapeador no repita palabras (la alternativa). El otro, el de la solución, usa algo que
 `mapeo-reduccion` garantiza: los valores de un grupo llegan en el orden de los datos, así que los
 pares de un mismo documento llegan **seguidos**. El reductor `con-documento` agrega el nombre adelante
@@ -2249,7 +2250,7 @@ cosas que cambian respecto de `suma`:
 
 **A.** La recursión del ejercicio 3-6-34 pone adelante `l` misma, que es `(cons (car l) (cdr l))`.
 El plegado no tiene `l`: tiene `x` y los sufijos del resto. Pero el primero de los sufijos del resto
-es el resto entero, y `x` adelante de él es `l`. Es el mismo truco que en `acumulados-derecha` del
+es el resto entero, y `x` adelante de él es `l`. Es el mismo recurso que en `acumulados-derecha` del
 ejercicio 5-6-20, y no es casualidad: los sufijos son los acumulados por la derecha con `cons` y `'()`.
 
 **B.** Los prefijos de `l` son la vacía y cada prefijo del resto con `x` adelante. Esa segunda parte
@@ -2481,7 +2482,7 @@ de la lista de a dos que dio el resto, con `crea-de-a-dos`, y la de ningún par 
 
 **Lo que Verificar no ve.** Las pruebas comparan valores. Una `suma-total` escrita con `car`, `cadr` y
 `cddr` en lugar de la barrera pasa todas las pruebas, porque la representación del bloque es esa; pero
-deja de andar si la representación cambia. Tampoco ven si **B** usa un acumulador, ni si **D** y **E**
+deja de funcionar si la representación cambia. Tampoco ven si **B** usa un acumulador, ni si **D** y **E**
 se llaman a sí mismas. Eso se revisa leyendo.
 
 **Otras soluciones.** **A** y **B** son también plegados de la estructura. La suma con el plegado

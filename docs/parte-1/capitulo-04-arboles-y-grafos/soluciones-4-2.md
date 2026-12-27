@@ -245,14 +245,15 @@ ponerlo primero:
                       (hojas (arbol-der a))))))
 ```
 
-Con el árbol de la sección anda, porque nunca llega a un vacío: cada nodo tiene dos hijos o ninguno.
+Con el árbol de la sección funciona, porque nunca llega a un vacío: cada nodo tiene dos hijos o ninguno.
 Con el árbol de arriba que tiene huecos, en cambio, el 2 tiene un solo hijo, la función baja a su izquierdo vacío y
 `(hoja? '())` pide `(cadr '())`, que es un error. `hoja?` solo se puede preguntar a un árbol que no
 está vacío: la pregunta por el vacío va primero.
 
-**Con `nil`.** Las tres últimas pruebas redefinen el vacío como `nil`. Si `hojas` pregunta
-`(null? a)` en lugar de `(arbol-vacio? a)`, falla con ellas: trata a `nil` como un nodo y le pide sus
-hijos.
+**Con `nil`.** Las tres últimas pruebas redefinen el vacío como `nil`. Si `nodos-internos`
+pregunta `(null? a)` en lugar de `(arbol-vacio? a)`, falla con la segunda: trata a `nil` como un nodo
+y le pide sus hijos. A `hojas` y a `suma-de-hojas` esas pruebas no las delatan, porque en el árbol de
+la sección no llegan a ningún vacío.
 
 ::: solucion 4-2-04
 :::
@@ -544,7 +545,7 @@ aquí la hoja trae un valor, que se usa.
 :::
 
 **Sin vacío, el máximo siempre existe.** En el árbol de la sección, el máximo del árbol vacío no
-tiene un valor razonable: 0 sería mentira en un árbol de negativos. Aquí cada árbol tiene al menos
+tiene un valor razonable: 0 sería falso en un árbol de negativos. Aquí cada árbol tiene al menos
 un valor, porque el caso base es una hoja, y el máximo de una hoja es su valor. Por eso la prueba
 «todos negativos» da −3, y no 0.
 
@@ -618,9 +619,10 @@ al vacío.
       (subarbol? s (arbol-der a))))
 ```
 
-Cuando `s` está, el `or` responde `#t` antes de llegar a un vacío. Cuando no está, la búsqueda baja
-hasta un vacío, pregunta `arboles-iguales?` (que da `#f`) y después pide su izquierdo: error. Las
-pruebas con respuesta `#f` lo muestran.
+Cuando `s` aparece antes de que la búsqueda toque un vacío, el `or` responde `#t`. En los demás
+casos, la búsqueda baja hasta un vacío, pregunta `arboles-iguales?` (que da `#f`) y después pide su
+izquierdo: error. Lo muestran las pruebas con respuesta `#f` y también la de la hoja del 4, que está
+en el árbol: antes de llegar a ella se pasa por los vacíos de la hoja del 7.
 
 **C. De mayor a menor.** En un árbol de búsqueda, los mayores que la raíz están en el derecho. El
 recorrido de mayor a menor es el inorden con los hijos intercambiados: el derecho, la raíz, el
@@ -825,8 +827,8 @@ pide el enunciado, y las pruebas lo comprueban con un bosque de dos casas. En `s
 símbolo que no es `izq` cae en el `else` y baja a la derecha; el enunciado no dice qué hacer con
 él.
 
-**Otras soluciones.** La versión de cuatro casos escribe la casilla del error con `error`, de la
-biblioteca: el mensaje es más claro que el de `cadr`, pero la función es más larga y dice lo mismo.
+**Otras soluciones.** La versión de cuatro casos escribe la casilla del error con `error`, que no
+es de R5RS (lo trae Hoot): el mensaje es más claro que el de `cadr`, pero la función es más larga y dice lo mismo.
 
 ::: solucion 4-2-10 cuatro-casos
 :::
@@ -953,8 +955,8 @@ este curso, la hoja tiene altura 0, y el vacío tiene que devolver un nivel meno
 
 $$
 \begin{aligned}
-&(\texttt{profundidad-maxima}\ (7\ ()\ ())\ 0) \
-&\Rightarrow (\texttt{max}\ (\texttt{profundidad-maxima}\ ()\ 1)\ (\texttt{profundidad-maxima}\ ()\ 1)) \
+&(\texttt{profundidad-maxima}\ (7\ ()\ ())\ 0) \\
+&\Rightarrow (\texttt{max}\ (\texttt{profundidad-maxima}\ ()\ 1)\ (\texttt{profundidad-maxima}\ ()\ 1)) \\
 &\Rightarrow (\texttt{max}\ 0\ 0) \Rightarrow 0
 \end{aligned}
 $$
@@ -1004,7 +1006,7 @@ escalón al revés.
 
 **A. Las hojas a la misma profundidad.** La primera idea es comparar las alturas de los dos hijos,
 pero falla con un nodo de un solo hijo: `(5 (2 () ()) ())` tiene alturas 0 y −1, y su única hoja
-está, claro, al mismo nivel que sí misma. El hijo vacío no es una hoja; no tiene profundidad que
+está al mismo nivel que sí misma. El hijo vacío no es una hoja; no tiene profundidad que
 comparar.
 
 Hace falta otra pregunta: ¿a qué profundidad tienen que estar las hojas? El nodo más hondo de un
@@ -1035,8 +1037,9 @@ pero cada cadena está desbalanceada.
 **Ambigüedades del enunciado.** «Completo» no quiere decir lo mismo en todos los libros. Aquí es el
 de la guía de la cátedra, que otros llaman *lleno* o *perfecto*. En L-99, y en el ejercicio 4-2-14,
 «completo» es más débil: todos los niveles llenos salvo el último, que se llena de izquierda a
-derecha. Y «balanceado» también varía: la definición de aquí es la de los árboles AVL; otras piden
-solo que los dos hijos de la raíz tengan casi la misma cantidad de nodos.
+derecha. Y «balanceado» también varía: la definición de aquí es la de los árboles AVL; otras, como
+la de L-99 (P55, «completamente balanceado»), comparan cantidades de nodos en lugar de alturas: en
+cada nodo, los dos subárboles tienen casi la misma cantidad.
 
 **El costo.** `completo?` y `balanceado?` llaman a `altura` en cada nodo que visitan, y `altura`
 recorre todo el subárbol: cada nodo se recorre una vez por él mismo y otra por cada antepasado. En un
@@ -1165,8 +1168,8 @@ largo y la carga aligerada, y `carga-aligerada` divide la pesa por 2 o aligera e
 equilibrado sigue equilibrado después: cada momento se reduce a la mitad, y la igualdad se mantiene.
 
 **La parte B.** Es el cambio de representación que propone SICP: el constructor usa `cons` en lugar
-de `list`, y desaparecen las etiquetas. `movil-b-izq` y `rama-b-largo` siguen siendo `car`, pero
-`movil-b-der` y `rama-b-carga` pasan de `caddr` a `cdr`. `movil-b?` ya no tiene etiqueta que mirar:
+de `list`, y desaparecen las etiquetas. `movil-b-izq` y `rama-b-largo` pasan de `cadr` a `car`, y
+`movil-b-der` y `rama-b-carga`, de `caddr` a `cdr`. `movil-b?` ya no tiene etiqueta que mirar:
 una carga es una pesa, un número, o un móvil, un par, así que `pair?` alcanza. Hoot escribe el móvil
 `chico` como `((2 . 6) 3 . 4)`: el `cdr` del par de afuera es otro par, y se escribe sin su punto.
 
@@ -1243,7 +1246,8 @@ anterior. `car`, `cdr` y `null?` aparecen solo sobre las listas de recorridos: l
 de los árboles, y el árbol se arma solo con `crea-arbol` y `arbol-vacio`.
 
 **Una versión intermedia que falla.** Partir el preorden en la mitad, como si los dos subárboles
-tuvieran el mismo tamaño, anda con el árbol lleno de siete nodos y falla con todos los demás: con
+tuvieran el mismo tamaño, funciona cuando los dos tienen la misma cantidad de nodos, como en el árbol
+lleno de siete, y falla con los demás: con
 `(1 2 3)` y `(3 2 1)`, el izquierdo tiene dos nodos y el derecho ninguno. Y devolver `'()` en lugar
 de `arbol-vacio` pasa las pruebas con listas, pero las tres que empiezan «con nil» fallan: el árbol
 `(1 nil (2 nil nil))` sale `(1 () (2 () ()))`.
@@ -1464,7 +1468,7 @@ de la mitad de arriba, con `a` y `c` en lados distintos, y lo mismo con `(b d f 
 arriba los junta: `a` y `b` solo se encuentran en la final, `a` y `c` en la semifinal.
 
 **Un pase libre.** Con tres equipos, las mitades son `(a c)` y `(b)`: el cuadro de `(b)` es una hoja,
-y `b` llega a la final sin jugar. Con seis, pasan libres `c` y `d`, los terceros de cada mitad. Con
+y `b` llega a la final sin jugar. Con seis, pasan libres `c` y `d`, los segundos de cada mitad. Con
 una potencia de 2 no pasa nadie libre: cada partido reparte la lista en dos mitades iguales.
 
 **C. La primera ronda.** El cuadro nunca tiene un vacío como hijo de un partido, así que la plantilla
@@ -1473,7 +1477,7 @@ hijos son hojas es un partido que se puede jugar: la lista con ese partido. Cual
 los partidos listos de sus dos lados, con `append`, en orden.
 
 **Una versión intermedia que falla.** Una `primera-ronda` que pregunta primero
-`(arbol-vacio? c)` y después pide los hijos de los hijos anda con potencias de 2; con tres equipos
+`(arbol-vacio? c)` y después pide los hijos de los hijos funciona con potencias de 2; con tres equipos
 llega a `(hoja? (arbol-izq b))`, el izquierdo de la hoja `b`, que es el vacío, y `hoja?` le pide su
 izquierdo al vacío: un error. El orden de las preguntas importa, como en `cantidad-hojas`.
 
@@ -1685,12 +1689,13 @@ más a la función, como `etiquetas-del-nivel` (4-2-02) lleva el nivel.
 ```
 
 En el árbol de la sección, el 4 queda en $x = 1$, en el mismo lugar que el 7, y el 9 también va en
-1: cada subárbol vuelve a contar desde 1, como si estuviera solo. La prueba «por inorden: el árbol de la sección» lo encuentra.
+1: cada subárbol vuelve a contar desde 1, como si estuviera solo. La prueba «por inorden: el árbol
+de la sección» lo encuentra.
 
-**B. Espaciada: la distancia de cada nivel.** En el nivel más hondo, la distancia es 1; un nivel más
-arriba, 2; y así. Un nodo del nivel de más abajo no tiene hijos, así que la distancia que importa es
-la de cada nodo a sus hijos: en un árbol de altura $h$, la raíz está a distancia $2^{h-1}$ de los
-suyos, y cada nivel hacia abajo, a la mitad. En `irregular`, $h = 3$: 4, 2 y 1.
+**B. Espaciada: la distancia de cada nivel.** La distancia de un nodo a sus hijos es 1 cuando los
+hijos están en el nivel más hondo; un nivel más arriba, 2; y así: en un árbol de altura $h$, la raíz
+está a distancia $2^{h-1}$ de los suyos, y cada nivel hacia abajo, a la mitad. En `irregular`,
+$h = 3$: 4, 2 y 1.
 `ubicado-espaciado` recibe la $x$ de la raíz y esa distancia `d`, pone a los hijos en $x - d$ y
 $x + d$, y les pasa la mitad. `quotient` mantiene los números enteros: en el nivel más hondo,
 `(quotient 1 2)` es 0, pero los nodos de ese nivel no tienen hijos y el 0 no se usa.
@@ -1733,7 +1738,7 @@ disposición espaciada todo lo posible.
 **Ejemplos primero.** Con dos hojas como hijos, la distancia es 1: los hijos quedan en $-1$ y $+1$
 respecto del padre, a distancia 2 entre sí. Con un árbol lleno de siete nodos, la raíz no puede
 poner a sus hijos a distancia 1: el 3, hijo derecho del 2, quedaría en $-1 + 1 = 0$, en el mismo
-lugar que el 5, hijo izquierdo del 6. Con distancia 2, el 3 queda en 1 y el 5 en 3, y los nietos
+lugar que el 5, hijo izquierdo del 6. Con distancia 2, el 3 queda en $-1$ y el 5 en $+1$, y los nietos
 ocupan las columnas 1, 3, 5 y 7 una vez corrido todo. En `irregular`, el árbol de 4-2-21, la
 distancia de la raíz vuelve a ser 1, porque los dos subárboles tienen huecos que se encajan:
 
@@ -1834,8 +1839,9 @@ perezosa la resuelve; el capítulo 6 trata esa evaluación.
 :::
 
 **Referencias.** El contorno es la idea del algoritmo clásico de Reingold y Tilford (1981) para
-dibujar árboles prolijos, que además centra cada nodo entre hijos de distinto tamaño. El ejercicio 4-2-21 tiene las otras dos
-disposiciones, y `etiquetas-del-nivel` (4-2-02) recorre un árbol nivel por nivel, como el contorno.
+dibujar árboles ordenados, que además centra cada nodo entre hijos de distinto tamaño. El ejercicio
+4-2-21 tiene las otras dos disposiciones, y `etiquetas-del-nivel` (4-2-02) recorre un árbol nivel
+por nivel, como el contorno.
 
 ## Ejercicio 4-2-23 — Un conjunto que también es un árbol {#ejercicio-4-2-23}
 
@@ -1943,7 +1949,7 @@ son de la lista y de su primer elemento:
 
 `por-niveles` empieza con un solo pendiente, el árbol entero. `car`, `cdr` y `null?` se aplican a la
 lista de pendientes, que es una lista; cada árbol se mira con la barrera, y por eso el auxiliar
-anda con `nil`.
+funciona con `nil`.
 
 **Por qué termina.** La recursión no es estructural: la llamada recibe una lista que puede ser **más
 larga** que la que llegó. Lo que se achica es otra cosa, la cantidad de nodos y vacíos que quedan en
@@ -1960,7 +1966,8 @@ final:
 
 Con la lista usada como **pila** sale el preorden: `(6 2 7 4 9)`. Las pruebas del árbol del texto y
 «no es el preorden» fallan. Una sola línea separa los dos recorridos: dónde esperan los hijos. Y
-olvidar el caso del vacío da un error en la primera hoja, al pedirle la raíz a `'()`.
+olvidar el caso del vacío da un error cuando llega al frente de la lista el primer vacío, un hijo de
+la primera hoja visitada: se le pide la raíz a `'()`.
 
 ::: solucion 4-2-24
 :::
@@ -1980,8 +1987,8 @@ funcionales, sin ningún dato que cambie.
 :::
 
 La otra solución sí sigue la forma del árbol: junta `(etiquetas-del-nivel a 1)`,
-`(etiquetas-del-nivel a 2)` y así hasta el último nivel, que es la altura más 1. Es la más fácil de
-leer, y la más cara: cada nivel vuelve a bajar desde la raíz.
+`(etiquetas-del-nivel a 2)` y así hasta el último nivel, que es la altura más 1. Es la que se lee más
+directamente, y la más cara: cada nivel vuelve a bajar desde la raíz.
 
 ::: solucion 4-2-24 con-etiquetas-del-nivel
 :::
@@ -2090,7 +2097,9 @@ debajo de él.
 - **codificar un símbolo** baja un nivel por bit, y en cada nivel `memq` recorre una lista de
   símbolos, de largo $n$ como mucho. Con frecuencias 1, 2, 4, …, $2^{n-1}$, el árbol es una cadena:
   el símbolo más frecuente tiene un código de un bit y cuesta del orden de $n$ pasos (las dos
-  búsquedas de la raíz), y el menos frecuente tiene $n - 1$ bits y cuesta del orden de $n^2$;
+  búsquedas de la raíz); el menos frecuente tiene $n - 1$ bits, pero es el primero de cada lista de
+  símbolos y también cuesta del orden de $n$; los más caros son los del medio, con unos $n/2$ bits
+  y una búsqueda de unos $n/2$ pasos en cada nivel: del orden de $n^2$;
 - **construir el árbol** hace $n$ inserciones para ordenar las hojas y $n - 1$ fusiones, cada una
   con una inserción y un `append` de símbolos de largo $n$ como mucho: del orden de $n^2$.
 

@@ -45,7 +45,7 @@ argumentos. El proceso es iterativo.
 
 **Lo que Verificar no ve.** Las pruebas comprueban los valores, también con una lista de cien mil
 elementos, pero no si la llamada está en cola: `largo` de la sección 3.1, recursivo, pasa las mismas
-pruebas, porque el intérprete del sitio aguanta recursiones mucho más profundas. Que la llamada esté
+pruebas, porque el intérprete del sitio admite recursiones mucho más profundas. Que la llamada esté
 en cola lo revisa quien lee el código.
 
 **Otras soluciones.** Con `let` con nombre, como `reversa` en la sección 1.8: la variable del
@@ -145,7 +145,7 @@ los elementos, y eso se nota cuando la lista trae algo que no es un número.
 **Los valores.**
 
 - Con `(4 -9 2)`, las tres dan `#f`. `positivos-con-if?` y `positivos-con-and?` se detienen en el
-  -9. `positivos-al-reves?` primero recorre todo el resto, y recién a la vuelta compara: el -9 da
+  -9. `positivos-al-reves?` primero recorre todo el resto, y solo a la vuelta compara: el -9 da
   `#f` cuando vuelve la llamada con `(-9 2)`.
 - Con `(-4 cero 2)`, `positivos-con-and?` se detiene en el -4 y nunca compara `cero`: da `#f`.
   `positivos-al-reves?` llega primero al final, y a la vuelta compara `(> 'cero 0)`: error.
@@ -697,7 +697,7 @@ llegar a 0 bajando de a 2: un impar, un negativo o un número que no es entero.
 ::: solucion 3-7-24 con-hecha-larga
 :::
 
-**Lo que Verificar no ve.** La prueba de `argumentos-sin-fin` no ejecuta `armada` (se colgaría):
+**Lo que Verificar no ve.** La prueba de `argumentos-sin-fin` no ejecuta `armada` (no terminaría):
 comprueba que `n` sea un número que no llega a 0. Que el cdr dé lo mismo, lo dice el razonamiento.
 
 ## Ejercicio 3-7-25 — Números perfectos {#ejercicio-3-7-25}
@@ -1110,7 +1110,7 @@ quedan pendientes: si al fondo aparece un 0 y se devuelve 0, a la vuelta se hace
 multiplicaciones pendientes, con 0. El libro de origen resuelve esto con `call/cc`, que abandona
 las operaciones pendientes y se ve en la Parte IV.
 
-**Lo que Verificar no ve.** Que la cuenta sea honesta: las pruebas comparan el par, y una
+**Lo que Verificar no ve.** Que la cuenta sea la verdadera: las pruebas comparan el par, y una
 función que devolviera `(0 . 0)` sin mirar pasaría las filas con ceros, pero no las otras.
 
 ## Ejercicio 3-7-37 — Lotería {#ejercicio-3-7-37}

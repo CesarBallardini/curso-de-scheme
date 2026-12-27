@@ -41,7 +41,7 @@ ejemplos de la sección; los conjuntos son predicados, como en el ejemplo
 
 ::: ejercicio 5-7-03 condicional en Scheme
 **(1)** El archivo de personal de una empresa tiene dos variantes de registro, como las de la
-sección 4.1: los empleados **actuales**, con nombre, legajo y tarifa por hora, y los **anteriores**,
+sección 4.1: los empleados **actuales**, con nombre, legajo (su número de empleado) y tarifa por hora, y los **anteriores**,
 con nombre, si siguen vivos y el año en que dejaron la empresa. El bloque trae los constructores
 `crea-actual` y `crea-anterior`, los predicados `actual?` y `anterior?`, un selector por campo, un
 archivo de ejemplo, `personal`, y también `constante` y `filtrar`.
@@ -366,7 +366,7 @@ símbolo `fuera-de-rango` si no hay ese lugar), y `mensaje-desconocido` a cualqu
   menos 2): `(secuencia-con-extremos 5 11 4)` es ⟨5, 7, 9, 11⟩, y
   `(secuencia-con-extremos 0 1 4)`, ⟨0, 1/3, 2/3, 1⟩.
 - **D.** La `secuencia-de-lista` del ejemplo [5-7-secuencias-por-mensajes](./seccion-5-7.md) llama a
-  `length`, que recorre la lista entera, cada vez que se le pregunta el largo. Escribir dos arreglos:
+  `length`, que recorre la lista entera, cada vez que se le pregunta el largo. Escribir dos correcciones:
   - `secuencia-de-lista-medida`, que mide la lista una sola vez, con un `let`, al construir la
     secuencia, y responde `largo` con ese valor;
   - `secuencia-de-lista-de-largo`, que recibe la lista y su largo, y responde `largo` con el que

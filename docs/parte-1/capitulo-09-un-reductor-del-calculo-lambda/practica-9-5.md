@@ -34,20 +34,22 @@ gracias al tope. Conviene reducir primero en un papel.
 
 [Solución del ejercicio 9-5-03](./soluciones-9-5.md#ejercicio-9-5-03)
 
-::: ejercicio 9-5-02 El Ej. 2 entero
-**(1)** El Ej. 2 de los parciales de la cátedra da un término y pide, sobre él: (a) si es válido;
-(b) sus redex; (c) la tabla de apariciones libres y ligadas de cada variable; y (d) su reducción
-hasta la forma normal, paso a paso, con la estrategia indicada. Cada parte es una etapa del
-proyecto. El bloque trae, además, `texto-del-termino` del ejemplo 6-4-terminos, el lector de la
-etapa 9.1 (`fichas` y `termino-de-texto`) y `tabla-de-apariciones` del ejercicio 9-2-02.
+::: ejercicio 9-5-02 El ejercicio 2 entero
+**(1)** El ejercicio 2 de los parciales de la cátedra da un término y pide, sobre él: (a) sus redex;
+(b) la tabla de apariciones libres y ligadas de cada variable; y (c) su reducción hasta la forma
+normal, paso a paso, con la estrategia indicada. Antes hay que saber si el texto es un término
+válido, que es la pregunta del ejercicio 1 de la Guía 1. Cada parte es una etapa del proyecto. El
+bloque trae, además, `texto-del-termino` del ejemplo 6-4-terminos, el lector de la etapa 9.1
+(`fichas` y `termino-de-texto`) y `tabla-de-apariciones` del ejercicio 9-2-02.
 
 **A.** Escribir `analisis`, que recibe el texto de un término en la notación de la cátedra, una
 estrategia y un tope, y devuelve la lista `(termino redexes tabla reduccion)`:
 
-- `termino`, el término leído, como lista, que responde (a): el texto es válido;
-- `redexes`, sus redex, en preorden;
-- `tabla`, su tabla de apariciones;
-- `reduccion`, su reducción con la estrategia, con a lo sumo `tope` pasos, o `sin-forma-normal`.
+- `termino`, el término leído, como lista, que responde la pregunta previa: el texto es válido;
+- `redexes`, sus redex, en preorden, que es el inciso a;
+- `tabla`, su tabla de apariciones, el inciso b, con la cuenta del curso (sección 9.2);
+- `reduccion`, el inciso c: su reducción con la estrategia, con a lo sumo `tope` pasos, o
+  `sin-forma-normal`.
 
 Si el texto no es un término, la respuesta es `#f`.
 
@@ -69,8 +71,8 @@ escribe en el papel: la lista de los textos de cada término, escritos con `text
 Verificar prueba las dos con cuatro enunciados de parcial propios, en los dos órdenes, con un tope
 chico, con $\Omega$ y con textos que no son términos.
 
-<small>Ejercicio propio del curso: el Ej. 2 de los parciales de la cátedra, en el formato 4 de
-Verificar (válido, redex, tabla y reducción).</small>
+<small>Ejercicio propio del curso: el ejercicio 2 de los parciales de la cátedra completo (redex,
+tabla y reducción), precedido por la validez del ejercicio 1 de la Guía 1.</small>
 :::
 
 [Solución del ejercicio 9-5-02](./soluciones-9-5.md#ejercicio-9-5-02)
@@ -124,17 +126,18 @@ operaciones del ejercicio 6-6-12, reducidas por el programa.</small>
 ::: ejercicio 9-5-05 Como en Verificar
 **(2)** El motor de las tablas `; comparar: beta` lee más que el reductor de las etapas: números,
 que son **constantes** (no se ligan, no se renombran y no se reducen: sin una regla para la suma,
-$(+\;3\;5)$ ya está en forma normal), y aplicaciones de más de dos términos, $(M\;N_1\;N_2\;\ldots)$,
-que lee **a la izquierda**, como $((M\;N_1)\;N_2)\;\ldots$ Y tiene dos topes: 1000 pasos, y 2000
-**nodos** en cada término del camino. El bloque trae las etapas sin `paso-aplicativo`, que aquí no
-hace falta.
+$(+\;3\;5)$ ya está en forma normal), y aplicaciones de más de dos términos,
+$(M\;N_1\;N_2\;\ldots)$, que lee **asociadas a la izquierda**, como $((M\;N_1)\;N_2)\;\ldots$ Y
+tiene dos topes: 1000 pasos, y 2000 **nodos** en cada término del camino. El bloque trae las etapas
+sin `paso-aplicativo`, que aquí no hace falta.
 
 **A.** Escribir `constante?`, que dice si un valor es un número. Después, completar el caso de una
 constante, marcado con `...`, en `libre-en?`, `libres`, `sustituido` y `paso-normal`: una
 constante no tiene variables, no cambia al sustituir y no tiene ningún paso.
 
-**B.** Escribir `binario`, que escribe cada aplicación de más de dos términos a la izquierda, en
-todo el término. Las variables, las constantes y las aplicaciones de dos quedan como estaban.
+**B.** Escribir `binario`, que escribe cada aplicación de más de dos términos como aplicaciones de
+dos, asociadas a la izquierda, en todo el término. Las variables, las constantes y las aplicaciones
+de dos quedan como estaban.
 
 **C.** Escribir `cantidad-de-nodos`: una variable o una constante es un nodo, una abstracción es uno
 más que su cuerpo, y una aplicación, uno más que sus dos partes.

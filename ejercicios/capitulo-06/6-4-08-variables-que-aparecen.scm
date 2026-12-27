@@ -187,8 +187,8 @@
         (else (append (variables-de (operador-de t))
                       (variables-de (operando-de t))))))
 
-; La unión de la sección 3.8: los dos conjuntos juntos, cada elemento una
-; vez, en el orden en que aparecen.
+; Una unión de conjuntos (sección 3.8), escrita con sin-repetidos: los
+; dos juntos, cada elemento una vez, en el lugar de su primera aparición.
 ; firma: (conjunto-de a) (conjunto-de a) -> (conjunto-de a)
 (define (union a b)
   (sin-repetidos (append a b)))

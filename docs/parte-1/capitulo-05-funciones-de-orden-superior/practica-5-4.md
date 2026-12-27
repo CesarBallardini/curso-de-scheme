@@ -249,8 +249,8 @@ El bloque trae `filtrar`, `alguno?` y `todos?`, de esta sección; `primeros`, de
   historia `h` de un jugador y las de sus dos rivales, y dice si en cada ronda de `h` el jugador
   jugó lo que esa estrategia habría jugado con las tres historias hasta la ronda anterior.
 - **C.** Escribir `intolerante`, una estrategia de tres que coopera durante las diez primeras
-  rondas y, después, traiciona si los dos rivales cooperaron siempre: castiga a los que cooperan sin
-  mirar.
+  rondas y, después, traiciona si los dos rivales cooperaron siempre, y si no, coopera: castiga a
+  los que cooperan sin mirar.
 - **D.** Escribir `ingenuo?`, que recibe mi historia y la de un rival y dice si el rival respondió
   cooperando **cada vez** que yo traicioné, siempre que yo haya traicionado alguna vez en una ronda
   que ya tiene respuesta. Con `respuestas`, `filtrar` y `todos?`.
@@ -437,10 +437,10 @@ elementos de `l` iguales a `x` no es vacía.
 - **A.** Escribir así `pertenece?`, la de la sección 3.2, sin recursión: con `filtrar`, que el
   bloque trae, y comparando con `equal?`. Tiene que responder `#t` o `#f`, como la original.
 - **B.** Explicar por qué esta definición es correcta: que da `#t` exactamente cuando `x` está en
-  `l`. Y por qué, en una computadora que hace un paso por vez, es menos eficiente que la de la
-  sección 3.2.
+  `l`. Explicar también por qué, en una computadora que hace un paso por vez, es menos eficiente
+  que la de la sección 3.2.
 
-<small>Fuente: ML-6.40.</small>
+<small>Fuentes: ML-6.40.</small>
 :::
 
 ::: predecir 5-4-18 Pertenecer con filtrar
@@ -467,7 +467,7 @@ evaluarlo: Verificar compara la lista armada.
   `var`, sin `map`: `(filtrar (lambda (var) condicion) lista)`. Si pasan las dos cosas, solo
   `lista`.
 
-<small>Fuente: PY-fa22-lab12.list-comp-func.</small>
+<small>Fuentes: PY-fa22-lab12.list-comp-func.</small>
 :::
 
 ::: predecir 5-4-19 Comprensiones escritas con map y filtrar

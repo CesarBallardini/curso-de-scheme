@@ -74,8 +74,7 @@
   (plegar-derecha (lambda (x resto) (cons (f x) resto)) '() l))
 ;;; alternativa con-recursion
 ; Las cuatro como en los capítulos 3 y 5.1, con su propia recursión:
-; la versión sin orden superior del Formato 9, que pasa las mismas
-; pruebas.
+; la versión sin orden superior, que pasa las mismas pruebas.
 ; firma: (lista-de a) -> natural
 (define (largo l)
   (if (null? l)

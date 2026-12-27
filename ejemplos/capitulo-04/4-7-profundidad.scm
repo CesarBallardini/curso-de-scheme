@@ -1,6 +1,6 @@
 ; fuentes: L99-P87, HtDP2e-mp-31.2
 ; El recorrido en profundidad de un grafo. La versión ingenua es el
-; preorden de un árbol n-ario: anda en un árbol, repite nodos en un grafo
+; preorden de un árbol n-ario: funciona en un árbol, repite nodos en un grafo
 ; sin ciclos y no termina en uno con ciclos. La correcta lleva la lista
 ; de los visitados como argumento, y la devuelve como resultado.
 

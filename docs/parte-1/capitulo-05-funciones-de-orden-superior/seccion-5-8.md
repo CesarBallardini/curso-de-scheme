@@ -89,7 +89,8 @@ función que aplica `f` n veces, con `componer` de la sección 5.5 y sin escribi
 base es `identidad`. Antes de escribir, conviene completar las firmas: si `f` es `(a -> a)`, ¿de qué
 tipo es `(repetida f 0)`? ¿Y `(componer f (repetida f (- n 1)))`? El bloque trae `componer` e
 `identidad`. Verificar aplica la función que devuelve `repetida` a números, listas y cadenas, con cero,
-una y mil repeticiones, y guarda dos a la vez.
+una y mil repeticiones, y guarda dos de las funciones devueltas a la vez, para comprobar que cada
+una conserva sus datos.
 
 <small>Fuentes: FRSF-guia2-ej27, L7-ej12, 61A-H2.1f, UA06-C2-E7, PY-sp23-lab11.repeat,
 PY-fa19-lab11.apply-many, UA-P05-E1a, MITP-ps2cnt-T2.4, FA02-Q1-1.</small>
@@ -141,7 +142,7 @@ Se lee: si la lista es nula, la identidad; si no, el producto directo de `f` con
   ```
 
   La ecuación es correcta, pero el orden aplicativo de la sección 2.2 no la puede usar así. Con la
-  `lambda`, `(mapeo f)` se pide recién cuando llega una lista no vacía, y cada vez sobre una lista
+  `lambda`, `(mapeo f)` se pide solo cuando llega una lista no vacía, y cada vez sobre una lista
   más corta. El capítulo 6 muestra la evaluación perezosa, en la que la ecuación funciona tal como
   está escrita.
 - **Funciones con nombre, sin lista.** `(mapeo sucesor)` es una función, y `sucesores` la nombra sin
@@ -152,8 +153,10 @@ Se lee: si la lista es nula, la identidad; si no, el producto directo de `f` con
   final; con ese último cambiado por la identidad, la función transforma los dos primeros elementos y
   deja el resto: es `mapeo-de-los-dos-primeros`. Esta no necesita la `lambda`, porque ya no se llama a sí misma.
 
-Si se despliega sin parar, MacLennan llega a una suma infinita en la que cada término se ocupa de las
-listas de un largo:
+MacLennan escribe la elección entre los dos casos como una suma, $I + (f \times \textit{map}\,f)$:
+el signo $+$ separa los casos según la forma de la lista, como la barra de la condicional. Si se
+despliega sin parar, llega a una suma infinita en la que cada término se ocupa de las listas de un
+largo:
 
 $$\textit{map}\,f = I + (f \times I) + (f \times f \times I) + (f \times f \times f \times I) + \cdots$$
 
@@ -286,12 +289,12 @@ map f (x : xs) = f x : map f xs
 ## Lo que viene
 
 La práctica empieza con `construir-lista`, candidatos para el caso recursivo de `repetida` y sus
-usos; sigue con fábricas de acumuladores, la mejora iterativa con el punto fijo, `iterados`, los
-plegados escritos como ecuaciones, las expresiones posfijas, funcionales para conjuntos y tablas,
-`map` sobre las colas, los naturales plegados, un esquema general de recursión, curvas por
-reescritura, un terreno al azar con semilla, funciones de biblioteca, el árbol de expansión mínima de
-un grafo, `mientras`, un colector que recibe dos listas, visitantes, Ackermann generalizado, y
-problemas de los cursos de Haskell de la UTN escritos en Scheme.
+usos. Sigue con fábricas de acumuladores, la mejora iterativa con el punto fijo, `iterados` y los
+plegados escritos como ecuaciones. Después vienen las expresiones posfijas, funcionales para
+conjuntos y tablas, `map` sobre las colas, los naturales plegados y un esquema general de recursión.
+Hay curvas por reescritura, un terreno al azar con semilla, funciones de biblioteca y el árbol de
+expansión mínima de un grafo. Termina con `mientras`, un colector que recibe dos listas, visitantes,
+Ackermann generalizado y problemas de los cursos de Haskell de la UTN escritos en Scheme.
 
 La sección 5.9 usa estos funcionales para buscar: generar todos los candidatos y quedarse con los
 que cumplen.

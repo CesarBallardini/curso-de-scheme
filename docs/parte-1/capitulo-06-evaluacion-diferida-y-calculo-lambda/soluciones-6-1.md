@@ -47,7 +47,7 @@ normal siempre que exista.
 ## Ejercicio 6-1-02 — Un si que es procedimiento {#ejercicio-6-1-02}
 
 **Cómo se predice.** `nuevo-si` es un procedimiento: para llamarlo, Scheme calcula sus tres
-argumentos, y recién después el `cond` de su cuerpo elige uno. Por eso `nuevo-si` da lo mismo que
+argumentos, y solo después el `cond` de su cuerpo elige uno. Por eso `nuevo-si` da lo mismo que
 `if` cuando las dos ramas tienen valor, y cambia cuando la rama que no se elige da error o no
 termina. Las filas con `if` son el contraste: `if` calcula la condición y solo la rama que elige.
 
@@ -68,7 +68,7 @@ termina. Las filas con `if` son el contraste: `if` calcula la condición y solo 
 ```
 
 El caso base está escrito, y la condición `(= 0 0)` se cumple, pero está **dentro de un argumento**,
-y un argumento no decide nada: el procedimiento recibe la respuesta recién cuando ya calculó las
+y un argumento no decide nada: el procedimiento recibe la respuesta solo cuando ya calculó las
 dos ramas. Cada llamada deja una multiplicación pendiente, y los números bajan para siempre. En el
 navegador, la cuenta se corta por tiempo o porque se agota la memoria; las dos cosas se responden
 `no-termina`.
@@ -86,7 +86,7 @@ Abstractions*, y la segunda tabla da los datos para responderla. En un lenguaje 
 calcular una rama de más nunca cambia un valor por otro: o da lo mismo (con un trabajo extra que se
 tira), o convierte un valor en un error o en $\bot$. No hay ningún caso en que `nuevo-si` dé un
 resultado mejor que `if`, y hay casos, como toda recursión, en que no da ninguno. No conviene. Y no
-se puede arreglar desde adentro de `nuevo-si`: cuando su cuerpo empieza, el daño ya está hecho.
+se puede arreglar desde adentro de `nuevo-si`: cuando su cuerpo empieza, las dos ramas ya están calculadas.
 
 **Qué haría falta.** Que los argumentos llegaran sin calcular. En orden normal, o en Haskell (el
 recuadro de la sección), `nuevo-si` funcionaría como `if`. En Scheme, se pueden pasar las ramas
@@ -105,7 +105,7 @@ llame solo a la que elige:
 (factorial-demorado 5)
 ```
 
-Vale 120. Es la idea de la sección 6.2, donde `delay` escribe esas `lambda` con menos ruido, y
+Vale 120. Es la idea de la sección 6.2, donde `delay` escribe esas `lambda` de manera más breve, y
 recuerda el valor. Que `si-demorado` use un `if` por dentro no es casualidad: alguna forma especial
 tiene que elegir.
 

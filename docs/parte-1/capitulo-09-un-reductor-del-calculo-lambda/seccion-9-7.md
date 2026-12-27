@@ -64,8 +64,10 @@ El índice de una aparición es la posición de su nombre en la lista `ligadas` 
 `en-indices-con-ligadas`, la de las λ de alrededor de la más cercana a la más lejana: la misma
 lista que arma `apariciones` en la etapa 9.2 para saber qué λ liga cada aparición.
 
-Pierce numera también las libres, con un **contexto de nombres** fijado de antemano: una lista de
-nombres libres cuyo primero vale 0, el segundo 1, y así. Aquí no hace falta, porque las libres
+Pierce numera también las libres, con un **contexto de nombres** fijado de antemano: una secuencia
+de nombres libres que da a cada uno su número. Pierce la escribe con el 0 en el último nombre, el
+de la derecha; como lista de Scheme va con el 0 en el primero, el 1 en el segundo, y así. Aquí no
+hace falta, porque las libres
 quedan con su nombre. Pero la lista `ligadas` hace ese papel cuando se la llama con nombres que no
 son de ninguna λ del término: `(en-indices-con-ligadas '(λ y (x y)) '(x))` da `(λ (1 0))`, como si
 hubiera una λx afuera.
@@ -228,7 +230,7 @@ constructores, y el desplazamiento es una ecuación por constructor, con guardas
 
 ```haskell
 data SinNombres = Indice Int | Libre String
-                | Abs SinNombres | App SinNombres SinNombres
+                | Abs SinNombres | Apl SinNombres SinNombres
 
 desplazado :: Int -> Int -> SinNombres -> SinNombres
 desplazado d c (Indice k)
@@ -236,7 +238,7 @@ desplazado d c (Indice k)
   | otherwise = Indice (k + d)
 desplazado _ _ (Libre x) = Libre x
 desplazado d c (Abs m)   = Abs (desplazado d (c + 1) m)
-desplazado d c (App m n) = App (desplazado d c m) (desplazado d c n)
+desplazado d c (Apl m n) = Apl (desplazado d c m) (desplazado d c n)
 ```
 
 `Indice` y `Libre` distinguen lo que en Scheme distinguen `number?` y `symbol?`. Asistentes de

@@ -103,9 +103,10 @@
       (and (= (cdr a) (cdr b))
            (string<? (symbol->string (car a)) (symbol->string (car b))))))
 
-; El tiempo de un ciclista en una etapa, en minutos, es 60 por el largo
-; dividido por la potencia, más el desnivel por el peso dividido por la
-; resistencia, las dos divisiones enteras (con quotient).
+; El tiempo de un ciclista en una etapa, en minutos, es la suma de dos
+; cocientes enteros, cada uno con el producto calculado antes de dividir:
+; (quotient (* 60 largo) potencia) más
+; (quotient (* desnivel peso) resistencia).
 
 ; A. mejor-segun: recibe un comparador mejor? de dos argumentos, que da
 ;    #t si el primero es mejor que el segundo, y devuelve la función que

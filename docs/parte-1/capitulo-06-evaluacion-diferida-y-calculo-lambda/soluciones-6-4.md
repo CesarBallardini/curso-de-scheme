@@ -70,8 +70,9 @@ formas especiales (`lambda`, `let`, `if`) no son variables.
 elemento: el orden importa, y una variable repetida da ✗. Por eso el enunciado fija el orden
 alfabético.
 
-**Referencias.** Las definiciones son las de la clase de la cátedra; las filas imitan el ejercicio
-2 de su Guía 1 y el Ej. 2b de sus parciales, que piden una tabla de apariciones libres y ligadas.
+**Referencias.** Las definiciones son las de la clase de la cátedra, salvo el sitio de ligadura, que
+la cátedra cuenta como una ocurrencia ligada más (sección 6.4); las filas imitan el ejercicio 2 de
+su Guía 1 y el Ej. 2b de sus parciales, que piden una tabla de ocurrencias libres y ligadas.
 Las expresiones de Scheme son las de la sección 1.7, que definió libres y ligadas para `lambda` y
 `let`. El ejercicio 6-4-05 pregunta, además, **qué** λ liga cada aparición; la función que calcula
 las variables libres de un término es una etapa del reductor del capítulo 9.
@@ -107,12 +108,12 @@ $$
 :::
 
 **La última fila de la primera tabla.** Necesita dos renombres, uno en cada λ, porque las dos
-variables de $N = (y\,w)$ están ligadas en $M$: primero $y$ pasa a $z$, y después, ya adentro, $w$
+variables de $N = (y\,w)$ son parámetros de las λ de $M$: primero $y$ pasa a $z$, y después, ya adentro, $w$
 pasa a $v$. Las dos veces la regla 6 se aplica antes de entrar en el cuerpo.
 
 **Un renombre válido.** Renombrar el parámetro de $\lambda x.M$ como $z$ es válido si $z$ no
-aparece libre en $M$; entonces $z$ no captura nada, y todas las apariciones que eran de $x$ quedan
-ligadas a la misma λ. En la tercera tabla, los dos renombres que fallan lo hacen por eso: el nombre
+aparece en $M$, ni libre ni ligado por una λ de adentro; entonces $z$ no captura nada, y todas las
+apariciones que eran de $x$ quedan ligadas a la misma λ. En la tercera tabla, los dos renombres que fallan lo hacen por eso: el nombre
 nuevo ya estaba en uso adentro, libre ($y$ en $\lambda x.(x\,y)$) o ligado por una λ más cercana
 ($x$ en $\lambda y.\lambda x.(y\,x)$).
 
@@ -428,8 +429,8 @@ deja pasar solo los pares, porque `(car t)` de un número o de la lista vacía e
 ::: solucion 6-4-07 con-case
 :::
 
-**Referencias.** Las variantes etiquetadas y el despacho con `case` son de la sección 4.1, y su
-índice anunció este ejercicio. Las dos representaciones con las mismas pruebas son también las del
+**Referencias.** Las variantes etiquetadas y el despacho con `case` son de la sección 4.1, y el
+cierre del capítulo 4 («Temas que se retoman») anunció este ejercicio. Las dos representaciones con las mismas pruebas son también las del
 registro como procedimiento de la sección 5.7. El resto del capítulo, y el reductor del capítulo 9,
 usan la de 6-4-06, que se escribe más corta.
 
@@ -495,9 +496,12 @@ ligada: las funciones de este ejercicio no miran qué λ liga cada aparición. D
 de las ligadas con una función es una etapa del reductor del capítulo 9; en este capítulo se hace
 a mano, como en el ★ 6-4-02.
 
-**Otras soluciones.** La fuente pide escribir la versión sin repetidos con la unión de conjuntos de
-la sección 3.8: la misma recursión que `variables-de`, con `union` en lugar de `append`. La unión
-también deja cada elemento en el lugar de su primera aparición, y el resultado es el mismo:
+**Otras soluciones.** La fuente pide escribir la versión sin repetidos con una unión de conjuntos
+(sección 3.8): la misma recursión que `variables-de`, con `union` en lugar de `append`. La `union`
+del ejemplo 3-8-interseccion deja los elementos que están en los dos conjuntos en el lugar que
+tienen en el segundo, y daría las variables en otro orden. La de esta solución es `sin-repetidos`
+sobre los dos conjuntos pegados: deja cada elemento en el lugar de su primera aparición, y el
+resultado es el mismo:
 
 ::: solucion 6-4-08 con-union
 :::
@@ -697,7 +701,8 @@ función, $(x \mapsto x^2 y)'$, la $x$ es solo ligada, y renombrarla no cambia n
 límite $x$ tiene el problema del primer tipo: el límite es libre, y el nombre nuevo choca con él.
 
 **La captura, en Scheme.** La fila de $\lambda x.(\lambda y.(y\,x)\;x)$ se puede probar con dos
-`lambda` de la misma forma. Antes del renombre, la `x` de adentro es el parámetro de afuera; después,
+`lambda` parecidas, donde la de adentro se aplica a `'b` y no a `x`, para que los dos argumentos se
+distingan. Antes del renombre, la `x` de adentro es el parámetro de afuera; después,
 la liga el `lambda` de adentro:
 
 ```scheme
@@ -705,7 +710,7 @@ la liga el `lambda` de adentro:
       ((lambda (y) ((lambda (y) (list y y)) 'b)) 'a))
 ```
 
-El valor es `((b a) (b b))`: el segundo procedimiento ya no devuelve su argumento. En la fila de
+El valor es `((b a) (b b))`: el segundo procedimiento ya no usa su argumento. En la fila de
 $\lambda x.(\lambda y.y\;x)$, en cambio, `((lambda (x) ((lambda (y) y) x)) 'a)` y
 `((lambda (y) ((lambda (y) y) y)) 'a)` valen los dos `a`.
 
@@ -808,8 +813,8 @@ La recursión termina con una expresión sola, que se devuelve sin `let`. Con la
 llega si la lista es vacía desde el principio, el resultado es `#f`. Si el caso de una sola faltara,
 la recursión llegaría hasta la lista vacía y la expansión de `(a b)` sería
 `(let ((v a)) (if v v (let ((v b)) (if v v #f))))`: vale lo mismo, pero es más larga de lo
-necesario. Es la expansión que da R5RS en su sección 7.3, y es la misma reducción por la derecha de
-la sección 3.4, con `expansion-de-or` en lugar de `+`.
+necesario. Con sus tres casos, la solución es la expansión que da R5RS en su sección 7.3, y es la
+misma reducción por la derecha de la sección 3.4, con `expansion-de-or` en lugar de `+`.
 
 **La captura.** El nombre `v` no es inocente. En `(let ((v e1)) (if v v e2))`, la expresión `e1`
 queda **afuera** del alcance de `v`, como en el ejemplo 6-4-ligaduras, pero `e2` queda **adentro**.
@@ -947,7 +952,7 @@ calcular. El ejercicio 6-4-13 arma `or` con un `let` y un `if`.
 | `(expresion-de-potencia 'x 3)` | `(* x (let ((m (* x 1))) (* m m)))` |
 | `(expresion-de-potencia 'x 4)` | `(let ((m (let ((m (* x 1))) (* m m)))) (* m m))` |
 
-Cada fila contiene la anterior: la expresión para 4 es el cuadrado de la expresión para 2, y la de 3
+Cada expresión contiene la de un exponente menor: la expresión para 4 es el cuadrado de la expresión para 2, y la de 3
 es `x` por la de 2. Es la traza de `potencia-rapida` del ejemplo 2-6-potencia-rapida, pero escrita
 en lugar de calculada.
 
@@ -1163,7 +1168,7 @@ la sección 4.4:
 :::
 
 **Qué significa.** La transformación no cambia el valor si cada procedimiento está currificado. Con
-la suma currificada del ejemplo 6-4-azucar, la expresión `(suma (suma 1 2) 3)` se escribe
+una suma currificada como las funciones del ejemplo 6-4-azucar, la expresión `(suma (suma 1 2) 3)` se escribe
 `((suma ((suma 1) 2)) 3)`, que es lo que devuelve `con-llamadas-de-un-operando`:
 
 ```scheme
@@ -1279,7 +1284,7 @@ alcance de la `lambda (x)`, como en el `let` anidado.
   como cualquier lista, lo que da lo mismo mientras no empiecen con `let`.
 
 **Lo que Verificar no ve.** Verificar compara las listas. No comprueba que la expresión transformada
-calcule lo mismo que la original: para eso habría que evaluarla, y el curso no usa `eval`.
+calcule lo mismo que la original: para eso habría que evaluarla, y la Parte I no usa `eval`.
 
 **Otras soluciones.** Primero se quitan los `let` de las partes, y después `let->lambda` de 1-8-41,
 sin cambios, reescribe el de arriba:
@@ -1411,7 +1416,7 @@ ejercicio la prepara sin escribirla.
 ## Ejercicio 6-4-20 — Direcciones léxicas e índices de De Bruijn {#ejercicio-6-4-20}
 
 **Ejemplos primero.** Para cada aparición ligada se buscan, subiendo por el término, las λ que hay
-hasta la que la liga; las que quedan en el camino son su índice.
+hasta la que la liga; la cantidad de las que quedan en el camino es su índice.
 
 | Término | Sin nombres | Por qué |
 |---|---|---|

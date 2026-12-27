@@ -81,7 +81,7 @@ y pasa la base a tablas.
 aparte) y en las funciones como relaciones de *Drawing Programs*, con datos propios.</small>
 :::
 
-- **La barrera de una tabla.** `crea-tabla` es `cons`: el esquema adelante, las filas detrás.
+- **La barrera de una tabla.** `crea-tabla` es `cons`: el esquema delante, las filas detrás.
   `tabla-esquema` es `car` y `tabla-filas`, `cdr`. Los tres esquemas de la biblioteca son listas de
   símbolos, con un nombre por campo, en el orden de los constructores de la 8.1.
 - **De los registros a la tabla.** `tabla-de-libros` recibe la lista de libros y arma una fila por
@@ -119,11 +119,13 @@ aparte) y en las funciones como relaciones de *Drawing Programs*, con datos prop
   la tercera de los socios, 3.
 - **El tipo de cada columna.** *How to Design Programs* pone junto a cada nombre del esquema un
   predicado que dice qué valores admite la columna. Aquí el esquema queda solo con los nombres, y
-  los predicados van en otra lista, `tipos-de-libros`, en el mismo orden. `celdas-validas?` recorre
-  una fila y los predicados a la vez: si la fila se termina antes que los predicados, o al revés, la
-  fila no tiene una celda por columna. `filas-validas?` le pregunta eso a cada fila con `todos?`.
-  Las dos filas escritas a mano fallan por razones distintas: la primera tiene el autor y el título
-  cambiados de lugar, y `string?` recibe el símbolo `ferreyra`; la segunda tiene cuatro celdas.
+  los predicados van en otra lista, `tipos-de-libros`, en el mismo orden. Así dos esquemas se pueden
+  comparar con `equal?`, como pide la unión de tablas: un esquema que llevara procedimientos no se
+  podría comparar. `celdas-validas?` recorre una fila y los predicados a la vez: si la fila se
+  termina antes que los predicados, o al revés, la fila no tiene una celda por columna.
+  `filas-validas?` le pregunta eso a cada fila con `todos?`. Las dos filas escritas a mano fallan
+  por razones distintas: la primera tiene el autor y el título cambiados de lugar, y `string?`
+  recibe el símbolo `ferreyra`; la segunda tiene cuatro celdas.
 - **Una función que es una tabla.** `precio-de` es una función definida por extensión, escrita como
   una tabla de pares de la sección 3.9, y `valor-de` la aplica. `tabla-de-funcion` la convierte en
   una tabla de dos columnas, una fila por par, y `funcion-de-tabla` hace el camino de vuelta: la
@@ -207,7 +209,7 @@ préstamos abiertos del barrio son estos:
 | codigo | numero | salida | devolucion |
 |---|---|---|---|
 | 106 | 3 | 41 | #f |
-| 104 | 2 | 52 | #f |
+| 104 | 1 | 52 | #f |
 | 102 | 2 | 60 | #f |
 
 Reunidos con la tabla de libros por la columna `codigo`, cada préstamo encuentra su libro, y la
@@ -216,12 +218,13 @@ tabla nueva tiene las cuatro columnas de los préstamos y las otras cuatro de lo
 | codigo | numero | salida | devolucion | titulo | autor | anio | genero |
 |---|---|---|---|---|---|---|---|
 | 106 | 3 | 41 | #f | Las islas de enfrente | quintana | 2011 | novela |
-| 104 | 2 | 52 | #f | Poemas para leer en el colectivo | soria | 2003 | poemas |
+| 104 | 1 | 52 | #f | Poemas para leer en el colectivo | soria | 2003 | poemas |
 | 102 | 2 | 60 | #f | Cuentos del río Salado | ibarra | 1979 | cuentos |
 
 Si un valor aparece en varias filas de las dos tablas, la reunión arma todas las combinaciones: un
 libro con tres préstamos da tres filas. Y una fila que no coincide con ninguna de la otra tabla no
-aparece en el resultado: el libro 108, que nunca salió, no está en esta reunión.
+aparece en el resultado: en esta reunión solo están los tres libros con un préstamo abierto, y en la
+reunión con todos los préstamos tampoco estaría el libro 108, que nunca salió.
 
 ## Las consultas de la 8.3 y las operaciones de la 8.4
 
@@ -233,7 +236,7 @@ misma clase de trabajo sobre otra representación:
 |---|---|---|
 | Elegir filas | `(seleccion criterio)` devuelve la función que filtra una lista | `(seleccion-de-filas criterio tabla)` devuelve una tabla con el mismo esquema |
 | El criterio | recibe un registro y usa los selectores | recibe el esquema y la fila, y usa los nombres de las columnas |
-| Elegir columnas | `(proyeccion selector)` devuelve la lista de los valores de **una** columna | `(proyeccion-de-columnas nombres tabla)` devuelve una tabla con **las** columnas nombradas |
+| Elegir columnas | `(proyeccion selector)` devuelve la función que da la lista de los valores de **una** columna | `(proyeccion-de-columnas nombres tabla)` devuelve una tabla con **las** columnas nombradas |
 | Unir y reunir | no hay | dos tablas dan una tabla |
 
 La diferencia de fondo está en la tercera fila. La proyección de la 8.3 devuelve una lista de
@@ -247,9 +250,9 @@ tabla.
 ## Qué títulos se llevó cada socio
 
 Con las cuatro operaciones, una pregunta que cruza las tres listas se arma como una expresión, de
-adentro hacia afuera: la tabla de socios reunida con la de préstamos por `numero` pega a cada
-préstamo el nombre y el barrio de su socio; esa tabla reunida con la de libros por `codigo` le pega
-el título; y la proyección a `nombre` y `titulo` deja la respuesta. El dibujo es el árbol de la
+adentro hacia afuera. La tabla de socios reunida con la de préstamos por `numero` agrega a cada
+préstamo el nombre y el barrio de su socio. Esa tabla, reunida con la de libros por `codigo`, le
+agrega el título. La proyección a `nombre` y `titulo` deja la respuesta. El dibujo es el árbol de la
 expresión, con las tablas en las hojas:
 
 ```mermaid
@@ -263,9 +266,9 @@ flowchart BT
 ```
 
 La tabla del medio, la de las dos reuniones, tiene diez columnas: todo lo que se sabe de cada
-préstamo. Es la que más preguntas responde: proyectada da los títulos de cada socio, seleccionada
-por barrio da los préstamos de un barrio, y unida con la tabla vacía de su mismo esquema pierde las
-filas repetidas.
+préstamo. Es la que más preguntas responde: proyectada da los títulos de cada socio, y seleccionada
+por barrio, los préstamos de un barrio. Una proyección suya puede repetir filas; unida con la tabla
+vacía de su mismo esquema, las pierde.
 
 ::: warning Un socio sin préstamos no aparece
 La reunión solo deja los pares que coinciden. Un socio sin préstamos, como Diego Funes en la base
@@ -278,7 +281,7 @@ operación (en SQL, la reunión externa, `LEFT JOIN`), que esta sección no defi
 ::: haskell
 La sección 5.4 presenta las listas por comprensión. Con registros de Haskell, una comprensión se lee
 como una consulta: cada generador `<-` recorre una tabla, cada condición elige filas, y la expresión
-de adelante proyecta. Una comprensión con varios generadores y una condición que los relaciona es
+de delante proyecta. Una comprensión con varios generadores y una condición que los relaciona es
 una reunión.
 
 ```haskell
@@ -306,7 +309,7 @@ libro no vuelve, es un `Maybe Int`: `Nothing` o `Just` un día. En ML, el regist
 `{codigo : int, titulo : string, …}` y la consulta se escribe con `List.filter` y `List.map`.
 
 La comprensión de `titulosPorSocio` tiene la forma de una consulta de SQL, el lenguaje de las bases
-de datos relacionales: la expresión de adelante es el `SELECT`, los generadores son el `FROM` y las
+de datos relacionales: la expresión de delante es el `SELECT`, los generadores son el `FROM` y las
 condiciones, el `WHERE`.
 
 ```sql
@@ -347,8 +350,8 @@ tabla. La unión de la proyección a `(autor)` con la tabla vacía `(crea-tabla 
 autor una sola vez: ferreyra, ibarra, soria, molina y quintana, en cualquier orden.
 
 <small>Fuentes: HtDP2e-ej-408, HtDP2e-ej-405, HtDP2e-ej-410. Basado en la selección, la proyección
-y la unión de bases con esquema de *How to Design Programs*, con nombres de columna en lugar de
-una lista de booleanos y datos propios; véase 5-6-35.</small>
+y la unión de bases con esquema de *How to Design Programs*, con listas en lugar de estructuras,
+errores como símbolos y datos propios; véase 5-6-35.</small>
 :::
 
 [Solución del ejercicio 8-4-01](./soluciones-8-4.md#ejercicio-8-4-01)
@@ -356,12 +359,12 @@ una lista de booleanos y datos propios; véase 5-6-35.</small>
 ::: ejercicio 8-4-02 Reunir dos tablas
 ★ **(3)** Escribir:
 
-- `reunion`, que recibe el nombre de una columna y dos tablas que la tienen, y devuelve la tabla cuyo
-  esquema es el de la primera seguido del de la segunda sin esa columna, con una fila por cada par de
-  filas, una de cada tabla, que tienen el mismo valor en esa columna: la de la primera seguida de la
-  de la segunda sin esa celda; las filas, en cualquier orden. Si a alguna de las dos tablas le falta
-  la columna, devuelve el símbolo `columna-inexistente`. Se supone que las dos tablas no comparten
-  ningún otro nombre de columna;
+- `reunion`, que recibe el nombre de una columna y dos tablas que la tienen, y devuelve una tabla.
+  Su esquema es el de la primera seguido del de la segunda sin esa columna. Tiene una fila por cada
+  par de filas, una de cada tabla, con el mismo valor en esa columna: la fila de la primera seguida
+  de la fila de la segunda sin esa celda. Las filas van en cualquier orden. Si a alguna de las dos
+  tablas le falta la columna, devuelve el símbolo `columna-inexistente`. Se supone que las dos
+  tablas no comparten ningún otro nombre de columna;
 - `prestamos-completos`, que recibe una base y devuelve la tabla de sus socios reunida con la de sus
   préstamos por `numero`, y ese resultado reunido con la de sus libros por `codigo`: una fila por
   préstamo, con el esquema `(numero nombre barrio codigo salida devolucion titulo autor anio

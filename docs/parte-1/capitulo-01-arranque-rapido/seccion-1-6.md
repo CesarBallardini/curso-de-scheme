@@ -60,9 +60,9 @@ valor del `if` es el de la rama que se evaluó. La otra rama no se evalúa.
 
   ```text
   (estado-del-neumatico 65)
-  ⇒ (if (> 65 70) 'segura 'insegura)
-  ⇒ (if #f 'segura 'insegura)
-  ⇒ insegura
+  = (if (> 65 70) 'segura 'insegura)
+  = (if #f 'segura 'insegura)
+  = insegura
   ```
 
 - **Solo se evalúa una rama.** `tasa-municipal` cobra el 3 % de la valuación de una propiedad, pero
@@ -71,10 +71,10 @@ valor del `if` es el de la rama que se evaluó. La otra rama no se evalúa.
 
   ```text
   (tasa-municipal 50000)
-  ⇒ (if (< 50000 20000) 0 (* 3/100 50000))
-  ⇒ (if #f 0 (* 3/100 50000))
-  ⇒ (* 3/100 50000)
-  ⇒ 1500
+  = (if (< 50000 20000) 0 (* 3/100 50000))
+  = (if #f 0 (* 3/100 50000))
+  = (* 3/100 50000)
+  = 1500
   ```
 
   La condición se evalúa primero, y vale `#f`. Con eso, el `if` se reemplaza por la alternativa, y
@@ -139,14 +139,14 @@ negativo, y su opuesto si lo es.
 
   ```text
   (valor-absoluto -77)
-  ⇒ (if (< -77 0) (- 0 -77) -77)
-  ⇒ (if #t (- 0 -77) -77)
-  ⇒ (- 0 -77)
-  ⇒ 77
+  = (if (< -77 0) (- 0 -77) -77)
+  = (if #t (- 0 -77) -77)
+  = (- 0 -77)
+  = 77
   ```
 
-- **Cuatro maneras de hacer la pregunta.** `valor-absoluto-2` da vuelta la pregunta, «¿n es mayor
-  o igual que 0?», y con ella las ramas. `valor-absoluto-3` niega la pregunta original con `not`.
+- **Cuatro maneras de hacer la pregunta.** `valor-absoluto-2` invierte la pregunta, «¿n es mayor o
+  igual que 0?», y con ella las ramas. `valor-absoluto-3` niega la pregunta original con `not`.
   `valor-absoluto-4` escribe «mayor o igual» como «mayor, o igual», con `or`. `valor-absoluto-5`
   separa el cero en un `if` propio, dentro de la alternativa de otro: es un `if` **anidado**.
 - **Elegir el operador.** `valor-absoluto-6` no elige un número sino un **procedimiento**:
@@ -191,10 +191,10 @@ autónomo.</small>
 
   ```text
   (comparacion-con-c-2 #\x)
-  ⇒ (cond ((char<? #\x #\c) -1) ((char=? #\x #\c) 0) (else 1))
-  ⇒ (cond ((char=? #\x #\c) 0) (else 1))    ; la primera condición vale #f
-  ⇒ (cond (else 1))                         ; la segunda también
-  ⇒ 1
+  = (cond ((char<? #\x #\c) -1) ((char=? #\x #\c) 0) (else 1))
+  = (cond ((char=? #\x #\c) 0) (else 1))    ; la primera condición vale #f
+  = (cond (else 1))                         ; la segunda también
+  = 1
   ```
 
   La expresión de una cláusula se evalúa solo si su condición fue la elegida, igual que las ramas
@@ -244,20 +244,21 @@ apoyarse en eso: la segunda no necesita repetir lo que la primera ya descartó.
   conviene probar en un procedimiento por tramos.
 - **El orden importa.** `impuesto-mal-ordenado` pone primero la cláusula de `(< precio 100000)`. Un
   precio de 5000 la cumple, y paga 500 en lugar de 0. La cláusula de `(< precio 10000)` no se elige
-  nunca: todo precio menor que 10000 también es menor que 100000, y la anterior lo atrapa antes.
+  nunca: todo precio menor que 10000 también es menor que 100000, y la anterior lo elige antes.
 - **Intervalos completos.** `impuesto-por-intervalos` escribe cada tramo con sus dos extremos, con
   `and`. Así las cláusulas no se superponen, y el orden deja de importar: van en cualquier orden y
   dan lo mismo. Es más largo y repite comparaciones, pero cada cláusula se entiende sola.
 - **Un salto en el borde.** El borde tiene otro problema, que no es de programación sino de las
   reglas. Un precio de $9999 no paga nada, y quedan $9999; uno de $10000 paga $1000, y quedan $9000.
-  Un peso más de precio deja mil pesos menos. La solución es la **tasa marginal**: cada tasa se
-  aplica solo a la parte del precio que cae en su tramo. En `impuesto-marginal`, el tramo del medio
-  cobra el 10 % de lo que excede 10000, `(* 1/10 (- precio 10000))`, y en el borde paga 0: el salto
-  desaparece. En el tramo alto, lo que excede 100000 paga el 21 %, y a eso se le suma lo que pagó
-  todo el tramo del medio, el 10 % de 90000, que son 9000. Así, `(impuesto-marginal 250000)` es
-  9000 más el 21 % de 150000, 40500, y `(impuesto-marginal 100000)` es 9000, lo mismo con que
-  termina el tramo anterior. Los dos procedimientos tienen la misma forma, un `cond` de tres
-  cláusulas en el mismo orden; lo que cambia es la cuenta de cada rama.
+  Un peso más de precio paga mil pesos más de impuesto, y deja 999 pesos menos. La solución es la
+  **tasa marginal**: cada tasa se aplica solo a la parte del precio que cae en su tramo. En
+  `impuesto-marginal`, el tramo del medio cobra el 10 % de lo que excede 10000,
+  `(* 1/10 (- precio 10000))`, y en el borde paga 0: el salto desaparece. En el tramo alto, lo que
+  excede 100000 paga el 21 %, y a eso se le suma lo que pagó todo el tramo del medio, el 10 % de
+  90000, que son 9000. Así, `(impuesto-marginal 250000)` es 9000 más el 21 % de 150000, 40500, y
+  `(impuesto-marginal 100000)` es 9000, lo mismo con que termina el tramo anterior. Los dos
+  procedimientos tienen la misma forma, un `cond` de tres cláusulas en el mismo orden; lo que cambia
+  es la cuenta de cada rama.
 
 Para probar una variante: agregar un cuarto tramo, del 35 % desde 1000000; poner las cláusulas de
 `impuesto-por-intervalos` en otro orden y comprobar que nada cambia; aplicar `impuesto-marginal` a
@@ -280,9 +281,9 @@ valor no es siempre `#t` o `#f`: es el valor de una de sus subformas.
 - **Para qué sirven en una condición.** Con subformas booleanas, `and` es la conjunción de la
   lógica: `(and (> 3 2) (< 3 5)) ⇒ #t`. Con otras, el resultado no es un booleano:
   `(and (> 3 2) 'entre)` vale el símbolo `entre`, y `(or (> 1 2) 'ninguno)` vale `ninguno`, de modo
-  que un `or` da un valor por omisión. Y el cortocircuito **protege** una subforma que puede
-  fallar: se pone antes la condición que la hace segura, como en `empieza-con-a?`, más abajo. El
-  capítulo 6 vuelve sobre el orden de evaluación.
+  que un `or` da un valor por omisión. Y esa detención antes de tiempo, que se llama
+  **cortocircuito**, protege una subforma que puede fallar: se pone antes la condición que la hace
+  segura, como en `empieza-con-a?`, más abajo. El capítulo 6 vuelve sobre el orden de evaluación.
 - **`not`.** A diferencia de `and` y `or`, `not` es un procedimiento, porque necesita su argumento.
   Responde `#t` para `#f`, y `#f` para cualquier otro valor: `(not 0) ⇒ #f` y `(not '()) ⇒ #f`.
   `(not (not 'algo))` es `#t`: dos negaciones convierten cualquier valor en el booleano que le
@@ -342,10 +343,11 @@ empieza con una lista de datos, y se elige la primera cuya lista contiene el val
 - **`case` compara con `eqv?`.** La igualdad que usa `case` es `eqv?`, la de la sección 1.2: sirve
   para símbolos, números, caracteres y booleanos. R5RS no garantiza que dos cadenas con el mismo
   texto sean `eqv?`. En el sitio no lo son, y `(case "si" (("si") 'afirmativo) (else 'no-coincide))`
-  vale `no-coincide`. En DrRacket, dos literales iguales son el mismo objeto, y vale `afirmativo`.
-  Pero solo `#lang racket` compara con `equal?`; `plt-r5rs` compara con `eqv?`, como R5RS, y con una
-  cadena armada en el momento, `(case (string #\s #\i) …)`, responde `no-coincide`. Para no
-  depender del intérprete, `case` se usa solo con símbolos, números y caracteres.
+  vale `no-coincide`. DrRacket, con el lenguaje R5RS, también compara con `eqv?`, pero guarda una
+  sola copia de dos literales iguales, y responde `afirmativo`; con una cadena armada en el momento,
+  `(case (string #\s #\i) …)`, responde `no-coincide`, como el sitio. Con `#lang racket` la
+  respuesta es siempre `afirmativo`, porque ese lenguaje compara con `equal?`. Para no depender del
+  intérprete, `case` se usa solo con símbolos, números y caracteres.
 
 Como en `cond`, sin `else` y sin cláusula elegida el valor no está especificado.
 
@@ -413,9 +415,9 @@ Para clasificar un carácter, R5RS trae cinco predicados, que responden `#t` o `
 <small>Ejemplo propio.</small>
 :::
 
-- **Uno por clase.** Un dígito no es una letra, `(char-alphabetic? #\7) ⇒ #f`, y no es mayúscula
-  ni minúscula: los dos predicados de caso responden `#f` para lo que no es letra. El guion bajo
-  no es un espacio en blanco.
+- **Uno por clase.** Un dígito no es una letra, `(char-alphabetic? #\7) ⇒ #f`, y no es mayúscula ni
+  minúscula: `char-upper-case?` y `char-lower-case?` responden `#f` para lo que no es letra. El
+  guion bajo no es un espacio en blanco.
 - **Más allá del inglés.** El intérprete del sitio, como DrRacket, sigue Unicode: la `ñ` es una
   letra, y la `Á` es mayúscula. R5RS solo exige que funcionen con las letras sin tilde.
 - **Clasificar con `cond`.** `tipo-de-caracter` hace una pregunta por cláusula. El orden decide los
@@ -495,8 +497,8 @@ Para probar una variante: escribir `dia-habil-4?` con `not` y `memv`, y explicar
 
 ## Rotar una dirección
 
-`case` brilla con símbolos que forman un conjunto fijo de valores, como las cuatro direcciones de
-una brújula.
+`case` es la forma indicada para símbolos que forman un conjunto fijo de valores, como las cuatro
+direcciones de una brújula.
 
 ::: ejemplo 1-6-rotar-direccion Rotar una dirección
 <small>Fuente: CS2500-S23-Lab10-2.</small>
@@ -511,8 +513,8 @@ una brújula.
 
   ```text
   (girada-a-la-izquierda (girada-a-la-izquierda 'norte))
-  ⇒ (girada-a-la-izquierda 'oeste)
-  ⇒ sur
+  = (girada-a-la-izquierda 'oeste)
+  = sur
   ```
 
 - **Un procedimiento definido con otro.** Tres giros a la izquierda son uno a la derecha, y
@@ -572,16 +574,16 @@ anticipo: la sección 3.9 las estudia como representación de las funciones fini
   busca con `assv`; `precios` tiene cadenas, y se busca con `assoc`. En el sitio, `assv` no
   encuentra `"cafe"`; en DrRacket la encuentra, porque los dos literales son el mismo objeto, como
   con `memv`. Para cadenas, siempre `assoc`.
-- **Un valor por omisión con `=>`.** `codigo-de-area` tiene que preguntar si la ciudad está y,
-  si está, tomar el `cdr` del par. La cláusula `((assq ciudad codigos) => cdr)` hace las dos cosas:
-  si la condición es verdadera, su **valor**, el par, se pasa al procedimiento que sigue a la
+- **Buscar y usar lo encontrado, con `=>`.** `codigo-de-area` tiene que preguntar si la ciudad está
+  y, si está, tomar el `cdr` del par. La cláusula `((assq ciudad codigos) => cdr)` hace las dos
+  cosas: si la condición es verdadera, su **valor**, el par, se pasa al procedimiento que sigue a la
   flecha, `cdr`, y el resultado es el valor del `cond`. Así se evalúa `(codigo-de-area 'parana)`:
 
   ```text
   (codigo-de-area 'parana)
-  ⇒ (cond ((assq 'parana codigos) => cdr) (else 'desconocido))
-  ⇒ (cdr '(parana . 343))     ; la condición vale el par, y se aplica cdr
-  ⇒ 343
+  = (cond ((assq 'parana codigos) => cdr) (else 'desconocido))
+  = (cdr '(parana . 343))     ; la condición vale el par, y se aplica cdr
+  = 343
   ```
 
 - **Sin la flecha.** `codigo-de-area-2` dice lo mismo con un `if`, pero escribe la búsqueda dos
@@ -617,7 +619,9 @@ Las guardas se prueban en orden, como las cláusulas de `cond`. Una guarda que d
 `esPar n = mod n 2 == 0` alcanza.
 
 En lugar de `case`, se escriben **patrones**: una ecuación por valor literal, y `_`, la variable
-anónima, para el caso por defecto. La ecuación que se elige es la primera cuyo patrón coincide:
+anónima, para el caso por defecto. La ecuación que se elige es la primera cuyo patrón coincide. Las
+dos funciones del bloque son las del ejercicio 1-6-23 de la práctica: las vocales cerradas, y los
+puntos de cada carta en el juego del «setenta»:
 
 ```haskell
 vocalCerrada :: Char -> Bool

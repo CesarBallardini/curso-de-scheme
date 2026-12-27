@@ -600,7 +600,7 @@ Clasificar cómo crece cada cuenta.
 [Solución del ejercicio 3-10-32](./soluciones-3-10.md#ejercicio-3-10-32)
 
 ::: ejercicio 3-10-33 Una estrategia lenta
-**(2)** Dos almacenes vecinos juegan cada semana: bajan el precio (`baja`) o lo mantienen
+**(2)** Dos comercios vecinos juegan cada semana: bajan el precio (`baja`) o lo mantienen
 (`mantiene`). La estrategia «mayoría» responde con la jugada que el vecino hizo más veces hasta la
 semana anterior, y mantiene si empatan. `jugadas-por-mayoria`, ya escrita, recorre cada semana toda
 la historia. Escribir `jugadas-con-conteos`, que da las mismas jugadas llevando en acumuladores

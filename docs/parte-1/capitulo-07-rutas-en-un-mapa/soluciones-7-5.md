@@ -260,7 +260,7 @@ visitadas: elegir lo mejor hasta una ciudad sin mirar cuánto le queda al resto.
 **Lo que Verificar no ve.** Si `ruta-sin-tope` usa `busqueda` o la fuerza bruta.
 
 **Otras soluciones.** Con `ruta-mas-corta` de la etapa y un tope que no limita. Un número enorme
-anda, pero es un número mágico; mejor es la tierra de todo el mapa, que ninguna ruta sin ciclos
+funciona, pero es un número mágico; mejor es la tierra de todo el mapa, que ninguna ruta sin ciclos
 puede superar. `tierra-del-mapa` la suma con dos plegados, uno por las filas y otro por los tramos
 de cada fila. Cuenta cada carretera dos veces, una por fila, y no importa: el tope solo tiene que
 ser grande.
@@ -282,14 +282,14 @@ sección 7.3 al no repetir la ciudad del medio.
 | `ruta-mas-corta` | 26 | 22 | 12 | 10 |
 | con la poda | 25 | 21 | 12 | 9 |
 
-La fuerza bruta arma siempre lo mismo, porque genera todos los caminos y recién después mira el
+La fuerza bruta arma siempre lo mismo, porque genera todos los caminos y solo después mira el
 tope. La búsqueda arma menos cuanto más bajo es el tope: descarta antes. En el noroeste no hay
 diferencia con la fuerza bruta, porque el mapa es tan chico que la búsqueda termina armando casi
 todo.
 
 **A. Contar los nodos del árbol.** No hace falta cambiar `ruta-por-fuerza-bruta`: el número sale
 de otra recursión con la misma forma que `caminos-con-recorrido`. Donde aquella devolvía `'()`,
-ésta devuelve 0; donde devolvía un camino, 1; y en el caso general, 1 por el camino que se armó
+esta devuelve 0; donde devolvía un camino, 1; y en el caso general, 1 por el camino que se armó
 más la suma de lo que arman las vecinas, con `parciales-desde-lista` en lugar de
 `caminos-desde-lista` y `+` en lugar de `append`. `fuerza-bruta-contada` junta la ruta y la
 cuenta en un par.

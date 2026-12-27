@@ -18,7 +18,7 @@ candidatos a partir de otros, y `filtrar`, de la 5.4, los prueba.
 
 El resultado de una búsqueda así es la lista de **todas** las soluciones, que puede ser vacía. Philip
 Wadler llamó a esta manera de programar la **lista de éxitos**: en lugar de fallar y volver atrás, la
-búsqueda devuelve una lista, y un callejón sin salida es simplemente una lista vacía, que no agrega
+búsqueda devuelve una lista, y un callejón sin salida es una lista vacía, que no agrega
 nada al juntar los resultados. La búsqueda de un camino de la sección 4.7 volvía atrás para probar
 otro vecino; aquí no hay ninguna vuelta atrás escrita, y tampoco efectos.
 
@@ -86,7 +86,7 @@ sería caro: hay $8^8$, más de dieciséis millones. La idea es colocarlas **col
 probar cada reina apenas se coloca: una colocación que ya tiene dos reinas que se amenazan no se
 sigue extendiendo.
 
-::: ejemplo 5-9-ocho-reinas Las n reinas, columna por columna
+::: ejemplo 5-9-ocho-reinas las n reinas, columna por columna
 <small>Fuentes: L99-P90, HtDP2e-ej-478, C211-24-Lec27, L13-ej15, DP-ej-sudoku.</small>
 :::
 
@@ -198,7 +198,7 @@ bombones de cada clase como se quiera. No alcanza con encontrar **una** caja pos
 encontrar **la mejor**. Es el problema de la mochila, en la versión con repetición, y aparece cada
 vez que hay que elegir con un presupuesto.
 
-::: ejemplo 5-9-mochila La mejor caja que no pasa de un peso
+::: ejemplo 5-9-mochila la mejor caja que no pasa de un peso
 <small>Fuentes: CA-ej-pick-chocolates, FRBA-M3.</small>
 :::
 
@@ -302,11 +302,11 @@ invisible (las permutaciones en las que nadie se regala a sí mismo) y los árbo
 grafo, generados y filtrados. Los más largos son los acertijos de *Ninety-Nine Lisp Problems*, en
 tamaños chicos para que corran en el navegador: el recorrido del caballo, el sudoku, la conjetura de
 Von Koch, el acertijo aritmético, los grafos isomorfos y regulares, los nonogramas y el crucigrama.
-También hay búsquedas de la mejor solución (la subsecuencia creciente más larga, la distancia de
-edición, el formateo de un párrafo, minimax en el Nim de la sección 5.1), problemas clásicos de
-estados (misioneros y caníbales, un laberinto, el solitario de clavijas, asignar aulas) y los
-reconocedores de gramáticas de MacLennan, en los que un reconocedor devuelve la lista de los restos
-posibles de la entrada: otra lista de éxitos.
+También hay búsquedas de la mejor solución: la subsecuencia creciente más larga, la distancia de
+edición, el formateo de un párrafo y minimax en el Nim de la sección 5.1. Hay problemas clásicos de
+estados: misioneros y caníbales, un laberinto, el solitario de clavijas y la asignación de aulas.
+Cierran la página los reconocedores de gramáticas de MacLennan, en los que un reconocedor devuelve
+la lista de los restos posibles de la entrada: otra lista de éxitos.
 
 ## Los proyectos de los capítulos 7 a 10
 

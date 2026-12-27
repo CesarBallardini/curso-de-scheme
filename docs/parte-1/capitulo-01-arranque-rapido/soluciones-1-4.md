@@ -28,8 +28,8 @@ obligan a sumar y a restar antes. La multiplicación tiene dos operandos, la sum
 
 ```text
 (* (+ 3 5) (- 7 2))
-⇒ (* 8 5)
-⇒ 40
+= (* 8 5)
+= 40
 ```
 
 **Fórmula 2, (1/2 + 3/4) ÷ (2/3 − 1/6).** La última operación es la división:
@@ -47,11 +47,11 @@ adentro: una suma de 1 y un cociente, cuyo divisor es otra suma de 1 y un cocien
 
 ```text
 (+ 1 (/ 1 (+ 1 (/ 1 (+ 1 1/2)))))
-⇒ (+ 1 (/ 1 (+ 1 (/ 1 3/2))))
-⇒ (+ 1 (/ 1 (+ 1 2/3)))
-⇒ (+ 1 (/ 1 5/3))
-⇒ (+ 1 3/5)
-⇒ 8/5
+= (+ 1 (/ 1 (+ 1 (/ 1 3/2))))
+= (+ 1 (/ 1 (+ 1 2/3)))
+= (+ 1 (/ 1 5/3))
+= (+ 1 3/5)
+= 8/5
 ```
 
 **Fórmula 5.** La raya de fracción es la última operación, una división cuyo dividendo es la línea de
@@ -264,7 +264,7 @@ número, cuentan los dos como `error`.
 al armar el procedimiento, así que nadie busca `w` todavía. El error aparece cuando se aplica `g`:
 `(g 1)` responde `variable no definida: w`.
 
-**Las frases 18 a 21.** Las tres primeras están mal armadas de maneras distintas, y la 19 es la
+**Las frases 18 a 21.** Las tres primeras dan error por razones distintas, y la 19 es la
 trampa del ejercicio: se parece a una definición correcta. El `if` de la 18
 tiene una rama de más: quien lo escribió pensaba en tres casos (mayor, menor, igual), pero `if`
 elige solo entre dos, y la forma no se puede leer; el sitio responde
@@ -274,7 +274,7 @@ parámetro. Se olvidó la lista `(u)`: lo que se quería era `(lambda (u) (* u 2
 `lambda: bad lambda`. La 20 está bien escrita, pero aplica un procedimiento de un parámetro a
 ninguno, y falla al evaluar: `cantidad incorrecta de argumentos`. La 21, en cambio, es una
 expresión correcta, aunque su cuerpo no tenga sentido para casi ningún argumento: `(u u)` aplica `u`
-a sí mismo, y eso recién se intentaría al llamarla. Que una forma se pueda evaluar sin error no
+a sí mismo, y eso solo se intentaría al llamarla. Que una forma se pueda evaluar sin error no
 dice nada sobre si sirve para algo.
 
 **Las frases 3 y 4.** Las dos comparan con el resultado de `(= y 2)`, que es un booleano. `not`
@@ -283,9 +283,9 @@ acepta un booleano, y `=` no: la comparación de un booleano con un número es u
 **Comparación con HtDP.** Las fuentes de este ejercicio usan los lenguajes de enseñanza de *How to
 Design Programs*, más estrictos que Scheme: en ellos, `number?` sola o `(x)` se rechazan antes de
 evaluar, porque esos lenguajes exigen que el operador sea un nombre de función. Scheme acepta las dos
-formas como expresiones, y la segunda falla recién al aplicar 5. Lo mismo pasa con la frase 13: esos
+formas como expresiones, y la segunda falla solo al aplicar 5. Lo mismo pasa con la frase 13: esos
 lenguajes, y también un módulo `#lang racket`, la rechazan antes de evaluar porque `w` no está
-definido, mientras que Scheme la acepta y falla recién al aplicar `g`.
+definido, mientras que Scheme la acepta y falla solo al aplicar `g`.
 
 ::: solucion 1-4-04
 :::
@@ -521,8 +521,8 @@ pertenece a ninguna clase.
 de la definición de átomo, y no todos los libros usan la misma. Para el curso, un átomo es lo que no
 es un par, y `()` no lo es. *The Little Schemer* define el átomo de otra manera, y excluye la lista
 vacía: para ese libro, `()` es solo una lista. Con su definición, la respuesta sería «lista».
-Por eso el enunciado dice cuál se usa. La sección 1.6 escribe el predicado
-`atomo?` del curso.
+Por eso el enunciado dice cuál se usa. El ejercicio 1-6-14, de la práctica de la sección 1.6,
+escribe el predicado `atomo?` del curso.
 
 **El texto 11.** Un par con punto es una S-expresión, pero no una lista, porque su cdr no es una
 lista; tampoco es un átomo, porque es un par.
@@ -555,10 +555,10 @@ La traza reemplaza en cada paso una subexpresión por su valor. Empezando por el
 
 ```text
 ((car (cddr (list + - * /))) (+ 1 5) 7)
-⇒ ((car (list * /)) (+ 1 5) 7)
-⇒ (* (+ 1 5) 7)
-⇒ (* 6 7)
-⇒ 42
+= ((car (list * /)) (+ 1 5) 7)
+= (* (+ 1 5) 7)
+= (* 6 7)
+= 42
 ```
 
 El primer paso junta dos: `(list + - * /)` vale una lista de procedimientos, que solo se puede

@@ -115,8 +115,8 @@ d))`, que usa el código del carácter `#\0`, que es 48. La tabla es más larga,
 vistazo y no depende de cómo están ordenados los códigos. Con un dominio grande, como los números,
 la tabla no se puede escribir, y hacen falta las otras tres maneras.
 
-**Las conectivas de Scheme no son funciones.** `and` y `or` son formas especiales (sección 1.4):
-evalúan sus partes de izquierda a derecha, y se detienen apenas conocen el resultado. Las de esta
+**Los conectivos de Scheme no son funciones.** `and` y `or` son formas especiales (sección 1.4):
+evalúan sus partes de izquierda a derecha, y se detienen apenas conocen el resultado. Los de esta
 sección son procedimientos, y un procedimiento evalúa todos sus argumentos antes de empezar
 (sección 2.2). Con argumentos que tienen valor, da lo mismo; con uno que no lo tiene, no:
 
@@ -130,7 +130,7 @@ sección son procedimientos, y un procedimiento evalúa todos sus argumentos ant
 
 La lista vale `(#f #f)`: el `and` no llega a dividir por cero. Si se cambia `#t` por `(/ 1 0)` en
 la llamada a `y`, el intérprete responde con el error de la división antes de entrar en `y`, aunque
-la primera fila de su tabla ya decía `#f`. Y `(and (/ 1 0) #f)` también da error: con un argumento
+con `#f` como primer argumento las dos filas de su tabla dicen `#f`. Y `(and (/ 1 0) #f)` también da error: con un argumento
 que no tiene valor, la conjunción de Scheme deja de ser conmutativa.
 
 ::: ejercicio 2-5-01 Conjunción e implicación por enumeración
@@ -210,8 +210,9 @@ mayor que 1 es `n`. Esa frase es una composición: si existe una función que da
 ::: ejercicio 2-5-02 ¿Es primo?
 ★ **(2)** Escribir `menor-divisor`, que recibe un natural `n` mayor o igual que 2 y devuelve su
 menor divisor mayor que 1, probando 2, 3, 4… con un `let` con nombre (sección 1.8). Alcanza con
-probar los candidatos `d` mientras `d · d` no pase de `n`: si `n` tuviera un divisor mayor que su
-raíz, tendría otro menor. Después, `primo?` por composición, con `menor-divisor`. Las pruebas usan
+probar los candidatos `d` mientras `d · d` no pase de `n`: si `n` fuera `a · b` con `a` mayor que su
+raíz y menor que `n`, `b` sería un divisor mayor que 1 y menor que la raíz, y la búsqueda lo habría
+encontrado antes. Después, `primo?` por composición, con `menor-divisor`. Las pruebas usan
 primos grandes, como 999983, y cuadrados de primos, como 10201, que es 101 · 101.
 
 <small>Fuentes: L99-P31, UCO-P3-E4, CHI-EJ-1.4..1.10, 6090-HW3.</small>
@@ -426,7 +427,8 @@ preguntas:
 3. **El caso base devuelve el neutro de la combinación**, cuando hay una: 0 para `+`, 1 para `*`,
    `""` para `string-append`.
 
-Las dos primeras son de *The Little Schemer*, que las llama «mandamientos».
+Las tres siguen a *The Little Schemer*, que las llama «mandamientos»: son el primero, el cuarto y
+el quinto.
 :::
 
 Para probar una variante: llenar la plantilla para `suma-de-cuadrados`, que da

@@ -82,9 +82,10 @@ los jugadores `rocio`, `tomas` y `lia`, dos palos, `putter` y `madera`, un obst�
 `tunel-con-rampa`, y `filtrar`, `plegar-izquierda` y `el-mayor-segun` (del ejercicio 8-2-01).
 Escribir:
 
-- `hierro`, que recibe n, de 1 a 10, y devuelve un palo: el tiro sale con la fuerza del jugador por
-  n de velocidad, el cociente entero de su precisión por n de precisión, y n − 3 de altura (0 si n
-  es 3 o menos); y `palos`, la bolsa: el putter, la madera y los hierros del 1 al 10, en ese orden;
+- `hierro`, que recibe n, de 1 a 10, y devuelve un palo: la velocidad del tiro es la fuerza del
+  jugador multiplicada por n; su precisión, el cociente entero de la precisión del jugador dividida
+  por n; y su altura, n − 3 (0 si n es 3 o menos); y `palos`, la bolsa: el putter, la madera y los
+  hierros del 1 al 10, en ese orden;
 - `laguna`, que recibe el largo y devuelve un obstáculo: lo supera un tiro de velocidad mayor que 70
   y altura de 1 a 3, que sigue igual pero con la altura dividida por el largo (cociente entero); y
   `hoyo`, un obstáculo que supera un tiro rasante de velocidad de 6 a 25 y precisión de 90 o más, que
@@ -97,9 +98,9 @@ Escribir:
   varios, el primero de la lista de palos.
 
 `((hierro 5) tomas)` es `(125 8 2)`, y con Rocío, los palos útiles para el hoyo son el putter y el
-hierro 1. ¿Por qué `tomados-mientras` no alcanza, sola, para contar los obstáculos superados?
-**Verificar** prueba las funciones con los tres jugadores y con dos más, que no se ven, sobre varios
-recorridos; como los palos son funciones, compara los tiros que dan.
+hierro 1. Explicar por qué `tomados-mientras` no alcanza, sola, para contar los obstáculos
+superados. **Verificar** prueba las funciones con los tres jugadores y con dos más, que no se ven,
+sobre varios recorridos; como los palos son funciones, compara los tiros que dan.
 
 <small>Fuentes: FRBA-P2020 Minigolfito. Basado en el parcial «Minigolfito» de Paradigmas de
 Programación de la UTN Buenos Aires de 2020, escrito allí en Haskell, con números propios; la parte

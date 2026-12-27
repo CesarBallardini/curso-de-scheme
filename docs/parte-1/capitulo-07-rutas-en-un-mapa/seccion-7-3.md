@@ -48,7 +48,8 @@ graph {
 
 1. Escribir todos los caminos de `arad` a `rimnicu-vilcea`. ¿Cómo se sabe que no falta ninguno?
 2. Calcular la longitud y la tierra de cada uno.
-3. Si el auto no puede hacer más de 60 km de tierra, ¿cuál es la ruta? ¿Y si puede hacer 80?
+3. Si el vehículo no puede recorrer más de 60 km de tierra, ¿cuál es la ruta? ¿Y si puede
+   recorrer 80?
 4. ¿Cuántos caminos hay de `arad` a `timisoara`? ¿Y de `arad` a `arad`?
 
 La pregunta 1 la responde el ejemplo de esta sección, y la 2 y la 3, el ejercicio 7-3-01.
@@ -82,10 +83,12 @@ vecinas y se juntan los caminos que encuentra cada una.
   2. `(eq? ciudad destino)`: se llegó. El resultado es una lista con un solo camino, el recorrido
      con la ciudad agregada;
   3. si no, la ciudad se agrega al recorrido y se sigue por todas sus vecinas.
-- **El recorrido va al revés.** Agregar una ciudad adelante de una lista es un `cons`; agregarla
-  al final obliga a copiar la lista entera. Por eso el recorrido lleva adelante la última ciudad
-  visitada: después de pasar por `arad` y `sibiu` es `(sibiu arad)`. Solo al llegar al destino se
-  lo da vuelta, una vez, con `reverse`. Es el acumulador de la sección 3.7.
+- **El recorrido va al revés.** Este argumento no es todavía un recorrido como los de la sección
+  7.2: empieza vacío y lleva las ciudades en el orden contrario. Agregar una ciudad adelante de
+  una lista es un `cons`; agregarla al final obliga a copiar la lista entera. Por eso el recorrido
+  lleva adelante la última ciudad visitada: después de pasar por `arad` y `sibiu` es
+  `(sibiu arad)`. Solo al llegar al destino se lo da vuelta, una vez, con `reverse`. Es el
+  acumulador de la sección 3.7.
 - **`caminos-desde-lista`** recibe una lista de ciudades, las vecinas, y junta con `append` los
   caminos que salen por cada una. Las dos funciones se llaman una a la otra, como las de un árbol
   n-ario y su bosque en la sección 4.4: una resuelve una ciudad, y la otra, una lista de ciudades.
@@ -200,11 +203,11 @@ queda ninguno: toda manera de llegar a `bucharest` pisa al menos 25 km de tierra
 tiene que decir que no hay ruta. Como en `tramo-entre`, de la sección 7.1, «no hay» se responde con
 `#f`.
 
-Esta manera de resolver un problema se llama **fuerza bruta**: generar todas las respuestas
-posibles y quedarse con la mejor. Tiene dos virtudes. Es fácil de escribir, porque cada paso es una
-función conocida y ninguno sabe nada de los otros. Y es fácil convencerse de que es correcta: si la
-lista tiene todos los caminos, la mejor ruta está en la lista, y el filtro y el plegado no la
-pueden perder. Por eso, cuando la sección 7.5 escriba una búsqueda más astuta, **Verificar**
+Esta manera de resolver un problema se llama **fuerza bruta**: generar todas las respuestas posibles
+y quedarse con la mejor. Tiene dos virtudes. Se escribe sin ninguna idea nueva, porque cada paso es
+una función conocida y ninguno sabe nada de los otros. Y su corrección se justifica en una línea: si
+la lista tiene todos los caminos, la mejor ruta está en la lista, y el filtro y el plegado no la
+pueden perder. Por eso, cuando la sección 7.5 escriba una búsqueda que trabaja menos, **Verificar**
 comparará sus respuestas con las de esta.
 
 ## Cuántos caminos hay
@@ -224,9 +227,9 @@ sin ciclos de una esquina a la esquina opuesta crece de esta manera:
 |---|---|---|---|---|---|---|
 | Caminos | 2 | 12 | 184 | 8512 | 1 262 816 | 575 780 564 |
 
-Con 49 esquinas, menos que las ciudades de una provincia, hay más de quinientos millones de
-caminos, y la fuerza bruta los arma a todos para quedarse con uno. Se dice que un método así **no
-escala**: anda con datos chicos y deja de andar cuando crecen, no porque esté mal sino porque el
+Con 49 esquinas, menos que las ciudades de una provincia, hay más de quinientos millones de caminos,
+y la fuerza bruta los arma a todos para quedarse con uno. Se dice que un método así **no escala**:
+funciona con datos chicos y deja de funcionar cuando crecen, no porque esté mal sino porque el
 trabajo crece mucho más rápido que los datos. La sección 3.10 contaba los pasos de un proceso; aquí
 la cuenta es la cantidad de candidatos.
 
@@ -241,7 +244,7 @@ Las tres funciones de la etapa son los pasos 2 y 3, y la que los junta. El bloqu
 de la sección 7.1, `filtrar`, los dos plegados, `longitud-del-recorrido` y `tierra-del-recorrido`
 del ejercicio 7-2-01 y `caminos-sin-ciclos` del ejemplo. **Verificar** las prueba sobre
 `rumania-noroeste`, `rumania` y los dos mapas ocultos, con topes que no dejan ninguna ruta, que
-obligan a dar un rodeo y que no molestan, y con el origen igual al destino.
+obligan a dar un rodeo y que no descartan ninguna ruta, y con el origen igual al destino.
 
 ::: ejercicio 7-3-01 La ruta más corta por fuerza bruta
 ★ **(2)** Escribir tres funciones:

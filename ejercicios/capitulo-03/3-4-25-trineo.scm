@@ -1,7 +1,7 @@
 ; fuentes: CS2500-F17-Ex1-5
 ;;; propuesto
 ; Un perro es una lista (nombre velocidad), en kilómetros por hora. Un
-; trineo es una lista (tope perros): la velocidad más alta que aguanta el
+; trineo es una lista (tope perros): la velocidad más alta que soporta el
 ; trineo y la lista de los perros que lo tiran.
 ; velocidad-maxima: la velocidad máxima del trineo, que es la menor entre
 ; su tope y las velocidades de sus perros: el trineo va tan rápido como el

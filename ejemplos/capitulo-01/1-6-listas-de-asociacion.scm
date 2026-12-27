@@ -16,8 +16,8 @@
 (assoc "cafe" precios)           ; ⇒ ("cafe" . 2200)
 (assv "cafe" precios)            ; ⇒ #f
 
-; Un valor por omisión: cond con =>, que pasa el valor de la condición
-; al procedimiento que sigue a la flecha.
+; cond con =>: pasa el valor de la condición al procedimiento que sigue
+; a la flecha; else da el valor por omisión.
 (define (codigo-de-area ciudad)
   (cond ((assq ciudad codigos) => cdr)
         (else 'desconocido)))

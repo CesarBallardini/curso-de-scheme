@@ -107,7 +107,7 @@ WFM-ej-arbol-rotulado, DP-Q2.3-1.</small>
   bosque, «el más alto» es un máximo, como el de una lista de números del capítulo 3, con un detalle en
   el bosque vacío: su altura es −1, como la del árbol vacío de la sección 4.2, y así una hoja da
   $1 + (-1) = 0$ sin un caso aparte.
-- **Pertenencia, con `and` y `or`.** `pertenece-nario?` es la de `pertenece-arbol?` de la sección 4.2
+- **Pertenencia, con `and` y `or`.** `pertenece-nario?` es `pertenece-arbol?` de la sección 4.2,
   repartida entre dos funciones. Un valor está en un árbol si es el de la raíz **o** está en su bosque.
   Está en un bosque si el bosque no está vacío **y** el valor está en el primer árbol **o** en el
   resto. `or` deja de buscar en cuanto encuentra: buscar `"vientos"` en `instrumentos` no entra en
@@ -153,8 +153,8 @@ cada una llama a la otra donde su dato contiene un dato de la otra clase.
   promete para los hijos, y que `f-arbol` ya lo da para el primer árbol de un bosque.
 :::
 
-En la plantilla, el bosque se recorre con la recursión de una lista. El capítulo 5 presenta `map`,
-que aplica una función a cada elemento de una lista, y con él la función del bosque desaparece: la
+En la plantilla, el bosque se recorre con la recursión de una lista. El capítulo 5 retoma `map` (sección
+1.8), que aplica una función a cada elemento de una lista, y con él la función del bosque desaparece: la
 cantidad de nodos de un árbol se escribe en una línea, como uno más la suma de la lista que da `map`
 con la misma función sobre los hijos. La sección 5.2 lo hace con este mismo ejemplo. Hasta entonces,
 cada recorrido son dos funciones.
@@ -217,8 +217,8 @@ digraph {
 - **La edad promedio.** El promedio de un bosque es la suma de las edades sobre la cantidad de
   personas, y cada una de las dos es su propio recorrido. Los siete descendientes de Ana suman 231
   años en 2026, y su promedio es 33. Con Ana, el bosque `(list ana)` da `307/8`: la división de dos
-  enteros exactos da un racional exacto, como en la sección 1.2. `periodo-actual` viaja sin cambios
-  por todas las llamadas.
+  enteros exactos da un racional exacto, como en la sección 1.2. `periodo-actual`, el año para el
+  que se calculan las edades, viaja sin cambios por todas las llamadas.
 
 Para probar una variante: agregar una hija a Hugo y ver qué respuestas cambian; escribir
 `nombres-de-la-generacion`, la lista de los nombres de las personas de un nivel dado, como
@@ -227,8 +227,9 @@ Para probar una variante: agregar una hija a Hugo y ver qué respuestas cambian;
 ## Un árbol de directorios
 
 Una carpeta tiene un nombre, subcarpetas y archivos, y cada subcarpeta es otra carpeta. *How to Design
-Programs* (HtDP) prueba tres maneras de escribirlo; esta sección usa la tercera, en la que las
-subcarpetas y los archivos van en dos listas separadas. La práctica escribe el mismo árbol con las
+Programs* (HtDP) llega a su representación por **refinamiento iterativo**: tres modelos, cada uno
+con más datos que el anterior. Esta sección usa el tercero, en el que las subcarpetas y los archivos
+van en dos listas separadas. La práctica escribe el mismo árbol con las
 otras dos.
 
 ```dot
@@ -263,7 +264,7 @@ Las cajas son carpetas, y los óvalos, archivos con su tamaño en bytes.
 
 ::: actividad Preguntas a un árbol dibujado
 Antes de leer el código, responder mirando el dibujo: ¿cuántas veces aparece un archivo llamado
-`notas.txt`? ¿Cuántos bytes ocupan todos los archivos juntos? ¿Cuántos niveles tiene el árbol,
+`notas.txt`? ¿Cuántos bytes ocupan todos los archivos juntos? ¿Cuántos niveles de carpetas tiene el árbol,
 contando el de `curso` como el primero? ¿Qué carpeta no tiene nada? Después, pensar cómo se
 respondería cada pregunta si el árbol tuviera diez mil carpetas.
 :::
@@ -301,7 +302,7 @@ Para probar una variante: escribir `bytes-totales`, la suma de los tamaños de t
 
 Un **camino** es la lista de los valores por los que se pasa al bajar desde la raíz: en el árbol de
 L-99, `(a b d)` baja de la `a` a la `b` y de ahí a la `d`. Un árbol tiene un camino de la raíz a cada
-hoja, y la lista de todos ellos describe el árbol entero.
+hoja, y entre todos pasan por cada nodo del árbol.
 
 ```dot
 digraph {
@@ -329,8 +330,10 @@ El camino `(a b d)`, con el borde grueso, es el que devuelve `(camino-hasta 'd e
 <small>Fuentes: PY-sp21-ep07.find-in-tree, SS-ej-arbol-de-lugares.</small>
 :::
 
-- **El caso de una hoja.** Una hoja tiene un solo camino, el que la contiene solo a ella: los caminos
-  de `(c)` son `((c))`, una lista con una lista adentro.
+- **El caso de una hoja.** Aquí la función del árbol sí tiene dos casos, a diferencia de la
+  plantilla. Sin el caso de la hoja, el bosque vacío da `()`, ningún camino, y `con-raiz-adelante`
+  no tiene a qué ponerle el valor adelante: todo árbol daría `()`. Una hoja tiene un solo camino, el
+  que la contiene solo a ella: los caminos de `(c)` son `((c))`, una lista con una lista adentro.
 - **Un nodo con hijos.** Se supone que `caminos-bosque` ya dio los caminos de los hijos: para la `b`,
   `((d) (e))`. Cada uno empieza en un hijo, y para que empiece en la raíz hay que agregarle el valor
   del nodo adelante. Eso hace `con-raiz-adelante`, que recorre la lista de caminos con un `cons` por
@@ -363,7 +366,7 @@ El camino `(a b d)`, con el borde grueso, es el que devuelve `(camino-hasta 'd e
   de la sección 4.2: `(1 2 7)`.
 
 Para probar una variante: buscar en `ejemplo` cada una de sus siete letras y comprobar que el largo
-de cada camino es uno más que la profundidad del nodo; escribir `caminos` llevando el camino recorrido
+de cada camino es el nivel del nodo, con la raíz en el nivel 1; escribir `caminos` llevando el camino recorrido
 hasta ahora como un parámetro que crece al bajar, al revés, con `cons`, como el acumulador de la
 sección 3.7.
 
@@ -405,8 +408,8 @@ cantidadNodosBosque (a : resto) = cantidadNodos a + cantidadNodosBosque resto
 
 No hay constructor para el árbol vacío: el más chico es `Nodo x []`, una hoja. En inglés, estos
 árboles se llaman *rose trees*, y de ahí el nombre del tipo. La coincidencia de patrones hace de
-selectores: `Nodo _ hijos` nombra el bosque y descarta el valor. Con `map` y `sum`, que el capítulo
-5 presenta, la segunda función sobra:
+selectores: `Nodo _ hijos` nombra el bosque y descarta el valor. Con `map`, que el capítulo 5
+retoma, y con `sum`, la suma de una lista, la segunda función sobra:
 
 ```haskell
 cantidadNodos (Nodo _ hijos) = 1 + sum (map cantidadNodos hijos)

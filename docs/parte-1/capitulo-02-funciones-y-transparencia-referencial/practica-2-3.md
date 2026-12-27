@@ -4,7 +4,7 @@ Ejercicios de la sección «[2.3 Transparencia referencial](./seccion-2-3.md)» 
 [capítulo 2](./index.md). Los dos ejercicios marcados con ★, «El polinomio de Horner» e
 «¿Intercambiables?», están en el texto de la sección. El de esta página es un **desafío optativo**,
 tomado de un examen: la dificultad (3) indica que pide leer una recursión sobre listas anidadas, que
-el curso recién enseña a escribir en la sección 4.5. La solución, explicada paso a paso, está en la
+el curso no enseña a escribir hasta la sección 4.5. La solución, explicada paso a paso, está en la
 [página de soluciones](./soluciones-2-3.md).
 
 Cómo se resuelve un ejercicio se explica en la

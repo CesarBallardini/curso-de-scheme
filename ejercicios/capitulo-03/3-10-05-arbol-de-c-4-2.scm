@@ -2,8 +2,8 @@
 ;;; propuesto
 ; elemento-de-pascal, de la sección 3.10, ya está escrita.
 ; arbol-de-elemento: el árbol de llamadas de (elemento-de-pascal n k),
-; como lista anidada. Una llamada en un borde, que vale 1 sin llamar a
-; nadie, es el número 1; cualquier otra es la lista de dos elementos con
+; como lista anidada. Una llamada en un borde, que vale 1 sin hacer ninguna
+; llamada, es el número 1; cualquier otra es la lista de dos elementos con
 ; los árboles de sus dos llamadas, en el orden en que las escribe
 ; elemento-de-pascal.
 ; llamadas-de-elemento-de-pascal: cuántas veces se llama a

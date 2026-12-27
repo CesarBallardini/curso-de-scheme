@@ -1,12 +1,11 @@
 ; fuentes: COMP210-S03-HW9
 ;;; propuesto
-; Una planta fractal crece así: cada segmento de una punta echa brotes,
-; uno por cada punto de un prototipo, ubicados con
-; segmento-desde-extremo, que está escrita. Escribir:
+; Una planta fractal crece así: cada punta (un segmento sin brotes
+; todavía) echa brotes, uno por cada punto de un prototipo, ubicados
+; con segmento-desde-extremo, que está escrita. Escribir:
 ; A. brotes, los segmentos que echa un segmento según un prototipo;
-; B. crecido, la planta con un nivel más: cada segmento de una punta
-;    pasa a ser una rama con sus brotes, con crecido-bosque para una
-;    lista de plantas;
+; B. crecido, la planta con un nivel más: cada punta pasa a ser una
+;    rama con sus brotes, con crecido-bosque para una lista de plantas;
 ; C. fractal, la planta que resulta de hacer crecer n niveles un
 ;    segmento solo;
 ; D. segmentos, la lista de todos los segmentos de una planta, cada

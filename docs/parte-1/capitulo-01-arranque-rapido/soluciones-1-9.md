@@ -70,10 +70,10 @@ Da `(1 4 7 9)`: el orden ascendente. Cambiar el criterio cambia el orden, y no h
 cosa. Con `>` queda bien.
 
 **Estabilidad.** En `'("mate" "sol" "luna" "mar")`, `"mate"` y `"luna"` tienen cuatro letras, y
-`"sol"` y `"mar"`, tres. El resultado esperado es `("sol" "mar" "mate" "luna")`: los de tres letras en
-el orden en que aparecían, `"sol"` antes que `"mar"`, y los de cuatro también, `"mate"` antes que
+`"sol"` y `"mar"`, tres. El resultado esperado es `("sol" "mar" "mate" "luna")`: los de tres letras
+en el orden en que aparecían, `"sol"` antes que `"mar"`, y los de cuatro también, `"mate"` antes que
 `"luna"`. Como `sort` del curso es estable, el criterio estricto `<` alcanza; con un criterio que
-dijera «menor o igual», los empates podrían dar vuelta en otras bibliotecas.
+dijera «menor o igual», los empates podrían quedar en otro orden en otras bibliotecas.
 
 **Ambigüedades.** El enunciado no dice si `por-largo` modifica la lista: no puede, porque en la Parte I
 no hay mutación, y `sort` devuelve una lista nueva. La segunda prueba comprueba que la original no

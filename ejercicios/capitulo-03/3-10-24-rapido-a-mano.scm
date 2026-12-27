@@ -208,7 +208,7 @@
 (ordenada-por-particion '(3 1 4 2))            ; ⇒ (1 2 3 4)
 ; Cuatro llamadas con pivote (3, 1, 2 y 4) y cinco con la vacía: nueve llamadas y cuatro append.
 (ordenada-que-pierde '(5 2 8 1))               ; ⇒ (1 2 5 8)
-; Sin repetidos, partir la lista entera con < y con > anda: el pivote no es menor ni mayor que sí mismo.
+; Sin repetidos, partir la lista entera con < y con > funciona: el pivote no es menor ni mayor que sí mismo.
 (ordenada-que-pierde '(4 4 1 4))               ; ⇒ (1 4)
 ; Los otros dos 4 no son menores ni mayores que el pivote: no van a ninguna parte, y se pierden.
 (ordenada-que-pierde '(3 1 3 2 1))             ; ⇒ (1 2 3)

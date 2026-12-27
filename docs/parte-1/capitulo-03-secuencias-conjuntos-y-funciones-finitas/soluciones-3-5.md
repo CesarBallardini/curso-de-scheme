@@ -81,7 +81,7 @@ pregunta pide `(car (cdr l))` de una lista como `(z)`, y falla:
 (sin-repetidos-consecutivos '(a a b))   ; error: (car '()) al llegar a (b)
 ```
 
-Con la cláusula del medio, la función anda:
+Con la cláusula del medio, la función es correcta:
 
 ::: solucion 3-5-02
 :::
@@ -263,7 +263,7 @@ filtrar y transformar en una sola pasada.
 
 **Ambigüedades.** `empieza-con-mayuscula?` tiene que cuidar la cadena vacía, que no tiene primer
 carácter: el `and` pregunta el largo antes de `string-ref`. En `vocalosas`, un empate (`"mesa"`,
-dos y dos) no cuenta como «más vocales». FRBA08 pedía también «las largas»: es
+dos y dos) no cuenta como «más vocales». La guía de origen pedía también «las largas»: es
 `las-de-largo-menor` con la comparación dada vuelta.
 
 ## Ejercicio 3-5-08 — Convertir unidades {#ejercicio-3-5-08}
@@ -350,13 +350,14 @@ los mínimos cuadrados, es otra composición: `suma` de `cuadrados` de `diferenc
 
 **Un predicado de datos.** `par-valido?` recibe cualquier dato. Las preguntas van en orden, y `and`
 se detiene en la primera falsa: primero que sea un par, que su `cdr` sea un par y que no haya un
-tercero; recién entonces se miran los dos números. Un natural es un entero exacto no negativo.
+tercero; solo entonces se miran los dos números. Un natural es un entero exacto no negativo.
 
 ::: solucion 3-5-12
 :::
 
 **Referencias.** El ejercicio 3-4-15 escribe el producto interno en un solo recorrido. Las ofertas y
-los pedidos de FT98 son `diferencias`: una diferencia negativa es un pedido que no se cubre.
+los pedidos de una de las pruebas se restan con `diferencias`: una diferencia negativa es un pedido
+que no se cubre.
 
 ## Ejercicio 3-5-13 — Numerar {#ejercicio-3-5-13}
 
@@ -688,7 +689,7 @@ la tabla, más arriba, son los pasos de su traza, y todas valen lo mismo. La ver
 ::: solucion 3-5-29 descontando
 :::
 
-**¿Recursivo o iterativo?** Cada elemento que se pone adelante deja un `cons` pendiente, que recién
+**¿Recursivo o iterativo?** Cada elemento que se pone adelante deja un `cons` pendiente, que solo
 se puede hacer cuando vuelve la llamada. Esos `cons` se acumulan en la traza, como en `sin-todos`:
 el proceso es **recursivo**. La sección 3.7 llama iterativo a un proceso que no deja nada pendiente,
 y muestra cómo escribir uno.
@@ -702,9 +703,9 @@ distintas listas para ver cuándo eso da lo mismo:
 ::: solucion 3-5-30
 :::
 
-**Para qué entradas anda.** Con un tramo de dos, guardar uno y saltear los dos es exactamente lo
+**Para qué entradas funciona.** Con un tramo de dos, guardar uno y saltear los dos es exactamente lo
 correcto. Con un tramo de tres, la tercera copia empieza de nuevo, como si fuera otro tramo, y queda
-repetida. La versión anda bien con las listas sin tramos de más de dos elementos; la primera prueba
+repetida. La versión funciona bien con las listas sin tramos de más de dos elementos; la primera prueba
 que falla es la de `(a a a b)`, que da `(a a b)`.
 
 **El cambio mínimo.** El error es saltear dos elementos sin saber si el tercero también es igual. La
@@ -824,7 +825,7 @@ devuelve siempre la raíz no negativa, así que esa identidad falla con los nega
 implementación, y en las dos el sitio y Racket eligen distinto:
 
 - **La raíz de un cuadrado exacto.** El informe recomienda que `(sqrt 9)` sea el exacto 3, pero no
-  lo exige (sección 6.2.6). Racket da `3`; el sitio da `3.0`. Por eso `(raices (cuadrados '(-3)))`
+  lo exige (sección 6.2.5). Racket da `3`; el sitio da `3.0`. Por eso `(raices (cuadrados '(-3)))`
   vale `(3)` en Racket y `(3.0)` en el sitio. La prueba con 49 pasa en los dos, porque
   `probar-aprox` compara con una tolerancia.
 - **La raíz de un negativo.** Los complejos son optativos en R5RS (sección 6.2.3). Racket los tiene,
@@ -851,7 +852,7 @@ cifrar con 13: como 13 + 13 = 26, aplicarlo dos veces vuelve al original.
 ::: solucion 3-5-37
 :::
 
-**¿Es fácil de romper?** Muy fácil: solo hay 25 claves posibles, y se pueden probar todas. Además,
+**Qué tan seguro es.** Muy poco: solo hay 25 claves posibles, y se pueden probar todas. Además,
 cada letra se cifra siempre con la misma, así que la letra más frecuente del texto cifrado es casi
 seguro una `e` o una `a`. Un cifrado propio que corra cada letra según su posición (la primera 1
 lugar, la segunda 2…) resiste el conteo de frecuencias, pero no a quien conozca el método: la
@@ -924,7 +925,7 @@ generalización: unir los puntos de una lista y además cerrar en un punto dado.
 ::: solucion 3-5-41
 :::
 
-**Otras soluciones.** El auxiliar adentro de `lados`, con un `define` interno (sección 1.6): ve el
+**Otras soluciones.** El auxiliar adentro de `lados`, con un `define` interno (sección 1.7): ve el
 `poligono` de la función que lo contiene, y no necesita recibir el primer vértice:
 
 ::: solucion 3-5-41 con-define-interno
@@ -986,7 +987,8 @@ con `sin-la-primera-palabra`, que es más corta. Como en `en-trozos`, no se sigu
 **Sin `\n`.** R5RS no tiene el escape `\n` dentro de las cadenas: el salto de línea es el carácter
 `#\newline`, y las pruebas arman el texto con `append` de las dos líneas y el salto en el medio.
 
-**Referencias.** El ejercicio 3-4-22 cuenta las palabras con la misma separación; aquí se devuelven.
+**Referencias.** El ejercicio 3-4-22 cuenta las palabras con el mismo recorrido, aunque allí solo los
+espacios las separan; aquí se devuelven.
 
 ## Ejercicio 3-5-45 — Revelar de a uno {#ejercicio-3-5-45}
 

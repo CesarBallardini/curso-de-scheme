@@ -189,7 +189,7 @@ cuenta es la misma.
 **La tabla primero.** Una secuencia no guarda sus elementos: guarda la función que los calcula. El
 largo está en el `car`, y se responde sin aplicar la función a nadie; `(elemento-secuencia cocientes
 3)` aplica la función a 3, y nada más. El elemento de la posición 0 es $12/0$, y el error aparece
-recién cuando se lo pide, o cuando `secuencia-como-lista` los pide todos.
+solo cuando se lo pide, o cuando `secuencia-como-lista` los pide todos.
 
 ::: solucion 6-2-05
 :::

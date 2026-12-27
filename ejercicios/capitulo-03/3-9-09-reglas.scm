@@ -12,8 +12,8 @@
 ; predicado da #t.
 ; quitar-deshace-extender?: quitar k de t extendida con k y v devuelve
 ; una lista igual a t.
-; Verificar los prueba con estas operaciones, que cumplen las cuatro
-; reglas, y con versiones equivocadas, en las que alguna regla falla.
+; El botón Verificar los prueba con estas operaciones, que cumplen las
+; cuatro reglas, y con versiones equivocadas, en las que alguna regla falla.
 ; (encuentra-lo-puesto? 'ana 'anita '((bruno . beto)) 'nada) ; ⇒ #t
 
 (define tabla-vacia '())

@@ -166,12 +166,20 @@ cambia el significado, siempre que el nombre nuevo no choque con otro: $\sum_{n=
 dice nada sensato.
 
 En el cálculo lambda hay un solo sitio de ligadura: la variable que sigue a una λ. Su alcance es el
-cuerpo de la abstracción. La cátedra lo define así:
+cuerpo de la abstracción. Las definiciones siguen las de la cátedra, con una diferencia en la
+primera, que se explica después de la lista:
 
-- una aparición de $x$ es **ligada** si está dentro de un subtérmino de la forma $\lambda x.M$;
+- una aparición de $x$ es **ligada** si está dentro del cuerpo $M$ de un subtérmino de la forma
+  $\lambda x.M$;
 - $x$ aparece **libre** en $N$ si $N$ es la variable $x$; si $N$ es $\lambda z.M$, con $z$ distinta
   de $x$, y $x$ aparece libre en $M$; o si $N$ es $(P\,Q)$ y $x$ aparece libre en $P$ o en $Q$;
 - $x$ es una **variable libre** de un término si aparece libre en él al menos una vez.
+
+La cátedra dice «ocurrencia» donde este curso dice «aparición», y cuenta también como ocurrencia
+ligada la variable que sigue a la λ: en $\lambda y.(y\,y)$ cuenta tres ocurrencias ligadas de $y$.
+En este curso ese lugar es el sitio de ligadura y no se cuenta: $\lambda y.(y\,y)$ tiene dos
+apariciones ligadas de $y$. Para contar como la cátedra, a las apariciones ligadas de este curso se
+les suma una por cada λ que liga esa variable; las libres se cuentan igual.
 
 Un término sin variables libres se llama **cerrado**, o **combinador**. Una misma variable puede ser
 libre y ligada en el mismo término, en apariciones distintas. En
@@ -273,7 +281,7 @@ En la regla 6, $z$ es un nombre nuevo: una variable que no está libre ni en $N$
 Una variable se reemplaza si es la $x$ (regla 1) y queda si es otra (regla 2); en una aplicación
 se sustituye en las dos partes (regla 3). Una abstracción que liga la misma $x$ queda igual, porque
 adentro no hay ninguna $x$ libre (regla 4). En una que liga otra variable se entra en el cuerpo si
-no hay peligro (regla 5). El peligro es la regla 6: $N$ tiene una $y$ libre, y el cuerpo una $x$
+no hay peligro (regla 5). El peligro es el caso de la regla 6: $N$ tiene una $y$ libre, y el cuerpo una $x$
 que se va a reemplazar; copiar $N$ adentro de $\lambda y$ dejaría esa $y$ ligada por una λ que no
 era suya. Primero se renombra el parámetro, y después se entra.
 
@@ -315,8 +323,8 @@ digraph {
 
 La regla 6 primero cambia el nombre del parámetro por uno que no esté en uso, $z$:
 $\lambda z.[w/x][z/w](w\,x) = \lambda z.[w/x](z\,x) = \lambda z.(z\,w)$. Cambiar el nombre de una
-variable ligada, en su sitio y en todas sus apariciones, por uno que no esté libre en el cuerpo, se
-llama **renombre α**, y no cambia el término: $\lambda w.(w\,x)$ y $\lambda z.(z\,x)$ son la misma
+variable ligada, en su sitio y en todas sus apariciones, por uno que no aparezca en el cuerpo, ni
+libre ni ligado, se llama **renombre α**, y no cambia el término: $\lambda w.(w\,x)$ y $\lambda z.(z\,x)$ son la misma
 función. Después del renombre, la $w$ que entra queda libre, como estaba:
 
 ```dot
@@ -363,7 +371,8 @@ $[y/x]\lambda w.(\textit{list}\;w\;x)$ es $\lambda w.(\textit{list}\;w\;y)$ por 
 renombrar nada, porque la $y$ que entra no choca con $w$.
 
 En el capítulo 9 la sustitución se escribe como una función de Scheme sobre las listas, con un
-renombre que inventa el nombre nuevo. Aquí se hace a mano, regla por regla, como en los parciales.
+renombre que inventa el nombre nuevo. Aquí se hace a mano, regla por regla, como en los exámenes parciales de la
+cátedra.
 
 ::: predecir 6-4-03 Sustituciones con las seis reglas
 ★ **(2)** En la primera tabla, escribir como lista el resultado de cada sustitución; cuando hace
@@ -436,7 +445,7 @@ nueveMasCuadrado = sumaDeCuadrados 3     -- aplicada a uno solo
 `Integer -> (Integer -> Integer)`: recibe un entero y devuelve una función. Aplicar a menos
 argumentos de los que la función espera no es un error, sino otra función.
 
-**`let` y `where`.** `let x = 3 in x * x + x` y `x * x + x where x = 3` son la abstracción aplicada
+**`let` y `where`.** `let x = 3 in x * x + x` y `f = x * x + x where x = 3` son la abstracción aplicada
 $(\lambda x.\ldots\;3)$, escrita con el nombre antes o después. En ML: `let val x = 3 in x * x + x
 end`.
 

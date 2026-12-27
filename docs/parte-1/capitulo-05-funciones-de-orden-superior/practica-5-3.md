@@ -2,10 +2,10 @@
 
 Ejercicios de la sección «[5.3 Secciones y currificación](./seccion-5-3.md)» del
 [capítulo 5](./index.md). Los dos marcados con ★, «quienes-hacen, la búsqueda que se devuelve» y
-«ordenar listas por longitud», están en el texto de la sección. Los de esta página están ordenados
+«Ordenar listas por longitud», están en el texto de la sección. Los de esta página están ordenados
 por dificultad, y son más de los que caben en la semana: si hay una hora, el recorrido sugerido es
-**5-3-17**, **5-3-12** y **5-3-18**. El resto es práctica optativa, con solución y pruebas. Las soluciones, explicadas paso a
-paso, están en la [página de soluciones](./soluciones-5-3.md).
+**5-3-17**, **5-3-12** y **5-3-18**. El resto es práctica optativa, con solución y pruebas. Las
+soluciones, explicadas paso a paso, están en la [página de soluciones](./soluciones-5-3.md).
 
 Cómo se resuelve un ejercicio se explica en la
 [práctica de la sección 1.1](../capitulo-01-arranque-rapido/practica-1-1.md#como-se-resuelve).
@@ -206,17 +206,17 @@ DP-6.1-6.</small>
 ::: ejercicio 5-3-12 Números que se verifican solos
 **(2)** Los números de las tarjetas, los códigos de los libros y los de los productos del
 supermercado se **verifican solos**: están armados para que un número bien escrito cumpla una
-cuenta, y para que casi cualquier error de tipeo (una cifra cambiada, dos cifras vecinas al revés)
-deje de cumplirla. Casi todos esos sistemas usan la misma cuenta: con $d_i$ la cifra de la posición
-$i$, contando desde la derecha y empezando en 1, el número es válido si
+cuenta, y para que casi cualquier error al escribirlo (una cifra cambiada, dos cifras vecinas al
+revés) deje de cumplirla. Casi todos esos sistemas usan la misma cuenta: con $d_i$ la cifra de la
+posición $i$, contando desde la derecha y empezando en 1, el número es válido si
 
 $$f(1, d_1) + f(2, d_2) + f(3, d_3) + \cdots \text{ es divisible por } m.$$
 
 De un sistema a otro solo cambian la función $f$ y el divisor $m$. Un número se escribe como la
 lista de sus cifras, en el orden en que se lee: 2026 es `(2 0 2 6)`, y su 6 está en la posición 1.
 
-- **A.** Escribir `suma-de-cifras-divisible-por-17?`: si la suma de las cifras es divisible por 17.
-  `(suma-de-cifras-divisible-por-17? '(9 8 0 9 8))` es `#t`.
+- **A.** Escribir `suma-de-cifras-divisible-por-17?`, que dice si la suma de las cifras de un número
+  es divisible por 17. `(suma-de-cifras-divisible-por-17? '(9 8 0 9 8))` es `#t`.
 - **B.** Escribir la fábrica `verificador`, que recibe $f$ (un procedimiento de dos argumentos, la
   posición y la cifra) y $m$, y devuelve el predicado que dice si una lista de cifras es válida para
   ellos. `((verificador (lambda (i d) d) 3) '(1 2 3))` es `#t`, porque 3 + 2 + 1 = 6.
@@ -360,11 +360,12 @@ lista `palos` de una baraja española; y la barrera de los artículos de un alma
 - **B.** Una carta es un par `(valor . palo)`, con el valor de 1 a 12. `carta-menor?`: una carta va
   antes que otra si su palo está antes en `palos`, o si tienen el mismo palo y su valor es menor.
   `mano-ordenada`: una lista de cartas, ordenada con A.
-- **C.** Del parcial de la cátedra: `valor-extremo`, que recibe un `criterio` de dos argumentos y una
-  lista no vacía, y devuelve el elemento `x` tal que `(criterio x y)` vale para cualquier otro `y`:
-  `(valor-extremo > '(2 3 1 0 9 7))` es `9`. Y `ordenador-generico`, que recibe `criterio` y devuelve
-  la función que ordena una lista sacando, una y otra vez, el valor extremo de lo que queda:
-  `((ordenador-generico char<=?) '(#\h #\w #\p))` es `(#\h #\p #\w)`.
+- **C.** Del parcial de la cátedra, que las llama `valorExtremo` y `ordenGenerico`: `valor-extremo`,
+  que recibe un `criterio` de dos argumentos y una lista no vacía, y devuelve el elemento `x` tal
+  que `(criterio x y)` vale para cualquier otro `y`: `(valor-extremo > '(2 3 1 0 9 7))` es `9`. Y
+  `ordenador-generico`, que recibe `criterio` y devuelve la función que ordena una lista sacando,
+  una y otra vez, el valor extremo de lo que queda: `((ordenador-generico char<=?) '(#\h #\w #\p))`
+  es `(#\h #\p #\w)`.
 - **D.** `ordenador-por`, que recibe una `clave` (una función de un elemento) y un orden estricto
   `menor?` entre claves, y devuelve la función que ordena una lista por esa clave, con `sort`:
   `((ordenador-por string-length <) '("pera" "uva"))` es `("uva" "pera")`. Con ella,
@@ -543,9 +544,9 @@ los puntos de quien juega la primera, y tres estrategias: `cooperadora`, que sie
 
 ::: ejercicio 5-3-25 Estrategias amables
 **(2)** El juego, las historias y las estrategias son los del ejercicio 5-3-24; el bloque trae
-`cooperadora`, `traidora` y `ojo-por-ojo`. Una estrategia que juega al azar necesita una semilla, como las de la
-sección 5.1 que usan `aleatorio`: una **estrategia con semilla** recibe las dos historias y una
-semilla, y devuelve un par con la jugada y la semilla para la ronda siguiente,
+`cooperadora`, `traidora` y `ojo-por-ojo`. Una estrategia que juega al azar necesita una semilla,
+como las de la sección 5.1 que usan `aleatorio`: una **estrategia con semilla** recibe las dos
+historias y una semilla, y devuelve un par con la jugada y la semilla para la ronda siguiente,
 `(jugada . semilla-nueva)`. Su firma,
 `(lista-de simbolo) (lista-de simbolo) entero -> (par-de simbolo entero)`, se abrevia
 `estrategia-con-semilla`.

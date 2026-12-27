@@ -74,7 +74,7 @@
 "Las llamadas de (maneras-de-cubrir n), según n." ; ⇒ exponencial
 ; Es la recursión en árbol de Fibonacci: las llamadas crecen como los números de Fibonacci, algo más de 1,6 veces por cada metro.
 "Los pasos de suma-grande del ejercicio 3-4-32, que suma dos enteros de n cifras dados como listas de cifras." ; ⇒ lineal
-; Una llamada de suma-con-acarreo por posición, n o n + 1 en total, y cada una hace una cantidad fija de sumas.
+; Una llamada de suma-con-acarreo por posición y una más que cierra la lista, n + 1 en total, y cada una hace una cantidad fija de pasos.
 "Los pasos de producto-grande del ejercicio 3-4-32, que multiplica dos enteros de n cifras dados como listas de cifras." ; ⇒ cuadrático
 ; Por cada una de las n cifras de b, un por-cifra de unas n cifras y un suma-grande de hasta 2n cifras: n veces algo lineal.
 "Los pasos de pasos-de-t: n² + n." ; ⇒ cuadrático

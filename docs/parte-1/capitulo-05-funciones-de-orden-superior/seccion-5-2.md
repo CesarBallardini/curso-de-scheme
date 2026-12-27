@@ -29,8 +29,10 @@ parámetros nuevos tendría?
 ## Funciones sin nombre
 
 En matemática, la función que duplica se puede nombrar, $d(x) = 2x$, o escribir sin nombre:
-$x \mapsto 2x$, «la función que a cada $x$ le hace corresponder $2x$». MacLennan usa esa notación
-para pasar funciones como argumento sin definirlas antes. En Scheme, $x \mapsto 2x$ es
+$x \mapsto 2x$, «la función que a cada $x$ le hace corresponder $2x$». MacLennan llama
+**abstracción funcional** a esa notación, porque abstrae la $x$ de la expresión $2x$, y la usa para
+pasar funciones como argumento sin definirlas antes. La palabra vuelve en el capítulo 6: en el
+cálculo lambda, $\lambda x.M$ es una abstracción. En Scheme, $x \mapsto 2x$ es
 `(lambda (x) (* 2 x))`.
 
 ::: ejemplo 5-2-lambda-sin-nombre funciones escritas en el lugar donde se usan
@@ -154,13 +156,13 @@ cambiaban los valores (el argumento) o la cuenta que se hacía con cada elemento
   se juntan con `*`, en la otra con `append`. Esa operación pasa a ser el parámetro `op` de
   `copias-juntadas`, de firma `(a a -> a) a natural-positivo -> a`: la operación recibe dos cosas de
   la misma clase y devuelve otra de esa clase, como `*` con números y `append` con listas.
-- **Otras operaciones.** Con `+`, siete juntado con sí mismo cuatro veces da 28: el producto. Con
+- **Otras operaciones.** Con `+`, siete juntado consigo mismo cuatro veces da 28: el producto. Con
   `string-append`, una cadena repetida. Con `max`, el mismo número, porque el máximo de copias
   iguales es la copia.
 - **La potencia modular.** Para conocer el resto de $2^{100}$ en la división por 13 no hace falta
   calcular $2^{100}$: alcanza con quedarse con el resto después de cada producto. La operación es
   «multiplicar y quedarse con el resto», y se escribe en el lugar con una `lambda` que usa la `m` del
-  parámetro. Los números nunca pasan de $m^2$.
+  parámetro. Si `b` es menor que `m`, los números nunca pasan de $m^2$.
 
 Para probar una variante: juntar copias de una lista con `append`, y de un par con
 `(lambda (p q) (cons (+ (car p) (car q)) (+ (cdr p) (cdr q))))`. ¿Qué operación da, con 10 copias de
@@ -270,10 +272,10 @@ se arman.
   la lista vacía: el resultado es `(())`, una lista con una combinación, no `()`, que sería ninguna.
   Elegir uno o más de la lista vacía no se puede: `()`. Si no, las combinaciones se parten en dos
   grupos: las que llevan al primer elemento y las que no lo llevan.
-- **Pensar en una capa.** Se supone que la función ya anda con el resto de la lista. Las que llevan
+- **Pensar en una capa.** Se supone que la función ya funciona con el resto de la lista. Las que llevan
   al primero son el primero delante de cada combinación de `k − 1` elementos del resto; las que no
   lo llevan son las combinaciones de `k` elementos del resto. Poner el primero delante de cada una
-  es `antepuesto-a-cada-una`, del ejercicio 3-6-20, que ahora es un `map` con una `lambda`.
+  es `antepuesto-a-cada-una`, del ejercicio 3-3-08, que ahora es un `map` con una `lambda`.
 - **La traza de un caso chico.** Para `(combinaciones 2 '(a b c))`, las dos llamadas sobre el resto
   `(b c)` dan:
 

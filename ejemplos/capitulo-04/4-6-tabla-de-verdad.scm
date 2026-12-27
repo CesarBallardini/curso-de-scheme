@@ -37,7 +37,8 @@
   (boolean? f))
 
 ; valor-logico: el valor de una fórmula sin variables. Como valor, de la
-; sección, con un case sobre el conectivo; no tiene un solo operando.
+; sección, con un case sobre el conectivo; el conectivo «no» tiene un solo
+; operando.
 ; firma: formula -> booleano
 (define (valor-logico f)
   (if (constante? f)
@@ -76,7 +77,8 @@
 ; f es el o exclusivo: verdadera cuando a y b difieren.
 (tabla-de-verdad f)                    ; ⇒ ((#t #t #f) (#t #f #t) (#f #t #t) (#f #f #f))
 (tabla-de-verdad '(no (y a b)))        ; ⇒ ((#t #t #f) (#t #f #t) (#f #t #t) (#f #f #t))
-; Una fórmula que no usa b: la tercera columna repite la primera.
+; Una fórmula cuyo valor no depende de b: la tercera columna repite la
+; primera.
 (tabla-de-verdad '(o a (y a b)))       ; ⇒ ((#t #t #t) (#t #f #t) (#f #t #f) (#f #f #f))
 ; Una tautología: verdadera en las cuatro filas.
 (tabla-de-verdad '(o a (no a)))        ; ⇒ ((#t #t #t) (#t #f #t) (#f #t #t) (#f #f #t))

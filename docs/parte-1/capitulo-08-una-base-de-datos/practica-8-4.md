@@ -48,9 +48,9 @@ de posiciones que calculó. Escribir:
   tenga ninguna.
 
 En la base del barrio, proyectar los libros a `(titulo anio)` calcula 16 posiciones fila por fila,
-ocho filas por dos columnas, y 2 de la otra manera. ¿Cuántas calcula cada versión con una tabla de
-100 filas? ¿Y con una tabla sin filas? **Verificar** compara las tablas con la proyección fila por
-fila, y las cuentas con tablas de 10 y de 100 filas.
+ocho filas por dos columnas, y 2 de la otra manera. Decir cuántas posiciones calcula cada versión
+con una tabla de 100 filas, y con una tabla sin filas. **Verificar** compara las tablas con la
+proyección fila por fila, y las cuentas con tablas de 10 y de 100 filas.
 
 <small>Fuentes: HtDP2e-ej-406. Basado en el ejercicio de *How to Design Programs* que saca de la
 recursión de la proyección un cálculo que no cambia entre llamadas; las versiones contadas son
@@ -97,16 +97,16 @@ factura de una compra, que allí se imprime y aquí es una tabla; con datos prop
 
 - `reordenada`, que recibe una lista con los nombres de las columnas de una tabla en otro orden, y
   la tabla, y devuelve la tabla con ese esquema y cada fila en ese orden; si algún nombre no es una
-  columna de la tabla, el símbolo `columna-inexistente`, y si no, si a la lista le falta alguna
-  columna, el símbolo `faltan-columnas`;
+  columna de la tabla, el símbolo `columna-inexistente`; si todos lo son pero a la lista le falta
+  alguna columna, el símbolo `faltan-columnas`;
 - `proyeccion-en-orden`, como `reordenada`, pero la lista puede nombrar solo algunas columnas: la
   tabla con las columnas nombradas, en el orden de la lista, y sin las otras; si algún nombre no es
   una columna, `columna-inexistente`.
 
 Se supone que la lista no repite ningún nombre. Reordenada a `(barrio numero nombre)`, la primera
-fila de los socios del barrio es `(candioti 1 "Ana Lucero")`. ¿En qué se diferencia
-`proyeccion-en-orden` de `proyeccion-de-columnas` del ejercicio 8-4-01? ¿Cuál de las dos funciones
-de este ejercicio se escribe primero, para usarla en la otra?
+fila de los socios del barrio es `(candioti 1 "Ana Lucero")`. Explicar en qué se diferencia
+`proyeccion-en-orden` de `proyeccion-de-columnas` del ejercicio 8-4-01, y decidir cuál de las dos
+funciones de este ejercicio conviene escribir primero, para usarla en la otra.
 
 <small>Fuentes: HtDP2e-ej-409. Basado en el ejercicio de *How to Design Programs* que reordena las
 columnas de una base y pregunta qué cambia si la lista nombra menos columnas o nombres que no son

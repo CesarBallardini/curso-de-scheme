@@ -12,7 +12,7 @@ next:
 Desde el capítulo 2, cada valor se calculó con el modelo de sustitución: se evalúan los argumentos,
 se reemplazan los parámetros por sus valores en el cuerpo, y se sigue. La regla dejó una elección
 abierta, que la sección 2.2 nombró y no usó: los argumentos se pueden calcular antes de entrar en la
-función, como hace Scheme, o recién cuando el cuerpo los necesita. Mientras todo termina, las dos
+función, como hace Scheme, o solo cuando el cuerpo los necesita. Mientras todo termina, las dos
 maneras dan el mismo valor. Este capítulo mira qué pasa cuando algo **no** termina, y aprovecha la
 segunda manera: con ella, un programa puede nombrar un cálculo sin hacerlo todavía, y una lista
 puede ser **infinita**, porque solo se calcula la parte que alguien mira.

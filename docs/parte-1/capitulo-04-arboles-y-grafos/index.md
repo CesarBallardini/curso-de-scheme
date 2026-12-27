@@ -27,10 +27,11 @@ aritméticas, árboles cuyos nodos son operadores. El capítulo termina con los 
 pueden tener ciclos, y con la manera de recorrerlos sin volver a pasar por el mismo lugar.
 
 El recorrido sigue el capítulo 5 de *Functional Programming: Practice and Theory*, de Bruce
-MacLennan, ampliado con árboles de cualquier cantidad de hijos y con grafos. De *Concrete
-Abstractions*, de Hailperin, Kaiser y Knight, viene el orden con que empieza: primero lo que se le
-pregunta a un dato, y recién después cómo se guarda. Como en el capítulo 3, nada se modifica: cada
-operación devuelve una estructura nueva, y la vieja sigue disponible tal como estaba.
+MacLennan, ampliado con árboles de cualquier cantidad de hijos, con las listas anidadas de *The
+Little Schemer*, de Friedman y Felleisen, y con grafos. De *Concrete Abstractions*, de Hailperin,
+Kaiser y Knight, viene el orden con que empieza: primero lo que se le pregunta a un dato, y solo
+después cómo se guarda. Como en el capítulo 3, nada se modifica: cada operación devuelve una
+estructura nueva, y la vieja sigue disponible tal como estaba.
 
 ## Objetivos del capítulo
 
@@ -168,7 +169,7 @@ tienen solución y pruebas.
 |---|---|
 | 4.1 Registros y variantes | Un dato se describe primero por lo que se le pregunta y después se elige cómo guardarlo; el registro como lista etiquetada, con constructor, un selector por campo y predicado; la regla de oro: nadie fuera de los selectores mira adentro; cambiar un campo es construir otro registro; las variantes etiquetadas y el despacho con `case`; un número o un error; los tipos que se contienen a sí mismos |
 | 4.2 Árboles binarios | El árbol como lista `(valor izq der)`, con `'()` o `nil` como árbol vacío, escondido detrás de constructores y selectores para que el mismo código sirva con las dos notaciones; la plantilla «Recursión sobre un árbol», con una llamada por cada subárbol; contar, medir la altura y sumar; un árbol nuevo desde otro, como el espejo; los recorridos en preorden, inorden y posorden |
-| 4.3 Árboles binarios de búsqueda | El orden como invariante que cada operación conserva; buscar bajando por un solo subárbol, con un costo que mide la altura y no la cantidad de nodos; insertar devuelve un árbol nuevo que comparte con el viejo los subárboles que no cambian; la forma del árbol depende del orden de llegada; ordenar con un recorrido inorden |
+| 4.3 Árboles binarios de búsqueda | El orden como invariante que cada operación conserva; buscar bajando por un solo subárbol, con un costo que depende de la altura y no de la cantidad de nodos; insertar devuelve un árbol nuevo que comparte con el viejo los subárboles que no cambian; la forma del árbol depende del orden de llegada; ordenar con un recorrido inorden |
 | 4.4 Árboles n-arios | Un nodo con la lista de sus hijos, que es un bosque; dos definiciones de datos que se nombran entre sí, y dos funciones que se llaman entre sí, una para el árbol y otra para el bosque; árboles genealógicos y árboles de directorios; los caminos de la raíz a cada hoja |
 | 4.5 Listas anidadas como árboles | Una lista con listas adentro es un árbol cuyas hojas son los átomos; las tres preguntas: la lista vacía, un primero que es un átomo, un primero que es una lista; recurrir sobre el `car` y sobre el `cdr`, las subpartes de la misma naturaleza; aplanar, medir la profundidad, sustituir e invertir a cualquier nivel; la igualdad de dos S-expresiones, escrita a mano |
 | 4.6 Expresiones aritméticas | Una expresión es un árbol con los operadores en los nodos internos y los números en las hojas, detrás de una barrera; su valor, con un `case` sobre el operador; las notaciones prefija, infija y posfija, que son recorridos del mismo árbol; las variables por sustitución; la tabla de verdad de una fórmula lógica |

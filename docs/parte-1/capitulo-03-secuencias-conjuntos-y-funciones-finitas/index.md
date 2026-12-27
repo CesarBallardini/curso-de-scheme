@@ -12,7 +12,7 @@ next:
 La sección 1.8 escribió las primeras recursiones sobre listas: la suma, la copia, el largo, el
 último par. La sección 2.5 mostró que un número natural es un dato que se construye, el cero o el
 sucesor de otro natural, y que de esa construcción sale una plantilla. Este capítulo junta las dos
-ideas. Una lista también se construye, y de una sola manera: es la vacía, o un elemento delante de
+ideas. Una lista también se construye, y solo de dos maneras: es la vacía, o un elemento delante de
 otra lista. De esa definición sale la plantilla de casi todo lo que se escribe esta semana, y el
 capítulo la llena una y otra vez, con problemas cada vez más grandes.
 
@@ -30,7 +30,7 @@ proceso y compara cuánto cuesta cada manera de calcular lo mismo.
 
 Las recursiones se escriben siguiendo a *The Little Schemer*, de Friedman y Felleisen, y a
 *Concrete Abstractions*, de Hailperin, Kaiser y Knight: una pregunta por cada caso del dato, una
-versión que falla antes de la que anda, y la confianza en que la llamada recursiva ya resuelve el
+versión que falla antes de la que funciona, y la confianza en que la llamada recursiva ya resuelve el
 resto de la lista. Nada de esto necesita formas nuevas: todo se escribe con lo que presentó el
 capítulo 1.
 
@@ -64,8 +64,8 @@ Al terminar el capítulo, quien lo estudia puede:
   **4 h**.
 - Resolver los 14 ejercicios marcados con ★, que están en el texto de cada sección:
   **3 h 20 min**. Con la lectura, el recorrido mínimo de la semana lleva unas **7 h 20 min**.
-- Resolver ejercicios de las páginas de práctica: **4 h**. Las de dificultad (1) de las secciones
-  3.2 a 3.6 son las que más rinden.
+- Resolver ejercicios de las páginas de práctica: **4 h**. Conviene empezar por los de dificultad
+  (1) de las secciones 3.2 a 3.6.
 - Total: **11 h 20 min**.
 - La sección 3.10, «Cuánto cuesta un proceso», es una ampliación optativa: **40 min** más de lectura,
   sin ejercicios ★.
@@ -201,8 +201,8 @@ solución y pruebas.
 
 Las ideas que sostienen todo lo anterior, en pocas líneas:
 
-- Una lista se construye de una sola manera, y una función sobre listas tiene un caso por cada
-  manera de construirla: la vacía y el `cons`.
+- Una lista se construye solo de dos maneras, la vacía y el `cons`, y una función sobre listas
+  tiene un caso por cada una.
 - La llamada recursiva ya resuelve el resto de la lista; solo falta decidir qué hacer con el primer
   elemento.
 - Casi todas las funciones de la semana son un molde con otra pieza adentro: acumular, buscar,

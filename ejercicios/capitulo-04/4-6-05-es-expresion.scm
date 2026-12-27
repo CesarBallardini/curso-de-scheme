@@ -267,7 +267,7 @@
 '(+ 3 4) ; ⇒ mal-operador
 ; Es una expresión en notación prefija. Leída como infija, el operador es el elemento del medio, el 3, que no es un operador.
 '(2 * manzanas) ; ⇒ mala-hoja
-; La forma y el operador están bien, pero manzanas no es un número. Es el ejemplo de The Little Schemer con otra fruta.
+; La forma y el operador están bien, pero manzanas no es un número. Es el ejemplo de The Little Schemer, (2 × sausage), con otra hoja.
 '(1 + 2 + 3) ; ⇒ mala-forma
 ; Es una lista de cinco elementos. Cada operación lleva sus paréntesis: ((1 + 2) + 3) o (1 + (2 + 3)).
 '(7) ; ⇒ mala-forma

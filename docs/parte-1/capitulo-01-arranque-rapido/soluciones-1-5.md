@@ -101,8 +101,9 @@ elige el entero par, 116; las pruebas no usan ese caso.
 ### Otras soluciones
 
 Los números 32, 9/5 y 1.609344 aparecen dos veces cada uno. La alternativa les da un nombre con
-`define`, y también a los 300 metros del almíbar, como pide el ejercicio 1-5-18 para el programa del cine, y escribe `celsius` dividiendo
-por el mismo factor que multiplica `fahrenheit`: así se ve que uno deshace al otro.
+`define`, y también a los 300 metros del almíbar, como pide el ejercicio 1-5-18 para el programa del
+cine, y escribe `celsius` dividiendo por el mismo factor que multiplica `fahrenheit`: así se ve que
+uno deshace al otro.
 
 ::: solucion 1-5-02 con-constantes Con constantes con nombre
 :::
@@ -235,9 +236,9 @@ operando es el segundo. Su traza:
 
 ```text
 ((lambda (f) (f 3)) (lambda (x) (+ x 1)))
-⇒ ((lambda (x) (+ x 1)) 3)
-⇒ (+ 3 1)
-⇒ 4
+= ((lambda (x) (+ x 1)) 3)
+= (+ 3 1)
+= 4
 ```
 
 **La pregunta 10** tiene tres pares de paréntesis al principio. El de más adentro es el `lambda` sin
@@ -441,10 +442,10 @@ con tres, `'(4 1 7)`, sobran. En los tres casos el intérprete responde
 | `(substring "lista" 1 3)` | `"is"` | los caracteres de las posiciones 1 y 2 |
 
 **Leer el mensaje.** Un error de tipo nombra el procedimiento que recibió el valor equivocado, que
-no siempre es el que se escribió en la expresión. En `(cuadrado "3")` se queja `*`, que está dentro
-del cuerpo de `cuadrado`; en `(distancia-1d 3 "3")`, `-`. Para encontrar el error hay que seguir el
-valor hasta el procedimiento que lo rechazó. Un error de aridad, en cambio, se produce al aplicar
-el procedimiento que se escribió, antes de evaluar su cuerpo.
+no siempre es el que se escribió en la expresión. En `(cuadrado "3")` lo informa `*`, que está
+dentro del cuerpo de `cuadrado`; en `(distancia-1d 3 "3")`, `-`. Para encontrar el error hay que
+seguir el valor hasta el procedimiento que lo rechazó. Un error de aridad, en cambio, se produce al
+aplicar el procedimiento que se escribió, antes de evaluar su cuerpo.
 
 ::: solucion 1-5-10
 :::
@@ -470,7 +471,7 @@ Un `define` aceptado liga el nombre y no escribe nada en el intérprete: su resp
 **Las formas 6 y 7** se parecen, y se comportan distinto. `(define total (con-descuento 100))` liga
 `total` al **valor** de `(con-descuento 100)`, y para conocerlo tiene que aplicar `con-descuento`
 ahora. `(define (total-con-descuento) (con-descuento 100))` liga el nombre a un **procedimiento**, y el
-cuerpo se evalúa recién cuando alguien lo aplica. La primera da el error al definir; la segunda, al
+cuerpo se evalúa solo cuando alguien lo aplica. La primera da el error al definir; la segunda, al
 aplicar antes de tiempo.
 
 ::: solucion 1-5-11
@@ -991,8 +992,8 @@ mientras se evalúa el cuerpo. Así se evalúa la pregunta 1:
 
 ```text
 ((lambda (+ *) (+ 2 3)) por mas)
-⇒ (+ 2 3)        ; el cuerpo, con + ligado al producto y * a la suma
-⇒ 6              ; 2 · 3
+= (+ 2 3)        ; el cuerpo, con + ligado al producto y * a la suma
+= 6              ; 2 · 3
 ```
 
 | Cuerpo | Valor | Por qué |
@@ -1071,8 +1072,8 @@ ligados a los argumentos.
 
   ```text
   (doble-con doble-con +)
-  ⇒ (doble-con + +)
-  ⇒ (+ + +)
+  = (doble-con + +)
+  = (+ + +)
   ```
 
   y `+` no suma procedimientos: error.

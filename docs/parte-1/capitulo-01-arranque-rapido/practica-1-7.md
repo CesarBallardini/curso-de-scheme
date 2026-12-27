@@ -13,7 +13,7 @@ responde `procedimiento`, y si la expresión da un error, `error`.
 
 En los ejercicios de «predecir el valor» de esta sección, la pregunta es casi siempre **qué
 variable ve cada aparición de un nombre**. Conviene responder primero en papel, buscando para cada
-nombre la ligadura más cercana que lo encierra, y recién después ejecutar las expresiones para
+nombre la ligadura más cercana que lo encierra, y solo después ejecutar las expresiones para
 comprobarlo.
 
 Varios ejercicios piden escribir algo de una manera determinada: sin `let`, con un `let`, sin

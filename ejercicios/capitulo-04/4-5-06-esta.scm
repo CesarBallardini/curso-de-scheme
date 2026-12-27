@@ -148,4 +148,4 @@
 "En (((mate)) te mate), con el or de la última cláusula al revés: primero el cdr"  ; ⇒ la última escrita
 ; Ahora la primera pregunta es por el resto, (te mate), y allí está el mate del final. El primero, adentro de ((mate)), no se llega a mirar.
 "En (mate (mate)), con el or de la última cláusula al revés"  ; ⇒ la primera escrita
-; El primer mate es un átomo, y la cláusula del átomo no cambió: su or pregunta primero si el átomo es x. Dar vuelta la última cláusula solo cambia el orden cuando el car es una lista.
+; El primer mate es un átomo, y la cláusula del átomo no cambió: su or pregunta primero si el átomo es x. Invertir la última cláusula solo cambia el orden cuando el car es una lista.

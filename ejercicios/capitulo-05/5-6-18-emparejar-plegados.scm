@@ -28,7 +28,7 @@
 (plegar-profundo (lambda (x) x) cons '() l) ; ⇒ copia l
 ; hoja deja cada átomo como está, y cons con la vacía rearma cada lista, también las de adentro: (a (b c) ((d)) e), igual a l. Es lo que hace (plegar-derecha cons '() l) con una lista plana, a todas las profundidades.
 (plegar-profundo identidad cons '() l) ; ⇒ da un error
-; identidad no está definida: la función que deja su argumento como está recién tiene nombre en la sección 5.7. Scheme evalúa los argumentos antes de llamar a plegar-profundo, y el error salta antes de empezar: variable no definida. Por eso aquí se escribe (lambda (x) x).
+; identidad no está definida: la función que deja su argumento como está no tiene nombre hasta la sección 5.7. Scheme evalúa los argumentos antes de llamar a plegar-profundo, y el error salta antes de empezar: variable no definida. Por eso aquí se escribe (lambda (x) x).
 (plegar-profundo (lambda (x) 1) + 0 l) ; ⇒ cuenta los átomos de l
 ; Cada átomo vale 1, cada lista suma lo de su primero y lo de su resto, y la vacía vale 0: es cantidad-atomos de la sección 4.5, y da 5.
 (plegar-profundo (lambda (x) x) (lambda (a r) (append r (list a))) '() l) ; ⇒ invierte l en profundidad

@@ -8,8 +8,8 @@ paso a paso, están en la [página de soluciones](./soluciones-1-5.md).
 
 Cómo se resuelve un ejercicio, y cómo se escribe la respuesta de uno de «predecir el valor», se
 explica en la [práctica de la sección 1.1](./practica-1-1.md#como-se-resuelve). Si el valor es un
-procedimiento, la respuesta es `'procedimiento`; si la expresión da un error, `'error`; y si su
-evaluación no termina nunca, `'no-termina`.
+procedimiento, la respuesta es `procedimiento`; si la expresión da un error, `error`; y si su
+evaluación no termina nunca, `no-termina`.
 
 Casi todos los ejercicios piden escribir un procedimiento. El bloque trae su primera línea, con el
 nombre y los parámetros, y `...` en lugar del cuerpo. Conviene probarlo con **Ejecutar** antes de
@@ -133,7 +133,7 @@ con la otra forma, y comprobar que pasan las mismas pruebas.
 [Solución del ejercicio 1-5-08](./soluciones-1-5.md#ejercicio-1-5-08)
 
 ::: ejercicio 1-5-09 Llamadas que dan un valor dado
-**(1)** El ejercicio tiene dos partes.
+**(1)** El ejercicio tiene tres partes.
 
 - **A.** Con el procedimiento `diferencia-doble`, que recibe `a` y `b` y devuelve 2·a − b, elegir
   los argumentos de cinco llamadas para que valgan lo pedido: 2, con distintas condiciones sobre los
@@ -166,7 +166,7 @@ la respuesta en el menú.
 ::: predecir 1-5-10 Errores de aridad y de tipo, parte B
 **B.** Predecir el valor de nueve expresiones, varias con argumentos del tipo equivocado: el valor
 como lo escribe el intérprete, o `error`. Para cada una que da error, ejecutarla después en un
-bloque aparte y leer el mensaje: ¿qué procedimiento se queja, y de qué?
+bloque aparte y leer el mensaje: ¿qué procedimiento informa el error, y cuál es?
 :::
 
 [Solución del ejercicio 1-5-10](./soluciones-1-5.md#ejercicio-1-5-10)
@@ -357,8 +357,8 @@ significativo, y devuelve el número que representan.
 [Solución del ejercicio 1-5-30](./soluciones-1-5.md#ejercicio-1-5-30)
 
 ::: ejercicio 1-5-31 Jerigonza
-**(1)** Escribir `en-jerigonza`, que traduce una palabra a una jerigonza simple: la primera letra pasa
-al final y se agrega «ay».
+**(1)** Escribir `en-jerigonza`, que traduce una palabra a un lenguaje de juego, una jerigonza al
+modo del *pig latin* inglés: la primera letra pasa al final y se agrega «ay».
 
 <small>Fuente: CS2500-S23-Lab2-3.</small>
 :::

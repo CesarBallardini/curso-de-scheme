@@ -8,7 +8,7 @@
 (force (delay (+ 1 2)))                 ; ⇒ 3
 ; force cumple la promesa: calcula (+ 1 2).
 (delay (car '()))                       ; ⇒ promesa
-; Una promesa de un cálculo que daría error es una promesa como cualquier otra: el error recién aparecería al forzarla.
+; Una promesa de un cálculo que daría error es una promesa como cualquier otra: el error solo aparecería al forzarla.
 (define a-medias (cons 1 (delay (/ 1 0))))
 (car a-medias)                          ; ⇒ 1
 ; Armar el par no dio error: la división quedó prometida en el cdr. El car se calculó al armarlo.

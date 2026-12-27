@@ -7,8 +7,8 @@
 ; - puntos-subidos: la lista con cada punto una unidad más arriba;
 ; - puntos-en-el-rectangulo: los puntos de la lista que caen en el
 ;   rectángulo de esquinas (0, 0) y (ancho, alto), bordes incluidos;
-; - telefonos-con-area: la lista de teléfonos con la característica
-;   vieja cambiada por la nueva; los demás quedan igual;
+; - telefonos-con-area: la lista de teléfonos con el código de área
+;   viejo cambiado por el nuevo; los demás quedan igual;
 ; - distancia-entre: la distancia entre dos ciudades, la raíz de la suma
 ;   de los cuadrados de las diferencias de latitud y de longitud;
 ; - ciudad-mas-cercana: la ciudad de una lista no vacía más cercana a la
@@ -28,7 +28,7 @@
 (define (punto-y p)
   (caddr p))
 
-; Un teléfono: (telefono area numero), con la característica y el número.
+; Un teléfono: (telefono area numero), con el código de área y el número.
 ; firma: natural natural -> telefono
 (define (crea-telefono area numero)
   (list 'telefono area numero))

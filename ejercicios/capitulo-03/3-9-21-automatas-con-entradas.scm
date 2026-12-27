@@ -9,8 +9,8 @@
 ;    autómata, desde espera-a, al estado terminado.
 ; 2. casos-de-estado-siguiente: una lista de casos de prueba de
 ;    estado-siguiente con la tabla pauta, cada uno una lista
-;    (estado letra esperado). Verificar los corre contra cuatro versiones
-;    equivocadas de estado-siguiente: una que no mira la letra, una que
+;    (estado letra esperado). El botón Verificar los ejecuta contra
+;    cuatro versiones equivocadas de estado-siguiente: una que no mira la letra, una que
 ;    no mira el estado, una que devuelve el mismo estado cuando no hay
 ;    transición, y una que busca la clave con assq. Cada versión
 ;    equivocada tiene que fallar en al menos un caso.

@@ -54,7 +54,7 @@ HtDP2e-ej-493, CS017-F17-HW5-6 (*Concrete Abstractions*, cap. 4).</small>
 - **La recurrencia.** Si $R(n)$ es la cantidad de `cons` con una lista de $n$ elementos, el código
   dice que $R(0) = 0$ y $R(n) = R(n-1) + n$. Desplegada, $R(n) = 1 + 2 + \cdots + n$. Para sumarla
   sin recorrerla, se escribe la suma dos veces, una al derecho y otra al revés: cada columna suma
-  $n + 1$, y hay $n$ columnas. Es el truco de Gauss:
+  $n + 1$, y hay $n$ columnas. Es el argumento que se atribuye a Gauss:
 
   $$R(n) = \frac{n(n+1)}{2}$$
 
@@ -341,7 +341,7 @@ dos procesos conviene con datos chicos: con la fila 4, la recursión doble de Pa
 | lineal, $\Theta(n)$ | el doble | `largo`, `concatenada` (en la primera lista), `invertida`, `pertenece?`, `valor-de`, la inserción con la lista ordenada |
 | $\Theta(n \log n)$ | algo más del doble | `ordenada-por-mezcla`, el `sort` de la biblioteca |
 | cuadrático, $\Theta(n^2)$ | el cuádruple | `reversa`, la inserción con la lista al revés, la selección, `todos-distintos?` (3-8-03) |
-| exponencial | se multiplica | `fibonacci` y `coberturas`, la curva de Koch ($4^n$ segmentos, 3-6-46), las permutaciones ($n!$, 3-6-45) |
+| exponencial | se eleva al cuadrado | `fibonacci` y `coberturas`, la curva de Koch ($4^n$ segmentos, 3-6-46), las permutaciones ($n!$, 3-6-45) |
 
 Para probar una variante: escribir `mezcla-contada`, que devuelve un par con la mezcla y la cantidad de
 comparaciones, y usarla en una `ordenada-por-mezcla-contada` que no llame dos veces a
@@ -441,9 +441,10 @@ Las secciones 3.8 y 3.9 dejaron conjeturas sobre sus operaciones. Contando compa
 | `frecuencias`, `frecuencias-por-conteo` | (palabras del texto) × (palabras distintas) | cuadrático si casi todas son distintas |
 
 La conjetura de la sección 3.8 se confirma: con dos conjuntos de cien elementos, `interseccion` puede
-hacer diez mil comparaciones, e `interseccion-ordenada`, no más de doscientas. Mantener el orden tiene
-su precio: `agregado-en-orden` busca el lugar, lineal, mientras que `agregado` sin orden busca si ya
-está, también lineal, y `extendida` en una tabla no compara nada. Cuál conviene depende de qué
+hacer diez mil comparaciones, e `interseccion-ordenada`, no más de doscientas. Mantener el orden no
+encarece agregar: `agregado-en-orden` busca el lugar, lineal, y `agregado` sin orden busca si ya
+está, también lineal. Lo que el orden pide a cambio es que los elementos se puedan comparar con `<`.
+En una tabla, `extendida` no compara nada, y por eso deja pares tapados. Cuál conviene depende de qué
 operación se hace más seguido. Los ejercicios 3-10-30 y 3-10-31 escriben las cuentas de cada
 operación de esas dos secciones y comprueban esta tabla.
 

@@ -126,7 +126,7 @@
 (string-ci=? "El faro de arena" (texto-de '(el faro de arena))) ; ⇒ #t
 
 ; Una fábrica de criterios, como las de la sección 8.3.
-; firma: (lista-de simbolo) -> (libro -> booleano)
+; firma: (lista-de palabra) -> (libro -> booleano)
 (define (con-titulo palabras)
   (lambda (l) (string-ci=? (libro-titulo l) (texto-de palabras))))
 

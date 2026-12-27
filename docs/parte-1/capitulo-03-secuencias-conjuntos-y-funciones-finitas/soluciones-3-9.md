@@ -68,8 +68,11 @@ sabe» de «se sabe que no». Es el problema de la tabla `asistio` del texto. Si
 terna entera, como `assoc`, o se agrega un valor por omisión como tercer argumento, como `valor-de`.
 
 **La base vieja.** Ninguna de las tres funciones cambia `planetas`: la prueba «la base vieja no
-cambia» lee el valor viejo después de armar la base nueva. Como en `sin-clave`, la base nueva comparte
-con la vieja la parte que está después de la terna quitada.
+cambia» lee el valor viejo después de armar la base nueva. La `sin-terna` de esta solución recorre
+la base hasta el final y arma un par nuevo por cada terna que se queda, así que la lista nueva no
+comparte pares con la vieja; las ternas, que son sus elementos, sí son las de la base vieja. La
+versión de «Otras soluciones», que se detiene en la primera terna, comparte además la parte que está
+después de la terna quitada, como `sin-clave`.
 
 **Otras soluciones.** `sin-terna` puede detenerse en la primera terna que encuentra, como `sin-clave`
 del texto, y devolver el resto sin mirarlo. Alcanza mientras la base no tenga dos ternas de lo mismo,
@@ -107,7 +110,7 @@ mismo: `(cons (cons 'te 800) tabla)` mete un par con punto en una tabla de lista
 ::: solucion 3-9-02
 :::
 
-**Las filas para predecir.** `assoc` sigue andando con las dos representaciones, porque solo mira el
+**Las filas para predecir.** `assoc` sigue funcionando con las dos representaciones, porque solo mira el
 `car` de cada elemento, y la clave está en el `car` en las dos. El valor, en cambio, está en el `cdr`
 de un par y en el `car` del `cdr` de una lista: ahí la representación se nota, y el selector la
 esconde.
@@ -180,7 +183,7 @@ no, vale su última expresión, la tabla.
 
 ## Ejercicio 3-9-04 — Claves de todo tipo {#ejercicio-3-9-04}
 
-**Ejemplos primero.** Si un almacén baja el precio y el vecino lo mantiene, se lleva los clientes:
+**Ejemplos primero.** Si un comercio baja el precio y el vecino lo mantiene, se lleva los clientes:
 `(ganancia 'baja 'mantiene ganancias)` es 6. `(costo '(x + y * z) costos)` es 1 + 3 = 4: `x`, `y` y
 `z` no están en la tabla y cuestan 0.
 
@@ -336,7 +339,7 @@ recursiva. Pasa las pruebas en que la clave aparece una sola vez, y falla en las
 tapado: lo deja a la vista. El problema está en el segundo caso, que devuelve el resto **sin
 mirarlo**.
 
-**El arreglo.** Al encontrar un par de la clave, se lo saltea y se sigue buscando en el resto: el
+**La corrección.** Al encontrar un par de la clave, se lo saltea y se sigue buscando en el resto: el
 segundo hueco es `(sin-pares-de clave (cdr tabla))`. Es el molde «filtrar» de la sección 3.5, el de
 `sin-todos`, con la pregunta hecha sobre el `car` de cada par.
 
@@ -360,7 +363,7 @@ casos:
 ```
 
 Una recursión que avance de a uno también da bien estos ejemplos, pero por una razón ajena al
-problema: compara con `ana` también los números, y anda solo porque un número nunca es igual a un
+problema: compara con `ana` también los números, y funciona solo porque un número nunca es igual a un
 símbolo. Con nombres y números del mismo tipo, por ejemplo cadenas, podría tomar un número por un
 nombre.
 
@@ -607,7 +610,7 @@ resultado es una función: cada integrante tiene un solo grupo.
 **El tipo abstracto.** La asociación de la tabla se lee con `asociacion-clave` (el grupo) y
 `asociacion-valor` (la lista de integrantes), y cada par nuevo se arma con `asociacion`. Si se escribe
 `(cdr (car tabla))` en lugar de `(asociacion-valor (car tabla))`, o `cons` en lugar de `asociacion`,
-la función anda igual con los pares con punto; pero cuando Verificar cambia la representación por
+la función da lo mismo con los pares con punto; pero cuando Verificar cambia la representación por
 listas de dos elementos, `(cdr '(alfa (ana dario)))` ya no es la lista de integrantes sino
 `((ana dario))`, la lista que la contiene, y las dos últimas pruebas fallan.
 
@@ -717,7 +720,7 @@ es la tabla de un solo par:
 ::: solucion 3-9-13
 :::
 
-**Ambigüedades del enunciado.** «Por el lado más corto» supone que el colectivo puede ir en los dos
+**Ambigüedades del enunciado.** «Por el lado más corto» supone que el autobús puede ir en los dos
 sentidos; si fuera en uno solo, la distancia de `a` a `b` no sería la de `b` a `a`. En una ruta de 10
 kilómetros con paradas en el 0 y el 5, los dos lados miden lo mismo, y la respuesta es 5 cualquiera
 sea el lado.
@@ -810,7 +813,7 @@ Da `((agua . 2) (pan . 3) (pan . 2) (te . 4))`: ordenado, pero con el pan dos ve
 dos números iguales son dos elementos, y los dos se quedan; para un resumen, dos pares con la misma
 palabra son **una** entrada, con la suma.
 
-**Arreglar los casos.** Entre los dos primeros pares hay tres situaciones, no dos:
+**Corregir los casos.** Entre los dos primeros pares hay tres situaciones, no dos:
 
 - la misma palabra: un solo par con la suma de las cuentas, y **avanzan los dos** resúmenes;
 - la de `a` va antes: su par pasa adelante, y avanza `a`;
@@ -880,8 +883,8 @@ razonable sería devolver todas las empatadas, en una lista. Una franja sin llam
 
 **Otras soluciones.** Las dos funciones repiten el mismo recorrido y cambian solo la medida que aplican
 a la lista de cada franja: `suma` o `length`. En Scheme, una función es un valor más, y se puede
-pasar como argumento: `franja-con-mayor` recibe la medida y la aplica a cada lista. La recorrida es
-una sola, sin las tablas intermedias. El capítulo 5 hace de esta idea su tema, y escribe así casi
+pasar como argumento: `franja-con-mayor` recibe la medida y la aplica a cada lista. El recorrido es
+uno solo, sin las tablas intermedias. El capítulo 5 hace de esta idea su tema, y escribe así casi
 todos los moldes de este capítulo.
 
 ::: solucion 3-9-16 con-la-medida-como-argumento
@@ -971,10 +974,10 @@ porque el constructor pone las cuatro claves.
 
 **«Modificar» sin destruir.** `con-partido` no cambia el senador: devuelve uno nuevo con
 `sobrescrita`, que reemplaza el par del partido en su lugar y deja los otros tres como estaban. Por
-eso la tabla nueva sigue teniendo cuatro pares, y la vieja no se entera. `con-otro-mandato` lee los
+eso la tabla nueva sigue teniendo cuatro pares, y la vieja queda como estaba. `con-otro-mandato` lee los
 mandatos con su selector y sobrescribe el par con uno más.
 
-**Los del partido.** `nombres-del-partido` mezcla dos moldes de la sección 3.2: «filtrar» se queda con
+**Los del partido.** `nombres-del-partido` mezcla dos moldes de la sección 3.5: «filtrar» se queda con
 los senadores del partido, y «transformar» toma de cada uno su nombre. Los partidos son símbolos, y
 `eq?` alcanza para compararlos.
 
@@ -1012,7 +1015,7 @@ la lista `(#\p #\q #\p)`, y `frecuencias`, del texto, hace el resto. No hace fal
 máximo del resto, y se queda el preferido. Pero «preferido» tiene que decidir los empates: con
 `("te" "trigo" "mate" "miel")`, la `t` y la `m` tienen dos palabras cada una.
 
-**Una versión intermedia que falla.** Si el preferido es simplemente el de cuenta mayor, el empate
+**Una versión intermedia que falla.** Si el preferido es solo el de cuenta mayor, el empate
 lo decide el orden de la tabla, que `frecuencias` arma desde el final:
 
 ```scheme
@@ -1045,7 +1048,7 @@ lo decide el orden de la tabla, que `frecuencias` arma desde el final:
 ```
 
 Da `(#\t . 2)`: en el empate, `mayor` se queda con `b`, y cuál es `b` depende del orden en que quedó
-la tabla. El enunciado pide la letra anterior, `(#\m . 2)`, y la prueba del empate falla. El arreglo
+la tabla. El enunciado pide la letra anterior, `(#\m . 2)`, y la prueba del empate falla. La corrección
 es el desempate de `antes-por-cuenta?`, en el texto: entre dos de igual cuenta, gana la letra que
 `char<?` pone antes.
 
@@ -1074,7 +1077,7 @@ comparaciones. La sección 3.10 cuenta cuántas.
 :::
 
 **Referencias.** `frecuencias` y `antes-por-cuenta?` son del ejemplo `3-9-frecuencias`. El molde
-«máximo» es el de la sección 3.2.
+«máximo» es el de la sección 3.4.
 
 ## Ejercicio 3-9-20 — Pistas como listas de asociación {#ejercicio-3-9-20}
 
@@ -1339,7 +1342,7 @@ de `#f`, que es un error.
 
 **Las tres funciones.** `precio-de` es el molde «buscar»: en la base vacía, `#f`; si la dirección del
 primer nodo es la buscada, su precio; si no, la búsqueda sigue por el resto. Las direcciones son
-cadenas, y se comparan con `string=?`. `cantidad-de-propiedades` es el molde «contar», y `como-tabla`,
+cadenas, y se comparan con `string=?`. `cantidad-de-propiedades` es el molde «acumular», y `como-tabla`,
 el molde «transformar», que arma un par `(domicilio . precio)` por nodo.
 
 ::: solucion 3-9-24
@@ -1347,8 +1350,8 @@ el molde «transformar», que arma un par `(domicilio . precio)` por nodo.
 
 **Otras soluciones.** Con `como-tabla` escrita, la base se traduce una vez a la forma conocida, y el
 resto lo hacen las herramientas de la sección: `valor-de` con `#f` por omisión da el precio, y
-`length` de la tabla, la cantidad. Es lo que se hace con datos en un formato raro: convertirlos al
-borde, y trabajar con la forma de siempre.
+`length` de la tabla, la cantidad. Es lo que se hace con datos en un formato poco común: convertirlos
+al recibirlos, y trabajar con la forma de siempre.
 
 ::: solucion 3-9-24 por-la-tabla
 :::
@@ -1838,9 +1841,10 @@ en la tabla del resto.
 :::
 
 **Sobre las fuentes.** Los enunciados de los trabajos de MIT 6.001 en que se basa este ejercicio no
-se pudieron revisar: la base, sus datos y sus consultas son propios. De ST97-PS5, los ejercicios del
-libro de Abelson y Sussman tienen su lugar en el curso: las listas profundas (SICP 2.28), en la
-sección 4.5, y las operaciones con matrices (SICP 2.37), en el ejercicio 3-5-24.
+se pudieron revisar: la base, sus datos y sus consultas son propios. Uno de esos trabajos incluía
+además ejercicios del libro de Abelson y Sussman, que tienen su lugar en el curso: las listas
+profundas (SICP 2.28), en la sección 4.5, y las operaciones con matrices (SICP 2.37), en el
+ejercicio 3-5-24.
 
 **Referencias.** La sección 5.4 vuelve a filtrar esta base con una condición que se recibe como
 función, y el proyecto del capítulo 8 es una base de datos completa.
@@ -1905,7 +1909,7 @@ promedio: la división es `(/ 0 0)`, un error. El enunciado lo excluye. La tabla
 dice qué pasa con un promedio mayor que 10: con estas reglas, es `s`.
 
 **Otras soluciones.** La versión de la solución recorre la lista tres veces: para filtrar, para sumar
-y para contar (`length`). Con dos acumuladores, la suma y la cantidad, alcanza una sola recorrida,
+y para contar (`length`). Con dos acumuladores, la suma y la cantidad, alcanza un solo recorrido,
 como en la sección 3.7. Su invariante: `suma` es la suma de los puntos de las notas ya recorridas que
 cuentan, y `cantidad`, cuántas son.
 
@@ -1933,7 +1937,7 @@ de `l` es un par cuyo `car` es un elemento, y cuyo `cdr` es lo que sigue en `l`.
 
 **Por qué alcanza.** `member` recorre `l` y se detiene en la primera cola cuyo `car` es la clave.
 `assoc` recorre la tabla y se detiene en el primer par cuyo `car` es la clave. Si la tabla es la lista
-de las colas de `l`, en orden, los dos hacen la misma recorrida y se detienen en el mismo lugar. Con
+de las colas de `l`, en orden, los dos hacen el mismo recorrido y se detienen en el mismo lugar. Con
 una clave que no está, los dos llegan al final y devuelven `#f`. Con repetidos, también coinciden: los
 dos se quedan con la primera aparición, `(a c a)` en `(b a c a)`.
 
@@ -2128,7 +2132,7 @@ recorre los rangos preguntando solo por su final.
 :::
 
 **Referencias.** Recorrer los rangos acumulando el talle encontrado es un plegado, y la sección 5.6
-vuelve a `talle-desde` para escribirla sin recursión propia, con `plegar`. El ejercicio 3-9-34
+vuelve a `talle-desde` para escribirla sin recursión propia, con un plegado. El ejercicio 3-9-34
 busca en otra tabla de intervalos, recorrida de mayor a menor.
 
 ## Ejercicio 3-9-42 — Validar números romanos {#ejercicio-3-9-42}
@@ -2144,7 +2148,7 @@ después de `ii` o de `vii`, una; después de `iii`, `viii`, `iv` o `ix`, ningun
 `i` sola, `una-i`, admite una resta: `v` o `x` después de ella cierran la cifra. Las decenas tienen el
 mismo patrón con `x`, `l` y `c`, y eso es lo que muestra `transiciones-de-decenas`.
 
-**Las filas de las unidades.** Las de las decenas que no pasan a las unidades son seis: tres desde
+**Las filas de las unidades.** Las de dentro de las decenas son seis: tres desde
 `una-x` y una desde cada `quedan-k-x` con `k` mayor que 0. Cambiando `x`, `l`, `c` por `i`, `v`, `x` y
 los nombres de los estados, salen las seis de las unidades. `quedan-0-i` no tiene filas: después de
 las unidades no viene nada.

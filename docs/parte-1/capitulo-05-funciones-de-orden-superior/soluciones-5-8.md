@@ -48,7 +48,7 @@ número:
 ```
 
 Aplicada a 1, la `identidad` lo deja igual y las tres `f` lo duplican: 8. A diferencia de la
-`repetida` del ejemplo 5-8-version-repetida, que guarda `f` y `n` y cuenta recién cuando llega el
+`repetida` del ejemplo 5-8-version-repetida, que guarda `f` y `n` y cuenta solo cuando llega el
 argumento, esta arma toda la cadena de composiciones primero.
 
 **Versiones que fallan.** Con el caso base `(constante 0)` en lugar de `identidad`, toda repetición
@@ -58,7 +58,7 @@ argumento. Con el caso base `f` (pensando que «cero veces» no puede pasar), `(
 `(f (repetida f (- n 1)))` le aplica `f` a una **función**: con el doble, `(* 2 procedimiento)` es un
 error.
 
-**Formato 18.** Verificar aplica la función que devuelve `repetida` con funciones distintas (el doble,
+**Qué comprueba Verificar.** Verificar aplica la función que devuelve `repetida` con funciones distintas (el doble,
 `car`, `cdr`, una resta, `string-append`), con 0, 1 y 1000 repeticiones, y guarda dos funciones
 repetidas a la vez para ver que cada una conserva su `f` y su `n`. Dos pruebas repiten funciones
 repetidas: `n` veces después de `m` veces es `m + n` veces, y repetir `m` veces la función repetida
@@ -383,7 +383,8 @@ definida adentro. `factorial` y `suma-hasta` ya no se escriben con `(define (fac
 ::: solucion 5-8-05
 :::
 
-**Una versión que falla.** Sin el `define` interno, la `lambda` no tiene cómo llamarse a sí misma:
+**Una versión más costosa.** Sin el `define` interno, la `lambda` no tiene nombre con que llamarse,
+y la recursión tiene que pasar por la fábrica:
 
 ```scheme sin-ejecutar
 (define (acumulacion-hasta op inicial)
@@ -397,7 +398,7 @@ Esta funciona, pero en cada llamada fabrica otra vez la misma función: la recur
 fábrica, y no por la función fabricada. El `define` interno (o un `let` con nombre, como en la
 alternativa `con-lambda`) nombra la función una sola vez.
 
-**Formato 18.** Verificar aplica la función que devuelve la fábrica con varias operaciones (`cons`,
+**Qué comprueba Verificar.** Verificar aplica la función que devuelve la fábrica con varias operaciones (`cons`,
 `list`, `-`, `*`, `+`) y varios valores iniciales, y guarda dos fabricadas a la vez para ver que cada
 una conserva su `op` y su `inicial`. Las pruebas con `cons` y `list` fijan el orden: el término de `n`
 queda afuera de todo, y el valor `inicial`, en el fondo.
@@ -505,7 +506,7 @@ Con `(raiz-exacta 2)`, las conjeturas llegan a `1.414213562373095`, cuyo cuadrad
 `1.9999999999999996`, y el promedio la deja igual: la prueba no se cumple nunca y el programa no
 termina. Por eso las pruebas con inexactos preguntan si el valor está cerca, con una tolerancia.
 
-**Formato 18.** Verificar comprueba que `mejora-iterativa` devuelva un procedimiento, y lo aplica con
+**Qué comprueba Verificar.** Verificar comprueba que `mejora-iterativa` devuelva un procedimiento, y lo aplica con
 pruebas y pasos distintos: números que se duplican o se restan, listas que pierden su primero. Una
 prueba guarda dos funciones fabricadas a la vez, para ver que cada una conserva su paso.
 
@@ -736,7 +737,7 @@ dos definiciones coinciden en la vacía y dan el mismo paso para un par: por ind
 En orden aplicativo, `(plegar-derecha + 0)` evalúa los argumentos de `condicional` antes de
 aplicarla, y uno de ellos es otra vez `(plegar-derecha + 0)`, que vuelve a pedir lo mismo: la función
 no se termina de armar nunca, antes de ver ninguna lista. Con la `lambda`, la llamada recursiva se
-evalúa recién cuando hay una lista no vacía, y sobre su resto, que es más corto. Es lo mismo que pasa
+evalúa solo cuando hay una lista no vacía, y sobre su resto, que es más corto. Es lo mismo que pasa
 con `mapeo` en el ejemplo [5-8-map-como-ecuacion](./seccion-5-8.md).
 
 **B.** La reducción no tiene valor de partida: la lista de un elemento es la que termina, y su valor
@@ -2143,7 +2144,7 @@ argumento elige el nivel y el primero es `b`. Para `x ≥ 1` e `y ≥ 1`, `(acke
 `((operacion-de-nivel (+ y 1)) 2 x)`: con `y = 1`, el doble; con `y = 2`, la potencia de 2; con
 `y = 3`, la torre de doses, y `(ackermann 3 3)` es 16, como `(torre 2 3)`.
 
-**Formato 18.** Verificar comprueba que `operacion-de-nivel` devuelva un procedimiento, la aplica en
+**Qué comprueba Verificar.** Verificar comprueba que `operacion-de-nivel` devuelva un procedimiento, la aplica en
 los niveles 0 a 4 con bases distintas y con `b` igual a 0 y a 1, y guarda dos niveles a la vez para
 ver que cada uno conserva su `k`.
 
@@ -2274,7 +2275,7 @@ par `(abierta . cerradas)`:
 - un día seco cierra la abierta, si no estaba vacía, y deja una vacía en su lugar;
 - al final, la abierta se agrega a las cerradas si tiene algún día.
 
-**Con un plegado.** El par se puede evitar con un truco: lo acumulado es una lista de **grupos**
+**Con un plegado.** El par se puede evitar con otra representación de lo acumulado: una lista de **grupos**
 cuyo primero es la racha abierta. Un día con lluvia se suma al primer grupo; un día seco abre un
 grupo vacío delante. Los grupos vacíos que dejan los días secos seguidos se quitan al final con
 `filtrar pair?`. `plegar-derecha` recorre la lista desde el final, como la recursión: la función

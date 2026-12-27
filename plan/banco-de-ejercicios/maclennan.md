@@ -908,7 +908,7 @@ equivalencia dudosa. **ubicación** es una sección de la Parte I (`I N.M`), otr
 
 | id | descripción | tema | tipo | dif. | efectos | duplicado de | ubicación | URL |
 |---|---|---|---|---|---|---|---|---|
-| ML-11-ej1 | Reducción mecánica del cálculo lambda: buscar el redex, sustituir, repetir; contextos y variables libres | reductor lambda | ejemplo | 3 | puro | — | I 9 | 15-chapter-11-universal-functions.md |
+| ML-11-ej1 | Reducción mecánica del cálculo lambda (11.2): buscar el redex, sustituir con renombre, repetir; el libro la descarta por costosa y pasa a los contextos de ligaduras y las fórmulas cerradas (11.3) | reductor lambda | ejemplo | 3 | puro | — | I 9 | 15-chapter-11-universal-functions.md |
 | ML-11-ej2 | Un reductor funcional con clausuras (`reduce`) y un evaluador `eval`/`apply` con contextos como tablas | evaluador | ejemplo | 3 | puro | — | III | 15-chapter-11-universal-functions.md |
 | ML-11.1 | Trazar los pasos de una llamada a `eval` | evaluador | ejercicio | 2 | puro | — | III | 15-chapter-11-universal-functions.md |
 | ML-11.2 | Pasar a Scheme el reductor `reduce` | reductor lambda | ejercicio | 3 | puro | ML-11-ej1 | I 9 | 15-chapter-11-universal-functions.md |

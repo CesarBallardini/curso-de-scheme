@@ -292,13 +292,13 @@
 ; Un par cuya izquierda es la etiqueta FALSO y cuya derecha es el par de a y VACIA. La variable s se repite, pero cada λs liga la suya: no hay captura.
 ; ? (PRIMERO ⟨a, b⟩)
 'a
-; DERECHA saca el par (a, ⟨b⟩), e IZQUIERDA, su primera componente: es la propiedad a de ML-8.21.
+; DERECHA saca el par (a, ⟨b⟩), e IZQUIERDA, su primera componente: es la propiedad a del ejercicio 8.21 de MacLennan.
 ; ? (RESTO ⟨a, b⟩)
 '(λ s ((s (λ x (λ y y))) (λ s ((s b) (λ s ((s (λ x (λ y x))) (λ x (λ y x))))))))
 ; La segunda componente del par (a, ⟨b⟩): la lista ⟨b⟩, con su etiqueta FALSO adelante.
 ; ? (PRIMERO (RESTO ⟨a, b⟩))
 'b
-; El segundo elemento es el primero del resto: la propiedad c de ML-8.21.
+; El segundo elemento es el primero del resto: la propiedad c del ejercicio 8.21 de MacLennan.
 ; ? (VACIA? (RESTO ⟨a⟩))
 '(λ x (λ y x))
 ; El resto de una lista de un elemento es VACIA, y su etiqueta es VERDADERO.

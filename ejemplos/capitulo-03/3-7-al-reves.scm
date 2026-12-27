@@ -28,7 +28,8 @@
 (cuadrados-invertidos-sobre '(3) '(4 1))       ; ⇒ (9 4 1)
 (cuadrados-invertidos-sobre '() '(9 4 1))      ; ⇒ (9 4 1)
 
-; El arreglo obvio, dar vuelta los argumentos de cons, no arma una lista:
+; La corrección inmediata, dar vuelta los argumentos de cons, no arma una
+; lista:
 ; cada par tiene el acumulador en el car y el cuadrado en el cdr.
 ; firma: (lista-de numero) objeto -> objeto
 (define (cuadrados-mal-arreglados l hechos)

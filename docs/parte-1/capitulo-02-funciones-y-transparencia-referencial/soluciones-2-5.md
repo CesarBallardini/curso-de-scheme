@@ -69,7 +69,7 @@ La lista vale `(sol #f #f)`: `(y 3 'sol)` devuelve `sol`, como el `and` de Schem
 `booleano booleano -> booleano`, y fuera de ella cada versión hace otra cosa; dentro, las tres son
 la misma función.
 
-**Por composición**, con las conectivas de Scheme: la conjunción por De Morgan, como en el ejemplo,
+**Por composición**, con los conectivos de Scheme: la conjunción por De Morgan, como en el ejemplo,
 y la implicación como «no `p`, o `q`».
 
 ::: solucion 2-5-01 por-composicion Por composición
@@ -84,7 +84,7 @@ y la implicación como «no `p`, o `q`».
 `n`, es la respuesta; si no, se sigue con `d + 1`. Se puede parar antes de llegar a `n`: si `n` tiene
 un divisor mayor que su raíz, también tiene uno menor, su cociente, así que alcanza con llegar a
 `d · d > n`; ahí el menor divisor es `n` mismo. Con 97, la búsqueda prueba de 2 a 9 y para en 10,
-porque 100 > 97: nueve divisiones en lugar de noventa y cinco.
+porque 100 > 97: ocho divisiones en lugar de noventa y cinco.
 
 **Un primer intento** para parar con `>=`:
 
@@ -183,7 +183,7 @@ El error que se evita es comparar sin convertir:
 ```
 
 La lista vale `(#f #t)`: compara grados Fahrenheit con un umbral en grados Celsius. La firma de las
-dos es `numero -> numero`, y no lo puede avisar: la unidad no es parte del tipo. Por eso el
+dos es `numero -> booleano`, y no lo puede avisar: la unidad no es parte del tipo. Por eso el
 argumento se llama `f`, y la función que lo convierte, `celsius`.
 
 **`peso-de-la-tarea`, por casos y por composición.** Dos casos, según `k`: la primera tarea, o
@@ -219,7 +219,7 @@ excepción tiene su propia excepción: un múltiplo de 100 **sí** es bisiesto s
 
 **La expresión.** «Múltiplo de 4, salvo los múltiplos de 100 que no son de 400» se lee: múltiplo de
 4, y además (no múltiplo de 100, o múltiplo de 400). Cada parte de la frase es una llamada a
-`multiplo?`, y las conectivas son las palabras de la frase.
+`multiplo?`, y los conectivos son las palabras de la frase.
 
 ::: solucion 2-5-05
 :::
@@ -690,16 +690,14 @@ menos dos lados iguales» es un `or` de tres comparaciones.
 :::
 
 **Ambigüedades.** Con «al menos dos lados iguales», un equilátero también es isósceles: es la
-definición de Euclides en adelante, la que usa la solución. Otra definición, «exactamente dos»,
-excluiría al equilátero, y pediría un `and` con un `not`. Tres puntos alineados con dos distancias
+definición inclusiva, la habitual hoy, y la que usa la solución. La de Euclides, «solo dos lados
+iguales», excluye al equilátero, y pediría un `and` con un `not`. Tres puntos alineados con dos distancias
 iguales, como `(0 . 0)`, `(1 . 0)` y `(2 . 0)`, no forman un triángulo, y la función responde `#t`:
 el ejercicio 2-5-23 enseña a detectarlos.
 
-**Un detalle de Hoot.** La fila de la tabla con `(* (sqrt 3) (sqrt 3))` se eligió en lugar de una
-con la distancia, cuyo valor es `1.9999999999999998`, porque el intérprete del sitio, Hoot 0.9.0,
-lee mal ese número cuando se escribe como literal: `'1.9999999999999998` vale `2.0` en Hoot, y
-`1.9999999999999998` en Racket con R5RS, que es lo que pide el informe. Los números que Hoot calcula
-están bien; lo que falla es la lectura de algunos literales largos.
+**Por qué esa fila.** La tabla pregunta por `(* (sqrt 3) (sqrt 3))` y no por la distancia, cuyo
+valor es `1.9999999999999998`: el producto muestra en una sola operación que el cuadrado de una raíz
+redondeada no devuelve el número de partida.
 
 ## Ejercicio 2-5-20 — Áreas desde los vértices {#ejercicio-2-5-20}
 
@@ -955,7 +953,7 @@ encuentra cláusula y su valor no está especificado.
 
 ## Ejercicio 2-5-26 — Fechas {#ejercicio-2-5-26}
 
-Son nueve funciones chicas, y cada una usa las anteriores: es la composición en grande.
+Son diez funciones chicas, y cada una usa las anteriores: es la composición en grande.
 
 **Los nombres y los días, por enumeración.** `nombre-del-mes` es una tabla de doce filas. En
 `dias-del-mes`, `case` agrupa los meses que tienen los mismos días: una cláusula para los de 30,
@@ -1098,10 +1096,10 @@ contrato dice que los dos argumentos son naturales; la función no lo comprueba.
 y engaña. Con 3 se ve la diferencia:
 
 ```scheme
-(list (expt (expt 2 2) 2) (expt 2 (expt 2 2)) (expt (expt 2 3) 3) (expt 2 (expt 3 3)))
+(list (expt (expt 2 2) 2) (expt 2 (expt 2 2)) (expt (expt 3 3) 3) (expt 3 (expt 3 3)))
 ```
 
-La lista vale `(16 16 512 134217728)`. La torre agrupa desde arriba, así que la torre de `n` es `x`
+La lista vale `(16 16 19683 7625597484987)`. La torre agrupa desde arriba, así que la torre de `n` es `x`
 elevado a la torre de `n - 1`: `(expt x (torre x (- n 1)))`.
 
 **El caso base.** La torre de 0 es 1, para que la de 1 sea `x` elevado a 1. Si se agrupa desde abajo

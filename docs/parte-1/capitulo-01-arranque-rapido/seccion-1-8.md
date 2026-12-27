@@ -69,17 +69,17 @@ CA-ej-cadena-de-papel.</small>
 - **La traza.** Para ver qué pasa, se sustituye la llamada por el cuerpo del procedimiento, como en
   la sección 1.5. `(factorial 3)` se evalúa así: el `if` elige la segunda rama porque 3 no es 0, y
   queda la multiplicación **pendiente**, con la llamada adentro; esas multiplicaciones se acumulan
-  hasta el caso base, y recién entonces se hacen, de adentro hacia afuera:
+  hasta el caso base, y solo entonces se hacen, de adentro hacia afuera:
 
   ```text
   (factorial 3)
-  ⇒ (* 3 (factorial 2))
-  ⇒ (* 3 (* 2 (factorial 1)))
-  ⇒ (* 3 (* 2 (* 1 (factorial 0))))
-  ⇒ (* 3 (* 2 (* 1 1)))          ; el caso base: no se llama a nadie
-  ⇒ (* 3 (* 2 1))
-  ⇒ (* 3 2)
-  ⇒ 6
+  = (* 3 (factorial 2))
+  = (* 3 (* 2 (factorial 1)))
+  = (* 3 (* 2 (* 1 (factorial 0))))
+  = (* 3 (* 2 (* 1 1)))          ; el caso base: no se llama a nadie
+  = (* 3 (* 2 1))
+  = (* 3 2)
+  = 6
   ```
 
   La traza tiene forma de «V»: primero crece hacia la derecha, a medida que se piden factoriales
@@ -120,7 +120,7 @@ escribir un procedimiento recursivo son cuatro:
   `(alfabeto-hasta #\e)` es `"abcde"`. El paso 2 dice que la cadena hasta la `e` es la cadena hasta
   la `d` con una `e` al final; el paso 3 acepta que `(alfabeto-hasta #\d)` es `"abcd"`; el paso 4
   combina con `string-append`. El «argumento más chico» es la letra anterior, que se calcula con
-  `char->integer` e `integer->char` (sección 1.2). El caso base es la propia `a`.
+  `char->integer` e `integer->char` (sección 1.3). El caso base es la propia `a`.
 - **Para probar una variante:** hacer que `alfabeto-hasta` arme las letras al revés, de la dada
   hacia la `a`; calcular a mano el resultado de `(suma-hasta 5)` usando solo el paso 3, es decir,
   el valor de `(suma-hasta 4)`, y comprobarlo.
@@ -143,7 +143,7 @@ una llamada que repite su propio argumento.
 
 Al ejecutar el bloque, el botón **Detener** corta la evaluación. `(eterna 1)` se reemplaza por
 `(eterna 1)`, que se reemplaza por `(eterna 1)`: nunca queda una respuesta. La segunda manera es más
-traicionera, porque el procedimiento **sí tiene caso base**:
+difícil de ver, porque el procedimiento **sí tiene caso base**:
 
 ```scheme
 (define (cuenta-hacia-arriba n)
@@ -169,7 +169,8 @@ caso base empiezan los argumentos, y hacia dónde se mueven.
   recursión deja operaciones pendientes. El ejercicio 1-8-15 pide predecir, para varios
   procedimientos, cuáles no terminan; esa respuesta se escribe `no-termina`.
 - **Para probar una variante:** ejecutar `(cuenta-hacia-arriba 0)`, que sí termina; escribir una
-  versión que cuente de a dos, `(- n 2)`, y averiguar con qué valores no termina (cualquier impar).
+  versión que cuente de dos en dos, `(- n 2)`, y averiguar con qué valores no termina (cualquier
+  impar).
 
 ## Recursión sobre una lista
 
@@ -179,11 +180,12 @@ tienen siempre la misma forma: un caso para `'()`, que es el caso base, y otro p
 trabaja con el `car` y se llama con el `cdr`, una lista **más corta**.
 
 ::: actividad Cuatro predicciones
-La función `lista-de-atomos?` responde si todos los elementos de una lista son **átomos**, es
-decir, si ninguno es un par (la sección 1.6 presentó `atomo?`, que responde `#t` también para
-`'()`). Antes de ver la definición, predecir qué respondería con estas cuatro listas:
-`(ceibo tala ombu)`, `(ceibo (tala) ombu)`, `()` y `((ceibo))`. ¿Cuál es la respuesta para la
-lista vacía? ¿Qué elemento de la lista conviene mirar primero?
+La función `lista-de-atomos?` responde si todos los elementos de una lista son **átomos**, es decir,
+si ninguno es un par (`atomo?`, que el ejemplo define como `(not (pair? x))`, responde `#t` también
+para `'()`; es el ejercicio 1-6-14 de la práctica de la sección 1.6). Antes de ver la definición,
+predecir qué respondería con estas cuatro listas: `(ceibo tala ombu)`, `(ceibo (tala) ombu)`, `()` y
+`((ceibo))`. ¿Cuál es la respuesta para la lista vacía? ¿Qué elemento de la lista conviene mirar
+primero?
 :::
 
 ::: ejemplo 1-8-lista-de-atomos lista-de-atomos?
@@ -193,8 +195,8 @@ lista vacía? ¿Qué elemento de la lista conviene mirar primero?
 - **Línea por línea.** El `cond` tiene tres cláusulas. Si la lista es vacía, la respuesta es `#t`,
   porque ninguno de sus elementos (no hay) es un par. Si el primer elemento es un átomo, la
   respuesta es la de **el resto de la lista**, que es la llamada recursiva sobre `(cdr l)`. En
-  cualquier otro caso, el primer elemento es un par, y la respuesta es `#f`. El `else` va última
-  porque un `cond` prueba sus cláusulas en orden: si fuera la primera, se tomaría siempre.
+  cualquier otro caso, el primer elemento es un par, y la respuesta es `#f`. La cláusula `else` va
+  última porque un `cond` prueba sus cláusulas en orden: si fuera la primera, se tomaría siempre.
 - **Dos reglas para recorrer una lista.** La primera pregunta de un procedimiento que recorre una
   lista es `(null? l)`: sin ese caso, `(car l)` falla en la lista vacía. Y la llamada recursiva va
   **sobre el `cdr`**, que es una lista más corta: se acerca al caso base, como en la sección
@@ -227,13 +229,13 @@ traza tiene la misma «V» del factorial:
 
   ```text
   (suma-de-lista '(3 5 10))
-  ⇒ (+ 3 (suma-de-lista '(5 10)))
-  ⇒ (+ 3 (+ 5 (suma-de-lista '(10))))
-  ⇒ (+ 3 (+ 5 (+ 10 (suma-de-lista '()))))
-  ⇒ (+ 3 (+ 5 (+ 10 0)))
-  ⇒ (+ 3 (+ 5 10))
-  ⇒ (+ 3 15)
-  ⇒ 18
+  = (+ 3 (suma-de-lista '(5 10)))
+  = (+ 3 (+ 5 (suma-de-lista '(10))))
+  = (+ 3 (+ 5 (+ 10 (suma-de-lista '()))))
+  = (+ 3 (+ 5 (+ 10 0)))
+  = (+ 3 (+ 5 10))
+  = (+ 3 15)
+  = 18
   ```
 
 - **El producto.** `producto-de-lista` cambia dos cosas: la operación (`*`) y el neutro (1). El
@@ -327,7 +329,7 @@ y el argumento baja en uno en cada llamada.
 :::
 
 - **Recursión mutua.** `par?` llama a `impar?`, y `impar?` llama a `par?`. En el nivel superior,
-  con `define`, el orden no importa: el cuerpo de un procedimiento recién se evalúa cuando se lo
+  con `define`, el orden no importa: el cuerpo de un procedimiento solo se evalúa cuando se lo
   llama, y para entonces los dos nombres existen (sección 1.5, «Nombres que todavía no existen»).
 - **Traza.** `(par? 3)` es `(impar? 2)`, que es `(par? 1)`, que es `(impar? 0)`, que es `#f`. Los
   dos casos base son opuestos: `(par? 0)` es `#t`, e `(impar? 0)` es `#f`.
@@ -356,19 +358,20 @@ pero cuyos nombres se ven en **todas** las ligaduras y en el cuerpo:
 
 - **Con `let` no se puede.** Con `let`, los dos predicados de `paridades` no se verían entre sí:
   `(let ((par? (lambda (k) … (impar? …))) (impar? …)) …)` busca `impar?` fuera del `let`, y el
-  intérprete responde `✗ variable no definida: impar?`. Esa es la pregunta de PRE-3.2b, y su
-  respuesta es que el `let` no sirve para la recursión mutua.
+  intérprete responde `✗ variable no definida: impar?`. Por eso el `let` no sirve para un
+  procedimiento local recursivo, ni para la recursión mutua.
 - **Con `letrec` sí.** `paridades` liga los dos nombres a procedimientos que se ven entre sí, y el
   cuerpo devuelve la lista de las dos respuestas: `(paridades 10)` es `(#t #f)`, y `(paridades 7)`,
   `(#f #t)`.
 - **La recursión de un solo procedimiento.** `suma-hasta-local` liga `suma` con `letrec` y la llama
   desde el cuerpo: es el `suma-hasta` de arriba, escondido dentro de un procedimiento.
-- **Una restricción.** Las expresiones de las ligaduras no deben necesitar el **valor** de los
-  otros nombres mientras se las evalúa: un `lambda` solo nombra a los otros, y su cuerpo recién
-  corre cuando se lo llama. En `(letrec ((a 1) (b (+ a 1))) b)`, la expresión de `b` usa el valor de
-  `a`, y R5RS lo declara un error. Los intérpretes reaccionan distinto: DrRacket en modo R5RS
+- **Una restricción.** Las expresiones de las ligaduras no deben necesitar el **valor** de los otros
+  nombres mientras se las evalúa: un `lambda` solo nombra a los otros, y su cuerpo solo se evalúa
+  cuando se lo llama. En `(letrec ((a 1) (b (+ a 1))) b)`, la expresión de `b` usa el valor de `a`,
+  y R5RS lo declara un error. Los intérpretes reaccionan distinto: DrRacket en modo R5RS
   (`plt-r5rs`) responde `a: undefined; cannot use before initialization`; el de este sitio y
-  `racket` devuelven 2. Un programa de la Parte I no se apoya en eso: para encadenar valores, `let*`.
+  `racket` devuelven 2. Un programa de la Parte I no se apoya en eso: para encadenar valores,
+  `let*`.
 - **Los `define` internos son un `letrec`.** El cuerpo de `suma-hasta-interna` define `suma` y la
   llama: la sección 1.7 ya mostró que los `define` internos se ven entre sí, y esta es la razón.
   Dentro de un procedimiento, un `define` interno es la forma más corta de un `letrec`, y la que más
@@ -378,9 +381,9 @@ pero cuyos nombres se ven en **todas** las ligaduras y en el cuerpo:
 
 ## El let con nombre
 
-La cuenta regresiva muestra un patrón que se repite: se define un procedimiento local, y en seguida
-se lo llama una vez con valores iniciales. R5RS tiene una forma que junta las dos cosas, el **`let`
-con nombre**:
+Los ejemplos de `letrec` muestran un patrón que se repite: se define un procedimiento local, y
+enseguida se lo llama una vez con valores iniciales, como `suma` en `suma-hasta-local`. R5RS tiene
+una forma que junta las dos cosas, el **`let` con nombre**:
 
 ```scheme sin-ejecutar
 (let nombre ((variable-1 inicial-1)
@@ -421,8 +424,9 @@ y llama a `nombre` con los valores iniciales:
 
 El `factorial` del comienzo deja las multiplicaciones pendientes: cada capa espera a la siguiente.
 Una alternativa es **llevar el producto ya hecho**, en una variable más, y multiplicar a medida que
-se baja. Es la segunda cadena de papel de la actividad inicial: **una sola persona** va agregando
-eslabones a una cadena que ya empezó, hasta que se cumple el largo pedido. Nadie espera a nadie.
+se baja. Es otra manera de armar la cadena de papel de la actividad inicial: **una sola persona** va
+agregando eslabones a una cadena que ya empezó, y lleva la cuenta de los que faltan, hasta que se
+cumple el largo pedido. Nadie espera a nadie.
 
 ::: ejemplo 1-8-factorial-iterativo factorial recursivo e iterativo
 <small>Fuentes: TSPL-3.2-ej7, PDR-RES-005, CA-ej-factorial-iterativo, CA-ej-cadena-iterativa,
@@ -438,11 +442,11 @@ CA-ej-factorial-product-let.</small>
 
   ```text
   (producto 4 1)
-  ⇒ (producto 3 4)       ; k = 4: acumulado 1 · 4
-  ⇒ (producto 2 12)      ; k = 3: 4 · 3
-  ⇒ (producto 1 24)      ; k = 2: 12 · 2
-  ⇒ (producto 0 24)      ; k = 1: 24 · 1
-  ⇒ 24
+  = (producto 3 4)       ; k = 4: acumulado 1 · 4
+  = (producto 2 12)      ; k = 3: 4 · 3
+  = (producto 1 24)      ; k = 2: 12 · 2
+  = (producto 0 24)      ; k = 1: 24 · 1
+  = 24
   ```
 
   La traza ya no tiene forma de «V»: no crece. Cada paso reemplaza la llamada por otra llamada, en
@@ -455,7 +459,7 @@ CA-ej-factorial-product-let.</small>
   sección 3.7 vuelve sobre esa garantía y sobre los invariantes.
 - **La actualización es simultánea.** En `fibonacci-iterativo`, la llamada
   `(paso siguiente (+ actual siguiente) (- faltan 1))` calcula los **tres** valores nuevos con los
-  valores viejos de las tres variables, y recién entonces empieza la vuelta siguiente. Si se
+  valores viejos de las tres variables, y solo entonces empieza la vuelta siguiente. Si se
   escribe con `let*`, para «nombrar primero el valor nuevo»:
 
   ```scheme
@@ -506,10 +510,10 @@ valores absolutos de una lista, por ejemplo.
 - **`map` con un procedimiento.** `(map procedimiento lista)` aplica el procedimiento a cada
   elemento y devuelve la lista de los resultados, en el mismo orden. Se lo puede dar con un nombre
   (`abs`, `string-length`) o con un `lambda`: `(map (lambda (x) (* x x)) '(1 2 3 4 5))` es
-  `(1 4 9 16 25)`. Es la primera vez que se usa un procedimiento como argumento de otro, que el
-  capítulo 5 desarrolla.
-- **`map` con dos listas.** `(map + '(1 2 3) '(10 20 30))` suma de a pares y da `(11 22 33)`. El
-  procedimiento debe aceptar tantos argumentos como listas se den.
+  `(1 4 9 16 25)`. Es el uso más frecuente de un procedimiento como argumento de otro (sección 1.5),
+  que el capítulo 5 desarrolla.
+- **`map` con dos listas.** `(map + '(1 2 3) '(10 20 30))` suma elemento a elemento y da
+  `(11 22 33)`. El procedimiento debe aceptar tantos argumentos como listas se den.
 - **La recursión que `map` esconde.** `valores-absolutos` es la recursión sobre una lista de
   siempre. `mapear`, del mismo ejemplo, es lo mismo con el procedimiento como parámetro: así se
   puede escribir `map`. R5RS no fija en qué orden aplica el procedimiento a los elementos: en la
@@ -526,7 +530,8 @@ entre la estimación `e` y `x/e` está más cerca de la raíz. Se repite hasta q
 en menos de una tolerancia, aquí 0.001.
 
 ::: ejemplo 1-8-raiz-cuadrada la raíz de Newton
-<small>Fuentes: L2-ej5, TEC-EX-14, UCO-T4-EJ3.</small>
+<small>Fuentes: L2-ej5, TEC-EX-14, UCO-T4-EJ3, RFSE-ej-raiz-newton; el diseño en auxiliares
+pequeños es el de SICP 1.1.7.</small>
 :::
 
 - **Los auxiliares.** `suficiente?` responde si la estimación sirve, `mejorada` calcula la nueva, y
@@ -539,8 +544,11 @@ en menos de una tolerancia, aquí 0.001.
   3.00009155413138. La última cumple la tolerancia, y es el resultado: tres cifras decimales
   correctas, no la raíz exacta. Con 2 da 1.4142156862745097.
 - **Dónde termina.** No hay un caso base en el sentido del factorial: la condición de parada es
-  numérica, y alcanza para todo `x` positivo. Con `x` negativo, `e²` nunca se acerca a `x`, y la
-  recursión no termina.
+  numérica, y alcanza para los `x` positivos de tamaño corriente. Con una tolerancia fija de 0.001,
+  la raíz de un número muy chico sale mal: `(raiz 0.0001)` responde un valor cercano a 0.0323,
+  porque esa estimación ya cumple la tolerancia, y la raíz es 0.01. Con uno muy grande, como `1e13`
+  (un 1 seguido de trece ceros), la diferencia no baja nunca de la tolerancia. Con `x` negativo,
+  `e²` nunca se acerca a `x`, y la recursión no termina.
 - **Para probar una variante:** cambiar la tolerancia a 0.000001; empezar con 100.0 en lugar de 1.0
   y comparar la cantidad de pasos; probar el resultado de `(raiz 2)` con `probar-aprox` del curso.
 
@@ -549,7 +557,8 @@ aunque `x` no cambia, y los auxiliares están a la vista de cualquiera. Con defi
 (sección 1.7) quedan ocultos y sin el parámetro repetido:
 
 ::: ejemplo 1-8-raiz-en-bloque la raíz con definiciones internas
-<small>Fuentes: L5-ej3, CHI-RAM-2.</small>
+<small>Fuentes: L5-ej3, CHI-RAM-2, SICP-ej-raiz-por-aproximaciones (SICP 1.1.8, la estructura de
+bloque).</small>
 :::
 
 - **Estructura de bloque.** Los tres auxiliares están dentro de `raiz`, y `x` es una **variable
@@ -561,8 +570,8 @@ aunque `x` no cambia, y los auxiliares están a la vista de cualquiera. Con defi
   resultados de `(raiz 16)` y `(raiz 0.25)`.
 
 ::: haskell
-La recursión en Haskell y en ML se escribe con **patrones**: una ecuación por caso, y el
-compilador elige la que calza con el argumento. El factorial, con patrones y con guardas:
+La recursión en Haskell y en ML se escribe con **patrones**: una ecuación por caso, y se usa la
+primera cuyo patrón coincide con el argumento. El factorial, con patrones y con guardas:
 
 ```haskell
 factorial :: Integer -> Integer
@@ -602,11 +611,11 @@ factorialIter n = go n 1
 En ML, `fun factorial 0 = 1 | factorial n = n * factorial (n - 1)` en Standard ML, y
 `let rec factorial n = if n = 0 then 1 else n * factorial (n - 1)` en OCaml, donde `rec` cumple el
 papel de `letrec`. En Haskell todas las definiciones se ven entre sí y a sí mismas, sin ninguna
-palabra especial. Hay una diferencia más profunda, de tipos: `[a]` es una lista de elementos
-**todos del mismo tipo `a`**, y una función como `lista-de-atomos?` no tiene sentido sobre ese tipo;
-en Scheme una lista puede mezclar números, símbolos y otras listas. La razón de los tipos y la
-evaluación perezosa (con la que `where` puede nombrar valores que todavía no se calcularon) vuelven
-en el capítulo 6.
+palabra especial. Hay una diferencia más profunda, de tipos: `[a]` es una lista de elementos **todos
+del mismo tipo `a`**, y una función como `lista-de-atomos?` no tiene sentido sobre ese tipo; en
+Scheme una lista puede mezclar números, símbolos y otras listas. Los tipos vuelven en la sección
+2.8, y la evaluación perezosa (con la que `where` puede nombrar valores que todavía no se
+calcularon), en el capítulo 6.
 :::
 
 Ejercicios de esta sección: [Práctica 1.8](./practica-1-8.md) (primero los ★).

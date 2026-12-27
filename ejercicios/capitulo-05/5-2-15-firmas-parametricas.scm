@@ -209,7 +209,7 @@
 ; Es la firma de map-n en How to Design Programs: todo es número.
 ; ? A. La misma, usada solo con cadenas.
 '((cadena -> cadena) (lista-de cadena) -> (lista-de cadena))
-; Comparada con la anterior, cambia en seis lugares, y en todos cambia lo mismo: numero por cadena.
+; Comparada con la anterior, cambia en cuatro lugares, y en todos cambia lo mismo: numero por cadena.
 ; ? A. La firma que abstrae las dos anteriores.
 '((a -> a) (lista-de a) -> (lista-de a))
 ; Lo que cambia pasa a ser una variable de tipo, a, como en la receta de abstracción un valor que cambia pasa a ser un parámetro. Instanciarla con a = numero da la primera, y con a = cadena, la segunda.

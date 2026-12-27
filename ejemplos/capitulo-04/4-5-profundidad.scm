@@ -1,7 +1,7 @@
 ; fuentes: HtDP2e-ej-318, FA02-Q1-22
-; La profundidad de una lista: la mayor cantidad de paréntesis que
-; encierran a un mismo lugar. Una lista plana tiene profundidad 1, y cada
-; sublista suma un nivel a lo que tiene adentro.
+; La profundidad de una lista: la mayor cantidad de pares de paréntesis
+; que encierran a uno de sus átomos. Una lista plana tiene profundidad 1,
+; y cada sublista suma un nivel a lo que tiene adentro.
 
 ; firma: s-expresion -> booleano
 (define (atomo? x)

@@ -131,7 +131,7 @@
         (crea-pista "Cuesta arriba" "Ruta 40" 187 (crea-fecha 30 4 2026))
         (crea-pista "Lluvia lenta" "Nocturnos" 243 (crea-fecha 1 2 2026))))
 
-; A. El molde «reducir» de la sección 3.4, con un selector.
+; A. El molde «acumular» de la sección 3.4, con un selector.
 ; firma: (lista-de pista) -> natural
 (define (tiempo-total pistas)
   (if (null? pistas)

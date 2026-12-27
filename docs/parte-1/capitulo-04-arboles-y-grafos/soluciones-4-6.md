@@ -97,7 +97,7 @@ se llama exactamente una vez por cada nodo del árbol. `(+ 4 (- 9 (* 2 3)))` tie
 `(* (* 2 6) 5)`, cinco: son las siete filas de la parte A y las cinco primeras de la parte B.
 
 **En qué orden.** La primera llamada es la de la raíz. Antes de terminar, pide el valor de su primer
-operando, y esa llamada pide a su vez los de sus operandos, hasta llegar a una hoja; recién después
+operando, y esa llamada pide a su vez los de sus operandos, hasta llegar a una hoja; solo después
 se pasa al segundo operando. Las llamadas **empiezan** en preorden, el de la sección 4.2: la raíz,
 el subárbol izquierdo entero y el derecho. Pero **terminan** en posorden: una operación devuelve su
 resultado después de que lo devolvieron sus dos operandos, y la raíz termina última. El informe R5RS
@@ -124,7 +124,7 @@ número.
 
 La expresión pendiente crece mientras se baja por el árbol y se achica cuando las hojas devuelven sus
 números: es el proceso recursivo de la sección 3.7, con dos llamadas en lugar de una. El renglón más
-largo corresponde a la hoja más profunda, `2`, que está a tres niveles de la raíz.
+largo corresponde a las hojas más profundas, `2` y `3`, que están a tres niveles de la raíz.
 
 **La traza de `posfija`.** Aquí la combinación es `append`, que recibe tres listas:
 
@@ -269,7 +269,7 @@ representaciones fallaría. Es la regla 5 del recuadro «Reglas de la recursión
 `^`, el de la guía de ejercicios de la cátedra, y el mismo que el ejercicio 4-6-05. Con una base
 exacta y un exponente natural, `expt` da un número exacto, como las otras cuatro operaciones.
 Michaelson, en *An Introduction to Functional Programming through Lambda Calculus*, evalúa también
-la resta y la división en notación infija, `((3 * 4) - 5)`: aquí vienen gratis, porque
+la resta y la división en notación infija, `((3 * 4) - 5)`: aquí no hace falta agregar nada, porque
 `valor-de-operacion` ya las tenía.
 
 **Referencias.** La barrera y `valor` están en los ejemplos 4-6-arboles-de-expresion y 4-6-valor; el
@@ -445,7 +445,7 @@ el caso de la operación:
                               (expresion-sustituida n x (segundo-operando e))))))
 ```
 
-Anda con `(+ x 1)`, pero con `(+ x y)` llega a la `y`, que no es una constante ni es `x`, y le pide su
+Funciona con `(+ x 1)`, pero con `(+ x y)` llega a la `y`, que no es una constante ni es `x`, y le pide su
 operador: `(car 'y)` es un error. Cada forma del dato necesita su pregunta, y una variable distinta de
 `x` es una forma más.
 
@@ -464,7 +464,7 @@ operador y cuál una hoja. Las diferencias aparecen en los bordes:
 `sustituida` cambia el operador por un número, y el resultado ya no es una expresión; y no acepta una
 expresión que es una hoja sola, porque espera una lista. `expresion-sustituida` recorre el árbol de
 la expresión, no la lista: solo mira las hojas, y una hoja sola es una expresión como cualquier otra.
-Además, con la barrera sigue andando con el operador en el medio, y `sustituida` también, pero solo
+Además, con la barrera sigue funcionando con el operador en el medio, y `sustituida` también, pero solo
 porque no distingue nada.
 
 **B. `numerica?`.** Los mismos tres casos, con otras respuestas: una constante sí, una variable no, y
@@ -555,7 +555,7 @@ ese problema; la infija sí, y por eso necesita los paréntesis.
 
 **Con un parámetro «sobre».** `prefija-sobre` y `infija-sobre` arman la lista de atrás hacia adelante,
 como `posfija-sobre`: lo que va último se pone primero sobre `resto`. En la prefija, el segundo
-operando va sobre `resto`, el primero sobre eso, y el operador, con un `cons`, adelante de todo. En la
+operando va sobre `resto`, el primero sobre eso, y el operador, con un `cons`, al frente de la lista. En la
 infija, el orden es: `#\)`, segundo operando, operador, primer operando y `#\(`. Cada átomo se agrega
 con un solo `cons`, sin copiar listas.
 
@@ -569,7 +569,7 @@ del árbol binario.
 **Ambigüedades.** «Todos los paréntesis» se lee aquí como uno por operación, también alrededor de la
 expresión entera: así la regla es la misma en todos los nodos. MacLennan devuelve una secuencia de
 cadenas; aquí, una lista de números, símbolos y caracteres, y los paréntesis son caracteres para que
-no se confundan con los de la lista. Con el operador en el medio, las funciones siguen andando porque
+no se confundan con los de la lista. Con el operador en el medio, las funciones siguen funcionando porque
 usan solo la barrera.
 
 **Otras soluciones.** Con las versiones «sobre» escritas, las otras dos sobran: la prefija de una
@@ -619,7 +619,7 @@ es un `or`: o la lista entera es un entero sin signo, o empieza con un signo y l
 tienen que venir solo cifras, `cifras?` de `"5"`. La función lee cifras mientras las hay, y el punto,
 si aparece, solo puede aparecer una vez: después de él, `cifras?` ya no acepta otro.
 
-**Una versión intermedia que falla.** La gramática más corta que se le ocurre a cualquiera es
+**Una versión intermedia que falla.** La gramática más corta, y la primera que se piensa, es
 «signo optativo, cifras, y optativos el punto y más cifras»:
 
 ```scheme sin-ejecutar
@@ -673,7 +673,7 @@ evaluador va a tratar distinto. La segunda: en una notación que solo tiene «ce
 este ejercicio, «una o más» se escribe justamente así, `a { a }`. Es la producción de
 `entero-sin-signo`, una cifra seguida de cifras.
 
-**Otras soluciones.** Dada vuelta, una secuencia posfija es una secuencia prefija con los operandos
+**Otras soluciones.** Invertida, una secuencia posfija es una secuencia prefija con los operandos
 intercambiados: `(2 3 + 7 4 - *)` da `(* - 4 7 + 3 2)`. Intercambiar los dos operandos de cada operador no cambia si
 la secuencia está completa, así que `secuencia-posfija?` puede invertir la lista y usar la cuenta de
 `prefijas-seguidas?`, del ejercicio 4-6-05.
@@ -1127,7 +1127,8 @@ pocas cifras no se nota.
 **Otras soluciones.** Las dos condiciones se pueden comprobar por separado. `alternada?` recorre la
 lista de izquierda a derecha y compara cada cifra con la siguiente, y `capicua?` es la del ejercicio
 3-3-02: la lista es igual a su reversa. Cada recorrido es lineal. La gramática junta las dos
-condiciones en una sola estructura; esta solución las separa, y cada una sola es más fácil. Que una
+condiciones en una sola estructura; esta solución las separa, y cada una, por separado, se comprueba
+con un recorrido. Que una
 secuencia alterne se ve leyéndola de izquierda a derecha, recordando solo la paridad de la última
 cifra; que sea capicúa obliga a comparar las dos puntas.
 
@@ -1191,7 +1192,7 @@ aplicación más, porque es la lista `(quote a)`:
 ```
 
 Con `(define (con-cita a b) (cons 'a (* b b)))` no da error, pero `quote` queda en posición de
-operador y la `a` como su argumento, y `quote` no pide nada. Parece andar. El error aparece con una
+operador y la `a` como su argumento, y `quote` no pide nada. Parece funcionar. El error aparece con una
 lista citada cuyo primer elemento es un parámetro: con `'(a b)`, `a` queda en posición de operador, y
 la función lo anota como procedimiento.
 

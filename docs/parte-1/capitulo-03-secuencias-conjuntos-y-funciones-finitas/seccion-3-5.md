@@ -14,8 +14,9 @@ como respuesta **otra lista**: los precios con el descuento aplicado, los alumno
 frase sin las palabras repetidas. La tabla de moldes de la sección 3.1 tiene dos para eso. El molde
 **«transformar»** convierte cada elemento en otro, y el resultado tiene uno por cada elemento de la
 lista. El molde **«filtrar»** decide, elemento por elemento, si va al resultado o se saltea. Los dos
-construyen la respuesta con `cons`, y por eso los dos devuelven `'()` para la vacía: es el neutro de
-`cons`, como enseñó el quinto mandamiento en la sección 3.4.
+construyen la respuesta con `cons`, y por eso los dos devuelven `'()` para la vacía: es la lista a
+la que todavía no se le antepuso nada, el valor que el quinto mandamiento indica para `cons`
+(sección 3.4).
 
 En esta sección cada función lleva escrita adentro lo que hace con cada elemento: elevarlo al
 cuadrado, preguntar si es un número. El capítulo 5 separa esa parte y la recibe como argumento; aquí
@@ -92,7 +93,8 @@ agrega con `cons` a la recursión natural. Se suma a las reglas de la sección 2
    `(null? l)`.
 2. **La llamada recursiva cambia el argumento hacia el caso base:** con una lista, se recurre sobre
    el `cdr`.
-3. **El caso base devuelve el neutro de la combinación:** 0 para `+`, 1 para `*`, `'()` para `cons`.
+3. **El caso base devuelve el neutro de la combinación:** 0 para `+`, 1 para `*`; cuando se
+   construye con `cons`, `'()`.
 4. **Para construir una lista, se describe su primer elemento típico** y se lo agrega con `cons`
    al resultado de la recursión natural.
 :::
@@ -147,7 +149,7 @@ Para probar una variante: escribir `solo-simbolos`, que se queda con los símbol
 ::: haskell
 Haskell tiene una notación para transformar y filtrar sin escribir la recursión: las **listas por
 comprensión**, que copian la notación de conjuntos de la matemática,
-$\{x \mid x \in A,\ x \text{ impar}\}$. Se lee «la lista de los `x` tomados de `xs` que cumplen `odd x`»:
+$\{x \mid x \in A,\ x \text{ impar}\}$. La primera definición de abajo se lee «la lista de los `x` tomados de `xs` que cumplen `odd x`»:
 
 ```haskell
 impares :: [Integer] -> [Integer]
@@ -228,17 +230,18 @@ copia tal cual.
 :::
 
 - **Tres argumentos.** `insertado-a-la-derecha` recibe el elemento nuevo, el viejo que se busca y
-  la lista, en el orden de *The Little Schemer*. `(insertado-a-la-derecha 'e 'd '(a b c d f g))`
-  vale `(a b c d e f g)`; si el viejo no está, la lista queda igual; si está dos veces, solo cambia
+  la lista, en el orden de *The Little Schemer*.
+  `(insertado-a-la-derecha 'jueves 'miercoles '(lunes martes miercoles viernes))` vale
+  `(lunes martes miercoles jueves viernes)`; si el viejo no está, la lista queda igual; si está dos veces, solo cambia
   la primera.
 - **Las preguntas.** ¿La lista es vacía? Entonces no hay dónde insertar: `'()`. ¿El primero es el
   viejo? Entonces el cambio se hace aquí. Si no, el primero se conserva y se sigue buscando en el
   resto.
-- **Primer intento.** La cláusula del viejo devuelve `(cdr l)`. Con `(a b c d f g)` da
-  `(a b c f g)`: se perdió la `d`, y la `e` no aparece. Es `sin-primero` con otro nombre: devolver
+- **Primer intento.** La cláusula del viejo devuelve `(cdr l)`. Con `(lunes martes miercoles viernes)` da
+  `(lunes martes viernes)`: se perdió `miercoles`, y `jueves` no aparece. Es `sin-primero` con otro nombre: devolver
   el resto es **quitar** el que se encontró.
-- **Segundo intento.** La cláusula devuelve `(cons nuevo (cdr l))`. Da `(a b c e f g)`: la `e`
-  aparece, pero en el lugar de la `d`. Todavía falta algo.
+- **Segundo intento.** La cláusula devuelve `(cons nuevo (cdr l))`. Da `(lunes martes jueves viernes)`: `jueves`
+  aparece, pero en el lugar de `miercoles`. Todavía falta algo.
 - **La versión correcta** pone las dos cosas delante del resto: `(cons viejo (cons nuevo (cdr l)))`.
   Lo que devuelve la cláusula tiene que contener todo lo que queda de la lista: el viejo, el nuevo y
   el resto.
@@ -255,7 +258,9 @@ primero de dos.
 
 ## Dos listas en paralelo
 
-Una tupla es una lista de números. Sumar dos tuplas es sumar sus elementos posición a posición:
+*The Little Schemer* llama **tupla** a una lista de números; no es la tupla de Haskell del recuadro
+de la sección 3.1, que tiene una cantidad fija de componentes. Sumar dos tuplas es sumar sus
+elementos posición a posición:
 `(3 6 9)` y `(1 2 3)` dan `(4 8 12)`. La recursión baja por las dos listas a la vez, como la
 intercalación del barajado de la sección 3.3:
 
@@ -265,8 +270,9 @@ intercalación del barajado de la sección 3.3:
 
 - **Cuatro preguntas posibles.** Con dos listas, cada una puede ser vacía o un `cons`, y hay cuatro
   combinaciones: las dos vacías, solo la primera, solo la segunda, ninguna.
-- **Con el mismo largo, bastan dos.** Si las dos tuplas tienen el mismo largo, se vacían al mismo
-  tiempo: preguntar por `t1` alcanza. `suma-de-tuplas-iguales` tiene una sola pregunta, y en el
+- **Con el mismo largo, quedan dos.** Si las dos tuplas tienen el mismo largo, se vacían al mismo
+  tiempo: de las cuatro combinaciones solo pueden darse dos, las dos vacías o ninguna, y preguntar
+  por `t1` alcanza. `suma-de-tuplas-iguales` tiene una sola pregunta, y en el
   caso de un `cons` suma los dos `car` y sigue con los dos `cdr`. El mismo largo es su
   precondición: con `(1 2)` y `(5)`, la segunda lista se vacía primero y la función pide
   `(car '())`.
@@ -286,7 +292,7 @@ intercalación del barajado de la sección 3.3:
 - **La simplificación.** Si las dos son vacías, la segunda cláusula también da la respuesta
   correcta: `t2`, que es `'()`. La primera sobra, y queda la versión del archivo, con una regla que
   se lee sola: si una tupla se terminó, el resultado es la otra. La simplificación se hace después
-  de que la versión larga anda, como pide el sexto mandamiento de la sección 3.2.
+  de que la versión larga funciona, como pide el sexto mandamiento de la sección 3.2.
 
 Para probar una variante: escribir `producto-de-tuplas`, que multiplica posición a posición, y
 decidir qué hacer con los elementos de más (¿copiarlos, o descartarlos?); predecir
@@ -337,8 +343,8 @@ una tercera posibilidad: que el resto no tenga paquetes, porque la cabeza es el 
 Entonces el resultado es un solo paquete con ella, `((z))`. Sin esa cláusula, la segunda pediría
 `(car (car '()))`.
 
-La traza del archivo se lee de abajo hacia arriba, desde el resto más corto: cada renglón usa el
-valor del renglón anterior.
+La traza del archivo empieza por la llamada más profunda, la del resto más corto, y sube hacia la
+primera: cada renglón usa el valor del renglón anterior.
 
 | Llamada | Cabeza | Del resto | Resultado |
 |---|---|---|---|
@@ -349,7 +355,7 @@ valor del renglón anterior.
 Para probar una variante: predecir `(empaquetada '(1 2 2 1 1))`; escribir `cantidad-de-tramos`, que
 cuenta los tramos de una lista con `empaquetada` y `largo`.
 
-El segundo paso convierte cada paquete en un par `(cantidad elemento)`:
+El segundo paso convierte cada paquete en una lista de dos elementos, `(cantidad elemento)`:
 
 ::: ejemplo 3-5-codificada la codificación por corridas
 <small>Fuente: L99-P10 (Ninety-Nine Lisp Problems, reescrito).</small>

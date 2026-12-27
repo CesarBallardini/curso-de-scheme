@@ -59,24 +59,24 @@ no desde el `cdr`.
         (else #f)))
 ```
 
-Con `"λx.x"` anda. Con `"λx.x;"` da `(λ x #\. x . #f)`: el `;` del final da `#f`, y cada llamada que
-vuelve le agrega su ficha adelante con `cons`, como si `#f` fuera una lista. El resultado es un par
-con `#f` al final, que no es una lista ni es `#f`. Un `#f` del resto tiene que pasar sin cambios, y
-eso hace `agregada`: agrega la ficha solo si el resto es una lista. Como la lista vacía también es
-verdadera en un `if`, `agregada` la distingue bien de `#f`.
+Con `"λx.x"` funciona. Con `"λx.x;"` da `(λ x #\. x . #f)`: el `;` del final da `#f`, y cada llamada
+que vuelve le agrega su ficha adelante con `cons`, como si `#f` fuera una lista. El resultado es un
+par con `#f` al final, que no es una lista ni es `#f`. Un `#f` del resto tiene que pasar sin
+cambios, y eso hace `agregada`: agrega la ficha solo si el resto es una lista. Como la lista vacía
+también es verdadera en un `if`, `agregada` la distingue bien de `#f`.
 
 **Otra versión que falla.** Con `char-alphabetic?` en lugar de `letra?` en `nombre-y-resto`, y la
 pregunta por la letra antes que la pregunta por la λ, `"λx.x"` da `(λx #\. x)`: la λ es una letra
-griega, y el nombre se la lleva. Con la λ preguntada primero anda, pero acepta también mayúsculas y
-letras con tilde, que el enunciado excluye. Por eso el bloque trae `letra?`, que solo mira de la
-`a` a la `z`.
+griega, y el nombre se la lleva. Con la λ preguntada primero funciona, pero acepta también
+mayúsculas y letras con tilde, que el enunciado excluye. Por eso el bloque trae `letra?`, que solo
+mira de la `a` a la `z`.
 
 ::: solucion 9-1-01
 :::
 
 **Lo que Verificar no ve.** Las pruebas no usan mayúsculas, letras con tilde, tabuladores ni saltos
-de línea: una solución con `char-alphabetic?` o `char-whitespace?`, de la sección 1.6, que se porta
-bien con lo demás, pasa. El enunciado pide `#f` para una mayúscula, y `letra?` lo cumple.
+de línea: una solución con `char-alphabetic?` o `char-whitespace?`, de la sección 1.6, que responde
+bien en todo lo demás, pasa. El enunciado pide `#f` para una mayúscula, y `letra?` lo cumple.
 
 **Otras soluciones.** `case`, de la sección 1.6, compara con `eqv?`, que sirve para caracteres: una
 cláusula por carácter conocido y `else` para los nombres. El `#f` pasa con `and`, que devuelve
@@ -171,7 +171,7 @@ convención de los libros es otra: el cuerpo llega hasta el final. El ejercicio 
 
 **Lo que Verificar no ve.** Las pruebas llaman solo a `termino-de-texto` y a `texto-valido?`: no
 ven si existen `termino-y-resto` y las otras dos, ni si el término se arma con los constructores o
-con `list`. Las dos maneras dan las mismas listas; la primera sigue andando si un día cambia la
+con `list`. Las dos maneras dan las mismas listas; la primera sigue funcionando si un día cambia la
 representación de los términos, como en el ejercicio 6-4-07.
 
 **Otras soluciones.** La barra de la gramática se lee «o», y se puede escribir con `or`: se prueba
@@ -227,7 +227,7 @@ sobre los operandos y la aplicación afuera:
       (crea-aplicacion operador (aplicaciones (car operandos) (cdr operandos)))))
 ```
 
-`"(f a b)"` da `(f (a b))`: la aplicación asocia a derecha, y es otro término. Las λ se anidan
+`"(f a b)"` da `(f (a b))`: la aplicación asocia a la derecha, y es otro término. Las λ se anidan
 hacia la derecha, desde afuera hacia el cuerpo, pero las aplicaciones se anidan hacia la izquierda.
 Las pruebas lo ven con `"(f a b c)"`.
 
@@ -237,10 +237,10 @@ término entre paréntesis vuelve a valer, contra la gramática de la cátedra.
 ::: solucion 9-1-03
 :::
 
-**Otras soluciones.** Los dos armados son plegados de la sección 5.6: las λ, un plegado a derecha
-con `crea-abstraccion`, que empieza por el cuerpo; las aplicaciones, un plegado a izquierda con
-`crea-aplicacion`, que empieza por el operador. Que una abreviatura sea un plegado a derecha y la
-otra a izquierda es la diferencia de arriba, dicha con nombres.
+**Otras soluciones.** Los dos armados son plegados de la sección 5.6: las λ, un plegado a la derecha
+con `crea-abstraccion`, que empieza por el cuerpo; las aplicaciones, un plegado a la izquierda con
+`crea-aplicacion`, que empieza por el operador. Que una abreviatura sea un plegado a la derecha y la
+otra a la izquierda es la diferencia de arriba, dicha con nombres.
 
 ::: solucion 9-1-03 con-plegados
 :::
@@ -270,11 +270,11 @@ En `"λx.(x (y z)"`, la aplicación de afuera lee su operador, `x`, y su operand
 pide el paréntesis que cierra, y el texto se acabó. La ficha que falta sería la décima.
 
 **Qué cambia.** El lector de 9-1-02 devuelve `#f` y pierde dos datos: **dónde** falló y **qué**
-esperaba. Las funciones de cada regla tienen que devolverlos. Un fallo pasa a ser la lista
-`(#f resto esperado)`, con las fichas desde la que no encajó. Empieza con `#f` para que no se
-confunda con una lectura que anduvo, que es un par cuyo `car` es un término, y un término nunca es
-`#f`. Cada regla devuelve su fallo en el lugar donde lo nota: la abstracción, `nombre` o `punto`;
-la aplicación, `cierra`; `termino-y-resto`, `termino`. Un fallo de una lectura de adentro pasa sin
+esperaba. Las funciones de cada regla tienen que devolverlos. Un fallo pasa a ser la lista `(#f
+resto esperado)`, con las fichas desde la que no encajó. Empieza con `#f` para que no se confunda
+con una lectura que tuvo éxito, que es un par cuyo `car` es un término, y un término nunca es `#f`.
+Cada regla devuelve su fallo en el lugar donde lo nota: la abstracción, `nombre` o `punto`; la
+aplicación, `cierra`; `termino-y-resto`, `termino`. Un fallo de una lectura de adentro pasa sin
 cambios, como el `#f` de antes.
 
 **La posición sale del resto.** No hace falta llevar la cuenta mientras se lee: si quedan `r`
@@ -286,10 +286,10 @@ respuesta final: un texto que es la variable `error` daría un par `(error . ())
 mira el `car`, lo tomaría por un fallo. Las pruebas leen `"error"` y esperan el término `error`. Con
 `#f` adelante, la confusión es imposible.
 
-**Las ambigüedades.** El carácter que no va se cuenta en la cadena y no en las fichas, porque no hay
-fichas: `fichas` dio `#f`. `posicion-ilegal` vuelve a recorrer los caracteres y saltea los nombres
-enteros, porque una cifra solo es ilegal al principio de un nombre: en `"λx1.1"`, el error es el
-segundo `1`, el quinto carácter.
+**Las ambigüedades.** El carácter no admitido se cuenta en la cadena y no en las fichas, porque no
+hay fichas: `fichas` dio `#f`. `posicion-ilegal` vuelve a recorrer los caracteres y saltea los
+nombres enteros, porque una cifra solo es ilegal al principio de un nombre: en `"λx1.1"`, el error
+es el segundo `1`, el quinto carácter.
 
 ::: solucion 9-1-04
 :::
@@ -321,12 +321,12 @@ regla como `aplicacion-y-resto`.
 | `((x y) (λ z z))` | `"x y λz.z"` |
 | `((f (g (λ x x))) y)` | `"f (g λx.x) y"` |
 
-**A. Cuándo hacen falta paréntesis.** Un operando que es una aplicación los lleva siempre: sin ellos,
-`f (a b)` se leería `f a b`, que asocia a izquierda. Una abstracción los lleva **según lo que la
-sigue**: su cuerpo llega hasta el final, así que si algo viene después, se lo comería. En
-`(λx.x) λy.y` la primera λ va entre paréntesis porque la sigue `λy.y`; la segunda, no, porque no la
-sigue nada. En `f (g λx.x) y`, la λ no los lleva: la sigue el paréntesis que cierra el operando
-`(g λx.x)`, que corta su cuerpo.
+**A. Cuándo hacen falta paréntesis.** Un operando que es una aplicación los lleva siempre: sin
+ellos, `f (a b)` se leería `f a b`, que asocia a la izquierda. Una abstracción los lleva **según lo
+que la sigue**: su cuerpo llega hasta el final, así que lo que viniera después quedaría dentro de su
+cuerpo. En `(λx.x) λy.y` la primera λ va entre paréntesis porque la sigue `λy.y`; la segunda, no,
+porque no la sigue nada. En `f (g λx.x) y`, la λ no los lleva: la sigue el paréntesis que cierra el
+operando `(g λx.x)`, que corta su cuerpo.
 
 Esa información no está en el término sino en su lugar, así que la función recibe un argumento más:
 `al-final?`, que dice si nada sigue al término hasta el final del texto o hasta el paréntesis que lo

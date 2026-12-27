@@ -11,7 +11,7 @@ next:
 
 `map` siempre devuelve una lista del mismo largo que la que recibe: un resultado por cada elemento.
 Muchas preguntas no tienen esa forma. Los números de una lista que son positivos, los clientes que
-deben plata, las palabras que se leen igual al revés: el resultado puede ser más corto, y cada
+deben dinero, las palabras que se leen igual al revés: el resultado puede ser más corto, y cada
 elemento que queda está igual que antes, sin transformar. La sección 3.5 lo llamó el molde
 «filtrar»: `solo-numeros`, `pares`, `impares`. La sección 3.8 lo usó otra vez para la intersección
 de dos conjuntos. Cada una escribió su propia recursión.
@@ -60,8 +60,8 @@ primer orden, escritas con el molde de la sección 3.5.
   una `lambda` para los deudores y las facturas, y `palabra-capicua?` tal como está, sin `lambda`,
   porque ya es un predicado de un argumento. `deudores` queda definida en una sola línea, sin
   recursión.
-- **El arquetipo de MacLennan.** `(filtrar positive? '(3 -2 6 -1 -5 8 9))` da los positivos,
-  `(3 6 8 9)`, y `(filtrar even? '(1 2 3 4 5 6))`, los pares de 1 a 6. Las fábricas de predicados de
+- **Los positivos y los pares.** `(filtrar positive? '(4 -7 1 -2 9 -3))` da los positivos,
+  `(4 1 9)`, y `(filtrar even? '(1 2 3 4 5 6))`, los pares de 1 a 6. Las fábricas de predicados de
   la sección 5.3 son argumentos naturales de `filtrar`: `(filtrar (mayor-que 5) l)` da los mayores
   que 5, y con `empieza-con`, del ejemplo 5-3-currificar, `(filtrar (empieza-con "con") palabras)`
   da las palabras que empiezan con «con».
@@ -141,7 +141,7 @@ notas son de 4 o más? En lógica son los dos **cuantificadores**: «existe» ($
   booleano) (lista-de a) -> booleano`.
 - **La lista vacía.** En la vacía no hay ningún elemento que cumpla, así que `(alguno? p '())` es
   `#f`. Tampoco hay ninguno que falle, así que `(todos? p '())` es `#t`, cualquiera sea `p`: no hay
-  un contraejemplo. Suena raro, pero es lo único que hace funcionar la recursión. Con una lista de un
+  un contraejemplo. Parece extraño, pero es lo único que hace funcionar la recursión. Con una lista de un
   elemento, `todos?` da `(and (p x) (todos? p '()))`, y para que eso valga `(p x)` el segundo término
   tiene que ser `#t`. Los dos valores son los de `(or)` y `(and)` sin argumentos: `#f` es el neutro de
   `or` y `#t`, el de `and`, como 0 es el neutro de la suma en la sección 3.4.
@@ -150,12 +150,12 @@ notas son de 4 o más? En lógica son los dos **cuantificadores**: «existe» ($
   `todos?` en el primero que falla, sin recorrer el resto.
 - **Con `filtrar`.** Hay alguno si el filtro no queda vacío; son todos si el filtro no deja a ninguno
   afuera. Las dos versiones dan lo mismo, pero recorren la lista entera y arman una lista que después
-  se tira: las recursivas son mejores.
+  se descarta: las recursivas son mejores.
 - **Una de las dos alcanza.** Todos cumplen `p` si no hay alguno que no la cumpla. Por eso cada
   cuantificador se puede escribir con el otro y `not`.
 - **Lo que devuelve `alguno?`** es lo que devuelve `p` en el primero que la cumple, porque `or`
   devuelve ese valor. Con un predicado es `#t`; con una función como `member`, que devuelve una
-  lista o `#f`, es esa lista.
+  lista o `#f`, es esa lista: `(alguno? (lambda (l) (member 'b l)) '((a) (a b c) (b)))` da `(b c)`.
 - **Preguntas que ven datos.** `alguno-cerca?` pregunta si hay algún punto a menos de `d` de `q`: la
   `lambda` ve `q` y `d`. Compara los cuadrados de las distancias, sin `sqrt`, que en Hoot da un
   número inexacto. Con la sección derecha de la 5.3, `(alguno? (seccion-derecha < 0) l)` pregunta si

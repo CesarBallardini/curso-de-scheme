@@ -62,8 +62,9 @@
 
 (deudores clientes)                            ; ⇒ ((bruno . -350) (dario . -80))
 
-; El arquetipo de MacLennan: los positivos, y los pares de 1 a 6.
-(filtrar positive? '(3 -2 6 -1 -5 8 9))        ; ⇒ (3 6 8 9)
+; Los positivos de una lista, el primer filtro de MacLennan, y los
+; pares de 1 a 6.
+(filtrar positive? '(4 -7 1 -2 9 -3))          ; ⇒ (4 1 9)
 (filtrar even? '(1 2 3 4 5 6))                 ; ⇒ (2 4 6)
 (filtrar even? '())                            ; ⇒ ()
 

@@ -17,7 +17,8 @@ se llama a sí misma dos veces: con el `car`, si es una lista, y con el `cdr`.
 
 Con esa sola idea se cuentan los átomos de una lista anidada, se la aplana, se mide su profundidad y
 se cambia un átomo por otro en todos los niveles. Cada función sale de la anterior cambiando muy
-poco, como en el capítulo 5 de *The Little Schemer*, que las presenta así.
+poco. Así presenta el capítulo 5 de *The Little Schemer* su propia familia de funciones sobre listas
+anidadas: de ella vienen la sustitución de esta sección y buena parte de la práctica.
 
 ::: actividad Antes de empezar
 Con la lista `((a b) c (d (e f)))`, responder sin ejecutar nada:
@@ -201,6 +202,8 @@ Las de la sección 4.1, con las dos primeras ajustadas y una regla nueva:
 6. **Se recurre sobre las partes de la misma naturaleza que el todo:** las sublistas de una lista,
    los subárboles de un árbol, las subexpresiones de una expresión. Una parte de otra naturaleza,
    como un átomo, se usa sin recurrir.
+
+Las reglas 3, 4 y 6 siguen los mandamientos quinto, tercero y séptimo de *The Little Schemer*.
 :::
 
 ## Aplanar
@@ -247,7 +250,8 @@ entera.
 
 ## Profundidad
 
-La **profundidad** de una lista es la mayor cantidad de paréntesis que encierran a un mismo lugar.
+La **profundidad** de una lista es la mayor cantidad de pares de paréntesis que encierran a uno de
+sus átomos; una lista sin átomos, como `()`, tiene profundidad 1, por sus propios paréntesis.
 Una lista plana tiene profundidad 1; `(a (b))`, 2, porque la `b` está adentro de dos pares de
 paréntesis. En el dibujo del árbol, es la cantidad de puntos por los que se pasa para bajar hasta la
 hoja más honda: hasta la `e` de `((a b) c (d (e f)))` se pasa por tres.
@@ -256,7 +260,9 @@ hoja más honda: hasta la `e` de `((a b) c (d (e f)))` se pasa por tres.
 <small>Fuentes: HtDP2e-ej-318, FA02-Q1-22.</small>
 :::
 
-- **Los tres casos.** La lista vacía tiene profundidad 1: sus paréntesis la encierran. Un primero que
+- **Los tres casos.** La lista vacía que recibe `profundidad` tiene profundidad 1: es una lista, con
+  su par de paréntesis, aunque no encierre nada. Además, ninguna profundidad es menor que 1, así que
+  `(max p 1)` es `p`: el 1 hace de neutro de `max`, como pide la regla 3. Un primero que
   es un átomo no agrega ningún nivel, y la respuesta es la del resto. Un primero que es una lista está
   un nivel más adentro: su profundidad, más uno, compite con la del resto, y gana la mayor.
 - **La traza.** Con `(a (b (c)) d)`:
@@ -273,16 +279,18 @@ hoja más honda: hasta la `e` de `((a b) c (d (e f)))` se pasa por tres.
   ```
 
 - **Dónde va el `+ 1`.** Se suma al bajar al `car`, que está un nivel más adentro, y no al pasar al
-  `cdr`, que está en el mismo nivel. Es el mismo cuidado que el de la profundidad que crece al bajar
-  en el ejercicio 4-4-01.
+  `cdr`, que está en el mismo nivel. Es el mismo cuidado que en el ejercicio 4-4-01, donde la
+  profundidad crece al bajar a un hijo y no al pasar al hermano siguiente.
 - **La función misteriosa.** El ejercicio 2-3-03 pedía reescribir una función que calculaba dos
   veces cada llamada recursiva. Era esta, con un `>` en lugar de `max`: la profundidad.
 - **Un átomo suelto.** `profundidad` recibe listas. *How to Design Programs* la define para cualquier
-  S-expresión, y le da 0 a un átomo, que no tiene paréntesis.
-- **La lista vacía interior.** En `(a ())`, la `()` es un átomo, y la profundidad es 1, no 2. Es la
-  misma lectura que en `aplanada`.
+  S-expresión y cuenta desde otro lugar: un átomo tiene profundidad 1, y una lista, uno más que el
+  más profundo de sus elementos. Con esa cuenta, una lista plana no vacía tiene 2, y no 1.
+- **La lista vacía interior.** En `(a ())`, la `()` interior es un átomo, una hoja como `a`: sus
+  paréntesis son la escritura de ese átomo y no encierran nada, así que la profundidad es 1, no 2.
+  Es la misma lectura que en `aplanada`.
 
-Para probar una variante: escribir `profundidad-de x l`, la cantidad de paréntesis que encierran a
+Para probar una variante: escribir `profundidad-de x l`, la cantidad de pares de paréntesis que encierran a
 la primera aparición del átomo `x`, o 0 si no está; comparar `profundidad` con la altura de la
 sección 4.2 y decir dónde está el `max` en cada una.
 
@@ -320,9 +328,9 @@ Las cuatro funciones de la sección tienen el mismo esqueleto, y solo cambia qu�
 | Función | Lista vacía | Un átomo primero | Una lista primero |
 |---|---|---|---|
 | `cantidad-atomos` | 0 | 1 más los del resto | los del `car` más los del `cdr` |
-| `aplanada` | `'()` | `cons` del átomo y el resto | `append` del `car` y el `cdr` |
+| `aplanada` | `'()` | `cons` del átomo y el aplanado del resto | `append` de los aplanados del `car` y del `cdr` |
 | `profundidad` | 1 | la del resto | el mayor entre la del `car` más uno y la del `cdr` |
-| `sustituida` | `'()` | `cons` de `nuevo` o del átomo, y el resto | `cons` del `car` y el `cdr` |
+| `sustituida` | `'()` | `cons` de `nuevo` o del átomo, y el resto sustituido | `cons` del `car` y del `cdr`, los dos sustituidos |
 
 El primer ejercicio ★ invierte una lista en todos sus niveles. La reversa de la sección 3.3 manda
 el primero al final; aquí, si el primero es una lista, va al final invertido.
@@ -381,8 +389,10 @@ cantidadAtomosLista (s : ss) = cantidadAtomos s + cantidadAtomosLista ss
 ```
 
 Las dos funciones son las del árbol y el bosque de la sección 4.4: una para cada tipo. La de Scheme
-las junta en una sola, porque `atomo?` pregunta en el momento qué es el `car`; en Haskell, la
-coincidencia de patrones lo sabe por el tipo. `concat`, de la biblioteca de Haskell, aplana un solo
+las junta en una sola, porque una lista de Scheme admite elementos de cualquier clase, y `atomo?`
+pregunta qué es el `car`; en Haskell, un `SExp` y una lista `[SExp]` son tipos distintos, y cada
+función recibe uno solo. La coincidencia de patrones también pregunta mientras el programa corre,
+por el constructor: `Atomo` o `Lista`, `[]` o `:`. `concat`, de la biblioteca de Haskell, aplana un solo
 nivel, con el tipo `[[a]] -> [a]`: aplanar a cualquier profundidad pide recorrer `SExp`. En OCaml, el
 tipo es el mismo:
 
