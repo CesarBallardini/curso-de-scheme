@@ -2,18 +2,19 @@
 
 ## Próximo paso
 
-> **PRÓXIMO PASO (25/12/2026): fusionar la revisión de los capítulos 1 a 9**, que está
-> aplicada y verificada en la rama `docs/revision-capitulos-1-a-9` (`make check` y `make bdd`
-> pasan). Falta: (1) el commit, el push y el pull request; (2) que el autor lea «Para el
-> autor» en cada `.progreso/aplicar-revision-capitulo-NN.md` y la lista «Revisión de los
-> capítulos 1 a 9» de «Decisiones pendientes de confirmar»; (3) regenerar las claves del
-> asistente (341 secciones desactualizadas, `make asistente-claves`). Después: la 9.8, el
-> cierre del capítulo 9 y el capítulo 10.
+> **PRÓXIMO PASO (27/12/2026): el cierre del capítulo 9**, en la rama
+> `docs/cierre-capitulo-09`, con `.progreso/pedido-cierre.md`; notas en
+> `.progreso/cierre-capitulo-09.md`. La 9.8 está escrita y verificada en `feat/seccion-9-8`
+> (`make check` y `make bdd` pasan); falta su commit y su pull request. El cierre regenera
+> las claves del asistente (342 secciones desactualizadas). Después: el capítulo 10.
+> Pendiente del autor, sin bloquear: leer «Para el autor» en cada
+> `.progreso/aplicar-revision-capitulo-NN.md` y «Revisión de los capítulos 1 a 9» en
+> «Decisiones pendientes de confirmar».
 
 **En detalle, en este orden:**
 
-1. **La revisión de los capítulos 1 a 9 contra la bibliografía** (pedido del autor,
-   24/12/2026), aplicada el 25/12/2026. Hallazgos: `.progreso/revision-capitulo-01.md` a
+1. **Hecho, en `main` (`78a7732`): la revisión de los capítulos 1 a 9 contra la
+   bibliografía** (pedido del autor, 24/12/2026), aplicada el 25/12/2026. Hallazgos: `.progreso/revision-capitulo-01.md` a
    `-09.md` (484, 18 de severidad alta). Un agente por capítulo los verificó contra el
    archivo y la fuente y los aplicó (pedido común `.progreso/brief-aplicar-revision.md`;
    notas `.progreso/aplicar-revision-capitulo-NN.md`, el 4 en `-04-a` y `-04-b`): ninguno
@@ -24,9 +25,11 @@
    `.progreso/brief-lectura-soluciones.md`, notas `.progreso/lectura-soluciones-<tramo>.md`). Los documentos se pusieron al día con el código
    (`.progreso/docs-al-dia.md`). Lo que no se aplicó está en «Decisiones pendientes de
    confirmar».
-2. **La 9.8, «Un evaluador por sustitución con primitivas»** (optativa), en
-   `feat/seccion-9-8`, con `.progreso/pedido-seccion.md`; después el cierre del 9 y el
-   capítulo 10. **Para el cierre del 9:** en «Firmas», los tipos `ficha`, `fallo`, `lectura`
+2. **El cierre del capítulo 9** (la 9.8, «Un evaluador por sustitución con primitivas»,
+   optativa, está escrita: 1 ejemplo, 5 ejercicios de práctica, 4 alternativas; notas
+   `.progreso/seccion-9-8.md`), y después el capítulo 10. **Para el cierre del 9:** decir
+   en «Firmas» que en 9.8 un `termino` también puede ser una constante, una operación o un
+   condicional; en «Firmas», los tipos `ficha`, `fallo`, `lectura`
    y `contexto`, el tipo `grafo` ampliado (en 4.7 sus nodos son símbolos comparados con
    `eq?`; en 9.6 son términos comparados salvo α) y `termino-sin-nombres` (un trozo puede
    tener índices libres; el desplazamiento puede ser negativo); y en `docs/notacion.md`, el
@@ -37,7 +40,7 @@
    `(o a simbolo)`, 5-8-08 y 5-8-09 `(par a b)` y `(o numero simbolo)`), como se corrigió en
    el capítulo 8 al cerrarlo.
 
-**Estado al 24/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
+**Estado al 27/12/2026.** Capítulos 1 a 6 cerrados y en `main` (el cierre del 6 en `f2131b7`),
 con la herramienta de términos, los botones de las columnas en la barra de navegación y
 `make pr-check` (`bf1f607`); el plan y el catálogo de los capítulos 7 a 10 en `main` (`602c091`).
 La 7.1 en `main` (`6fd01e9`); la prueba de concepto del Prolog de la
@@ -46,7 +49,7 @@ Parte IV en `main` (`22e6286`); el arreglo de `hoot/Dockerfile` en `main` (`6ba5
 (`f724bc7`); el cierre del capítulo 7 (`a7e647a`). La 8.1 (`1cbed74`); la 8.2 (`eb092d7`); pruebas, tipos y
 documentos (`a3e6c2a`); `tests/` refleja a `src/` (`8df5a76`). La 8.3 (`0ed452b`); la 8.4
 (`b143dd9`); pruebas, tipos y documentos, segunda pasada (`ce57c66`); la 8.5 (`0fd3e50`); tercera pasada (`ce4e708`).
-La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5 (`5afbd8b`). La 9.6 (`9688124`). La 9.7 (`7eafeda`).
+La 8.6 (`4354b42`). La 8.7 (`7960cb1`). La 8.8 (`8fbb945`). El cierre del capítulo 8 (`6057d66`). La 9.1 (`38113cf`). La 9.2 (`3d49b7d`; `432252b` es un duplicado vacío). La 9.3 (`343919f`). La 9.4 (`3167135`). La 9.5 (`5afbd8b`). La 9.6 (`9688124`). La 9.7 (`7eafeda`). La revisión de los capítulos 1 a 9 (`78a7732`).
 
 **Modo autónomo (pedido del autor, 7/12/2026: «do all part I without asking anything»).** El
 coordinador escribe el resto de la Parte I sin preguntar sobre el contenido: toma el valor por
@@ -1967,3 +1970,42 @@ cuyos catálogos ya se cerraron, están solo aquí.
     solución lo dice;
   - ningún tipo nuevo para «Firmas»: `termino-sin-nombres` ya está; al cerrar el capítulo conviene
     decir que un trozo puede tener índices libres.
+- **Capítulo 9, sección 9.8** (27/12/2026):
+  - el lenguaje: a los términos de 6.4 se agregan las constantes (números), las operaciones
+    `(+ M N)`, `(- M N)`, `(* M N)` y `(= M N)`, y el condicional `(si0 M N P)`; las clases se
+    distinguen por el largo y la primera palabra. `=` da 1 o 0, y el 0 hace de falso (lo pide
+    9-8-02). Interfaz nueva: `constante?`; `operacion?`, `signo-de`, `primer-argumento`,
+    `segundo-argumento`, `crea-operacion`; `condicional?`, `condicion-de`, `rama-cero-de`,
+    `rama-otro-de`, `crea-condicional`; `valor-de-operacion` (la regla δ) y `valor?`;
+  - un valor es un número o una abstracción, y una variable suelta está trabada (da `error`), como
+    una variable sin definir en Scheme. En 9-4-03 una variable contaba como valor, al modo de
+    Felleisen y Flatt; la solución de 9-8-01 señala la diferencia;
+  - cuando se acaba el tope, el resultado es el símbolo `demasiados-pasos` (el catálogo solo
+    nombraba `error`): `no-termina` es la palabra de las tablas, y `sin-forma-normal` no
+    corresponde a un evaluador;
+  - el ejemplo trae `valor-de`, un evaluador de gran paso que no detecta errores, y `resultado`
+    (el número o el símbolo `funcion`): sin un evaluador no se puede mostrar el factorial. Por eso
+    9-8-01 C, `evaluado-gran-paso`, es completar `valor-de` con los errores;
+  - 9-8-01 no pide escribir el reductor de 9.5 con la regla δ: lo trae el contexto de una tabla
+    `predecir`, `paso-normal-con-delta`, y las filas comparan Z por valor, Y por valor
+    (`demasiados-pasos`) e Y en orden normal con el factorial de 4, el que no entraba en los topes
+    de 9.5. Con cuatro partes de código la línea principal pasaba de 1 h 20;
+  - `evaluado-gran-paso` no lleva tope, y Verificar la llama solo con programas que terminan;
+  - 9-8-02: una sola función, `evaluado-ampliado t tope`. `(y M N)` vale lo que `(si0 M 0 N)`,
+    así que una abstracción a la izquierda es un error (el `and` de Scheme la tomaría por
+    verdadera); `(sea x M N)` vale lo que `((λ x N) M)` y no es recursiva. La solución traduce
+    (`en-el-nucleo`) y la alternativa da reglas propias; Verificar compara solo números, `error` y
+    `demasiados-pasos`, para no distinguir los dos caminos;
+  - 9-8-03: listas como primitivas, que es lo que elegía el catálogo: `vacia`, `(par M N)`, los
+    nombres conocidos `primero` y `resto`, que se aplican como funciones, y `(si-vacia M N P)`. El
+    estudiante define un término, `mapeo-del-lenguaje`. El evaluador dado es compacto y no tiene
+    la regla 6: al evaluar programas cerrados no se usa. Verificar corta en 100 pasos un mapeo que
+    no termina con la lista vacía (el armado con Y);
+  - 9-8-04: el error es la regla 4 de `sustituido` con `n` en lugar de `x`; el programa delator
+    puede tener hasta 6 nodos (el mínimo es 5), y además se corrige la línea en el bloque;
+  - 9-8-05: solo tablas; en los dos evaluadores del contexto, una variable sin valor es un error
+    de Scheme, para que la fila se responda con la palabra `error` y no con un símbolo `error`;
+  - la práctica va por dificultad, con 9-8-01, de dificultad (3), después de los de (2); la página
+    dice que conviene empezar por él;
+  - ningún diagrama, y ningún tipo nuevo para «Firmas»; al cerrar el capítulo conviene decir que
+    en 9.8 un `termino` puede ser también una constante, una operación o un condicional.

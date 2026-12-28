@@ -3,8 +3,8 @@ prev:
   text: "9.6 El grafo de reducción"
   link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-6
 next:
-  text: "Notación del curso"
-  link: /notacion
+  text: "9.8 Un evaluador por sustitución con primitivas"
+  link: /parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-8
 ---
 
 # 9.7 Términos sin nombres

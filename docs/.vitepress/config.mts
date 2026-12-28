@@ -1078,6 +1078,20 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                text: "9.8 Un evaluador por sustitución con primitivas",
+                link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/seccion-9-8",
+                items: [
+                  {
+                    text: "Práctica 9.8",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/practica-9-8",
+                  },
+                  {
+                    text: "Soluciones 9.8",
+                    link: "/parte-1/capitulo-09-un-reductor-del-calculo-lambda/soluciones-9-8",
+                  },
+                ],
+              },
             ],
           },
         ],
